@@ -20,7 +20,7 @@ describe('Aeris portaled field focus', () => {
   for (const placement of ['self', 'body', 'target'] as const) {
     it.each(cases)(
       `closes $name and reports touch once when focus leaves ${placement}`,
-      async ({ component, dataInput }) => {
+      async ({ name, component, dataInput }) => {
         const target = document.createElement('div');
         const outside = document.createElement('button');
         document.body.append(target, outside);
@@ -41,7 +41,9 @@ describe('Aeris portaled field focus', () => {
           const trigger = fixture.nativeElement.querySelector(
             '[role="combobox"]',
           ) as HTMLButtonElement;
-          const panel = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+          const controlled = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+          expect(controlled?.getAttribute('role')).toBe(name === 'TreeSelect' ? 'tree' : 'listbox');
+          const panel = controlled?.parentElement;
           const filter = panel?.querySelector<HTMLInputElement>('input[type="search"]');
           if (!filter) throw new Error('Expected the open filter');
           filter.focus();

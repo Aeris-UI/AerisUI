@@ -243,7 +243,8 @@ export class AerisSidebar {
   selector: 'button[aerisSidebarToggle]',
   host: {
     type: 'button',
-    '[attr.aria-controls]': 'sidebar().navigationId',
+    '[attr.aria-controls]':
+      '!sidebar().mobile() || sidebar().open() ? sidebar().navigationId : null',
     '[attr.aria-expanded]': 'sidebar().mobile() ? sidebar().open() : !sidebar().collapsed()',
     '[attr.aria-label]':
       'label() || (sidebar().mobile() ? (sidebar().open() ? sidebar().closeAriaLabel() : sidebar().expandAriaLabel()) : (sidebar().collapsed() ? sidebar().expandAriaLabel() : sidebar().collapseAriaLabel()))',

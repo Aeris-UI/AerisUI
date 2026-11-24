@@ -668,7 +668,9 @@ export class AerisPopover {
       if (root.contains(target)) return true;
       for (const controller of [root, ...root.querySelectorAll('[aria-controls]')]) {
         for (const id of controller.getAttribute('aria-controls')?.split(/\s+/) ?? []) {
-          const owned = this.document.getElementById(id);
+          const controlled = this.document.getElementById(id);
+          const parent = controlled?.parentElement;
+          const owned = parent?.hasAttribute('data-aeris-append-to') ? parent : controlled;
           if (owned && !visited.has(owned)) roots.push(owned);
         }
       }

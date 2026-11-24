@@ -15,7 +15,7 @@ import {
       [model]="items"
       [(open)]="open"
       [loading]="loading()"
-      (clicked)="primaryClicks.update(count => count + 1)"
+      (clicked)="primaryClicks.update((count) => count + 1)"
       (itemSelected)="selected.set($event.item.label ?? '')"
     />
     <button id="outside" type="button">Outside</button>
@@ -84,9 +84,7 @@ describe('AerisSplitButton', () => {
 
     for (const button of buttons) {
       const styles = getComputedStyle(button);
-      expect(styles.getPropertyValue('--_aeris-button-fill').trim()).toContain(
-        '--aeris-text-2',
-      );
+      expect(styles.getPropertyValue('--_aeris-button-fill').trim()).toContain('--aeris-text-2');
       expect(styles.getPropertyValue('--_aeris-button-on-fill').trim()).toContain(
         '--aeris-surface',
       );
@@ -113,12 +111,11 @@ describe('AerisSplitButton', () => {
     const toggle = fixture.nativeElement.querySelector(
       '.aeris-split-button__toggle',
     ) as HTMLButtonElement;
+    expect(toggle.getAttribute('aria-controls')).toBeNull();
     toggle.click();
     fixture.detectChanges();
 
-    const menu = fixture.nativeElement.querySelector(
-      '.aeris-split-button__menu',
-    ) as HTMLElement;
+    const menu = fixture.nativeElement.querySelector('.aeris-split-button__menu') as HTMLElement;
     const items = menu.querySelectorAll('[role="menuitem"]');
 
     expect(toggle.getAttribute('aria-haspopup')).toBe('menu');
@@ -170,17 +167,13 @@ describe('AerisSplitButton', () => {
     expect(items.item(0).tabIndex).toBe(0);
     expect((items.item(1) as HTMLButtonElement).disabled).toBe(true);
 
-    items.item(0).dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
-    );
+    items.item(0).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
     fixture.detectChanges();
     await Promise.resolve();
 
     expect(items.item(2).tabIndex).toBe(0);
 
-    items.item(2).dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-    );
+    items.item(2).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
     await Promise.resolve();
 
@@ -195,9 +188,7 @@ describe('AerisSplitButton', () => {
     const toggle = fixture.nativeElement.querySelector(
       '.aeris-split-button__toggle',
     ) as HTMLButtonElement;
-    toggle.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }),
-    );
+    toggle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
     fixture.detectChanges();
     await Promise.resolve();
 
@@ -206,21 +197,15 @@ describe('AerisSplitButton', () => {
     ) as NodeListOf<HTMLElement>;
     expect(document.activeElement).toBe(items.item(2));
 
-    items.item(2).dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Home', bubbles: true }),
-    );
+    items.item(2).dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
     await Promise.resolve();
     expect(document.activeElement).toBe(items.item(0));
 
-    items.item(0).dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
-    );
+    items.item(0).dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
     await Promise.resolve();
     expect(document.activeElement).toBe(items.item(2));
 
-    items.item(2).dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }),
-    );
+    items.item(2).dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
     fixture.detectChanges();
     expect(fixture.componentInstance.open()).toBe(false);
   });

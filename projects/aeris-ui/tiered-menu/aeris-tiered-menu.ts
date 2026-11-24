@@ -183,7 +183,9 @@ let nextTieredMenuId = 0;
                   [attr.aria-disabled]="entry.disabled || null"
                   [attr.aria-haspopup]="entry.children.length ? 'menu' : null"
                   [attr.aria-expanded]="entry.children.length ? entry.open : null"
-                  [attr.aria-controls]="entry.children.length ? entry.id + '-submenu' : null"
+                  [attr.aria-controls]="
+                    entry.children.length && entry.open ? entry.id + '-submenu' : null
+                  "
                   [attr.tabindex]="entry.active && !entry.disabled ? 0 : -1"
                   [attr.data-aeris-tiered-menu-path]="entry.pathKey"
                   [attr.data-custom-template]="itemTemplate() ? true : null"
@@ -208,7 +210,9 @@ let nextTieredMenuId = 0;
                   [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
                   [attr.aria-haspopup]="entry.children.length ? 'menu' : null"
                   [attr.aria-expanded]="entry.children.length ? entry.open : null"
-                  [attr.aria-controls]="entry.children.length ? entry.id + '-submenu' : null"
+                  [attr.aria-controls]="
+                    entry.children.length && entry.open ? entry.id + '-submenu' : null
+                  "
                   [attr.tabindex]="entry.active && !entry.disabled ? 0 : -1"
                   [attr.data-aeris-tiered-menu-path]="entry.pathKey"
                   [attr.data-custom-template]="itemTemplate() ? true : null"

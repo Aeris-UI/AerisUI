@@ -3,7 +3,10 @@ import {
   Component,
   Directive,
   ElementRef,
+  Injector,
   TemplateRef,
+  afterNextRender,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   contentChild,
@@ -16,7 +19,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import {
+  ɵAerisIcon,
+  ɵaerisDisplayInvalid,
+  ɵaerisOptionPointerMoved,
+  ɵaerisRevealOption,
+} from '@aeris-ui/core';
 import {
   ɵAerisAppendTo,
   type AerisAppendTo,
@@ -131,7 +139,7 @@ let treeSelectId = 0;
           aria-haspopup="tree"
           [id]="resolvedInputId()"
           [attr.aria-expanded]="open()"
-          [attr.aria-controls]="panelId"
+          [attr.aria-controls]="open() ? treeId : null"
           [attr.aria-activedescendant]="open() ? activeNodeId() : null"
           [attr.aria-label]="ariaLabel() || null"
           [attr.aria-labelledby]="ariaLabelledBy() || null"
@@ -268,9 +276,11 @@ let treeSelectId = 0;
           }
 
           <div
+            #tree
             class="aeris-tree-select__tree"
             [id]="treeId"
             role="tree"
+            tabindex="-1"
             [attr.aria-label]="treeAriaLabel()"
             [attr.aria-multiselectable]="selectionMode() === 'single' ? null : true"
             (keydown)="handleTreeKeydown($event)"
@@ -302,7 +312,7 @@ let treeSelectId = 0;
                   [attr.data-selected]="isSelected(item.node) || null"
                   [attr.data-disabled]="nodeUnavailable(item.node) || null"
                   [style.--aeris-tree-select-level]="item.level"
-                  (mouseenter)="activate(item.node)"
+                  (pointermove)="activate(item.node, $event)"
                   (pointerdown)="preservePointerFocus($event)"
                   (click)="selectNode(item.node, $event)"
                 >
@@ -501,7 +511,9 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
   });
   protected readonly activeNodeId = computed(() => {
     const value = this.activeValue();
-    return value === null ? null : (this.nodeIds().get(value) ?? null);
+    return value === null || !this.visibleNodes().some(({ node }) => node.value === value)
+      ? null
+      : (this.nodeIds().get(value) ?? null);
   });
   protected readonly showClearButton = computed(
     () => this.clearable() && this.selectedNodes().length > 0 && !this.effectiveDisabled(),
@@ -512,6 +524,9 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
   protected readonly resolvedInputId = computed(() => this.inputId() || `${this.panelId}-trigger`);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly tree = viewChild<ElementRef<HTMLElement>>('tree');
+  private optionPointerMoved = ɵaerisOptionPointerMoved();
   protected readonly control = viewChild<ElementRef<HTMLElement>>('control');
   protected readonly trigger = viewChild<ElementRef<HTMLButtonElement>>('trigger');
   private readonly optionsPanel = viewChild<ElementRef<HTMLElement>>('optionsPanel');
@@ -550,6 +565,15 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     this.trigger()?.nativeElement.focus(options);
   }
 
+  constructor() {
+    afterRenderEffect(() => {
+      const tree = this.tree()?.nativeElement;
+      const id = this.activeNodeId();
+      const option = tree && id ? tree.querySelector(`#${id}`) : null;
+      if (tree && option) ɵaerisRevealOption(tree, option);
+    });
+  }
+
   openPanel(): void {
     if (this.effectiveDisabled() || this.open()) return;
     this.initializeExpansion();
@@ -558,7 +582,9 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     this.open.set(true);
     this.opened.emit();
     if (this.filter() && this.autofocusFilter()) {
-      queueMicrotask(() => this.filterInput()?.nativeElement.focus());
+      afterNextRender(() => this.filterInput()?.nativeElement.focus({ preventScroll: true }), {
+        injector: this.injector,
+      });
     }
   }
 
@@ -567,6 +593,7 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     if (!this.open()) return;
     this.panelPortal()?.restore();
     this.open.set(false);
+    this.optionPointerMoved = ɵaerisOptionPointerMoved();
     if (this.resetFilterOnClose()) this.filterValue.set('');
     this.closed.emit();
     if (restoreFocus) queueMicrotask(() => this.focus());
@@ -638,8 +665,9 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     return Boolean(node.disabled);
   }
 
-  protected activate(node: AerisTreeNode): void {
-    if (!this.nodeUnavailable(node)) this.activeValue.set(node.value);
+  protected activate(node: AerisTreeNode, event: PointerEvent): void {
+    if (this.optionPointerMoved(event) && !this.nodeUnavailable(node))
+      this.activeValue.set(node.value);
   }
 
   protected selectNode(node: AerisTreeNode, event: Event): void {
@@ -707,6 +735,7 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     if (event.key === 'Escape') {
       if (this.open()) {
         event.preventDefault();
+        event.stopPropagation();
         this.closePanel(false);
       }
       return;
@@ -721,6 +750,10 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
       else this.moveActive(event.key === 'ArrowDown' ? 1 : -1);
       return;
     }
+    if (this.open() && ['Home', 'End', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      this.handleTreeKeydown(event);
+      return;
+    }
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       if (!this.open()) this.openPanel();
@@ -732,6 +765,7 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     if (event.key === ' ' && event.target instanceof HTMLInputElement) return;
     if (event.key === 'Escape') {
       event.preventDefault();
+      event.stopPropagation();
       this.closePanel(true);
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();

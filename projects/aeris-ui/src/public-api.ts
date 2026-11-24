@@ -30,6 +30,11 @@ export {
 } from './lib/aeris-select-model';
 
 export {
+  aerisInternalOptionPointerMoved as ɵaerisOptionPointerMoved,
+  aerisInternalRevealOption as ɵaerisRevealOption,
+} from './lib/aeris-option-visibility';
+
+export {
   ɵisTopmostAerisOverlay,
   dismissTopAerisOverlay,
   type AerisOverlayDismissResult,

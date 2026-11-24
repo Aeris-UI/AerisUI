@@ -356,6 +356,12 @@
   font-size: var(--aeris-item-font-size, 0.875rem);
   cursor: pointer;
 }
+.aeris-multi-select__option--virtual {
+  box-sizing: border-box;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
 .aeris-multi-select__option[data-active] {
   background: var(--aeris-interactive-hover, var(--aeris-surface-2, #f3f3f3));
   color: var(--aeris-text, #111111);

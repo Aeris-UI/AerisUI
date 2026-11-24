@@ -277,4 +277,23 @@
     />
   </section>
   <app-native-choice-groups-fixture />
+  <section data-fixture="select-keyboard" class="fixture">
+    <h2>Select keyboard navigation</h2>
+    <aeris-select ariaLabel="On this page" [options]="selectSections" appendTo="body" />
+    <button aerisButton type="button">After section select</button>
+    <aeris-select ariaLabel="Find a section" [options]="selectSections" virtualScroll filter />
+    <aeris-auto-complete
+      ariaLabel="Suggest a section"
+      [suggestions]="selectSections"
+      [minLength]="0"
+    />
+    <aeris-multi-select
+      ariaLabel="Choose several sections"
+      [options]="selectSections"
+      virtualScroll
+      filter
+      appendTo="body"
+    />
+    <aeris-tree-select ariaLabel="Browse section tree" [nodes]="selectSections" appendTo="body" />
+  </section>
 </main>

@@ -87,7 +87,12 @@ class LinearStepperHost {
       stepsOnly
       (changed)="lastChange.set($event)"
     >
-      <aeris-step value="plan" label="Plan" description="Hidden supporting text" completed></aeris-step>
+      <aeris-step
+        value="plan"
+        label="Plan"
+        description="Hidden supporting text"
+        completed
+      ></aeris-step>
       <aeris-step value="build" label="Build" description="Hidden supporting text"></aeris-step>
       <aeris-step value="ship" label="Ship" description="Hidden supporting text"></aeris-step>
     </aeris-stepper>
@@ -105,8 +110,12 @@ describe('AerisStepper', () => {
 
     const stepper = fixture.nativeElement.querySelector('aeris-stepper') as HTMLElement;
     const tablist = fixture.nativeElement.querySelector('[role="tablist"]') as HTMLElement;
-    const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
-    const panel = fixture.nativeElement.querySelector('[role="tabpanel"]') as HTMLElement;
+    const tabs = fixture.nativeElement.querySelectorAll(
+      '[role="tab"]',
+    ) as NodeListOf<HTMLButtonElement>;
+    const panel = fixture.nativeElement.querySelector(
+      '[role="tabpanel"]:not([hidden])',
+    ) as HTMLElement;
 
     expect(stepper.dataset['orientation']).toBe('horizontal');
     expect(tablist.getAttribute('aria-label')).toBe('Checkout');
@@ -116,6 +125,13 @@ describe('AerisStepper', () => {
     expect(tabs.item(1).getAttribute('aria-current')).toBe('step');
     expect(tabs.item(2).getAttribute('aria-invalid')).toBe('true');
     expect(tabs.item(3).disabled).toBe(true);
+    for (const tab of tabs) {
+      const controlled = stepper.querySelector<HTMLElement>(
+        `#${tab.getAttribute('aria-controls')}`,
+      );
+      expect(controlled?.getAttribute('role')).toBe('tabpanel');
+      expect(controlled?.hidden).toBe(tab !== tabs.item(1));
+    }
     expect(panel.getAttribute('aria-labelledby')).toBe(tabs.item(1).id);
     expect(panel.textContent).toContain('Shipping content');
     expect(fixture.nativeElement.textContent).toContain('Optional');
@@ -125,7 +141,9 @@ describe('AerisStepper', () => {
     const fixture = TestBed.createComponent(BasicStepperHost);
     fixture.detectChanges();
 
-    const payment = fixture.nativeElement.querySelectorAll('[role="tab"]').item(2) as HTMLButtonElement;
+    const payment = fixture.nativeElement
+      .querySelectorAll('[role="tab"]')
+      .item(2) as HTMLButtonElement;
     payment.click();
     fixture.detectChanges();
 
@@ -139,7 +157,9 @@ describe('AerisStepper', () => {
     const fixture = TestBed.createComponent(BasicStepperHost);
     fixture.detectChanges();
 
-    const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
+    const tabs = fixture.nativeElement.querySelectorAll(
+      '[role="tab"]',
+    ) as NodeListOf<HTMLButtonElement>;
     tabs.item(1).focus();
     tabs.item(1).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     fixture.detectChanges();
@@ -161,7 +181,9 @@ describe('AerisStepper', () => {
 
     const stepper = fixture.componentInstance.stepper();
     const host = fixture.nativeElement.querySelector('aeris-stepper') as HTMLElement;
-    const tabs = fixture.nativeElement.querySelectorAll('[role="tab"]') as NodeListOf<HTMLButtonElement>;
+    const tabs = fixture.nativeElement.querySelectorAll(
+      '[role="tab"]',
+    ) as NodeListOf<HTMLButtonElement>;
 
     expect(host.dataset['orientation']).toBe('vertical');
     expect(host.dataset['variant']).toBe('contained');
@@ -214,8 +236,12 @@ describe('AerisStepper', () => {
 
     const stepper = fixture.nativeElement.querySelector('aeris-stepper') as HTMLElement;
     const list = fixture.nativeElement.querySelector('.aeris-stepper__list') as HTMLElement;
-    const items = fixture.nativeElement.querySelectorAll('[role="listitem"]') as NodeListOf<HTMLElement>;
-    const buttons = fixture.nativeElement.querySelectorAll('.aeris-stepper__trigger') as NodeListOf<HTMLButtonElement>;
+    const items = fixture.nativeElement.querySelectorAll(
+      '[role="listitem"]',
+    ) as NodeListOf<HTMLElement>;
+    const buttons = fixture.nativeElement.querySelectorAll(
+      '.aeris-stepper__trigger',
+    ) as NodeListOf<HTMLButtonElement>;
 
     expect(stepper.hasAttribute('data-steps-only')).toBe(true);
     expect(list.getAttribute('role')).toBe('list');

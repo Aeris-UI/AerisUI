@@ -3,7 +3,9 @@ import {
   Component,
   Directive,
   ElementRef,
+  Injector,
   TemplateRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -17,7 +19,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import {
+  ɵAerisIcon,
+  ɵaerisDisplayInvalid,
+  ɵaerisOptionPointerMoved,
+  ɵaerisRevealOption,
+} from '@aeris-ui/core';
 import {
   boundarySelectValue,
   filterSelectOptions,
@@ -126,7 +133,7 @@ let multiSelectId = 0;
           [attr.tabindex]="effectiveDisabled() ? -1 : 0"
           [id]="resolvedInputId()"
           [attr.aria-expanded]="open()"
-          [attr.aria-controls]="panelId"
+          [attr.aria-controls]="open() ? listboxId : null"
           [attr.aria-activedescendant]="open() ? activeOptionId() : null"
           [attr.aria-label]="ariaLabel() || null"
           [attr.aria-labelledby]="ariaLabelledBy() || null"
@@ -314,9 +321,11 @@ let multiSelectId = 0;
           }
 
           <div
+            #list
             class="aeris-multi-select__list"
             [id]="listboxId"
             role="listbox"
+            tabindex="-1"
             aria-multiselectable="true"
             [attr.aria-label]="listboxAriaLabel()"
             [attr.aria-busy]="loading() || null"
@@ -363,7 +372,9 @@ let multiSelectId = 0;
                       [attr.data-active]="activeValue() === option.value || null"
                       [attr.data-selected]="isSelected(option) || null"
                       [attr.data-disabled]="optionUnavailable(option) || null"
-                      (mouseenter)="activate(option)"
+                      [style.block-size.px]="virtualScroll() ? resolvedVirtualItemSize() : null"
+                      [class.aeris-multi-select__option--virtual]="virtualScroll()"
+                      (pointermove)="activate(option, $event)"
                       (pointerdown)="preservePointerFocus($event)"
                       (click)="toggleOption(option, $event)"
                     >
@@ -539,12 +550,13 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     ),
   );
   protected readonly groupedOptions = computed(() => groupSelectOptions(this.filteredOptions()));
+  protected readonly resolvedVirtualItemSize = computed(() => Math.max(1, this.virtualItemSize()));
   protected readonly virtualRange = computed(() =>
     selectVirtualRange(
       this.filteredOptions().length,
       this.virtualStart(),
       this.panelMaxHeight(),
-      this.virtualItemSize(),
+      this.resolvedVirtualItemSize(),
       this.virtualBuffer(),
     ),
   );
@@ -595,7 +607,10 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     () => this.clearable() && this.value().length > 0 && !this.effectiveDisabled(),
   );
   protected readonly activeOptionId = computed(() => {
-    const option = this.options().find((candidate) => candidate.value === this.activeValue());
+    if (this.loading()) return null;
+    const option = this.renderedOptions().find(
+      (candidate) => candidate.value === this.activeValue(),
+    );
     return option ? this.optionId(option) : null;
   });
 
@@ -604,6 +619,9 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
   protected readonly resolvedInputId = computed(() => this.inputId() || `${this.panelId}-trigger`);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
+  private optionPointerMoved = ɵaerisOptionPointerMoved();
   protected readonly control = viewChild<ElementRef<HTMLElement>>('control');
   protected readonly trigger = viewChild<ElementRef<HTMLElement>>('trigger');
   private readonly optionsPanel = viewChild<ElementRef<HTMLElement>>('optionsPanel');
@@ -641,12 +659,16 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
   openPanel(): void {
     if (this.effectiveDisabled() || this.open()) return;
     if (this.resetFilterOnClose()) this.filterValue.set('');
+    this.virtualStart.set(0);
     this.activeValue.set(this.initialActiveValue());
     this.open.set(true);
+    this.revealActiveOption();
     this.opened.emit();
     this.emitLazyRange();
     if (this.filter() && this.autofocusFilter()) {
-      queueMicrotask(() => this.filterInput()?.nativeElement.focus());
+      afterNextRender(() => this.filterInput()?.nativeElement.focus({ preventScroll: true }), {
+        injector: this.injector,
+      });
     }
   }
 
@@ -655,6 +677,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     if (!this.open()) return;
     this.panelPortal()?.restore();
     this.open.set(false);
+    this.optionPointerMoved = ɵaerisOptionPointerMoved();
     if (this.resetFilterOnClose()) this.filterValue.set('');
     this.closed.emit();
     if (restoreFocus) queueMicrotask(() => this.focus());
@@ -695,8 +718,9 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     return Boolean(option.disabled || (!this.isSelected(option) && this.selectionLimitReached()));
   }
 
-  protected activate(option: AerisSelectOption): void {
-    if (!this.optionUnavailable(option)) this.activeValue.set(option.value);
+  protected activate(option: AerisSelectOption, event: PointerEvent): void {
+    if (this.optionPointerMoved(event) && !this.optionUnavailable(option))
+      this.activeValue.set(option.value);
   }
 
   protected toggleOption(option: AerisSelectOption, event: Event): void {
@@ -780,6 +804,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     if (event.key === 'Escape') {
       if (this.open()) {
         event.preventDefault();
+        event.stopPropagation();
         this.closePanel(false);
       }
       return;
@@ -800,6 +825,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
       this.activeValue.set(
         boundarySelectValue(this.availableActiveOptions(), event.key === 'Home' ? 'start' : 'end'),
       );
+      this.revealActiveOption();
       return;
     }
     if (event.key === 'Enter' || event.key === ' ') {
@@ -812,6 +838,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
   protected handleFilterKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
       event.preventDefault();
+      event.stopPropagation();
       this.closePanel(true);
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -821,6 +848,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
       this.activeValue.set(
         boundarySelectValue(this.availableActiveOptions(), event.key === 'Home' ? 'start' : 'end'),
       );
+      this.revealActiveOption();
     } else if (event.key === 'Enter') {
       event.preventDefault();
       this.toggleActive(event);
@@ -832,6 +860,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     this.filterValue.set(value);
     this.virtualStart.set(0);
     this.activeValue.set(this.initialActiveValue());
+    this.revealActiveOption();
     this.filterChanged.emit({ originalEvent: event, query: value });
   }
 
@@ -839,6 +868,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     this.filterValue.set('');
     this.virtualStart.set(0);
     this.activeValue.set(this.initialActiveValue());
+    this.revealActiveOption();
     queueMicrotask(() => this.filterInput()?.nativeElement.focus());
   }
 
@@ -847,7 +877,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     const list = event.currentTarget as HTMLElement;
     const start = Math.max(
       0,
-      Math.floor(list.scrollTop / Math.max(1, this.virtualItemSize())) - this.virtualBuffer(),
+      Math.floor(list.scrollTop / this.resolvedVirtualItemSize()) - this.virtualBuffer(),
     );
     if (start === this.virtualStart()) return;
     this.virtualStart.set(start);
@@ -905,6 +935,28 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
   private moveActive(direction: 1 | -1): void {
     this.activeValue.set(
       nextEnabledSelectValue(this.availableActiveOptions(), this.activeValue(), direction),
+    );
+    this.revealActiveOption();
+  }
+
+  private revealActiveOption(): void {
+    if (this.virtualScroll()) {
+      const index = this.filteredOptions().findIndex(
+        (option) => option.value === this.activeValue(),
+      );
+      const { start, end } = this.virtualRange();
+      if (index >= 0 && (index < start || index >= end)) {
+        this.virtualStart.set(Math.max(0, index - this.virtualBuffer()));
+      }
+    }
+    afterNextRender(
+      () => {
+        const list = this.list()?.nativeElement;
+        const id = this.activeOptionId();
+        const option = list && id ? list.querySelector(`#${id}`) : null;
+        if (list && option) ɵaerisRevealOption(list, option);
+      },
+      { injector: this.injector },
     );
   }
 

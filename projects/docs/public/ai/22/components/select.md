@@ -2006,7 +2006,7 @@ export class SelectNativeFormsDemo {
 - Enter or Space opens and selects. Arrow keys navigate enabled options. Home and End move to boundaries.
 - Escape closes without changing selection. Tab closes and continues normal document navigation.
 - Without filtering, printable characters provide typeahead selection. With filtering, focus moves to a labeled search field.
-- Disabled options expose aria-disabled and are skipped by keyboard navigation.
+- Disabled options expose aria-disabled and are skipped by keyboard navigation. Arrow keys, Home, and End keep the active option in view by scrolling the listbox, including when virtual scrolling is enabled. Options are not Tab stops.
 - Associate visible labels through inputId, or use ariaLabel only when no visible label exists.
 - Connect help and error messages through ariaDescribedBy. Required and invalid state are synchronized with ARIA.
 - The clear action is a separate native button with a configurable accessible name and focus restoration.

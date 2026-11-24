@@ -107,7 +107,10 @@ export class ɵAerisCellEditor {
       for (const controller of [root, ...root.querySelectorAll('[aria-controls], [aria-owns]')]) {
         const ids = `${controller.getAttribute('aria-controls') ?? ''} ${controller.getAttribute('aria-owns') ?? ''}`;
         for (const id of ids.split(/\s+/).filter(Boolean)) {
-          const panel = this.element.ownerDocument.getElementById(id);
+          const controlled = this.element.ownerDocument.getElementById(id);
+          // A combobox may reference the list inside a portaled surface with a filter or footer.
+          const parent = controlled?.parentElement;
+          const panel = parent?.hasAttribute('data-aeris-append-to') ? parent : controlled;
           if (panel && !visited.has(panel)) roots.push(panel);
         }
       }

@@ -1,6 +1,28 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
+test('DatePicker controls reference the dialog only while it is open', async ({ page }) => {
+  await page.goto('/');
+  const triggers = [
+    page.getByRole('combobox', { name: 'Foundation meeting', exact: true }),
+    page.getByRole('button', { name: 'Choose booking date', exact: true }),
+  ];
+
+  for (const trigger of triggers) {
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).not.toHaveAttribute('aria-controls');
+    await trigger.press('Enter');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-controls', (await dialog.getAttribute('id')) ?? '');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).not.toHaveAttribute('aria-controls');
+    await expect(trigger).toBeFocused();
+  }
+});
+
 for (const mode of ['light', 'dark'] as const) {
   test(`time edits preserve incomplete values and keep midnight display and serialization aligned in ${mode}`, async ({
     page,

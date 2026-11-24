@@ -262,7 +262,9 @@ let nextMegaMenuId = 0;
                 [attr.aria-disabled]="entry.disabled || null"
                 [attr.aria-haspopup]="entry.panelGroups.length ? 'menu' : null"
                 [attr.aria-expanded]="entry.panelGroups.length ? entry.open : null"
-                [attr.aria-controls]="entry.panelGroups.length ? entry.id + '-panel' : null"
+                [attr.aria-controls]="
+                  entry.panelGroups.length && entry.open ? entry.id + '-panel' : null
+                "
                 [attr.tabindex]="entry.active && !entry.disabled ? 0 : -1"
                 [attr.data-aeris-mega-menu-path]="entry.pathKey"
                 (click)="activateRoot($event, entry)"
@@ -290,7 +292,9 @@ let nextMegaMenuId = 0;
                 [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
                 [attr.aria-haspopup]="entry.panelGroups.length ? 'menu' : null"
                 [attr.aria-expanded]="entry.panelGroups.length ? entry.open : null"
-                [attr.aria-controls]="entry.panelGroups.length ? entry.id + '-panel' : null"
+                [attr.aria-controls]="
+                  entry.panelGroups.length && entry.open ? entry.id + '-panel' : null
+                "
                 [attr.tabindex]="entry.active && !entry.disabled ? 0 : -1"
                 [attr.data-aeris-mega-menu-path]="entry.pathKey"
                 (click)="activateRoot($event, entry)"

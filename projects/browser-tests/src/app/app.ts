@@ -27,6 +27,9 @@ import { AerisDrawerModule } from '@aeris-ui/core/drawer';
 import { AerisInputText } from '@aeris-ui/core/input-text';
 import { AerisMenuModule, type AerisMenuItem } from '@aeris-ui/core/menu';
 import { AerisSelect, type AerisSelectOption } from '@aeris-ui/core/select';
+import { AerisAutoComplete } from '@aeris-ui/core/auto-complete';
+import { AerisMultiSelect } from '@aeris-ui/core/multi-select';
+import { AerisTreeSelect } from '@aeris-ui/core/tree-select';
 import { AerisTableModule, type AerisTableColumn, type AerisTableData } from '@aeris-ui/core/table';
 import { AerisTabsModule } from '@aeris-ui/core/tabs';
 import { AerisTextarea } from '@aeris-ui/core/textarea';
@@ -71,6 +74,9 @@ import { AerisThemeService } from '@aeris-ui/core/theming';
     AerisInputText,
     AerisMenuModule,
     AerisSelect,
+    AerisAutoComplete,
+    AerisMultiSelect,
+    AerisTreeSelect,
     AerisTableModule,
     AerisTabsModule,
     AerisTextarea,
@@ -137,6 +143,11 @@ export class App {
     { label: 'Engineer', value: 'engineer' },
     { label: 'Researcher', value: 'researcher' },
   ];
+
+  protected readonly selectSections: readonly AerisSelectOption[] = Array.from(
+    { length: 40 },
+    (_, index) => ({ value: String(index + 1), label: `Section ${index + 1}` }),
+  );
 
   protected readonly menuItems: readonly AerisMenuItem[] = [
     {

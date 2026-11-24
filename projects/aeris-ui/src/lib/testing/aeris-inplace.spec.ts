@@ -64,7 +64,7 @@ describe('AerisInplace', () => {
     expect(display.type).toBe('button');
     expect(display.textContent?.trim()).toBe('Edit profile');
     expect(display.getAttribute('aria-expanded')).toBe('false');
-    expect(display.getAttribute('aria-controls')).toMatch(/^aeris-inplace-content-/);
+    expect(display.getAttribute('aria-controls')).toBeNull();
     expect(host.querySelector('.profile-input')).toBeNull();
 
     display.click();

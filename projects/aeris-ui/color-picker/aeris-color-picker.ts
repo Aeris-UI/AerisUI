@@ -155,7 +155,7 @@ let colorPickerId = 0;
           [attr.aria-invalid]="displayInvalid() || null"
           [attr.aria-required]="required() || null"
           [attr.aria-expanded]="isOpen()"
-          [attr.aria-controls]="panelId"
+          [attr.aria-controls]="isOpen() ? panelId : null"
           aria-haspopup="dialog"
           [attr.data-swatch-only]="!showValue() || null"
           (click)="toggle()"
@@ -221,7 +221,7 @@ let colorPickerId = 0;
             #pickerPanel
             class="aeris-color-picker__panel"
             [aerisInternalAppendTo]="appendTo()"
-          (aerisInternalAppendToFocusOut)="handleFocusOut($event)"
+            (aerisInternalAppendToFocusOut)="handleFocusOut($event)"
             [aerisInternalAppendToDismiss]="dismissOverlay"
             [aerisInternalAppendToAnchor]="this.triggerButton()?.nativeElement ?? null"
             [aerisInternalAppendToCollisionPadding]="viewportMargin()"
