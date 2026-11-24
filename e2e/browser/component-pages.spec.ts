@@ -1,5 +1,31 @@
 import { expect, test } from './fixtures';
+import AxeBuilder from '@axe-core/playwright';
 import { COMPONENT_CATALOG } from '../../projects/docs/src/app/data/component-catalog';
+
+test('the chart data table works by keyboard on a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.goto('/components/chart');
+  const example = page.locator('#chart-data-table .preview');
+  const disclosure = example.locator('summary');
+  await expect(disclosure).toHaveText('View data');
+  const table = example.getByRole('table', { name: 'Monthly revenue and target (USD thousands)' });
+  await expect(table).toHaveCount(0);
+  await disclosure.press('Enter');
+  await expect(disclosure).toBeFocused();
+  await expect(table.getByRole('columnheader', { name: 'Revenue ($k)' })).toBeVisible();
+  const june = table
+    .getByRole('row')
+    .filter({ has: page.getByRole('rowheader', { name: 'Jun', exact: true }) });
+  await expect(june.getByRole('cell')).toHaveText(['86', '72']);
+  await page.keyboard.press('Tab');
+  await expect(
+    example.getByRole('region', { name: 'Monthly revenue and target (USD thousands)' }),
+  ).toBeFocused();
+  const results = await new AxeBuilder({ page }).include('#chart-data-table details').analyze();
+  expect(results.violations).toEqual([]);
+  await disclosure.press('Space');
+  await expect(table).toHaveCount(0);
+});
 
 test('required radio example clears its error when a delivery speed is selected', async ({
   page,

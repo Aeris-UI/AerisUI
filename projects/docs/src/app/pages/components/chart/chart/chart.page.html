@@ -72,6 +72,34 @@
             </app-form-demo>
 
             <app-form-demo
+              id="chart-data-table"
+              title="View data table"
+              description="Give readers an on-demand table of exact values. Supply headings with units and keep the rows in sync with the chart data."
+              [tsCode]="dataTableCode"
+            >
+              <div preview>
+                <aeris-chart
+                  type="bar"
+                  [data]="salesData"
+                  [options]="chartOptions"
+                  [dataTable]="salesTable"
+                  height="22rem"
+                  ariaLabel="Monthly revenue and target"
+                />
+              </div>
+              <pre code><code ngNonBindable>&lt;div&gt;
+  &lt;aeris-chart
+    type="bar"
+    [data]="salesData"
+    [options]="chartOptions"
+    [dataTable]="salesTable"
+    height="22rem"
+    ariaLabel="Monthly revenue and target"
+  /&gt;
+&lt;/div&gt;</code></pre>
+            </app-form-demo>
+
+            <app-form-demo
               id="chart-line"
               title="Line chart"
               description="Use a line chart to show change across an ordered sequence."
@@ -804,8 +832,9 @@
                 </li>
                 <li>
                   A text summary of labels and dataset values is associated with the canvas through
-                  aria-describedby. Add a visible summary or data table when readers need to compare
-                  exact values.
+                  aria-describedby. Use <code>dataTable</code> to offer exact values in an
+                  expandable table with a caption and row and column headers. Supply meaningful
+                  labels and units; Aeris does not infer them from the canvas.
                 </li>
                 <li>Empty charts replace the canvas with a named status message.</li>
                 <li>
@@ -832,10 +861,14 @@
                   <ng-template appReferenceCell><kbd>Tab</kbd></ng-template
                   ><ng-template appReferenceCell
                     ><span
-                      >Moves to the next native interactive element; charts do not add a keyboard
-                      stop.</span
+                      >Focuses View data when configured, then the open table’s scroll area. Without
+                      a data table, Chart adds no keyboard stop.</span
                     ></ng-template
                   >
+                </ng-container>
+                <ng-container appReferenceRow>
+                  <ng-template appReferenceCell>Enter / Space</ng-template>
+                  <ng-template appReferenceCell>Opens or closes View data.</ng-template>
                 </ng-container>
               </app-reference-table>
             </section>

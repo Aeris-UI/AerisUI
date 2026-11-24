@@ -63,6 +63,19 @@ export interface AerisChartErrorEvent {
   readonly error: unknown;
 }
 
+export interface AerisChartDataTable {
+  readonly caption: string;
+  readonly rowHeading: string;
+  readonly columnHeadings: readonly string[];
+  readonly rows: readonly AerisChartDataRow[];
+  readonly disclosureLabel?: string;
+}
+
+export interface AerisChartDataRow {
+  readonly label: string;
+  readonly values: readonly (string | number | null)[];
+}
+
 let chartJsRegistered = false;
 
 @Component({
@@ -85,6 +98,51 @@ let chartJsRegistered = false;
       <p class="aeris-chart__description" [id]="descriptionId()">{{ ariaDescription() }}</p>
     }
     <p class="aeris-chart__summary" [id]="summaryId">{{ accessibleSummary() }}</p>
+    @if (dataTable(); as table) {
+      <details
+        #dataDetails
+        class="aeris-chart__data"
+        (toggle)="dataTableOpen.set(dataDetails.open)"
+      >
+        <summary class="aeris-chart__data-toggle">
+          {{ table.disclosureLabel || 'View data' }}
+        </summary>
+        @if (dataTableOpen()) {
+          <div
+            class="aeris-chart__data-scroll"
+            role="region"
+            [attr.aria-label]="table.caption"
+            tabindex="0"
+          >
+            <table class="aeris-chart__data-table">
+              <caption>
+                {{
+                  table.caption
+                }}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ table.rowHeading }}</th>
+                  @for (heading of table.columnHeadings; track $index) {
+                    <th scope="col">{{ heading }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of table.rows; track $index) {
+                  <tr>
+                    <th scope="row">{{ row.label }}</th>
+                    @for (heading of table.columnHeadings; track $index) {
+                      <td>{{ row.values[$index] ?? '—' }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </details>
+    }
   `,
   styleUrl: './aeris-chart.scss',
   host: {
@@ -128,6 +186,7 @@ export class AerisChart<TType extends ChartType = ChartType> {
   });
   readonly ariaLabel: InputSignal<string> = input('Chart');
   readonly ariaDescription: InputSignal<string> = input('');
+  readonly dataTable = input<AerisChartDataTable | null>(null);
   readonly emptyMessage: InputSignal<string> = input('No chart data available');
 
   readonly chartReady = output<AerisChartReadyEvent>();
@@ -143,6 +202,7 @@ export class AerisChart<TType extends ChartType = ChartType> {
   protected readonly descriptionId = computed(() => `${this.chartId}-description`);
   protected readonly resolvedAriaLabel = computed(() => this.ariaLabel() || 'Chart');
   protected readonly accessibleSummary = computed(() => this.chartSummary(this.data()));
+  protected readonly dataTableOpen = signal(false);
 
   constructor() {
     this.destroyRef.onDestroy(() => {
