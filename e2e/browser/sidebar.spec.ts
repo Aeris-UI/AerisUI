@@ -14,25 +14,35 @@ test('Sidebar expansion reveals labels only after its width settles and respects
   await expect(sidebar).not.toHaveAttribute('data-reveal-labels');
   await example.getByRole('button', { name: 'Collapse navigation', exact: true }).first().click();
   await expect(sidebar).toHaveAttribute('data-icon-only', 'true');
+  // Hold the CSS animations before they start, even if CI resumes after the animation duration.
+  const pause = await page.addStyleTag({
+    content: `#sidebar-collapsed aeris-sidebar[data-reveal-labels]
+      :is(.aeris-sidebar__label, .aeris-sidebar__brand) { animation-play-state: paused !important; }`,
+  });
   await example.getByRole('button', { name: 'Expand navigation', exact: true }).first().click();
-  const during = await sidebar.evaluate((element) => {
-    const animations = element.getAnimations({ subtree: true });
-    for (const animation of animations) {
-      animation.pause();
-      animation.currentTime = 50;
-    }
-    return Array.from(element.querySelectorAll('.aeris-sidebar__label,.aeris-sidebar__brand')).map(
-      (label) => ({
-        opacity: getComputedStyle(label).opacity,
-        wrapping: getComputedStyle(label).whiteSpace,
+  await expect(sidebar).toHaveAttribute('data-reveal-labels');
+  const during = await sidebar
+    .locator('.aeris-sidebar__label,.aeris-sidebar__brand')
+    .evaluateAll((labels) =>
+      labels.map((label) => {
+        const animations = label
+          .getAnimations()
+          .filter((animation) => animation instanceof CSSAnimation);
+        for (const animation of animations) animation.currentTime = 50;
+        return {
+          animationCount: animations.length,
+          opacity: getComputedStyle(label).opacity,
+          wrapping: getComputedStyle(label).whiteSpace,
+        };
       }),
     );
-  });
   expect(during.length).toBeGreaterThan(1);
+  expect(during.every((label) => label.animationCount === 2)).toBe(true);
   expect(during.every((label) => label.opacity === '0' && label.wrapping === 'nowrap')).toBe(true);
   await sidebar.evaluate((element) => {
     for (const animation of element.getAnimations({ subtree: true })) animation.finish();
   });
+  await pause.evaluate((style) => style.remove());
   await expect(brand).toHaveCSS('opacity', '1');
   await expect(brand).toHaveCSS('white-space', 'normal');
   await page.emulateMedia({ reducedMotion: 'reduce' });
