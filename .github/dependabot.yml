@@ -26,11 +26,12 @@ updates:
           - version-update:semver-minor
 
     ignore:
-      # This browser runtime crashes Firefox during accessibility scans (PR #97).
+      # These browser runtimes crash Firefox during accessibility scans (PRs #97 and #104).
       # Later versions remain eligible for their own browser-toolchain PR.
       - dependency-name: '@playwright/test'
         versions:
           - '1.65.0'
+          - '1.65.1'
 
       # Angular 22 currently requires TypeScript 6.0.x.
       - dependency-name: typescript
