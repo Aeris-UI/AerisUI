@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { SchematicTestRunner } from '@angular-devkit/schematics/testing/index.js';
+import { SchematicTestRunner } from '@angular-devkit/schematics/testing';
 import { Tree } from '@angular-devkit/schematics';
 
 const packageRoot = resolve(process.env.AERIS_PACKAGE_ROOT ?? 'dist/aeris-ui');
