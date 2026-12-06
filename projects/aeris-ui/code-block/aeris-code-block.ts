@@ -121,6 +121,7 @@ export class AerisCodeBlock {
   private readonly tabs = viewChildren<ElementRef<HTMLButtonElement>>('tab');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private resetTimer: ReturnType<typeof setTimeout> | undefined;
+  private copyAttempt = 0;
   private destroyed = false;
 
   constructor() {
@@ -130,6 +131,7 @@ export class AerisCodeBlock {
     });
     effect(() => {
       this.source();
+      this.copyAttempt++;
       clearTimeout(this.resetTimer);
       this.copyState.set('idle');
     });
@@ -144,22 +146,23 @@ export class AerisCodeBlock {
     if (!this.copyable() || this.copyState() === 'copying' || this.destroyed) return false;
     const source = this.source();
     const index = this.resolvedIndex();
+    const attempt = ++this.copyAttempt;
+    clearTimeout(this.resetTimer);
     this.copyState.set('copying');
     try {
       if (!globalThis.navigator?.clipboard?.writeText)
         throw new Error('Clipboard access requires a supported browser and a secure context.');
       await globalThis.navigator.clipboard.writeText(source.code);
       if (this.destroyed) return true;
-      if (this.source() === source) {
+      if (attempt === this.copyAttempt && this.source() === source) {
         this.copyState.set('copied');
-        clearTimeout(this.resetTimer);
         this.resetTimer = setTimeout(() => this.copyState.set('idle'), 1800);
       }
       this.copied.emit({ code: source.code, language: source.language, index });
       return true;
     } catch (error: unknown) {
       if (!this.destroyed) {
-        if (this.source() === source) this.copyState.set('error');
+        if (attempt === this.copyAttempt && this.source() === source) this.copyState.set('error');
         this.copyError.emit(error);
       }
       return false;
