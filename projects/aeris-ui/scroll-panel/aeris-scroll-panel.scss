@@ -1,6 +1,9 @@
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 :host {
+  --_aeris-scroll-panel-fade-start: to right;
+  --_aeris-scroll-panel-fade-end: to left;
+
   display: block;
   min-inline-size: 0;
 }
@@ -48,7 +51,6 @@
       color-mix(in srgb, var(--aeris-text, #111111) 34%, transparent)
     )
     var(--aeris-scroll-panel-track, transparent);
-  scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
 
@@ -104,6 +106,8 @@
 :host([data-orientation='vertical']) .aeris-scroll-panel__viewport {
   overflow-x: hidden;
   overflow-y: auto;
+  // Reserving an inline gutter shifts the horizontal scroll limits in some browsers.
+  scrollbar-gutter: stable;
 }
 
 :host([data-orientation='horizontal']) .aeris-scroll-panel__viewport {
@@ -222,7 +226,7 @@
 .aeris-scroll-panel__fade--start {
   inset-inline-start: 0;
   background: linear-gradient(
-    to right,
+    var(--_aeris-scroll-panel-fade-start),
     var(--aeris-scroll-panel-background, var(--aeris-surface, #fff)),
     transparent
   );
@@ -231,10 +235,15 @@
 .aeris-scroll-panel__fade--end {
   inset-inline-end: 0;
   background: linear-gradient(
-    to left,
+    var(--_aeris-scroll-panel-fade-end),
     var(--aeris-scroll-panel-background, var(--aeris-surface, #fff)),
     transparent
   );
+}
+
+:host(:dir(rtl)) {
+  --_aeris-scroll-panel-fade-start: to left;
+  --_aeris-scroll-panel-fade-end: to right;
 }
 
 :host([data-fade='true'][data-scroll-top='true']) .aeris-scroll-panel__fade--top,
