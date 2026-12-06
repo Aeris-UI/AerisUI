@@ -291,6 +291,10 @@ kbd.aeris-kbd[data-variant='ghost'] {
   font-size: var(--aeris-font-size-xl, 0.9375rem);
 }
 
+.aeris-textarea[rows='1'] {
+  min-height: 0;
+}
+
 .aeris-textarea--fluid {
   width: 100%;
 }

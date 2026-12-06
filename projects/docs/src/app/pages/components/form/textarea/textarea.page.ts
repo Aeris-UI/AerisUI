@@ -192,7 +192,7 @@ type AerisTextareaResize =
       name: 'rows',
       type: 'number',
       defaultValue: '3',
-      description: 'Initial visible row count.',
+      description: 'Initial visible row count. Use rows="1" for a single-row Textarea.',
     },
     {
       name: 'cols',

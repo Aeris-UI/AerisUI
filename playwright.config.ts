@@ -141,6 +141,7 @@ export default defineConfig({
       name: 'mobile-chromium',
       use: { ...devices['Pixel 7'] },
       testMatch: [
+        '**/textarea-rows.spec.ts',
         '**/color-picker-channels.spec.ts',
         '**/toolbar.spec.ts',
         '**/component-example-layout.spec.ts',
@@ -183,6 +184,7 @@ export default defineConfig({
       name: 'mobile-webkit',
       use: { ...devices['iPhone 15'] },
       testMatch: [
+        '**/textarea-rows.spec.ts',
         '**/color-picker-channels.spec.ts',
         '**/toolbar.spec.ts',
         '**/component-example-layout.spec.ts',

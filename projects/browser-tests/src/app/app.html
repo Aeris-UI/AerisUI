@@ -296,4 +296,10 @@
     />
     <aeris-tree-select ariaLabel="Browse section tree" [nodes]="selectSections" appendTo="body" />
   </section>
+  <section data-fixture="textarea-rows" class="fixture">
+    <h2>Textarea rows</h2>
+    <textarea aerisTextarea rows="1" aria-label="Native one-row textarea"></textarea>
+    <aeris-textarea rows="1" ariaLabel="Wrapped one-row textarea" />
+    <aeris-textarea ariaLabel="Default textarea" />
+  </section>
 </main>
