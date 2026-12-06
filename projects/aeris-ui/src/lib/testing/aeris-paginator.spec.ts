@@ -1,10 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import {
-  AerisPaginator,
-  type AerisPaginatorPageEvent,
-} from '../../../paginator/aeris-paginator';
+import { AerisPaginator, type AerisPaginatorPageEvent } from '../../../paginator/aeris-paginator';
 
 @Component({
   imports: [AerisPaginator],
@@ -50,9 +47,7 @@ describe('AerisPaginator', () => {
       'Next page',
       'Last page',
     ]);
-    expect(
-      fixture.nativeElement.querySelectorAll('.aeris-paginator__page-icon').length,
-    ).toBe(4);
+    expect(fixture.nativeElement.querySelectorAll('.aeris-paginator__page-icon').length).toBe(4);
     expect(rowsTrigger.textContent).toContain('10');
     expect(buttons[2]?.getAttribute('aria-current')).toBe('page');
   });
@@ -73,8 +68,11 @@ describe('AerisPaginator', () => {
     const rowsTrigger = fixture.nativeElement.querySelector(
       '.aeris-paginator__rows-trigger',
     ) as HTMLButtonElement;
+    expect(rowsTrigger.getAttribute('aria-controls')).toBeNull();
     rowsTrigger.click();
     fixture.detectChanges();
+    const listbox = fixture.nativeElement.querySelector('[role="listbox"]') as HTMLElement;
+    expect(rowsTrigger.getAttribute('aria-controls')).toBe(listbox.id);
     const options = fixture.nativeElement.querySelectorAll(
       '[role="option"]',
     ) as NodeListOf<HTMLButtonElement>;
@@ -83,6 +81,7 @@ describe('AerisPaginator', () => {
 
     expect(fixture.componentInstance.rows()).toBe(20);
     expect(fixture.componentInstance.first()).toBe(0);
+    expect(rowsTrigger.getAttribute('aria-controls')).toBeNull();
   });
 
   it('anchors the rows menu to its trigger and toggles it closed', async () => {

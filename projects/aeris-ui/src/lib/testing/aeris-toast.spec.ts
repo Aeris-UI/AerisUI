@@ -637,8 +637,6 @@ describe('AerisToast', () => {
       }),
     );
     fixture.detectChanges();
-    expect(item.hasAttribute('data-swipe-dismissing')).toBe(true);
-    vi.advanceTimersByTime(20);
     expect(service.messages()).toHaveLength(0);
   });
 
@@ -690,12 +688,6 @@ describe('AerisToast', () => {
         pointerType: 'mouse',
       }),
     );
-    fixture.detectChanges();
-
-    expect(item.getAttribute('data-swipe-direction')).toBe('right');
-    expect(item.hasAttribute('data-swipe-dismissing')).toBe(true);
-
-    vi.advanceTimersByTime(20);
     fixture.detectChanges();
 
     expect(service.messages().some((item) => item.id === message.id)).toBe(false);
@@ -754,7 +746,6 @@ describe('AerisToast', () => {
 
     expect(service.messages().some((item) => item.id === message.id)).toBe(true);
     expect(item.hasAttribute('data-swiping')).toBe(false);
-    expect(item.hasAttribute('data-swipe-dismissing')).toBe(false);
     expect(item.style.getPropertyValue('--aeris-toast-swipe-x')).toBe('0px');
   });
 

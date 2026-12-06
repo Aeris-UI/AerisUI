@@ -1,4 +1,4 @@
-export const AERIS_UI_VERSION = '22.0.0-alpha.13';
+export const AERIS_UI_VERSION = '22.0.0-alpha.14';
 
 export {
   provideAerisIcons,
@@ -28,6 +28,11 @@ export {
   type AerisSelectOptionGroup,
   type AerisSelectVirtualRange,
 } from './lib/aeris-select-model';
+
+export {
+  aerisInternalOptionPointerMoved as ɵaerisOptionPointerMoved,
+  aerisInternalRevealOption as ɵaerisRevealOption,
+} from './lib/aeris-option-visibility';
 
 export {
   ɵisTopmostAerisOverlay,

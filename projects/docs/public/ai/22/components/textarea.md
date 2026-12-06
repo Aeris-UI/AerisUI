@@ -2,7 +2,7 @@
 
 > Accessible textarea component for Angular.
 
-Aeris 22.0.0-alpha.13 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-alpha.14 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/textarea`
 - Human-readable documentation: [https://aeris-ui.dev/components/textarea](https://aeris-ui.dev/components/textarea)
@@ -46,7 +46,7 @@ import { AerisTextarea } from '@aeris-ui/core/textarea';
 | `name` | `string` | `''` | Native form control name. |
 | `placeholder` | `string` | `''` | Native placeholder text. |
 | `autocomplete` | `string` | `'off'` | Native autocomplete hint. |
-| `rows` | `number` | `3` | Initial visible row count. |
+| `rows` | `number` | `3` | Initial visible row count. Use rows="1" for a single-row Textarea. |
 | `cols` | `number &#124; undefined` | `undefined` | Native suggested column count. |
 | `wrap` | `'soft' &#124; 'hard' &#124; 'off'` | `'soft'` | Controls native line wrapping and submitted values. |
 | `minLength` | `number &#124; undefined` | `undefined` | Native minimum character constraint. |

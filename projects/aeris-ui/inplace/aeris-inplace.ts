@@ -60,7 +60,6 @@ export class AerisInplaceContentTemplate {
         [attr.aria-labelledby]="ariaLabelledBy() || null"
         [attr.aria-describedby]="ariaDescribedBy() || null"
         [attr.aria-expanded]="false"
-        [attr.aria-controls]="contentId()"
         (click)="activate($event, 'display')"
       >
         @if (displayTemplate(); as display) {

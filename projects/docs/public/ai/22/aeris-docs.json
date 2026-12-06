@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "library": {
     "name": "@aeris-ui/core",
-    "version": "22.0.0-alpha.13",
+    "version": "22.0.0-alpha.14",
     "status": "alpha",
     "angularPeerRange": ">=22.0.6 <23.0.0",
     "documentationUrl": "https://aeris-ui.dev",
@@ -351,7 +351,7 @@
           "id": "alpha-status",
           "title": "Alpha status",
           "paragraphs": [
-            "Aeris 22.0.0-alpha.13 is an active-development alpha release. It is not production ready and should not be used for critical or production applications yet.",
+            "Aeris 22.0.0-alpha.14 is an active-development alpha release. It is not production ready and should not be used for critical or production applications yet.",
             "Public APIs, styling contracts, component behavior, and migration requirements may change before the first stable release as consumer testing uncovers improvements."
           ],
           "bullets": [
@@ -387,7 +387,7 @@
             {
               "label": "Pinned alpha (recommended)",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-alpha.13"
+              "code": "ng add @aeris-ui/core@22.0.0-alpha.14"
             },
             {
               "label": "Newest alpha",
@@ -506,7 +506,7 @@
             {
               "label": "Terminal",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-alpha.13 --config=aeris.setup.json"
+              "code": "ng add @aeris-ui/core@22.0.0-alpha.14 --config=aeris.setup.json"
             }
           ]
         },
@@ -521,7 +521,7 @@
             {
               "label": "Terminal",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-alpha.13 --project=web --surface=\"#f1f4f8\" --primary=\"#2d63a8\" --secondary=\"#546b89\" --accent=\"#368678\" --contrast=\"#39404a\" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts"
+              "code": "ng add @aeris-ui/core@22.0.0-alpha.14 --project=web --surface=\"#f1f4f8\" --primary=\"#2d63a8\" --secondary=\"#546b89\" --accent=\"#368678\" --contrast=\"#39404a\" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts"
             },
             {
               "label": "aeris.setup.json",
@@ -542,7 +542,7 @@
             {
               "label": "Terminal",
               "language": "Shell",
-              "code": "npm install @aeris-ui/core@22.0.0-alpha.13"
+              "code": "npm install @aeris-ui/core@22.0.0-alpha.14"
             }
           ]
         },
@@ -2854,7 +2854,7 @@
           "bullets": [
             "Node.js 20 or newer for the local MCP process.",
             "An AI editor, CLI, or desktop application that supports local stdio MCP servers.",
-            "Use @aeris-ui/mcp 22.0.0-alpha.13 with @aeris-ui/core 22.0.0-alpha.13.",
+            "Use @aeris-ui/mcp 22.0.0-alpha.14 with @aeris-ui/core 22.0.0-alpha.14.",
             "Restart or reload the AI client after changing its MCP configuration."
           ],
           "note": "Pin the MCP and core packages to the same exact alpha version."
@@ -2871,7 +2871,7 @@
             {
               "label": "Generic MCP client configuration",
               "language": "JSON",
-              "code": "{\n  \"mcpServers\": {\n    \"aeris\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aeris-ui/mcp@22.0.0-alpha.13\"]\n    }\n  }\n}"
+              "code": "{\n  \"mcpServers\": {\n    \"aeris\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aeris-ui/mcp@22.0.0-alpha.14\"]\n    }\n  }\n}"
             }
           ],
           "note": "Do not add @aeris-ui/mcp to the Angular application dependencies. It belongs in the AI client configuration, not application source or runtime code.",
@@ -2893,7 +2893,7 @@
             {
               "label": "Install the MCP executable",
               "language": "Shell",
-              "code": "npm install --global @aeris-ui/mcp@22.0.0-alpha.13"
+              "code": "npm install --global @aeris-ui/mcp@22.0.0-alpha.14"
             },
             {
               "label": "Global installation configuration",
@@ -3364,7 +3364,7 @@
       "group": "Releases and updates",
       "title": "Version compatibility",
       "description": "Choose an Aeris release line that is verified for the Angular version used by your application.",
-      "summary": "The current package is Aeris 22.0.0-alpha.13, an alpha that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.",
+      "summary": "The current package is Aeris 22.0.0-alpha.14, an alpha that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.",
       "sections": [
         {
           "id": "matrix",
@@ -3402,7 +3402,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "npm view @aeris-ui/core@22.0.0-alpha.13 peerDependencies"
+              "code": "npm view @aeris-ui/core@22.0.0-alpha.14 peerDependencies"
             }
           ]
         },
@@ -3487,7 +3487,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "npm install @aeris-ui/core@22.0.0-alpha.13"
+              "code": "npm install @aeris-ui/core@22.0.0-alpha.14"
             }
           ]
         },
@@ -3501,7 +3501,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "ng update @angular/core@22 @angular/cli@22\nnpm install @aeris-ui/core@22.0.0-alpha.13"
+              "code": "ng update @angular/core@22 @angular/cli@22\nnpm install @aeris-ui/core@22.0.0-alpha.14"
             }
           ],
           "note": "The commands show the currently supported Angular major. Replace the major only after it appears in the compatibility matrix."
@@ -3537,7 +3537,7 @@
           "id": "release-specific",
           "title": "Release-specific migration notes",
           "paragraphs": [
-            "Aeris 22.0.0-alpha.13 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.",
+            "Aeris 22.0.0-alpha.14 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.",
             "Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes."
           ],
           "code": [
@@ -3611,6 +3611,24 @@
               "href": "https://github.com/Aeris-UI/AerisUI/releases",
               "external": true
             }
+          ]
+        },
+        {
+          "id": "version-22.0.0-alpha.14",
+          "title": "Aeris 22.0.0-alpha.14",
+          "paragraphs": [
+            "Alpha · 6 December 2026"
+          ],
+          "bullets": [
+            "Add an opt-in Chart View data disclosure with captions, headings, units, and values supplied by the application.",
+            "Add 11 Skeleton presets for chart and common loading layouts, without requiring Chart.js.",
+            "Keep active options visible during keyboard navigation in Select, AutoComplete, MultiSelect, and TreeSelect.",
+            "Keep popup and submenu ARIA relationships in sync with rendered content, including portaled popups.",
+            "Honor one-row heights for native and wrapped Textarea controls.",
+            "Stabilize Toast dismissal, timeout, and swipe exits without changing animation timings.",
+            "Update the development toolchain to Angular 22.3 and refresh compatible dependencies, including the cross-spawn security fix.",
+            "Stabilize browser regression coverage for overlays, drawer gestures, docs navigation and search, and Sidebar animation.",
+            "Angular support remains >=22.0.6 <23.0.0. There are no public API removals. Aeris remains alpha software."
           ]
         },
         {
@@ -15132,7 +15150,7 @@
           "Enter or Space opens and selects. Arrow keys navigate enabled options. Home and End move to boundaries.",
           "Escape closes without changing selection. Tab closes and continues normal document navigation.",
           "Without filtering, printable characters provide typeahead selection. With filtering, focus moves to a labeled search field.",
-          "Disabled options expose aria-disabled and are skipped by keyboard navigation.",
+          "Disabled options expose aria-disabled and are skipped by keyboard navigation. Arrow keys, Home, and End keep the active option in view by scrolling the listbox, including when virtual scrolling is enabled. Options are not Tab stops.",
           "Associate visible labels through inputId, or use ariaLabel only when no visible label exists.",
           "Connect help and error messages through ariaDescribedBy. Required and invalid state are synchronized with ARIA.",
           "The clear action is a separate native button with a configurable accessible name and focus restoration.",
@@ -15821,7 +15839,7 @@
               "name": "rows",
               "type": "number",
               "defaultValue": "3",
-              "description": "Initial visible row count."
+              "description": "Initial visible row count. Use rows=\"1\" for a single-row Textarea."
             },
             {
               "name": "cols",
@@ -38265,6 +38283,12 @@
               "description": "Additional chart description referenced by the canvas."
             },
             {
+              "name": "dataTable",
+              "type": "AerisChartDataTable | null",
+              "defaultValue": "null",
+              "description": "Adds a View data disclosure with app-supplied captions, headings, units and values. Rows follow column order; missing or null values display as a dash."
+            },
+            {
               "name": "emptyMessage",
               "type": "string",
               "defaultValue": "'No chart data available'",
@@ -38329,7 +38353,7 @@
         },
         {
           "name": "Interfaces",
-          "code": "import type { ChartData, ChartOptions, ChartType, Plugin } from 'chart.js';\n\ntype AerisChartType =\n  | 'bar'\n  | 'line'\n  | 'pie'\n  | 'doughnut'\n  | 'polarArea'\n  | 'radar'\n  | 'scatter'\n  | 'bubble';\n\ntype AerisChartData<TType extends ChartType = ChartType> = ChartData<TType>;\ntype AerisChartOptions<TType extends ChartType = ChartType> = ChartOptions<TType>;\ntype AerisChartPlugin<TType extends ChartType = ChartType> = Plugin<TType>;\n\ninterface AerisChartReadyEvent {\n  readonly chart: AerisChartInstance;\n}\n\ninterface AerisChartErrorEvent {\n  readonly error: unknown;\n}\n\ninterface AerisChartComparisonGuideOptions {\n  readonly color?: string;\n  readonly width?: number;\n  readonly dash?: readonly number[];\n}"
+          "code": "import type { ChartData, ChartOptions, ChartType, Plugin } from 'chart.js';\n\ntype AerisChartType =\n  | 'bar'\n  | 'line'\n  | 'pie'\n  | 'doughnut'\n  | 'polarArea'\n  | 'radar'\n  | 'scatter'\n  | 'bubble';\n\ntype AerisChartData<TType extends ChartType = ChartType> = ChartData<TType>;\ntype AerisChartOptions<TType extends ChartType = ChartType> = ChartOptions<TType>;\ntype AerisChartPlugin<TType extends ChartType = ChartType> = Plugin<TType>;\n\ninterface AerisChartDataTable {\n  readonly caption: string;\n  readonly rowHeading: string;\n  readonly columnHeadings: readonly string[];\n  readonly rows: readonly AerisChartDataRow[];\n  readonly disclosureLabel?: string;\n}\n\ninterface AerisChartDataRow {\n  readonly label: string;\n  readonly values: readonly (string | number | null)[];\n}\n\ninterface AerisChartReadyEvent {\n  readonly chart: AerisChartInstance;\n}\n\ninterface AerisChartErrorEvent {\n  readonly error: unknown;\n}\n\ninterface AerisChartComparisonGuideOptions {\n  readonly color?: string;\n  readonly width?: number;\n  readonly dash?: readonly number[];\n}"
         }
       ],
       "designTokens": [
@@ -38386,6 +38410,18 @@
               "language": "TypeScript",
               "label": "TS",
               "code": "import { Component } from '@angular/core';\nimport { AerisChartModule, type AerisChartData, type AerisChartOptions } from '@aeris-ui/core/chart';\n\n@Component({\n  selector: 'app-chart-basic-demo',\n  imports: [AerisChartModule],\n  template: `\n    <div>\n      <aeris-chart\n        type=\"bar\"\n        [data]=\"salesData\"\n        [options]=\"chartOptions\"\n        height=\"22rem\"\n        ariaLabel=\"Monthly revenue and target\"\n        ariaDescription=\"Revenue exceeds the monthly target from April through June.\"\n      />\n    </div>\n  `\n})\nexport class ChartBasicDemo {\n  protected readonly salesData: AerisChartData = {\n    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n    datasets: [\n      { label: 'Revenue', data: [42, 56, 49, 68, 74, 86], borderWidth: 2, borderRadius: 7 },\n      { label: 'Target', data: [48, 48, 54, 60, 66, 72], borderWidth: 2, borderRadius: 7 },\n    ],\n  };\n\n  protected readonly chartOptions: AerisChartOptions = {\n    devicePixelRatio:\n        typeof window === 'undefined'\n          ? 2\n          : Math.max(window.devicePixelRatio, Math.min(4, window.devicePixelRatio * 2)),\n    maintainAspectRatio: false,\n    interaction: { mode: 'index', intersect: false },\n    plugins: { legend: { position: 'bottom' } },\n  };\n}\n"
+            }
+          ]
+        },
+        {
+          "id": "chart-data-table",
+          "title": "View data table",
+          "description": "Give readers an on-demand table of exact values. Supply headings with units and keep the rows in sync with the chart data.",
+          "sources": [
+            {
+              "language": "TypeScript",
+              "label": "TS",
+              "code": "import { Component } from '@angular/core';\nimport { AerisChartModule, type AerisChartData, type AerisChartDataTable, type AerisChartOptions } from '@aeris-ui/core/chart';\n\n@Component({\n  selector: 'app-chart-data-table-demo',\n  imports: [AerisChartModule],\n  template: `\n    <div>\n      <aeris-chart\n        type=\"bar\"\n        [data]=\"salesData\"\n        [options]=\"chartOptions\"\n        [dataTable]=\"salesTable\"\n        height=\"22rem\"\n        ariaLabel=\"Monthly revenue and target\"\n      />\n    </div>\n  `\n})\nexport class ChartDataTableDemo {\n  protected readonly salesData: AerisChartData = {\n    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n    datasets: [\n      { label: 'Revenue', data: [42, 56, 49, 68, 74, 86], borderWidth: 2, borderRadius: 7 },\n      { label: 'Target', data: [48, 48, 54, 60, 66, 72], borderWidth: 2, borderRadius: 7 },\n    ],\n  };\n\n  protected readonly chartOptions: AerisChartOptions = {\n    devicePixelRatio:\n      typeof window === 'undefined'\n        ? 2\n        : Math.max(window.devicePixelRatio, Math.min(4, window.devicePixelRatio * 2)),\n    maintainAspectRatio: false,\n    interaction: { mode: 'index', intersect: false },\n    plugins: { legend: { position: 'bottom' } },\n  };\n\n  protected readonly salesTable: AerisChartDataTable = {\n    caption: 'Monthly revenue and target (USD thousands)',\n    rowHeading: 'Month',\n    columnHeadings: ['Revenue ($k)', 'Target ($k)'],\n    rows: (this.salesData.labels ?? []).map((label, index) => ({\n      label: String(label),\n      values: this.salesData.datasets.map((dataset) => Number(dataset.data[index])),\n    })),\n  };\n}\n"
             }
           ]
         },
@@ -38610,7 +38646,7 @@
         "guidance": [
           "Each rendered canvas exposes role=\"img\" and uses ariaLabel as its accessible name.",
           "ariaDescription provides additional context through an associated hidden description.",
-          "A text summary of labels and dataset values is associated with the canvas through aria-describedby. Add a visible summary or data table when readers need to compare exact values.",
+          "A text summary of labels and dataset values is associated with the canvas through aria-describedby. Use dataTable to offer exact values in an expandable table with a caption and row and column headers. Supply meaningful labels and units; Aeris does not infer them from the canvas.",
           "Empty charts replace the canvas with a named status message.",
           "Charts are visualizations, not input controls. Provide equivalent controls outside the chart for any action or filtering workflow.",
           "Canvas tooltips and legends are pointer interactions, not keyboard controls. Do not put essential information only in a tooltip, and provide external native controls for toggling datasets when that action is required.",
@@ -38619,7 +38655,11 @@
         "keyboard": [
           {
             "keys": "Tab",
-            "behavior": "Moves to the next native interactive element; charts do not add a keyboard stop."
+            "behavior": "Focuses View data when configured, then the open table’s scroll area. Without a data table, Chart adds no keyboard stop."
+          },
+          {
+            "keys": "Enter / Space",
+            "behavior": "Opens or closes View data."
           }
         ]
       }
@@ -45516,6 +45556,42 @@
           "kind": "input",
           "entries": [
             {
+              "name": "preset",
+              "type": "AerisSkeletonPreset | undefined",
+              "defaultValue": "undefined",
+              "description": "Uses a composite layout instead of shape. Options: 'bar-chart', 'line-chart', 'area-chart', 'donut-chart', 'pie-chart', 'gauge', 'kpi', 'table', 'list', 'media-card', 'calendar'. Chart presets other than KPI default to 20rem and do not require Chart.js."
+            },
+            {
+              "name": "rows",
+              "type": "number",
+              "defaultValue": "0",
+              "description": "Table, list, or calendar rows, up to 12. Zero uses the preset default: three for lists and tables, five for calendars."
+            },
+            {
+              "name": "columns",
+              "type": "number",
+              "defaultValue": "0",
+              "description": "Table columns, up to eight. Zero uses four columns. Calendars always use seven."
+            },
+            {
+              "name": "showHeader",
+              "type": "boolean",
+              "defaultValue": "true",
+              "description": "Shows a header row for table and calendar presets."
+            },
+            {
+              "name": "showAvatar",
+              "type": "boolean",
+              "defaultValue": "false",
+              "description": "Shows a circular avatar placeholder in list rows and media cards."
+            },
+            {
+              "name": "mediaAspectRatio",
+              "type": "string",
+              "defaultValue": "'16 / 9'",
+              "description": "CSS aspect ratio for the media area of the media-card preset."
+            },
+            {
               "name": "shape",
               "type": "AerisSkeletonShape",
               "defaultValue": "'text'",
@@ -45552,7 +45628,7 @@
       "interfaces": [
         {
           "name": "Interfaces",
-          "code": "type AerisSkeletonShape = 'text' | 'rectangle' | 'circle';\ntype AerisSkeletonAnimation = 'wave' | 'pulse' | 'none';"
+          "code": "type AerisSkeletonShape = 'text' | 'rectangle' | 'circle';\ntype AerisSkeletonPreset =\n  | 'bar-chart'\n  | 'line-chart'\n  | 'area-chart'\n  | 'donut-chart'\n  | 'pie-chart'\n  | 'gauge'\n  | 'kpi'\n  | 'table'\n  | 'list'\n  | 'media-card'\n  | 'calendar';\ntype AerisSkeletonAnimation = 'wave' | 'pulse' | 'none';"
         }
       ],
       "designTokens": [
@@ -45647,6 +45723,72 @@
               "language": "CSS",
               "label": "CSS",
               "code": ".skeleton-shape span,\n.skeleton-animation-grid span {\n  color: var(--aeris-text-2);\n  font-size: 0.8125rem;\n}\n\n.skeleton-animation-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.skeleton-animation-grid div {\n  min-width: 0;\n  display: grid;\n  gap: 0.625rem;\n}\n\n@media (max-width: 36rem) {\n  .skeleton-animation-grid {\n      grid-template-columns: 1fr;\n    }\n}"
+            }
+          ]
+        },
+        {
+          "id": "skeleton-charts",
+          "title": "Chart presets",
+          "description": "Compare loading silhouettes without importing Chart.js. Match height to the final chart.",
+          "sources": [
+            {
+              "language": "TypeScript",
+              "label": "TS",
+              "code": "import { Component } from '@angular/core';\nimport { AerisSkeletonModule } from '@aeris-ui/core/skeleton';\n\n@Component({\n  selector: 'app-skeleton-charts-demo',\n  imports: [AerisSkeletonModule],\n  templateUrl: './skeleton-charts.demo.html',\n  styleUrl: './skeleton-charts.demo.scss'\n})\nexport class SkeletonChartsDemo {\n}\n"
+            },
+            {
+              "language": "HTML",
+              "label": "HTML",
+              "code": "<div>\n  <div>\n    <p role=\"status\">Loading charts…</p>\n    <div class=\"skeleton-presets\" aria-busy=\"true\">\n      <div>\n        <p>Bar</p>\n        <aeris-skeleton preset=\"bar-chart\" height=\"12rem\" />\n      </div>\n      <div>\n        <p>Line</p>\n        <aeris-skeleton preset=\"line-chart\" height=\"12rem\" />\n      </div>\n      <div>\n        <p>Area</p>\n        <aeris-skeleton preset=\"area-chart\" height=\"12rem\" />\n      </div>\n      <div>\n        <p>Donut</p>\n        <aeris-skeleton preset=\"donut-chart\" height=\"12rem\" />\n      </div>\n      <div>\n        <p>Pie</p>\n        <aeris-skeleton preset=\"pie-chart\" height=\"12rem\" />\n      </div>\n      <div>\n        <p>Gauge</p>\n        <aeris-skeleton preset=\"gauge\" height=\"12rem\" />\n      </div>\n    </div>\n  </div>\n</div>"
+            },
+            {
+              "language": "CSS",
+              "label": "CSS",
+              "code": ".skeleton-presets {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\n  align-items: start;\n  gap: 1.25rem;\n}\n\n.skeleton-presets p {\n  margin-block: 0 0.75rem;\n}"
+            }
+          ]
+        },
+        {
+          "id": "skeleton-layouts",
+          "title": "Layout presets",
+          "description": "Set the row and column counts, add avatars, or choose the media aspect ratio.",
+          "sources": [
+            {
+              "language": "TypeScript",
+              "label": "TS",
+              "code": "import { Component } from '@angular/core';\nimport { AerisSkeletonModule } from '@aeris-ui/core/skeleton';\n\n@Component({\n  selector: 'app-skeleton-layouts-demo',\n  imports: [AerisSkeletonModule],\n  templateUrl: './skeleton-layouts.demo.html',\n  styleUrl: './skeleton-layouts.demo.scss'\n})\nexport class SkeletonLayoutsDemo {\n}\n"
+            },
+            {
+              "language": "HTML",
+              "label": "HTML",
+              "code": "<div>\n  <div>\n    <p role=\"status\">Loading content previews…</p>\n    <div class=\"skeleton-presets\" aria-busy=\"true\">\n      <div>\n        <p>Table</p>\n        <aeris-skeleton preset=\"table\" rows=\"4\" columns=\"3\" />\n      </div>\n      <div>\n        <p>List</p>\n        <aeris-skeleton preset=\"list\" rows=\"3\" showAvatar />\n      </div>\n      <div>\n        <p>Media card</p>\n        <aeris-skeleton preset=\"media-card\" mediaAspectRatio=\"4 / 3\" showAvatar />\n      </div>\n    </div>\n  </div>\n</div>"
+            },
+            {
+              "language": "CSS",
+              "label": "CSS",
+              "code": ".skeleton-presets {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\n  align-items: start;\n  gap: 1.25rem;\n}\n\n.skeleton-presets p {\n  margin-block: 0 0.75rem;\n}"
+            }
+          ]
+        },
+        {
+          "id": "skeleton-compact-presets",
+          "title": "KPI and calendar",
+          "description": "Reserve room for a metric with a sparkline or a month grid.",
+          "sources": [
+            {
+              "language": "TypeScript",
+              "label": "TS",
+              "code": "import { Component } from '@angular/core';\nimport { AerisSkeletonModule } from '@aeris-ui/core/skeleton';\n\n@Component({\n  selector: 'app-skeleton-compact-presets-demo',\n  imports: [AerisSkeletonModule],\n  templateUrl: './skeleton-compact-presets.demo.html',\n  styleUrl: './skeleton-compact-presets.demo.scss'\n})\nexport class SkeletonCompactPresetsDemo {\n}\n"
+            },
+            {
+              "language": "HTML",
+              "label": "HTML",
+              "code": "<div>\n  <div>\n    <p role=\"status\">Loading the metric and calendar…</p>\n    <div class=\"skeleton-presets\" aria-busy=\"true\">\n      <div>\n        <p>KPI</p>\n        <aeris-skeleton preset=\"kpi\" />\n      </div>\n      <div>\n        <p>Calendar</p>\n        <aeris-skeleton preset=\"calendar\" rows=\"5\" />\n      </div>\n    </div>\n  </div>\n</div>"
+            },
+            {
+              "language": "CSS",
+              "label": "CSS",
+              "code": ".skeleton-presets {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\n  align-items: start;\n  gap: 1.25rem;\n}\n\n.skeleton-presets p {\n  margin-block: 0 0.75rem;\n}"
             }
           ]
         },

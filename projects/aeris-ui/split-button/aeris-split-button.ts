@@ -176,7 +176,7 @@ class AerisSplitButtonToggleAnchor {
         [attr.aria-label]="menuButtonProps()?.ariaLabel ?? 'More actions'"
         [attr.title]="menuButtonProps()?.title"
         [attr.tabindex]="menuButtonProps()?.tabIndex"
-        [attr.aria-controls]="menuId()"
+        [attr.aria-controls]="open() ? menuId() : null"
         [attr.aria-expanded]="open()"
         aria-haspopup="menu"
         (click)="toggleMenu($event)"

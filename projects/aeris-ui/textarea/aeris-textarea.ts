@@ -9,6 +9,7 @@ import {
   input,
   inject,
   model,
+  numberAttribute,
   output,
   signal,
   viewChild,
@@ -152,7 +153,7 @@ export class AerisTextareaComponent implements ControlValueAccessor {
   readonly name = input('');
   readonly placeholder = input('');
   readonly autocomplete = input('off');
-  readonly rows = input(3);
+  readonly rows = input(3, { transform: (value: unknown) => numberAttribute(value, 3) });
   readonly cols = input<number>();
   readonly wrap = input<'soft' | 'hard' | 'off'>('soft');
   readonly minLength = input<number>();

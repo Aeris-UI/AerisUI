@@ -545,6 +545,7 @@ describe('AerisColorPicker', () => {
     expect(trigger.id).toBe('brand-color');
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.getAttribute('aria-controls')).toBeNull();
     expect(textInput.value).toBe('#606c38');
 
     await openPicker(fixture);
@@ -556,6 +557,7 @@ describe('AerisColorPicker', () => {
     const presets = panel.querySelectorAll('.aeris-color-picker__presets button');
 
     expect(panel.getAttribute('role')).toBe('dialog');
+    expect(trigger.getAttribute('aria-controls')).toBe(panel.id);
     expect(plane.getAttribute('role')).toBe('slider');
     expect(plane.getAttribute('aria-valuetext')).toContain('Saturation');
     expect(hue.getAttribute('aria-label')).toBe('Hue');
@@ -577,6 +579,7 @@ describe('AerisColorPicker', () => {
     fixture.detectChanges();
 
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.getAttribute('aria-controls')).toBeNull();
     expect(fixture.nativeElement.querySelector('.aeris-color-picker__panel')).toBeNull();
   });
 

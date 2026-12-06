@@ -11,10 +11,11 @@
   display: block;
   overflow: hidden;
   border-radius: var(--aeris-skeleton-radius, var(--aeris-radius-pill, 999px));
-  background: var(
+  --_skeleton-fill: var(
     --aeris-skeleton-background,
     color-mix(in srgb, var(--aeris-text, #111111) 16%, var(--aeris-surface-2, #f3f3f3))
   );
+  background: var(--_skeleton-fill);
   color: transparent;
   pointer-events: none;
   -webkit-user-select: none;
@@ -31,7 +32,7 @@
   border-radius: 50%;
 }
 
-:host([data-animation='wave'])::before {
+:host([data-animation='wave']:not([data-preset]))::before {
   position: absolute;
   inset: 0;
   background: linear-gradient(
@@ -44,6 +45,149 @@
   content: '';
   transform: translateX(-110%);
   animation: aeris-skeleton-wave var(--aeris-skeleton-duration, 1.45s) ease-in-out infinite;
+}
+
+:host([data-preset]) {
+  background: transparent;
+  border-radius: var(--aeris-skeleton-rectangle-radius, var(--aeris-radius-md, 0.6875rem));
+}
+
+.parts {
+  display: grid;
+  min-inline-size: 0;
+  block-size: 100%;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.parts svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: var(--_skeleton-fill);
+}
+
+.trace {
+  fill: none;
+  stroke: var(--_skeleton-fill);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+:host(
+    [data-preset]:not(
+      [data-preset='kpi'],
+      [data-preset='table'],
+      [data-preset='calendar'],
+      [data-preset='list'],
+      [data-preset='media-card']
+    )
+  )
+  .parts {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.media,
+.parts i {
+  display: block;
+  background: var(--_skeleton-fill);
+  border-radius: var(--aeris-skeleton-radius, var(--aeris-radius-pill, 999px));
+}
+
+.media {
+  aspect-ratio: var(--_skeleton-media-ratio);
+  border-radius: var(--aeris-skeleton-rectangle-radius, var(--aeris-radius-md, 0.6875rem));
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--_skeleton-columns), minmax(0, 1fr));
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--aeris-item-height, 2.5rem);
+  border-block-end: 1px solid var(--aeris-border, transparent);
+}
+
+.parts i {
+  block-size: 0.625rem;
+  inline-size: 80%;
+}
+
+.cells i:nth-child(even) {
+  inline-size: 60%;
+}
+
+.heading {
+  border-block-end-color: var(--_skeleton-fill);
+}
+
+:host([data-preset='calendar']) .cells {
+  justify-items: center;
+  border-block-end: 0;
+}
+
+:host([data-preset='calendar']) .cells i {
+  inline-size: min(100%, 1.25rem);
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+:host([data-preset='calendar']) .heading i {
+  block-size: 0.375rem;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: var(--aeris-item-height, 2.5rem);
+}
+
+.lines,
+.metric {
+  display: grid;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.lines i:last-child,
+.metric i:first-child {
+  inline-size: 50%;
+}
+
+.parts .avatar {
+  flex: 0 0 2rem;
+  block-size: 2rem;
+}
+
+:host([data-preset='kpi']) .parts {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+:host([data-preset='kpi']) svg {
+  block-size: 3rem;
+}
+
+.metric i:last-child {
+  block-size: 1.5rem;
+}
+
+:host([data-preset][data-animation='wave']) .parts {
+  // Sweep the silhouette as one layer rather than animating every cell or bar.
+  mask-image: linear-gradient(100deg, #000 35%, #0007 50%, #000 65%);
+  mask-size: 260% 100%;
+  animation: aeris-skeleton-preset-wave var(--aeris-skeleton-duration, 1.45s) ease-in-out infinite;
+}
+
+@keyframes aeris-skeleton-preset-wave {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
 }
 
 :host([data-animation='pulse']) {
@@ -69,7 +213,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   :host(.aeris-skeleton),
-  :host(.aeris-skeleton)::before {
+  :host(.aeris-skeleton)::before,
+  :host([data-preset][data-animation='wave']) .parts {
     animation: none;
   }
 }

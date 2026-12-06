@@ -7,6 +7,7 @@ import {
   AerisChartModule,
   type AerisChartConfiguration,
   type AerisChartData,
+  type AerisChartDataTable,
   type AerisChartFactory,
   type AerisChartInstance,
   type AerisChartOptions,
@@ -72,6 +73,7 @@ const chartFactory: AerisChartFactory = (_canvas, configuration) => {
       [type]="type()"
       [data]="data()"
       [options]="options()"
+      [dataTable]="dataTable()"
       [plugins]="plugins()"
       ariaLabel="Revenue chart"
       ariaDescription="Monthly revenue comparison"
@@ -89,6 +91,7 @@ class ChartHost {
     datasets: [{ label: 'Revenue', data: [12, 18] }],
   });
   readonly options = signal<AerisChartOptions>({ maintainAspectRatio: false });
+  readonly dataTable = signal<AerisChartDataTable | null>(null);
   readonly readyCount = signal(0);
 }
 
@@ -312,6 +315,43 @@ describe('AerisChart', () => {
     expect(chart.textContent).toContain('Labels: Jan, Feb. Revenue: 12, 18');
     expect(fixture.componentInstance.readyCount()).toBe(1);
     expect(renderedCharts).toHaveLength(1);
+  });
+
+  it('renders an opt-in native disclosure with caption, scoped headers and live table values', async () => {
+    const fixture = TestBed.createComponent(ChartHost);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('details')).toBeNull();
+    const table = {
+      caption: 'Monthly revenue in USD',
+      rowHeading: 'Month',
+      columnHeadings: ['Revenue (USD)', 'Target (USD)'],
+      rows: [{ label: 'January', values: [12, null] }],
+    };
+    fixture.componentInstance.dataTable.set(table);
+    await fixture.whenStable();
+
+    const details = root.querySelector('details')!;
+    expect(details.querySelector('summary')?.textContent?.trim()).toBe('View data');
+    expect(details.open).toBe(false);
+    expect(details.querySelector('table')).toBeNull();
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    await fixture.whenStable();
+    expect(details.querySelector('caption')?.textContent?.trim()).toBe(table.caption);
+    expect(
+      Array.from(details.querySelectorAll('th[scope="col"]'), (cell) => cell.textContent?.trim()),
+    ).toEqual(['Month', 'Revenue (USD)', 'Target (USD)']);
+    expect(details.querySelector('th[scope="row"]')?.textContent?.trim()).toBe('January');
+    expect(details.querySelector('td:last-child')?.textContent?.trim()).toBe('—');
+    fixture.componentInstance.dataTable.set({
+      ...table,
+      rows: [{ label: 'January', values: ['$14', 20] }],
+    });
+    await fixture.whenStable();
+    expect(details.querySelector('td')?.textContent?.trim()).toBe('$14');
+    expect(renderedCharts).toHaveLength(1);
+    expect(renderedCharts[0]?.updates).toBe(0);
   });
 
   it('renders semantic content on the server without constructing a canvas renderer', async () => {

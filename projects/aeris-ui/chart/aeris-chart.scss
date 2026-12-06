@@ -28,12 +28,6 @@
   block-size: 100% !important;
 }
 
-.aeris-chart__canvas:focus-visible {
-  outline: var(--aeris-focus-ring-width, 3px) solid
-    color-mix(in srgb, var(--aeris-focus, #{aeris-fallbacks.$focus}) 26%, transparent);
-  outline-offset: -3px;
-}
-
 .aeris-chart__empty {
   position: absolute;
   inset: 0;
@@ -61,5 +55,47 @@
 @media (prefers-reduced-motion: reduce) {
   .aeris-chart__canvas {
     transition: none !important;
+  }
+}
+
+.aeris-chart__data {
+  margin-block-start: var(--aeris-space-3, 0.75rem);
+}
+
+.aeris-chart__data-toggle {
+  inline-size: fit-content;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--aeris-radius-item, 0.4375rem);
+  font-weight: var(--aeris-font-weight-bold, 700);
+  cursor: pointer;
+}
+
+.aeris-chart__data-scroll {
+  overflow-x: auto;
+  margin-block-start: var(--aeris-space-2, 0.5rem);
+}
+
+.aeris-chart__data-toggle:focus-visible,
+.aeris-chart__data-scroll:focus-visible {
+  outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus, #{aeris-fallbacks.$focus});
+  outline-offset: -2px;
+}
+
+.aeris-chart__data-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  caption,
+  th,
+  td {
+    padding: 0.5rem;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  th,
+  td {
+    border-block-end: 1px solid var(--aeris-chart-border, var(--aeris-border));
   }
 }

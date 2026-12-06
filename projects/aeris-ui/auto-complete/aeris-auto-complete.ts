@@ -4,6 +4,7 @@ import {
   Directive,
   ElementRef,
   TemplateRef,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   contentChild,
@@ -16,7 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵAerisIcon, ɵaerisDisplayInvalid, ɵaerisRevealOption } from '@aeris-ui/core';
 import {
   ɵAerisAppendTo,
   type AerisAppendTo,
@@ -133,7 +134,7 @@ let nextAutoCompleteId = 0;
           [disabled]="effectiveDisabled()"
           [attr.aria-autocomplete]="'list'"
           [attr.aria-expanded]="open()"
-          [attr.aria-controls]="panelId"
+          [attr.aria-controls]="open() ? panelId : null"
           [attr.aria-activedescendant]="open() ? activeOptionId() : null"
           [attr.aria-label]="ariaLabel() || null"
           [attr.aria-labelledby]="ariaLabelledBy() || null"
@@ -170,7 +171,7 @@ let nextAutoCompleteId = 0;
             class="aeris-auto-complete__dropdown"
             [attr.aria-label]="dropdownAriaLabel()"
             [attr.aria-expanded]="open()"
-            [attr.aria-controls]="panelId"
+            [attr.aria-controls]="open() ? panelId : null"
             [disabled]="effectiveDisabled() || readonly()"
             (click)="togglePanel($event)"
           >
@@ -198,6 +199,7 @@ let nextAutoCompleteId = 0;
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [id]="panelId"
           role="listbox"
+          tabindex="-1"
           [attr.aria-label]="listboxAriaLabel()"
           [style.max-height]="panelMaxHeight()"
         >
@@ -233,6 +235,7 @@ let nextAutoCompleteId = 0;
                 <button
                   type="button"
                   role="option"
+                  tabindex="-1"
                   class="aeris-auto-complete__option"
                   [id]="optionId(option.value)"
                   [disabled]="option.disabled"
@@ -258,6 +261,7 @@ let nextAutoCompleteId = 0;
               <button
                 type="button"
                 role="option"
+                tabindex="-1"
                 class="aeris-auto-complete__option"
                 [id]="optionId(option.value)"
                 [disabled]="option.disabled"
@@ -408,8 +412,21 @@ export class AerisAutoComplete implements ControlValueAccessor {
   });
   protected readonly activeOptionId = computed(() => {
     const active = this.activeValue();
-    return active ? this.optionId(active) : null;
+    return active !== null &&
+      !this.loading() &&
+      this.filteredOptions().some((option) => option.value === active)
+      ? this.optionId(active)
+      : null;
   });
+
+  constructor() {
+    afterRenderEffect(() => {
+      const list = this.suggestionsPanel()?.nativeElement;
+      const id = this.activeOptionId();
+      const option = list && id ? list.ownerDocument.getElementById(id) : null;
+      if (list && option && list.contains(option)) ɵaerisRevealOption(list, option);
+    });
+  }
 
   writeValue(value: unknown): void {
     this.value.set(typeof value === 'string' ? value : value == null ? '' : String(value));
@@ -546,6 +563,7 @@ export class AerisAutoComplete implements ControlValueAccessor {
       case 'Escape':
         if (this.panelOpen()) {
           event.preventDefault();
+          event.stopPropagation();
           this.closePanel();
         }
         break;

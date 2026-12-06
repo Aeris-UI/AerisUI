@@ -64,6 +64,9 @@ export class SkeletonPage {
     { id: 'skeleton-basic', label: 'Basic' },
     { id: 'skeleton-shapes', label: 'Shapes' },
     { id: 'skeleton-animation', label: 'Animation' },
+    { id: 'skeleton-charts', label: 'Chart presets' },
+    { id: 'skeleton-layouts', label: 'Layout presets' },
+    { id: 'skeleton-compact-presets', label: 'KPI and calendar' },
     { id: 'skeleton-card', label: 'Card' },
     { id: 'skeleton-grid', label: 'Grid' },
     { id: 'skeleton-list', label: 'List' },
@@ -139,6 +142,17 @@ export class SkeletonPage {
   }
 }`;
 
+  protected readonly presetCssCode = `.skeleton-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.skeleton-presets p {
+  margin-block: 0 0.75rem;
+}`;
+
   protected readonly cardCssCode = `.skeleton-card {
   max-width: 24rem;
 }
@@ -209,9 +223,60 @@ export class SkeletonPage {
 }`;
 
   protected readonly interfacesCode = `type AerisSkeletonShape = 'text' | 'rectangle' | 'circle';
+type AerisSkeletonPreset =
+  | 'bar-chart'
+  | 'line-chart'
+  | 'area-chart'
+  | 'donut-chart'
+  | 'pie-chart'
+  | 'gauge'
+  | 'kpi'
+  | 'table'
+  | 'list'
+  | 'media-card'
+  | 'calendar';
 type AerisSkeletonAnimation = 'wave' | 'pulse' | 'none';`;
 
   protected readonly inputs: readonly ApiRow[] = [
+    {
+      name: 'preset',
+      type: 'AerisSkeletonPreset | undefined',
+      defaultValue: 'undefined',
+      description:
+        "Uses a composite layout instead of shape. Options: 'bar-chart', 'line-chart', 'area-chart', 'donut-chart', 'pie-chart', 'gauge', 'kpi', 'table', 'list', 'media-card', 'calendar'. Chart presets other than KPI default to 20rem and do not require Chart.js.",
+    },
+    {
+      name: 'rows',
+      type: 'number',
+      defaultValue: '0',
+      description:
+        'Table, list, or calendar rows, up to 12. Zero uses the preset default: three for lists and tables, five for calendars.',
+    },
+    {
+      name: 'columns',
+      type: 'number',
+      defaultValue: '0',
+      description:
+        'Table columns, up to eight. Zero uses four columns. Calendars always use seven.',
+    },
+    {
+      name: 'showHeader',
+      type: 'boolean',
+      defaultValue: 'true',
+      description: 'Shows a header row for table and calendar presets.',
+    },
+    {
+      name: 'showAvatar',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Shows a circular avatar placeholder in list rows and media cards.',
+    },
+    {
+      name: 'mediaAspectRatio',
+      type: 'string',
+      defaultValue: "'16 / 9'",
+      description: 'CSS aspect ratio for the media area of the media-card preset.',
+    },
     {
       name: 'shape',
       type: 'AerisSkeletonShape',

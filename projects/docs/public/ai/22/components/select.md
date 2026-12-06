@@ -2,7 +2,7 @@
 
 > Searchable single-value selection with groups and templates, plus a lightweight native select directive.
 
-Aeris 22.0.0-alpha.13 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-alpha.14 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/select`
 - Human-readable documentation: [https://aeris-ui.dev/components/select](https://aeris-ui.dev/components/select)
@@ -2006,7 +2006,7 @@ export class SelectNativeFormsDemo {
 - Enter or Space opens and selects. Arrow keys navigate enabled options. Home and End move to boundaries.
 - Escape closes without changing selection. Tab closes and continues normal document navigation.
 - Without filtering, printable characters provide typeahead selection. With filtering, focus moves to a labeled search field.
-- Disabled options expose aria-disabled and are skipped by keyboard navigation.
+- Disabled options expose aria-disabled and are skipped by keyboard navigation. Arrow keys, Home, and End keep the active option in view by scrolling the listbox, including when virtual scrolling is enabled. Options are not Tab stops.
 - Associate visible labels through inputId, or use ariaLabel only when no visible label exists.
 - Connect help and error messages through ariaDescribedBy. Required and invalid state are synchronized with ARIA.
 - The clear action is a separate native button with a configurable accessible name and focus restoration.

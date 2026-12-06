@@ -424,6 +424,12 @@
   cursor: pointer;
 }
 
+.aeris-select__option--virtual {
+  box-sizing: border-box;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
 .aeris-select__option--active {
   background: var(
     --aeris-select-option-hover,

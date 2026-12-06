@@ -2,7 +2,7 @@
 
 > Chart.js-powered data visualization with responsive rendering, theme-aware defaults, and accessible summaries.
 
-Aeris 22.0.0-alpha.13 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-alpha.14 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/chart`
 - Human-readable documentation: [https://aeris-ui.dev/components/chart](https://aeris-ui.dev/components/chart)
@@ -52,6 +52,7 @@ import { AerisChartModule } from '@aeris-ui/core/chart';
 | `redraw` | `boolean` | `false` | Recreates the renderer whenever chart inputs update. |
 | `ariaLabel` | `string` | `'Chart'` | Accessible name for the chart canvas. |
 | `ariaDescription` | `string` | `''` | Additional chart description referenced by the canvas. |
+| `dataTable` | `AerisChartDataTable &#124; null` | `null` | Adds a View data disclosure with app-supplied captions, headings, units and values. Rows follow column order; missing or null values display as a dash. |
 | `emptyMessage` | `string` | `'No chart data available'` | Status message shown when data is null, has no datasets, or every dataset has an empty data array. This is not a loading indicator. |
 
 ### Outputs
@@ -137,6 +138,19 @@ type AerisChartData<TType extends ChartType = ChartType> = ChartData<TType>;
 type AerisChartOptions<TType extends ChartType = ChartType> = ChartOptions<TType>;
 type AerisChartPlugin<TType extends ChartType = ChartType> = Plugin<TType>;
 
+interface AerisChartDataTable {
+  readonly caption: string;
+  readonly rowHeading: string;
+  readonly columnHeadings: readonly string[];
+  readonly rows: readonly AerisChartDataRow[];
+  readonly disclosureLabel?: string;
+}
+
+interface AerisChartDataRow {
+  readonly label: string;
+  readonly values: readonly (string | number | null)[];
+}
+
 interface AerisChartReadyEvent {
   readonly chart: AerisChartInstance;
 }
@@ -209,6 +223,63 @@ export class ChartBasicDemo {
     maintainAspectRatio: false,
     interaction: { mode: 'index', intersect: false },
     plugins: { legend: { position: 'bottom' } },
+  };
+}
+```
+
+### View data table
+
+Give readers an on-demand table of exact values. Supply headings with units and keep the rows in sync with the chart data.
+
+#### TS
+
+```ts
+import { Component } from '@angular/core';
+import { AerisChartModule, type AerisChartData, type AerisChartDataTable, type AerisChartOptions } from '@aeris-ui/core/chart';
+
+@Component({
+  selector: 'app-chart-data-table-demo',
+  imports: [AerisChartModule],
+  template: `
+    <div>
+      <aeris-chart
+        type="bar"
+        [data]="salesData"
+        [options]="chartOptions"
+        [dataTable]="salesTable"
+        height="22rem"
+        ariaLabel="Monthly revenue and target"
+      />
+    </div>
+  `
+})
+export class ChartDataTableDemo {
+  protected readonly salesData: AerisChartData = {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    datasets: [
+      { label: 'Revenue', data: [42, 56, 49, 68, 74, 86], borderWidth: 2, borderRadius: 7 },
+      { label: 'Target', data: [48, 48, 54, 60, 66, 72], borderWidth: 2, borderRadius: 7 },
+    ],
+  };
+
+  protected readonly chartOptions: AerisChartOptions = {
+    devicePixelRatio:
+      typeof window === 'undefined'
+        ? 2
+        : Math.max(window.devicePixelRatio, Math.min(4, window.devicePixelRatio * 2)),
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { position: 'bottom' } },
+  };
+
+  protected readonly salesTable: AerisChartDataTable = {
+    caption: 'Monthly revenue and target (USD thousands)',
+    rowHeading: 'Month',
+    columnHeadings: ['Revenue ($k)', 'Target ($k)'],
+    rows: (this.salesData.labels ?? []).map((label, index) => ({
+      label: String(label),
+      values: this.salesData.datasets.map((dataset) => Number(dataset.data[index])),
+    })),
   };
 }
 ```
@@ -1305,7 +1376,7 @@ export class ChartLoadingDemo {
 
 - Each rendered canvas exposes role="img" and uses ariaLabel as its accessible name.
 - ariaDescription provides additional context through an associated hidden description.
-- A text summary of labels and dataset values is associated with the canvas through aria-describedby. Add a visible summary or data table when readers need to compare exact values.
+- A text summary of labels and dataset values is associated with the canvas through aria-describedby. Use dataTable to offer exact values in an expandable table with a caption and row and column headers. Supply meaningful labels and units; Aeris does not infer them from the canvas.
 - Empty charts replace the canvas with a named status message.
 - Charts are visualizations, not input controls. Provide equivalent controls outside the chart for any action or filtering workflow.
 - Canvas tooltips and legends are pointer interactions, not keyboard controls. Do not put essential information only in a tooltip, and provide external native controls for toggling datasets when that action is required.
@@ -1315,4 +1386,5 @@ export class ChartLoadingDemo {
 
 | Key | Function |
 | --- | --- |
-| `Tab` | Moves to the next native interactive element; charts do not add a keyboard stop. |
+| `Tab` | Focuses View data when configured, then the open table’s scroll area. Without a data table, Chart adds no keyboard stop. |
+| `Enter / Space` | Opens or closes View data. |

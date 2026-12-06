@@ -184,15 +184,18 @@ export class AerisStep {
     </div>
 
     @if (!stepsOnly()) {
-      @if (activeState(); as state) {
+      @for (state of stepStates(); track state.value) {
         <section
           class="aeris-stepper__panel"
           role="tabpanel"
           [id]="state.panelId"
+          [hidden]="!state.selected"
           [attr.aria-labelledby]="state.stepId"
-          [attr.tabindex]="panelTabIndex()"
+          [attr.tabindex]="state.selected ? panelTabIndex() : null"
         >
-          <ng-container [ngTemplateOutlet]="state.content" />
+          @if (state.selected) {
+            <ng-container [ngTemplateOutlet]="state.content" />
+          }
         </section>
       }
     }

@@ -140,7 +140,7 @@ export interface AerisPaginatorPageEvent {
             aria-haspopup="listbox"
             [attr.aria-labelledby]="rowsLabelId + ' ' + rowsValueId"
             [attr.aria-expanded]="rowsPanelOpen()"
-            [attr.aria-controls]="rowsListboxId"
+            [attr.aria-controls]="rowsPanelOpen() ? rowsListboxId : null"
             (click)="toggleRowsPanel()"
             (keydown)="handleRowsTriggerKeydown($event)"
           >

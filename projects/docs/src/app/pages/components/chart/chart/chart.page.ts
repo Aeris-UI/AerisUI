@@ -7,6 +7,7 @@ import {
   createAerisChartAreaFill,
   createAerisChartComparisonGuide,
   type AerisChartData,
+  type AerisChartDataTable,
   type AerisChartOptions,
   type AerisChartPlugin,
 } from '@aeris-ui/core/chart';
@@ -464,6 +465,7 @@ export class ChartPage {
   protected readonly featureLinks: readonly PageTocLink[] = [
     { id: 'chart-import', label: 'Import' },
     { id: 'chart-basic', label: 'Bar chart' },
+    { id: 'chart-data-table', label: 'View data table' },
     { id: 'chart-line', label: 'Line chart' },
     { id: 'chart-area', label: 'Fading area fill' },
     { id: 'chart-comparison', label: 'Compare multiple series' },
@@ -525,6 +527,45 @@ protected readonly chartOptions: AerisChartOptions = {
   maintainAspectRatio: false,
   interaction: { mode: 'index', intersect: false },
   plugins: { legend: { position: 'bottom' } },
+};`;
+
+  protected readonly salesTable: AerisChartDataTable = {
+    caption: 'Monthly revenue and target (USD thousands)',
+    rowHeading: 'Month',
+    columnHeadings: ['Revenue ($k)', 'Target ($k)'],
+    rows: (this.salesData.labels ?? []).map((label, index) => ({
+      label: String(label),
+      values: this.salesData.datasets.map((dataset) => Number(dataset.data[index])),
+    })),
+  };
+  protected readonly dataTableCode = `import type { AerisChartData, AerisChartDataTable, AerisChartOptions } from '@aeris-ui/core/chart';
+
+protected readonly salesData: AerisChartData = {
+  labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+  datasets: [
+    { label: 'Revenue', data: [42, 56, 49, 68, 74, 86], borderWidth: 2, borderRadius: 7 },
+    { label: 'Target', data: [48, 48, 54, 60, 66, 72], borderWidth: 2, borderRadius: 7 },
+  ],
+};
+
+protected readonly chartOptions: AerisChartOptions = {
+  devicePixelRatio:
+    typeof window === 'undefined'
+      ? 2
+      : Math.max(window.devicePixelRatio, Math.min(4, window.devicePixelRatio * 2)),
+  maintainAspectRatio: false,
+  interaction: { mode: 'index', intersect: false },
+  plugins: { legend: { position: 'bottom' } },
+};
+
+protected readonly salesTable: AerisChartDataTable = {
+  caption: 'Monthly revenue and target (USD thousands)',
+  rowHeading: 'Month',
+  columnHeadings: ['Revenue ($k)', 'Target ($k)'],
+  rows: (this.salesData.labels ?? []).map((label, index) => ({
+    label: String(label),
+    values: this.salesData.datasets.map((dataset) => Number(dataset.data[index])),
+  })),
 };`;
 
   protected readonly lineCode = `import type { AerisChartData, AerisChartOptions } from '@aeris-ui/core/chart';
@@ -680,6 +721,19 @@ type AerisChartData<TType extends ChartType = ChartType> = ChartData<TType>;
 type AerisChartOptions<TType extends ChartType = ChartType> = ChartOptions<TType>;
 type AerisChartPlugin<TType extends ChartType = ChartType> = Plugin<TType>;
 
+interface AerisChartDataTable {
+  readonly caption: string;
+  readonly rowHeading: string;
+  readonly columnHeadings: readonly string[];
+  readonly rows: readonly AerisChartDataRow[];
+  readonly disclosureLabel?: string;
+}
+
+interface AerisChartDataRow {
+  readonly label: string;
+  readonly values: readonly (string | number | null)[];
+}
+
 interface AerisChartReadyEvent {
   readonly chart: AerisChartInstance;
 }
@@ -749,6 +803,13 @@ interface AerisChartComparisonGuideOptions {
       type: 'string',
       defaultValue: "''",
       description: 'Additional chart description referenced by the canvas.',
+    },
+    {
+      name: 'dataTable',
+      type: 'AerisChartDataTable | null',
+      defaultValue: 'null',
+      description:
+        'Adds a View data disclosure with app-supplied captions, headings, units and values. Rows follow column order; missing or null values display as a dash.',
     },
     {
       name: 'emptyMessage',
