@@ -32,8 +32,10 @@ for (const mode of ['light', 'dark'] as const) {
     const trigger = page.getByRole('combobox', { name: 'Foundation meeting', exact: true });
     await expect(trigger).toContainText('00:00:00');
     await trigger.click();
-    const panel = page.locator(`#${await trigger.getAttribute('aria-controls')}`);
+    const panel = page.getByRole('dialog');
     await expect(panel).toBeVisible();
+    const panelId = await panel.getAttribute('id');
+    await expect(trigger).toHaveAttribute('aria-controls', panelId ?? '');
     const hidden = page.locator('input[name="foundationMeeting"]');
     await expect(hidden).toHaveValue('2026-06-11T00:00:00');
     const minute = panel.getByRole('spinbutton', { name: 'Minute', exact: true });
@@ -51,7 +53,7 @@ for (const mode of ['light', 'dark'] as const) {
     await expect(hidden).toHaveValue(`2026-06-11T${time}`);
     await expect(trigger).toContainText(time);
     const result = await new AxeBuilder({ page })
-      .include(`#${await trigger.getAttribute('aria-controls')}`)
+      .include(`#${panelId}`)
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(result.violations).toEqual([]);
@@ -65,7 +67,7 @@ test('early years stay in their calendar century when selected', async ({ page }
   await page.goto('/');
   const trigger = page.getByRole('combobox', { name: 'Early calendar year', exact: true });
   await trigger.click();
-  const panel = page.locator(`#${await trigger.getAttribute('aria-controls')}`);
+  const panel = page.getByRole('dialog');
   const day = panel.locator('[data-date="0042-06-12"]');
   await expect(day).toBeEnabled();
   await day.click();
@@ -77,7 +79,7 @@ test('locale-derived week starts use Monday without a manual override', async ({
   await page.goto('/');
   const trigger = page.getByRole('combobox', { name: 'British calendar', exact: true });
   await trigger.click();
-  const panel = page.locator(`#${await trigger.getAttribute('aria-controls')}`);
+  const panel = page.getByRole('dialog');
   await expect(panel.locator('.aeris-date-picker__weekdays span').first()).toHaveText('Mon');
   await expect(panel.locator('[data-date="2026-06-11"][aria-selected="true"]')).toHaveCount(1);
 });
