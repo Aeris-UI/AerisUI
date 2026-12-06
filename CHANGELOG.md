@@ -7,6 +7,35 @@ release line.
 
 ## [Unreleased]
 
+## [22.0.0-alpha.14] - 2026-12-06
+
+### Added
+
+- Add an opt-in Chart **View data** disclosure with a native table for app-supplied captions,
+  headings, units, and values.
+- Add 11 Skeleton presets for bar, line, area, donut, and pie charts, gauges, KPIs with sparklines,
+  tables, lists, media cards, and calendars. Chart placeholders do not require Chart.js.
+
+### Fixed
+
+- Keep keyboard-active options visible in long Select, AutoComplete, MultiSelect, and TreeSelect
+  popups, including virtualized lists where supported.
+- Keep popup and submenu ARIA relationships in sync with rendered content, and preserve focus
+  restoration and ownership when popups are portaled.
+- Honor `rows="1"` on native and wrapped Textarea controls without changing the default height.
+- Keep departing toasts on a single path as the stack changes. Continue committed swipes from
+  their release point and beyond the viewport edge without changing Aeris's animation timings.
+
+### Changed
+
+- Update the development toolchain to Angular 22.3, refresh compatible dependencies, and patch
+  the critical `cross-spawn` development dependency advisory.
+- Stabilize browser tests for drawer gestures, overlay reopening, documentation navigation and
+  search, and Sidebar label animation without weakening assertions.
+
+Angular support remains `>=22.0.6 <23.0.0`. No public API removals are required when updating from
+alpha.13. Aeris remains alpha software and is not yet recommended for production.
+
 ## [22.0.0-alpha.13] - 2026-11-13
 
 ### Changed
@@ -464,7 +493,9 @@ Aeris remains alpha software and is not yet recommended for production.
 - Align the published Lexical peer range with the version Aeris uses and declare the required
   Angular platform-browser and RxJS peers.
 
-[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.12...HEAD
+[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.14...HEAD
+[22.0.0-alpha.14]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.13...v22.0.0-alpha.14
+[22.0.0-alpha.13]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.12...v22.0.0-alpha.13
 [22.0.0-alpha.12]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.11...v22.0.0-alpha.12
 [22.0.0-alpha.11]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.10...v22.0.0-alpha.11
 [22.0.0-alpha.10]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.9...v22.0.0-alpha.10

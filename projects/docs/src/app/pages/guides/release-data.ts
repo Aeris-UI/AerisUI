@@ -24,6 +24,22 @@ export const AERIS_COMPATIBILITY: readonly AerisCompatibilityEntry[] = [
 
 export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
   {
+    version: '22.0.0-alpha.14',
+    date: '6 December 2026',
+    status: 'Alpha',
+    changes: [
+      'Add an opt-in Chart View data disclosure with captions, headings, units, and values supplied by the application.',
+      'Add 11 Skeleton presets for chart and common loading layouts, without requiring Chart.js.',
+      'Keep active options visible during keyboard navigation in Select, AutoComplete, MultiSelect, and TreeSelect.',
+      'Keep popup and submenu ARIA relationships in sync with rendered content, including portaled popups.',
+      'Honor one-row heights for native and wrapped Textarea controls.',
+      'Stabilize Toast dismissal, timeout, and swipe exits without changing animation timings.',
+      'Update the development toolchain to Angular 22.3 and refresh compatible dependencies, including the cross-spawn security fix.',
+      'Stabilize browser regression coverage for overlays, drawer gestures, docs navigation and search, and Sidebar animation.',
+      'Angular support remains >=22.0.6 <23.0.0. There are no public API removals. Aeris remains alpha software.',
+    ],
+  },
+  {
     version: '22.0.0-alpha.13',
     date: '13 November 2026',
     status: 'Alpha',
