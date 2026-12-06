@@ -189,6 +189,15 @@ export class App {
     for (let index = 1; index <= 5; index += 1) this.showToast(index);
   }
 
+  protected showExitToast(kind: 'timeout' | 'swipe'): void {
+    this.toast.show({
+      group: `browser-${kind}`,
+      detail: kind === 'timeout' ? 'Timed notification' : 'Centered notification',
+      sticky: kind === 'swipe',
+      life: 750,
+    });
+  }
+
   protected markTouched(): void {
     this.touched.set(true);
   }

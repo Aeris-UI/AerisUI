@@ -17,6 +17,7 @@ import {
   signal,
   viewChildren,
   viewChild,
+  type AnimationCallbackEvent,
 } from '@angular/core';
 import { ɵAerisIcon, aerisInternalObserveViewport } from '@aeris-ui/core';
 import { aerisInternalCreateFrameScheduler } from '@aeris-ui/core';
@@ -100,16 +101,13 @@ interface AerisToastStackItem {
   readonly primary: boolean;
   readonly swipeXValue: string;
   readonly swipeYValue: string;
-  readonly swipeDirection: AerisToastSwipeDirection | undefined;
   readonly swiping: boolean;
-  readonly swipeDismissing: boolean;
 }
 
 interface AerisToastSwipeVisual {
   readonly x: number;
   readonly y: number;
-  readonly direction: AerisToastSwipeDirection | undefined;
-  readonly phase: 'pending' | 'dragging' | 'dismissing';
+  readonly phase: 'pending' | 'dragging';
 }
 
 interface AerisToastSwipeSession {
@@ -355,8 +353,6 @@ export class AerisToastService {
           [attr.data-stack-index]="item.stackIndex"
           [attr.data-primary]="item.primary || null"
           [attr.data-swiping]="item.swiping || null"
-          [attr.data-swipe-direction]="item.swipeDirection || null"
-          [attr.data-swipe-dismissing]="item.swipeDismissing || null"
           [style.--aeris-toast-stack-index]="item.stackIndexValue"
           [style.--aeris-toast-stack-size]="item.stackSizeValue"
           [style.--aeris-toast-height]="item.heightValue"
@@ -364,7 +360,7 @@ export class AerisToastService {
           [style.--aeris-toast-height-offset]="item.heightOffsetValue"
           [style.--aeris-toast-swipe-x]="item.swipeXValue"
           [style.--aeris-toast-swipe-y]="item.swipeYValue"
-          animate.leave="aeris-toast__item--leaving"
+          (animate.leave)="animateExit($event, item.message.id)"
           (pointerdown)="handlePointerDown($event, item.message)"
           (pointermove)="handlePointerMove($event)"
           (pointerup)="handlePointerEnd($event)"
@@ -463,7 +459,7 @@ export class AerisToast {
 
   private readonly toastRegion = viewChild<ElementRef<HTMLElement>>('toastRegion');
   private static readonly fallbackHeight = 72;
-  private static readonly swipeRemovalDelay = 550;
+  private static readonly exitDuration = 500;
   private static readonly reverseCancelThreshold = 10;
   private static readonly minimumDragThreshold = 8;
   private readonly toastService = inject(AerisToastService);
@@ -471,8 +467,8 @@ export class AerisToast {
   private readonly messageElements = viewChildren<ElementRef<HTMLElement>>('toastMessage');
   private readonly measuredHeights = signal<Readonly<Record<string, number>>>({});
   private readonly swipeVisuals = signal<Readonly<Record<string, AerisToastSwipeVisual>>>({});
-  private readonly swipeCleanupTimers = new Map<string, ReturnType<typeof setTimeout>>();
-  private readonly pendingSwipeRemovals = new Map<string, () => void>();
+  private readonly swipeExits = new Map<string, AerisToastSwipeDirection>();
+  private readonly exitAnimations = new Set<Animation>();
   private readonly measureFrame = aerisInternalCreateFrameScheduler(() => this.measureMessages());
   private readonly swipeFrame = aerisInternalCreateFrameScheduler(() => this.flushSwipeVisual());
   private swipeSession: AerisToastSwipeSession | null = null;
@@ -571,9 +567,7 @@ export class AerisToast {
         primary: stackIndex === 0,
         swipeXValue: `${swipe?.x ?? 0}px`,
         swipeYValue: `${swipe?.y ?? 0}px`,
-        swipeDirection: swipe?.direction,
         swiping: swipe?.phase === 'dragging',
-        swipeDismissing: swipe?.phase === 'dismissing',
       };
       heightOffset += height;
       return item;
@@ -647,10 +641,9 @@ export class AerisToast {
     this.destroyRef.onDestroy(() => {
       this.measureFrame.cancel();
       this.swipeFrame.cancel();
-      for (const cancel of this.pendingSwipeRemovals.values()) cancel();
-      for (const timer of this.swipeCleanupTimers.values()) globalThis.clearTimeout(timer);
-      this.pendingSwipeRemovals.clear();
-      this.swipeCleanupTimers.clear();
+      for (const animation of this.exitAnimations) animation.cancel();
+      this.exitAnimations.clear();
+      this.swipeExits.clear();
       this.swipeSession = null;
     });
   }
@@ -715,7 +708,7 @@ export class AerisToast {
       maxDisplacement: 0,
       cancelled: false,
     };
-    this.setSwipeVisual(message.id, { x: 0, y: 0, direction: undefined, phase: 'pending' });
+    this.setSwipeVisual(message.id, { x: 0, y: 0, phase: 'pending' });
   }
 
   protected handlePointerMove(event: PointerEvent): void {
@@ -752,13 +745,8 @@ export class AerisToast {
     const target = event.currentTarget as HTMLElement;
     if (target.hasPointerCapture?.(event.pointerId)) target.releasePointerCapture(event.pointerId);
     if (dismissDirection) {
-      this.setSwipeVisual(session.message.id, {
-        x: session.visualX,
-        y: session.visualY,
-        direction: dismissDirection,
-        phase: 'dismissing',
-      });
-      this.scheduleSwipeRemoval(session.message);
+      this.swipeExits.set(session.message.id, dismissDirection);
+      this.toastService.remove(session.message.id, 'swipe');
       return;
     }
 
@@ -886,7 +874,6 @@ export class AerisToast {
     this.setSwipeVisual(session.message.id, {
       x: session.visualX,
       y: session.visualY,
-      direction: session.cancelled ? undefined : session.intendedDirection,
       phase: 'dragging',
     });
   }
@@ -904,26 +891,78 @@ export class AerisToast {
     });
   }
 
-  private scheduleSwipeRemoval(message: AerisToastMessage): void {
-    this.pendingSwipeRemovals.get(message.id)?.();
-
-    const remove = (): void => {
-      this.pendingSwipeRemovals.delete(message.id);
-      this.toastService.remove(message.id, 'swipe');
-      const cleanup = globalThis.setTimeout(() => {
-        this.swipeCleanupTimers.delete(message.id);
-        this.removeSwipeVisual(message.id);
-      }, AerisToast.swipeRemovalDelay);
-      this.swipeCleanupTimers.set(message.id, cleanup);
-    };
-
-    if (typeof globalThis.requestAnimationFrame === 'function') {
-      const frame = globalThis.requestAnimationFrame(remove);
-      this.pendingSwipeRemovals.set(message.id, () => globalThis.cancelAnimationFrame?.(frame));
-    } else {
-      const timer = globalThis.setTimeout(remove, 0);
-      this.pendingSwipeRemovals.set(message.id, () => globalThis.clearTimeout(timer));
+  protected animateExit(event: AnimationCallbackEvent, id: string): void {
+    const item = event.target as HTMLElement;
+    const view = item.ownerDocument.defaultView;
+    const swipe = this.swipeExits.get(id);
+    this.swipeExits.delete(id);
+    if (this.swipeSession?.message.id === id) {
+      this.swipeFrame.cancel();
+      this.swipeSession = null;
     }
+    this.removeSwipeVisual(id);
+    if (!view || !item.animate || view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      event.animationComplete();
+      return;
+    }
+
+    const position = this.position();
+    const direction = swipe ?? (position.startsWith('top') ? 'up' : 'down');
+    const card = item.querySelector<HTMLElement>('.aeris-toast__message') ?? item;
+    const bounds = card.getBoundingClientRect();
+    const styles = view.getComputedStyle(item);
+    const transform = styles.transform === 'none' ? '' : styles.transform;
+    const { translate, opacity, height } = styles;
+    const width = view.getComputedStyle(card).width;
+    const body = card.querySelector<HTMLElement>('.aeris-toast__body');
+    const bodyOpacity = body && view.getComputedStyle(body).opacity;
+    const viewport = view.visualViewport;
+    const left = viewport?.offsetLeft ?? 0;
+    const top = viewport?.offsetTop ?? 0;
+    const right = left + (viewport?.width ?? view.innerWidth);
+    const bottom = top + (viewport?.height ?? view.innerHeight);
+    const x =
+      direction === 'left'
+        ? Math.min(0, left - bounds.right - 1)
+        : direction === 'right'
+          ? Math.max(0, right - bounds.left + 1)
+          : 0;
+    const y =
+      direction === 'up'
+        ? Math.min(0, top - bounds.bottom - 1)
+        : direction === 'down'
+          ? position === 'center' && !swipe
+            ? bounds.height * 1.5
+            : Math.max(0, bottom - bounds.top + 1)
+          : 0;
+
+    // Freeze the outgoing card before the stack reflows. One transform owns its entire exit.
+    item.classList.add('aeris-toast__item--leaving');
+    item.inert = true;
+    item.style.height = height;
+    item.style.translate = translate;
+    card.style.width = width;
+    if (body && bodyOpacity) {
+      body.style.transition = 'none';
+      body.style.opacity = bodyOpacity;
+    }
+    const animation = item.animate(
+      [
+        { transform: `translate(0px, 0px) ${transform}`, opacity },
+        { transform: `translate(${x}px, ${y}px) ${transform}`, opacity: 0 },
+      ],
+      {
+        duration: AerisToast.exitDuration,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards',
+      },
+    );
+    this.exitAnimations.add(animation);
+    const complete = () => {
+      this.exitAnimations.delete(animation);
+      event.animationComplete();
+    };
+    void animation.finished.then(complete, complete);
   }
 
   private swipeCandidate(

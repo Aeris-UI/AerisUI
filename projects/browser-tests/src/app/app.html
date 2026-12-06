@@ -187,6 +187,10 @@
       <button aerisButton type="button" (click)="showRapidToasts()">Show five toasts</button>
     </div>
     <aeris-toast group="browser" position="bottom-right" [visibleCount]="4" />
+    <button aerisButton type="button" (click)="showExitToast('timeout')">Show timed toast</button>
+    <button aerisButton type="button" (click)="showExitToast('swipe')">Show centered toast</button>
+    <aeris-toast group="browser-timeout" position="bottom-right" />
+    <aeris-toast group="browser-swipe" position="center" />
   </section>
 
   <section data-fixture="layout" aria-labelledby="layout-title">
