@@ -144,6 +144,160 @@
             </app-form-demo>
 
             <app-form-demo
+              id="skeleton-charts"
+              title="Chart presets"
+              description="Compare loading silhouettes without importing Chart.js. Match height to the final chart."
+              [cssCode]="presetCssCode"
+            >
+              <div preview>
+                <div>
+                  <p role="status">Loading charts…</p>
+                  <div class="skeleton-presets" aria-busy="true">
+                    <div>
+                      <p>Bar</p>
+                      <aeris-skeleton preset="bar-chart" height="12rem" />
+                    </div>
+                    <div>
+                      <p>Line</p>
+                      <aeris-skeleton preset="line-chart" height="12rem" />
+                    </div>
+                    <div>
+                      <p>Area</p>
+                      <aeris-skeleton preset="area-chart" height="12rem" />
+                    </div>
+                    <div>
+                      <p>Donut</p>
+                      <aeris-skeleton preset="donut-chart" height="12rem" />
+                    </div>
+                    <div>
+                      <p>Pie</p>
+                      <aeris-skeleton preset="pie-chart" height="12rem" />
+                    </div>
+                    <div>
+                      <p>Gauge</p>
+                      <aeris-skeleton preset="gauge" height="12rem" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <pre code><code ngNonBindable>&lt;div&gt;
+  &lt;div&gt;
+    &lt;p role="status"&gt;Loading charts…&lt;/p&gt;
+    &lt;div class="skeleton-presets" aria-busy="true"&gt;
+      &lt;div&gt;
+        &lt;p&gt;Bar&lt;/p&gt;
+        &lt;aeris-skeleton preset="bar-chart" height="12rem" /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Line&lt;/p&gt;
+        &lt;aeris-skeleton preset="line-chart" height="12rem" /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Area&lt;/p&gt;
+        &lt;aeris-skeleton preset="area-chart" height="12rem" /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Donut&lt;/p&gt;
+        &lt;aeris-skeleton preset="donut-chart" height="12rem" /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Pie&lt;/p&gt;
+        &lt;aeris-skeleton preset="pie-chart" height="12rem" /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Gauge&lt;/p&gt;
+        &lt;aeris-skeleton preset="gauge" height="12rem" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </app-form-demo>
+
+            <app-form-demo
+              id="skeleton-layouts"
+              title="Layout presets"
+              description="Set the row and column counts, add avatars, or choose the media aspect ratio."
+              [cssCode]="presetCssCode"
+            >
+              <div preview>
+                <div>
+                  <p role="status">Loading content previews…</p>
+                  <div class="skeleton-presets" aria-busy="true">
+                    <div>
+                      <p>Table</p>
+                      <aeris-skeleton preset="table" rows="4" columns="3" />
+                    </div>
+                    <div>
+                      <p>List</p>
+                      <aeris-skeleton preset="list" rows="3" showAvatar />
+                    </div>
+                    <div>
+                      <p>Media card</p>
+                      <aeris-skeleton preset="media-card" mediaAspectRatio="4 / 3" showAvatar />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <pre code><code ngNonBindable>&lt;div&gt;
+  &lt;div&gt;
+    &lt;p role="status"&gt;Loading content previews…&lt;/p&gt;
+    &lt;div class="skeleton-presets" aria-busy="true"&gt;
+      &lt;div&gt;
+        &lt;p&gt;Table&lt;/p&gt;
+        &lt;aeris-skeleton preset="table" rows="4" columns="3" /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;List&lt;/p&gt;
+        &lt;aeris-skeleton preset="list" rows="3" showAvatar /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Media card&lt;/p&gt;
+        &lt;aeris-skeleton preset="media-card" mediaAspectRatio="4 / 3" showAvatar /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </app-form-demo>
+
+            <app-form-demo
+              id="skeleton-compact-presets"
+              title="KPI and calendar"
+              description="Reserve room for a metric with a sparkline or a month grid."
+              [cssCode]="presetCssCode"
+            >
+              <div preview>
+                <div>
+                  <p role="status">Loading the metric and calendar…</p>
+                  <div class="skeleton-presets" aria-busy="true">
+                    <div>
+                      <p>KPI</p>
+                      <aeris-skeleton preset="kpi" />
+                    </div>
+                    <div>
+                      <p>Calendar</p>
+                      <aeris-skeleton preset="calendar" rows="5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <pre code><code ngNonBindable>&lt;div&gt;
+  &lt;div&gt;
+    &lt;p role="status"&gt;Loading the metric and calendar…&lt;/p&gt;
+    &lt;div class="skeleton-presets" aria-busy="true"&gt;
+      &lt;div&gt;
+        &lt;p&gt;KPI&lt;/p&gt;
+        &lt;aeris-skeleton preset="kpi" /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p&gt;Calendar&lt;/p&gt;
+        &lt;aeris-skeleton preset="calendar" rows="5" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </app-form-demo>
+
+            <app-form-demo
               id="skeleton-card"
               title="Card"
               description="Mirror the final card hierarchy to minimize layout movement when content arrives."
@@ -369,7 +523,7 @@
     <aeris-tab-panel value="interfaces" label="Interfaces">
       <section class="doc-section">
         <h2>Interfaces</h2>
-        <p>Skeleton exposes narrow unions for shape and animation choices.</p>
+        <p>Skeleton exposes narrow unions for shape, preset, and animation choices.</p>
         <app-code-block [code]="interfacesCode" language="TypeScript" />
       </section>
     </aeris-tab-panel>

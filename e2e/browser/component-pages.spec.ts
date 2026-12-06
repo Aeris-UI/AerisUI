@@ -2,6 +2,24 @@ import { expect, test } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { COMPONENT_CATALOG } from '../../projects/docs/src/app/data/component-catalog';
 
+test('Skeleton presets reserve space and fit in a narrow dark-mode preview', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('/components/skeleton');
+  const charts = page.locator('#skeleton-charts .preview');
+  await expect(charts.getByRole('status')).toHaveText('Loading charts…');
+  const chart = charts.locator('aeris-skeleton[data-preset="area-chart"]');
+  await expect(chart).toHaveAttribute('aria-hidden', 'true');
+  await expect(chart).toHaveCSS('height', '192px');
+  await expect(chart.locator('svg')).toHaveCSS('height', '192px');
+  await expect(chart.locator('.parts')).toHaveCSS('animation-name', 'none');
+  const calendar = page.locator('#skeleton-compact-presets .preview [data-preset="calendar"]');
+  await expect(calendar.locator('.cells:not(.heading)')).toHaveCount(5);
+  const box = await calendar.boundingBox();
+  expect(box).not.toBeNull();
+  if (box) expect(box.x + box.width).toBeLessThanOrEqual(390);
+});
+
 test('the chart data table works by keyboard on a narrow viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 820 });
   await page.goto('/components/chart');

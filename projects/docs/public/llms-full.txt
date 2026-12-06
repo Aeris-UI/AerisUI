@@ -74655,6 +74655,12 @@ import { AerisSkeletonModule } from '@aeris-ui/core/skeleton';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
+| `preset` | `AerisSkeletonPreset &#124; undefined` | `undefined` | Uses a composite layout instead of shape. Options: 'bar-chart', 'line-chart', 'area-chart', 'donut-chart', 'pie-chart', 'gauge', 'kpi', 'table', 'list', 'media-card', 'calendar'. Chart presets other than KPI default to 20rem and do not require Chart.js. |
+| `rows` | `number` | `0` | Table, list, or calendar rows, up to 12. Zero uses the preset default: three for lists and tables, five for calendars. |
+| `columns` | `number` | `0` | Table columns, up to eight. Zero uses four columns. Calendars always use seven. |
+| `showHeader` | `boolean` | `true` | Shows a header row for table and calendar presets. |
+| `showAvatar` | `boolean` | `false` | Shows a circular avatar placeholder in list rows and media cards. |
+| `mediaAspectRatio` | `string` | `'16 / 9'` | CSS aspect ratio for the media area of the media-card preset. |
 | `shape` | `AerisSkeletonShape` | `'text'` | Sets text, rectangular, or circular geometry. Options: 'text', 'rectangle', 'circle'. |
 | `animation` | `AerisSkeletonAnimation` | `'wave'` | Sets wave, pulse, or static presentation. Options: 'wave', 'pulse', 'none'. |
 | `width` | `string` | `'100%'` | Sets CSS inline size while remaining container-safe. |
@@ -74667,6 +74673,18 @@ import { AerisSkeletonModule } from '@aeris-ui/core/skeleton';
 
 ```ts
 type AerisSkeletonShape = 'text' | 'rectangle' | 'circle';
+type AerisSkeletonPreset =
+  | 'bar-chart'
+  | 'line-chart'
+  | 'area-chart'
+  | 'donut-chart'
+  | 'pie-chart'
+  | 'gauge'
+  | 'kpi'
+  | 'table'
+  | 'list'
+  | 'media-card'
+  | 'calendar';
 type AerisSkeletonAnimation = 'wave' | 'pulse' | 'none';
 ```
 
@@ -74876,6 +74894,191 @@ export class SkeletonAnimationDemo {
   .skeleton-animation-grid {
       grid-template-columns: 1fr;
     }
+}
+```
+
+##### Chart presets
+
+Compare loading silhouettes without importing Chart.js. Match height to the final chart.
+
+###### TS
+
+```ts
+import { Component } from '@angular/core';
+import { AerisSkeletonModule } from '@aeris-ui/core/skeleton';
+
+@Component({
+  selector: 'app-skeleton-charts-demo',
+  imports: [AerisSkeletonModule],
+  templateUrl: './skeleton-charts.demo.html',
+  styleUrl: './skeleton-charts.demo.scss'
+})
+export class SkeletonChartsDemo {
+}
+```
+
+###### HTML
+
+```html
+<div>
+  <div>
+    <p role="status">Loading charts…</p>
+    <div class="skeleton-presets" aria-busy="true">
+      <div>
+        <p>Bar</p>
+        <aeris-skeleton preset="bar-chart" height="12rem" />
+      </div>
+      <div>
+        <p>Line</p>
+        <aeris-skeleton preset="line-chart" height="12rem" />
+      </div>
+      <div>
+        <p>Area</p>
+        <aeris-skeleton preset="area-chart" height="12rem" />
+      </div>
+      <div>
+        <p>Donut</p>
+        <aeris-skeleton preset="donut-chart" height="12rem" />
+      </div>
+      <div>
+        <p>Pie</p>
+        <aeris-skeleton preset="pie-chart" height="12rem" />
+      </div>
+      <div>
+        <p>Gauge</p>
+        <aeris-skeleton preset="gauge" height="12rem" />
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+###### CSS
+
+```css
+.skeleton-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.skeleton-presets p {
+  margin-block: 0 0.75rem;
+}
+```
+
+##### Layout presets
+
+Set the row and column counts, add avatars, or choose the media aspect ratio.
+
+###### TS
+
+```ts
+import { Component } from '@angular/core';
+import { AerisSkeletonModule } from '@aeris-ui/core/skeleton';
+
+@Component({
+  selector: 'app-skeleton-layouts-demo',
+  imports: [AerisSkeletonModule],
+  templateUrl: './skeleton-layouts.demo.html',
+  styleUrl: './skeleton-layouts.demo.scss'
+})
+export class SkeletonLayoutsDemo {
+}
+```
+
+###### HTML
+
+```html
+<div>
+  <div>
+    <p role="status">Loading content previews…</p>
+    <div class="skeleton-presets" aria-busy="true">
+      <div>
+        <p>Table</p>
+        <aeris-skeleton preset="table" rows="4" columns="3" />
+      </div>
+      <div>
+        <p>List</p>
+        <aeris-skeleton preset="list" rows="3" showAvatar />
+      </div>
+      <div>
+        <p>Media card</p>
+        <aeris-skeleton preset="media-card" mediaAspectRatio="4 / 3" showAvatar />
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+###### CSS
+
+```css
+.skeleton-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.skeleton-presets p {
+  margin-block: 0 0.75rem;
+}
+```
+
+##### KPI and calendar
+
+Reserve room for a metric with a sparkline or a month grid.
+
+###### TS
+
+```ts
+import { Component } from '@angular/core';
+import { AerisSkeletonModule } from '@aeris-ui/core/skeleton';
+
+@Component({
+  selector: 'app-skeleton-compact-presets-demo',
+  imports: [AerisSkeletonModule],
+  templateUrl: './skeleton-compact-presets.demo.html',
+  styleUrl: './skeleton-compact-presets.demo.scss'
+})
+export class SkeletonCompactPresetsDemo {
+}
+```
+
+###### HTML
+
+```html
+<div>
+  <div>
+    <p role="status">Loading the metric and calendar…</p>
+    <div class="skeleton-presets" aria-busy="true">
+      <div>
+        <p>KPI</p>
+        <aeris-skeleton preset="kpi" />
+      </div>
+      <div>
+        <p>Calendar</p>
+        <aeris-skeleton preset="calendar" rows="5" />
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+###### CSS
+
+```css
+.skeleton-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.skeleton-presets p {
+  margin-block: 0 0.75rem;
 }
 ```
 

@@ -94,4 +94,62 @@ describe('AerisSkeleton', () => {
   it('exports Skeleton through one module-array import', () => {
     expect(AerisSkeletonModule).toEqual([AerisSkeleton]);
   });
+
+  it('renders chart silhouettes without exposing simulated data or changing the requested height', () => {
+    const fixture = TestBed.createComponent(AerisSkeleton);
+    const skeleton = fixture.nativeElement as HTMLElement;
+    for (const preset of [
+      'bar-chart',
+      'line-chart',
+      'area-chart',
+      'donut-chart',
+      'pie-chart',
+      'gauge',
+      'kpi',
+    ]) {
+      fixture.componentRef.setInput('preset', preset);
+      fixture.componentRef.setInput('height', '12rem');
+      fixture.detectChanges();
+      expect(skeleton.dataset['preset']).toBe(preset);
+      expect(skeleton.style.blockSize).toBe('12rem');
+      expect(skeleton.getAttribute('aria-hidden')).toBe('true');
+      expect(skeleton.querySelector('svg path[d]:not([d=""])')).not.toBeNull();
+      expect(skeleton.querySelector('canvas, [tabindex]')).toBeNull();
+    }
+  });
+
+  it('applies live row and column counts and allows the table heading to be hidden', () => {
+    const fixture = TestBed.createComponent(AerisSkeleton);
+    const skeleton = fixture.nativeElement as HTMLElement;
+    fixture.componentRef.setInput('preset', 'table');
+    fixture.componentRef.setInput('rows', '2');
+    fixture.componentRef.setInput('columns', 3);
+    fixture.detectChanges();
+    expect(skeleton.querySelectorAll('.cells:not(.heading)')).toHaveLength(2);
+    expect(skeleton.querySelectorAll('.heading i')).toHaveLength(3);
+    fixture.componentRef.setInput('showHeader', false);
+    fixture.componentRef.setInput('rows', 4);
+    fixture.detectChanges();
+    expect(skeleton.querySelector('.heading')).toBeNull();
+    expect(skeleton.querySelectorAll('.cells i')).toHaveLength(12);
+  });
+
+  it('keeps calendar columns fixed and supports avatars and media aspect ratios', () => {
+    const fixture = TestBed.createComponent(AerisSkeleton);
+    const skeleton = fixture.nativeElement as HTMLElement;
+    fixture.componentRef.setInput('preset', 'calendar');
+    fixture.componentRef.setInput('columns', 2);
+    fixture.detectChanges();
+    expect(skeleton.querySelectorAll('.cells')).toHaveLength(6);
+    expect(skeleton.querySelectorAll('.cells i')).toHaveLength(42);
+    fixture.componentRef.setInput('preset', 'list');
+    fixture.componentRef.setInput('showAvatar', true);
+    fixture.detectChanges();
+    expect(skeleton.querySelectorAll('.avatar')).toHaveLength(3);
+    fixture.componentRef.setInput('preset', 'media-card');
+    fixture.componentRef.setInput('mediaAspectRatio', '4 / 3');
+    fixture.detectChanges();
+    expect(skeleton.querySelectorAll('.media, .avatar')).toHaveLength(2);
+    expect(skeleton.style.getPropertyValue('--_skeleton-media-ratio')).toBe('4 / 3');
+  });
 });

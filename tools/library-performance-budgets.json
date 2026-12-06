@@ -598,8 +598,8 @@
         "raw": 6502,
         "gzip": 1547
       },
-      "raw": 11264,
-      "gzip": 3072
+      "raw": 19456,
+      "gzip": 3840
     },
     "aeris-ui-core-slider.mjs": {
       "baseline": {
