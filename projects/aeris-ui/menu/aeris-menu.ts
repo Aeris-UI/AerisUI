@@ -596,7 +596,11 @@ export class AerisMenu<T = unknown> {
     if (!this.popup() || !this.open() || !this.closeOnOutsideClick()) return;
     const target = event.target;
     const panel = this.panel()?.nativeElement;
-    if (target instanceof Node && panel?.contains(target)) return;
+    if (
+      target instanceof Node &&
+      (panel?.contains(target) || this.activeTarget()?.contains(target))
+    )
+      return;
     this.hide(event, 'outside', false);
   }
 

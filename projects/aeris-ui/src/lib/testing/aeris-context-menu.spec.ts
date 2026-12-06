@@ -25,8 +25,12 @@ const items: readonly AerisContextMenuItem[] = [
 @Component({
   imports: [AerisContextMenuModule],
   template: `
-    <button #target type="button" id="target">Right-click target</button>
+    <button #target type="button" id="target"><span>Right-click target</span></button>
+    <button type="button" id="toggle" (click)="menu.toggle($event)">
+      <span>Toggle menu</span>
+    </button>
     <aeris-context-menu
+      #menu
       [target]="target"
       [model]="items"
       [closeOnMouseLeave]="closeOnMouseLeave()"
@@ -91,6 +95,30 @@ class ProgrammaticContextMenuHost {
 }
 
 describe('AerisContextMenu', () => {
+  it('lets a click trigger toggle the popup without treating a right-click surface as a trigger', async () => {
+    const fixture = TestBed.createComponent(TargetContextMenuHost);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const trigger = root.querySelector('#toggle span') as HTMLElement;
+    const surface = root.querySelector('#target') as HTMLButtonElement;
+    const { shownEvents, hiddenEvents } = fixture.componentInstance;
+
+    trigger.click();
+    fixture.detectChanges();
+    trigger.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(hiddenEvents).toHaveLength(0);
+    trigger.click();
+    fixture.detectChanges();
+    expect(shownEvents).toHaveLength(1);
+    expect(hiddenEvents.map(({ reason }) => reason)).toEqual(['api']);
+
+    surface.dispatchEvent(contextMenuEvent(80, 90));
+    fixture.detectChanges();
+    surface.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(hiddenEvents.map(({ reason }) => reason)).toEqual(['api', 'outside']);
+    await settle();
+  });
+
   it('opens from the configured target, prevents the native menu, renders menu semantics, and emits selection', async () => {
     const fixture = TestBed.createComponent(TargetContextMenuHost);
     fixture.detectChanges();
