@@ -899,7 +899,8 @@ export class AerisSelectComponent implements ControlValueAccessor {
   }
 
   protected handleListScroll(event: Event): void {
-    if (!this.virtualScroll()) return;
+    // A queued scroll must not evict a keyboard destination before it renders.
+    if (!this.virtualScroll() || this.revealPending) return;
     const list = event.currentTarget as HTMLElement;
     const first = Math.max(
       0,

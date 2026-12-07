@@ -91,6 +91,32 @@ test('virtual Select keyboard navigation renders distant options and Escape rest
   await expect(filter).toHaveCount(0);
 });
 
+for (const name of ['Find a section', 'Choose several sections']) {
+  test(`${name}: a queued scroll cannot discard the keyboard destination`, async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('combobox', { name, exact: true }).press('ArrowDown');
+    const controller = page.getByRole('searchbox');
+    await expect(controller).toBeFocused();
+    await controller.press('End');
+    await expectActiveOptionInView(controller, 'Section 40');
+    await controller.press('Home');
+    await expectActiveOptionInView(controller, 'Section 1');
+
+    await controller.evaluate((element) => {
+      const listbox = document.getElementById(element.getAttribute('aria-controls') ?? '');
+      if (!listbox) throw new Error('The filter must control the virtual listbox');
+      element.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }),
+      );
+      // The scroll notification from Home can arrive before the wraparound target renders.
+      listbox.dispatchEvent(new Event('scroll'));
+    });
+
+    await expectActiveOptionInView(controller, 'Section 40');
+    await expect(controller).toBeFocused();
+  });
+}
+
 for (const [name, role, filter] of [
   ['Suggest a section', 'listbox', false],
   ['Choose several sections', 'listbox', true],

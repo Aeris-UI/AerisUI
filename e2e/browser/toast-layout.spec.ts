@@ -60,29 +60,44 @@ async function holdToastExits(page: Page): Promise<void> {
   });
 }
 
-async function sampleExit(toast: Locator, time: number) {
-  return toast.evaluate((item, currentTime) => {
-    const animation = item.getAnimations()[0];
+async function seekExit(toast: Locator, time: number): Promise<void> {
+  await toast.evaluate((item, currentTime) => {
+    const animation = item.getAnimations().find((candidate) => candidate.constructor === Animation);
     if (!animation) throw new Error('Missing toast exit animation');
     animation.currentTime = currentTime;
+  }, time);
+}
+
+function readExit(toast: Locator) {
+  return toast.evaluate((item) => {
     const card = item.querySelector('.aeris-toast__message') ?? item;
     const { left, top } = card.getBoundingClientRect();
     return { left, top, opacity: Number(getComputedStyle(item).opacity) };
-  }, time);
+  });
 }
 
 test('a timed-out toast leaves the viewport without drifting sideways', async ({ page }) => {
   await holdToastExits(page);
+  // Keep the CSS entrance independent of the real dismissal timer on a slow runner.
+  await page.addStyleTag({
+    content: 'aeris-toast[group="browser-timeout"] .aeris-toast__item { transition: none; }',
+  });
   await page.getByRole('button', { name: 'Show timed toast' }).click();
   const exiting = page.locator('.aeris-toast__item--leaving');
   await expect(exiting).toHaveCount(1);
-  const start = await sampleExit(exiting, 0);
-  const moving = await sampleExit(exiting, 150);
-  const end = await sampleExit(exiting, 499);
+  const viewportHeight = await page.evaluate(() => innerHeight);
+  const start = await readExit(exiting);
+  expect(start.top).toBeLessThan(viewportHeight);
+  await seekExit(exiting, 150);
+  // The exit stays paused at the requested time while the browser renders the frame.
+  await expect.poll(async () => (await readExit(exiting)).top).toBeGreaterThan(start.top);
+  const moving = await readExit(exiting);
   expect(moving.left).toBeCloseTo(start.left, 0);
-  expect(moving.top).toBeGreaterThan(start.top);
-  expect(end.top).toBeGreaterThanOrEqual((await page.evaluate(() => innerHeight)) - 1);
-  expect(end.opacity).toBeLessThan(0.01);
+  await seekExit(exiting, 499);
+  await expect
+    .poll(async () => (await readExit(exiting)).top)
+    .toBeGreaterThanOrEqual(viewportHeight - 1);
+  expect((await readExit(exiting)).opacity).toBeLessThan(0.01);
   await exiting.evaluate((item) => item.getAnimations()[0]?.finish());
   await expect(exiting).toHaveCount(0);
 });
@@ -100,19 +115,19 @@ test('an exiting card keeps its position when the stack collapses or another car
     .evaluate((button) => button.click());
   const exiting = second.and(page.locator('.aeris-toast__item--leaving'));
   await expect(exiting).toHaveCount(1);
-  const start = await sampleExit(exiting, 0);
+  const start = await readExit(exiting);
 
   await page.mouse.move(0, 0);
   await page
     .locator('.aeris-toast__item[data-primary]:not(.aeris-toast__item--leaving) button')
     .evaluate((button) => button.click());
   await expect(page.locator('.aeris-toast__item--leaving')).toHaveCount(2);
-  const stationary = await sampleExit(exiting, 0);
+  const stationary = await readExit(exiting);
   expect(stationary.top).toBeCloseTo(start.top, 0);
   expect(stationary.left).toBeCloseTo(start.left, 0);
-  const moving = await sampleExit(exiting, 150);
-  expect(moving.top).toBeGreaterThan(start.top);
-  expect(moving.left).toBeCloseTo(start.left, 0);
+  await seekExit(exiting, 150);
+  await expect.poll(async () => (await readExit(exiting)).top).toBeGreaterThan(start.top);
+  expect((await readExit(exiting)).left).toBeCloseTo(start.left, 0);
 });
 
 test('a centered toast continues a right swipe from its release point past the viewport edge', async ({
@@ -135,14 +150,15 @@ test('a centered toast continues a right swipe from its release point past the v
 
   const exiting = page.locator('.aeris-toast__item--leaving');
   await expect(exiting).toHaveCount(1);
-  const start = await sampleExit(exiting, 0);
-  const moving = await sampleExit(exiting, 150);
-  const end = await sampleExit(exiting, 499);
+  const start = await readExit(exiting);
   expect(start.left).toBeCloseTo(release.x, 0);
-  expect(moving.top).toBeCloseTo(start.top, 0);
-  expect(end.top).toBeCloseTo(start.top, 0);
-  expect(moving.left).toBeGreaterThan(start.left);
-  expect(end.left).toBeGreaterThanOrEqual((await page.evaluate(() => innerWidth)) - 1);
+  await seekExit(exiting, 150);
+  await expect.poll(async () => (await readExit(exiting)).left).toBeGreaterThan(start.left);
+  expect((await readExit(exiting)).top).toBeCloseTo(start.top, 0);
+  await seekExit(exiting, 499);
+  const rightEdge = (await page.evaluate(() => innerWidth)) - 1;
+  await expect.poll(async () => (await readExit(exiting)).left).toBeGreaterThanOrEqual(rightEdge);
+  expect((await readExit(exiting)).top).toBeCloseTo(start.top, 0);
   await exiting.evaluate((element) => element.getAnimations()[0]?.finish());
   await expect(exiting).toHaveCount(0);
 });
