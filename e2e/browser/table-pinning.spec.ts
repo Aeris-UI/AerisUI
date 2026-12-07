@@ -143,6 +143,47 @@ for (const component of ['table', 'tree-table']) {
     ).toEqual([]);
   });
 
+  test(`${component} resizes and reorders columns by keyboard in LTR and RTL`, async ({ page }) => {
+    await page.setViewportSize({ width: 1160, height: 900 });
+    await page.goto(`/components/${component}`);
+    const viewport = page.locator(`#${component}-combined-pinning [data-sticky-header]`);
+    const headers = viewport.locator('thead tr:first-child th[data-field]');
+    const team = headers.filter({ hasText: 'Team' });
+    const details = headers.filter({ hasText: 'Details' });
+    const teamLabel = team.getByText('Team', { exact: true });
+    const originalOrder = ['name', 'team', 'details', 'status'];
+    const columnOrder = () =>
+      headers.evaluateAll((elements) =>
+        elements.map((element) => element.getAttribute('data-field')),
+      );
+    const widths = () =>
+      Promise.all([team, details].map(async (header) => (await bounds(header)).width));
+
+    await expect(headers).toHaveCount(4);
+    await expect.poll(columnOrder).toEqual(originalOrder);
+
+    for (const direction of ['ltr', 'rtl'] as const) {
+      await page
+        .locator('html')
+        .evaluate((root, value) => root.setAttribute('dir', value), direction);
+      await expect(team).toHaveCSS('direction', direction);
+      await teamLabel.press(direction === 'ltr' ? 'Alt+ArrowLeft' : 'Alt+ArrowRight');
+      await expect.poll(columnOrder).toEqual(originalOrder);
+
+      const [teamBefore, detailsBefore] = await widths();
+      await team.getByRole('separator').press(direction === 'ltr' ? 'ArrowRight' : 'ArrowLeft');
+      await expect.poll(async () => (await bounds(team)).width).toBeGreaterThan(teamBefore + 5);
+      const [teamAfter, detailsAfter] = await widths();
+      expect(detailsAfter).toBeLessThan(detailsBefore - 5);
+      expect(Math.abs(teamAfter + detailsAfter - teamBefore - detailsBefore)).toBeLessThan(2);
+
+      await teamLabel.press(direction === 'ltr' ? 'Alt+ArrowRight' : 'Alt+ArrowLeft');
+      await expect.poll(columnOrder).toEqual(['name', 'details', 'team', 'status']);
+      await teamLabel.press(direction === 'ltr' ? 'Alt+ArrowLeft' : 'Alt+ArrowRight');
+      await expect.poll(columnOrder).toEqual(originalOrder);
+    }
+  });
+
   test(`${component} preserves pinned branches and logical RTL columns`, async ({ page }) => {
     await page.setViewportSize({ width: 1160, height: 900 });
     await page.goto(`/components/${component}`);
