@@ -92,19 +92,6 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
           >Loading attached link</a
         >
       </aeris-input-group>
-      <div class="samples multiline" data-sample="multiline">
-        @for (variant of variants; track variant) {
-          @if (variant !== 'link') {
-            <button aerisButton type="button" [variant]="variant" fluid>
-              Review pending changes
-            </button>
-            <aeris-button [variant]="variant" label="Review pending changes" fluid />
-            <a aerisButton [variant]="variant" href="#button-foundation-title" fluid>
-              Review pending changes
-            </a>
-          }
-        }
-      </div>
     </section>
   `,
   styles: `
@@ -124,11 +111,6 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
       align-items: start;
       gap: 0.75rem;
     }
-    .multiline {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, 9rem);
-      line-height: 1.75;
-    }
     aeris-button-group,
     section > button {
       justify-self: start;
@@ -145,4 +127,37 @@ export class ButtonFoundationFixture {
   ];
   protected readonly actions = signal(0);
   protected readonly increment = (count: number) => count + 1;
+}
+
+@Component({
+  selector: 'app-button-multiline-fixture',
+  imports: [AerisButton],
+  template: `
+    <section aria-labelledby="button-multiline-title">
+      <h2 id="button-multiline-title">Multiline buttons and links</h2>
+      <div class="samples" data-sample="multiline">
+        @for (variant of variants; track variant) {
+          <button aerisButton type="button" [variant]="variant" fluid>
+            Review pending changes
+          </button>
+          <aeris-button [variant]="variant" label="Review pending changes" fluid />
+          <a aerisButton [variant]="variant" href="#button-multiline-title" fluid>
+            Review pending changes
+          </a>
+        }
+      </div>
+    </section>
+  `,
+  styles: `
+    .samples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, 9rem);
+      align-items: start;
+      gap: 0.75rem;
+      line-height: 1.75;
+    }
+  `,
+})
+export class ButtonMultilineFixture {
+  protected readonly variants = ['solid', 'outline', 'ghost'] as const;
 }

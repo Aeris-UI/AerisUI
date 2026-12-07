@@ -20,7 +20,7 @@ import { DrawerSwipeFixture } from './drawer-swipe.fixture';
 import { DateEntryFixture } from './date-entry.fixture';
 import { ColorPickerAlphaFixture } from './color-picker-alpha.fixture';
 import { HoverOverlayFixture } from './hover-overlay.fixture';
-import { ButtonFoundationFixture } from './button-foundation.fixture';
+import { ButtonFoundationFixture, ButtonMultilineFixture } from './button-foundation.fixture';
 import { AerisDatePicker } from '@aeris-ui/core/date-picker';
 import { AerisDialogModule } from '@aeris-ui/core/dialog';
 import { AerisDrawerModule } from '@aeris-ui/core/drawer';
@@ -50,6 +50,7 @@ import { AerisThemeService } from '@aeris-ui/core/theming';
     MultiSelectOverlayFixture,
     NativeChoiceGroupsFixture,
     ButtonFoundationFixture,
+    ButtonMultilineFixture,
     HoverOverlayFixture,
     GlobalIconsFixture,
     IconCustomizationFixture,
