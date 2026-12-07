@@ -2,6 +2,32 @@ import { expect, test } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { COMPONENT_CATALOG } from '../../projects/docs/src/app/data/component-catalog';
 
+test('ScrollPanel tracks logical horizontal overflow in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.goto('/components/scroll-panel');
+  const panel = page.locator('#scroll-panel-horizontal aeris-scroll-panel');
+  const viewport = panel.getByRole('region', { name: 'Project cards', exact: true });
+  await expect(viewport).toBeVisible();
+  await panel.evaluate((element) => element.setAttribute('dir', 'rtl'));
+  await expect(viewport).toHaveCSS('direction', 'rtl');
+  await expect(panel).toHaveAttribute('data-scroll-end', 'true');
+  await expect(panel.locator('.aeris-scroll-panel__fade--end')).toHaveCSS(
+    'background-image',
+    /linear-gradient\(to right,/,
+  );
+
+  await viewport.evaluate((element) => {
+    element.scrollLeft = element.clientWidth - element.scrollWidth;
+  });
+  await expect(panel).toHaveAttribute('data-scroll-start', 'true');
+  await expect(panel).not.toHaveAttribute('data-scroll-end');
+  await viewport.evaluate((element) => {
+    element.scrollLeft = 0;
+  });
+  await expect(panel).toHaveAttribute('data-scroll-end', 'true');
+  await expect(panel).not.toHaveAttribute('data-scroll-start');
+});
+
 test('Skeleton presets reserve space and fit in a narrow dark-mode preview', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 820 });
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });

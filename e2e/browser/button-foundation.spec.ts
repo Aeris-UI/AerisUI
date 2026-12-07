@@ -1,6 +1,30 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
+test('multiline action variants size consistently on buttons and links', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.goto('/');
+  const buttons = page.locator('[data-sample="multiline"] .aeris-button');
+  await expect(buttons).toHaveCount(9);
+  const geometry = await buttons.evaluateAll((elements) =>
+    elements.map((element) => {
+      const content = element.querySelector('.aeris-button__content');
+      if (!content) throw new Error('Missing button content');
+      return {
+        width: element.getBoundingClientRect().width,
+        height: element.getBoundingClientRect().height,
+        lines:
+          content.getBoundingClientRect().height / parseFloat(getComputedStyle(content).lineHeight),
+      };
+    }),
+  );
+  for (const button of geometry) {
+    expect(button.lines).toBeCloseTo(2);
+    expect(button.width).toBeCloseTo(geometry[0].width);
+    expect(button.height).toBeCloseTo(geometry[0].height);
+  }
+});
+
 for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
   for (const mode of ['light', 'dark']) {
     test(`${palette} ${mode} action geometry stays reusable across densities and corners`, async ({

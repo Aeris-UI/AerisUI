@@ -7,6 +7,29 @@ release line.
 
 ## [Unreleased]
 
+## [22.0.0-alpha.15] - 2026-12-07
+
+### Fixed
+
+- Keep the keyboard-active option in view in virtualized Select and MultiSelect lists when a
+  queued scroll event arrives during keyboard navigation.
+- Keep Menu, TieredMenu, and button-triggered ContextMenu popups closed after a second click on
+  their trigger.
+- Give multiline Buttons consistent heights across variants and center their labels.
+- Make ScrollPanel's horizontal edge fades, start/end state, and `scrollToEnd()` respect RTL.
+- Keep an earlier CodeBlock copy request from overwriting the current feedback after switching
+  code tabs or starting a new copy.
+
+### Changed
+
+- Simplify Table and TreeTable internals by separating their templates and sharing column
+  reordering and width calculations. Add regression tests for keyboard resizing and reordering.
+- Update the Angular workspace packages to 22.3.2 and refresh compatible dependencies.
+- Make browser tests measure Toast exit geometry after the requested animation frame is rendered.
+
+Angular support remains `>=22.0.6 <23.0.0`. No public API removals are required when updating from
+alpha.14. Aeris remains alpha software and is not yet recommended for production.
+
 ## [22.0.0-alpha.14] - 2026-12-06
 
 ### Added
@@ -493,7 +516,8 @@ Aeris remains alpha software and is not yet recommended for production.
 - Align the published Lexical peer range with the version Aeris uses and declare the required
   Angular platform-browser and RxJS peers.
 
-[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.14...HEAD
+[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.15...HEAD
+[22.0.0-alpha.15]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.14...v22.0.0-alpha.15
 [22.0.0-alpha.14]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.13...v22.0.0-alpha.14
 [22.0.0-alpha.13]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.12...v22.0.0-alpha.13
 [22.0.0-alpha.12]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.11...v22.0.0-alpha.12

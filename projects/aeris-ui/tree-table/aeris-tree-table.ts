@@ -29,6 +29,7 @@ import {
   aerisInternalOrderPinnedColumns,
   aerisInternalOrderPinnedRows,
   aerisInternalPinnedRowSides,
+  aerisInternalReorderColumns,
   type AerisTableColumnPin,
   type AerisTablePinnedRows,
   type AerisCellEditor,
@@ -36,10 +37,10 @@ import {
   aerisInternalClampColumnResizeDelta,
   aerisInternalColumnResizeDirection,
   aerisInternalColumnSeparatorValues,
-  aerisInternalColumnWidthPixels,
   aerisInternalListenForColumnResize,
   aerisInternalMeasureColumnWidths,
   aerisInternalPixelWidth,
+  aerisInternalResolveColumnWidth,
   aerisInternalSetColumnPairWidths,
   type AerisAppendTo,
 } from '@aeris-ui/core';
@@ -279,405 +280,7 @@ let treeTableId = 0;
     AerisPaginator,
     AerisTooltip,
   ],
-  template: `
-    <div
-      class="aeris-tree-table"
-      [attr.data-size]="size()"
-      [attr.data-striped]="striped() || null"
-      [attr.data-gridlines]="gridlines() || null"
-      [attr.data-hoverable]="hoverable() || null"
-      [attr.data-fluid]="fluid() || null"
-      [attr.data-responsive]="responsiveMode()"
-      [attr.aria-busy]="loading() || null"
-      [style.--aeris-tree-table-scroll-height]="scrollHeight() || null"
-      [style.--aeris-tree-table-min-width]="tableMinWidth() || null"
-    >
-      @if (caption()) {
-        <div class="aeris-tree-table__caption">{{ caption() }}</div>
-      }
-
-      @if (globalFilter()) {
-        <label class="aeris-tree-table__global-filter">
-          <span>{{ globalFilterLabel() }}</span>
-          <input
-            type="search"
-            [value]="globalFilterValue()"
-            [placeholder]="globalFilterPlaceholder()"
-            (input)="handleGlobalFilter($event)"
-          />
-        </label>
-      }
-
-      <div class="aeris-tree-table__frame">
-        <div
-          class="aeris-tree-table__viewport"
-          [aerisInternalTablePinning]="stickyHeader()"
-          tabindex="0"
-          [attr.data-scrollable]="scrollable() || null"
-        >
-          <table
-            role="treegrid"
-            [attr.aria-label]="ariaLabel()"
-            [attr.aria-rowcount]="totalRowCount()"
-            [attr.aria-colcount]="renderedColumns().length"
-            [attr.aria-multiselectable]="
-              selectionMode() === 'multiple' || selectionMode() === 'checkbox' ? true : null
-            "
-          >
-            @if (caption()) {
-              <caption>
-                {{
-                  caption()
-                }}
-              </caption>
-            }
-            <thead>
-              <tr>
-                @for (column of renderedColumns(); track column.field; let columnIndex = $index) {
-                  <th
-                    scope="col"
-                    [attr.data-field]="column.field"
-                    [attr.data-resizing-column]="resizingField() === column.field ? true : null"
-                    [attr.data-pinned-column]="column.pinned || null"
-                    [attr.data-align]="column.align || 'start'"
-                    [attr.aria-sort]="ariaSort(column.field)"
-                    [attr.draggable]="reorderableColumns() ? true : null"
-                    [style.width]="column.width || null"
-                    (dragstart)="handleColumnDragStart(column.field, $event)"
-                    (dragover)="handleColumnDragOver($event)"
-                    (drop)="handleColumnDrop(column.field, $event)"
-                    (dragend)="handleColumnDragEnd()"
-                  >
-                    @if (column.sortable) {
-                      <button
-                        class="aeris-tree-table__sort"
-                        type="button"
-                        [attr.aria-label]="sortAriaLabel(column)"
-                        (click)="toggleSort(column, $event)"
-                        (keydown)="handleHeaderKeydown(column.field, $event)"
-                      >
-                        @if (headerTemplate(); as customHeader) {
-                          <span
-                            class="aeris-tree-table__header-label"
-                            [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                            aerisTooltipEvent="hover"
-                            aerisTooltipTruncatedOnly
-                            [aerisTooltipShowDelay]="300"
-                          >
-                            <ng-container
-                              [ngTemplateOutlet]="customHeader.template"
-                              [ngTemplateOutletContext]="{
-                                $implicit: column,
-                                column,
-                                sort: sortDirection(column.field),
-                              }"
-                            />
-                          </span>
-                        } @else {
-                          <span
-                            class="aeris-tree-table__header-label"
-                            [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                            aerisTooltipEvent="hover"
-                            aerisTooltipTruncatedOnly
-                            [aerisTooltipShowDelay]="300"
-                          >
-                            {{ column.header }}
-                          </span>
-                        }
-                        @if (sortIconTemplate(); as customIcon) {
-                          <span
-                            class="aeris-tree-table__sort-mark"
-                            data-aeris-custom-icon
-                            aria-hidden="true"
-                            ><ng-container
-                              [ngTemplateOutlet]="customIcon"
-                              [ngTemplateOutletContext]="{
-                                $implicit: column,
-                                direction: sortDirection(column.field),
-                              }"
-                          /></span>
-                        } @else {
-                          <span
-                            class="aeris-tree-table__sort-mark"
-                            [attr.data-direction]="sortDirection(column.field)"
-                            aria-hidden="true"
-                            ><span></span><span></span
-                          ></span>
-                        }
-                      </button>
-                    } @else {
-                      <span
-                        class="aeris-tree-table__header-label"
-                        [attr.tabindex]="reorderableColumns() ? 0 : null"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                        (keydown)="handleHeaderKeydown(column.field, $event)"
-                      >
-                        @if (headerTemplate(); as customHeader) {
-                          <ng-container
-                            [ngTemplateOutlet]="customHeader.template"
-                            [ngTemplateOutletContext]="{
-                              $implicit: column,
-                              column,
-                              sort: sortDirection(column.field),
-                            }"
-                          />
-                        } @else {
-                          {{ column.header }}
-                        }
-                      </span>
-                    }
-                    @if (resizableColumns() && columnIndex < renderedColumns().length - 1) {
-                      <span
-                        class="aeris-tree-table__resize"
-                        role="separator"
-                        tabindex="0"
-                        aria-orientation="vertical"
-                        [attr.aria-label]="'Resize ' + column.header + ' column'"
-                        [attr.aria-valuemin]="resizeHandleValues()[columnIndex]?.min"
-                        [attr.aria-valuemax]="resizeHandleValues()[columnIndex]?.max"
-                        [attr.aria-valuenow]="resizeHandleValues()[columnIndex]?.now"
-                        [attr.aria-valuetext]="column.width || 'Automatic width'"
-                        [attr.data-resizing]="resizingField() === column.field ? true : null"
-                        (pointerdown)="handleResizeStart(column.field, columnIndex, $event)"
-                        (keydown)="handleResizeKeydown(column.field, $event)"
-                      ></span>
-                    }
-                  </th>
-                }
-              </tr>
-              @if (columnFilter()) {
-                <tr class="aeris-tree-table__filter-row">
-                  @for (column of renderedColumns(); track column.field) {
-                    <th
-                      scope="col"
-                      [attr.aria-label]="column.header"
-                      [attr.data-field]="column.field"
-                      [attr.data-pinned-column]="column.pinned || null"
-                    >
-                      @if (column.filterable !== false) {
-                        <label>
-                          <span class="aeris-tree-table__sr">Filter {{ column.header }}</span>
-                          <input
-                            type="search"
-                            [value]="columnFilterValue(column.field)"
-                            [placeholder]="columnFilterPlaceholderText(column)"
-                            (input)="handleColumnFilter(column.field, $event)"
-                          />
-                        </label>
-                      } @else {
-                        <span class="aeris-tree-table__sr">{{ column.header }}</span>
-                      }
-                    </th>
-                  }
-                </tr>
-              }
-            </thead>
-            <tbody>
-              @if (loading()) {
-                <tr>
-                  <td [attr.colspan]="columnSpan()">
-                    <div class="aeris-tree-table__message" role="status">
-                      @if (loadingTemplate(); as customLoading) {
-                        <ng-container [ngTemplateOutlet]="customLoading.template" />
-                      } @else {
-                        @if (loadingIconTemplate(); as customIcon) {
-                          <span
-                            class="aeris-tree-table__spinner"
-                            aria-hidden="true"
-                            data-aeris-custom-icon
-                            ><ng-container [ngTemplateOutlet]="customIcon"
-                          /></span>
-                        } @else {
-                          <span class="aeris-tree-table__spinner" aria-hidden="true"></span>
-                        }
-                        {{ loadingMessage() }}
-                      }
-                    </div>
-                  </td>
-                </tr>
-              } @else if (!renderedRows().length) {
-                <tr>
-                  <td [attr.colspan]="columnSpan()">
-                    <div class="aeris-tree-table__message" role="status">
-                      @if (emptyTemplate(); as customEmpty) {
-                        <ng-container [ngTemplateOutlet]="customEmpty.template" />
-                      } @else {
-                        {{ hasFilters() ? emptyFilterMessage() : emptyMessage() }}
-                      }
-                    </div>
-                  </td>
-                </tr>
-              } @else {
-                @for (entry of renderedRows(); track entry.key; let rowIndex = $index) {
-                  <tr
-                    #rowElement
-                    animate.enter="aeris-tree-table__row--enter"
-                    animate.leave="aeris-tree-table__row--leave"
-                    [id]="entry.id"
-                    [attr.tabindex]="entry.tabIndex"
-                    [attr.data-row-key]="entry.key"
-                    [attr.data-pinned-row]="rowPinSides().get(entry.rootKey) || null"
-                    [attr.data-selected]="entry.selected || null"
-                    [attr.data-disabled]="entry.disabled || null"
-                    [attr.aria-level]="entry.level"
-                    [attr.aria-posinset]="entry.position"
-                    [attr.aria-setsize]="entry.setSize"
-                    [attr.aria-expanded]="entry.expandable ? entry.expanded : null"
-                    [attr.aria-selected]="selectionMode() ? entry.selected : null"
-                    [attr.aria-disabled]="entry.disabled || null"
-                    [attr.aria-busy]="entry.loading || null"
-                    (focus)="activate(entry.key)"
-                    (click)="handleRowClick(entry, $event)"
-                    (keydown)="handleRowKeydown(entry, $event)"
-                  >
-                    @for (column of renderedColumns(); track column.field) {
-                      @let cellEditable =
-                        editableCells().get(entry.key)?.has(column.field) === true;
-                      <td
-                        [attr.data-label]="column.header"
-                        [attr.data-field]="column.field"
-                        [attr.tabindex]="cellEditable ? 0 : null"
-                        (keydown)="handleCellKeydown(entry, column, $event)"
-                        [attr.data-pinned-column]="column.pinned || null"
-                        [attr.data-editable]="cellEditable || null"
-                        [attr.data-align]="column.align || 'start'"
-                        (dblclick)="startCellEdit(entry, column, $event)"
-                      >
-                        @if (cellEditable) {
-                          <span
-                            aerisInternalIcon="edit"
-                            class="aeris-tree-table__edit-icon"
-                            aria-hidden="true"
-                          ></span>
-                        }
-                        <div
-                          class="aeris-tree-table__cell"
-                          [attr.data-tree-cell]="column.field === treeField() || null"
-                          [style.--aeris-tree-table-level]="
-                            column.field === treeField() ? entry.level - 1 : null
-                          "
-                        >
-                          @if (column.field === treeField()) {
-                            <button
-                              class="aeris-tree-table__toggle"
-                              type="button"
-                              tabindex="-1"
-                              [attr.aria-label]="
-                                entry.expanded ? collapseAriaLabel() : expandAriaLabel()
-                              "
-                              [attr.aria-expanded]="entry.expandable ? entry.expanded : null"
-                              [disabled]="!entry.expandable || entry.loading"
-                              (click)="toggleNode(entry, $event)"
-                            >
-                              @if (entry.loading) {
-                                @if (loadingIconTemplate(); as customIcon) {
-                                  <span
-                                    class="aeris-tree-table__spinner"
-                                    aria-hidden="true"
-                                    data-aeris-custom-icon
-                                    ><ng-container [ngTemplateOutlet]="customIcon"
-                                  /></span>
-                                } @else {
-                                  <span class="aeris-tree-table__spinner" aria-hidden="true"></span>
-                                }
-                              } @else {
-                                @if (toggleIconTemplate(); as customIcon) {
-                                  <span aria-hidden="true" data-aeris-custom-icon>
-                                    <ng-container [ngTemplateOutlet]="customIcon" />
-                                  </span>
-                                } @else {
-                                  <span aerisInternalIcon="chevron" aria-hidden="true"></span>
-                                }
-                              }
-                            </button>
-                            @if (selectionMode() === 'checkbox') {
-                              <aeris-checkbox
-                                class="aeris-tree-table__checkbox"
-                                size="sm"
-                                [tabIndex]="-1"
-                                [checked]="entry.selected"
-                                [indeterminate]="entry.partial"
-                                [ariaLabel]="selectRowAriaLabel()"
-                                [disabled]="entry.disabled || entry.node.selectable === false"
-                                (click)="$event.stopPropagation()"
-                                (changed)="toggleSelection(entry, $event.originalEvent)"
-                              />
-                            }
-                          }
-
-                          @if (isEditing(entry.key, column.field) && editorContext(); as context) {
-                            <div [aerisInternalCellEditor]="context.editor">
-                              @if (editorTemplate(); as customEditor) {
-                                <ng-container
-                                  [ngTemplateOutlet]="customEditor.template"
-                                  [ngTemplateOutletContext]="editorContext()"
-                                />
-                              } @else {
-                                <input
-                                  class="aeris-tree-table__editor"
-                                  type="text"
-                                  [value]="editValue()"
-                                  [attr.aria-label]="'Edit ' + column.header"
-                                  (input)="
-                                    editorContext()?.editor.value.set($any($event.target).value)
-                                  "
-                                  (keydown)="handleEditKeydown(entry, column, $event)"
-                                  (blur)="commitEdit(entry, column, $event)"
-                                />
-                              }
-                            </div>
-                          } @else {
-                            <div
-                              class="aeris-tree-table__cell-content"
-                              [aerisTooltip]="
-                                showOverflowTooltip()
-                                  ? displayValue(entry.values[column.field])
-                                  : ''
-                              "
-                              aerisTooltipEvent="hover"
-                              aerisTooltipTruncatedOnly
-                              [aerisTooltipShowDelay]="300"
-                            >
-                              @if (cellTemplate(); as customCell) {
-                                <ng-container
-                                  [ngTemplateOutlet]="customCell.template"
-                                  [ngTemplateOutletContext]="cellContext(entry, column, rowIndex)"
-                                />
-                              } @else {
-                                <span class="aeris-tree-table__cell-value">
-                                  {{ displayValue(entry.values[column.field]) }}
-                                </span>
-                              }
-                            </div>
-                          }
-                        </div>
-                      </td>
-                    }
-                  </tr>
-                }
-              }
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      @if (paginator()) {
-        <aeris-paginator
-          [ariaLabel]="paginatorAriaLabel()"
-          [(first)]="first"
-          [(rows)]="rows"
-          [totalRecords]="paginatorTotal()"
-          [pageLinkSize]="pageLinkSize()"
-          [rowsPerPageOptions]="rowsPerPageOptions()"
-          [appendTo]="paginatorDropdownAppendTo()"
-          (page)="handlePage($event)"
-        />
-      }
-    </div>
-  `,
+  templateUrl: './aeris-tree-table.html',
   styleUrl: './aeris-tree-table.scss',
 })
 export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableData> {
@@ -1219,18 +822,16 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     const handle = originalEvent.currentTarget as HTMLElement;
     const header = handle.parentElement;
     const measuredWidths = this.lockMeasuredColumnWidths(header);
-    const measuredWidth = measuredWidths.get(field) ?? 0;
-    const measuredAdjacentWidth = measuredWidths.get(adjacentColumn.field) ?? 0;
     this.resizeState.set({
       field,
       adjacentField: adjacentColumn.field,
       startX: originalEvent.clientX,
-      startWidth: measuredWidth > 0 ? measuredWidth : this.columnWidthPixels(column.width),
-      startAdjacentWidth:
-        measuredAdjacentWidth > 0
-          ? measuredAdjacentWidth
-          : this.columnWidthPixels(adjacentColumn.width),
-      direction: this.resizeDirection(handle),
+      startWidth: aerisInternalResolveColumnWidth(measuredWidths.get(field), column.width),
+      startAdjacentWidth: aerisInternalResolveColumnWidth(
+        measuredWidths.get(adjacentColumn.field),
+        adjacentColumn.width,
+      ),
+      direction: aerisInternalColumnResizeDirection(handle),
     });
     this.startResizeListeners();
   }
@@ -1273,16 +874,14 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     const handle = originalEvent.currentTarget as HTMLElement;
     const header = handle.parentElement;
     const measuredWidths = this.lockMeasuredColumnWidths(header);
-    const measuredWidth = measuredWidths.get(field) ?? 0;
-    const measuredAdjacentWidth = measuredWidths.get(adjacentColumn.field) ?? 0;
-    const current = measuredWidth > 0 ? measuredWidth : this.columnWidthPixels(column.width);
-    const adjacent =
-      measuredAdjacentWidth > 0
-        ? measuredAdjacentWidth
-        : this.columnWidthPixels(adjacentColumn.width);
+    const current = aerisInternalResolveColumnWidth(measuredWidths.get(field), column.width);
+    const adjacent = aerisInternalResolveColumnWidth(
+      measuredWidths.get(adjacentColumn.field),
+      adjacentColumn.width,
+    );
     const visualDelta = originalEvent.key === 'ArrowRight' ? 16 : -16;
     const delta = this.clampResizeDelta(
-      visualDelta * this.resizeDirection(handle),
+      visualDelta * aerisInternalColumnResizeDirection(handle),
       current,
       adjacent,
     );
@@ -1291,7 +890,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     this.columnResized.emit({
       originalEvent,
       field,
-      width: this.pixelWidth(width),
+      width: aerisInternalPixelWidth(width),
       columns: this.columns(),
     });
   }
@@ -1331,7 +930,9 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     const columns = this.renderedColumns();
     const index = columns.findIndex((column) => column.field === field);
     const visualOffset = originalEvent.key === 'ArrowRight' ? 1 : -1;
-    const direction = this.resizeDirection(originalEvent.currentTarget as HTMLElement);
+    const direction = aerisInternalColumnResizeDirection(
+      originalEvent.currentTarget as HTMLElement,
+    );
     const target = columns[index + visualOffset * direction];
     if (target) this.reorderColumn(field, target.field, originalEvent);
   }
@@ -1650,23 +1251,11 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     return aerisInternalClampColumnResizeDelta(delta, width, adjacentWidth, this.minColumnWidth());
   }
 
-  private columnWidthPixels(width: string | undefined): number {
-    return aerisInternalColumnWidthPixels(width);
-  }
-
   private lockMeasuredColumnWidths(header: HTMLElement | null): ReadonlyMap<string, number> {
     const measuredWidths = aerisInternalMeasureColumnWidths(header);
     if (!measuredWidths.size) return measuredWidths;
     this.columns.set(aerisInternalApplyMeasuredColumnWidths(this.columns(), measuredWidths));
     return measuredWidths;
-  }
-
-  private pixelWidth(width: number): string {
-    return aerisInternalPixelWidth(width);
-  }
-
-  private resizeDirection(element: HTMLElement): 1 | -1 {
-    return aerisInternalColumnResizeDirection(element);
   }
 
   private startResizeListeners(): void {
@@ -1685,24 +1274,10 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   }
 
   private reorderColumn(sourceField: string, targetField: string, originalEvent: Event): void {
-    const columns = [...this.columns()];
-    const fromIndex = columns.findIndex((column) => column.field === sourceField);
-    const targetIndex = columns.findIndex((column) => column.field === targetField);
-    if (fromIndex < 0 || targetIndex < 0) return;
-    if (columns[fromIndex].pinned !== columns[targetIndex].pinned) return;
-    const [column] = columns.splice(fromIndex, 1);
-    if (!column) return;
-    const targetAfterRemoval = columns.findIndex((item) => item.field === targetField);
-    const toIndex = fromIndex < targetIndex ? targetAfterRemoval + 1 : targetAfterRemoval;
-    columns.splice(toIndex, 0, column);
-    this.columns.set(columns);
-    this.columnReordered.emit({
-      originalEvent,
-      field: sourceField,
-      fromIndex,
-      toIndex,
-      columns,
-    });
+    const reorder = aerisInternalReorderColumns(this.columns(), sourceField, targetField);
+    if (!reorder) return;
+    this.columns.set(reorder.columns);
+    this.columnReordered.emit({ originalEvent, field: sourceField, ...reorder });
   }
 
   private updateNodeData(

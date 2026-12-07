@@ -39,6 +39,7 @@ class BasicScrollPanelHost {}
   `,
 })
 class ConfiguredScrollPanelHost {
+  readonly panel = viewChild.required(AerisScrollPanel);
   readonly events: AerisScrollPanelEvent[] = [];
   readonly topEvents: AerisScrollPanelEvent[] = [];
   readonly bottomEvents: AerisScrollPanelEvent[] = [];
@@ -65,7 +66,9 @@ describe('AerisScrollPanel', () => {
 
     const host = fixture.nativeElement.querySelector('aeris-scroll-panel') as HTMLElement;
     const frame = fixture.nativeElement.querySelector('.aeris-scroll-panel__frame') as HTMLElement;
-    const viewport = fixture.nativeElement.querySelector('.aeris-scroll-panel__viewport') as HTMLElement;
+    const viewport = fixture.nativeElement.querySelector(
+      '.aeris-scroll-panel__viewport',
+    ) as HTMLElement;
 
     expect(host.getAttribute('data-orientation')).toBe('vertical');
     expect(host.getAttribute('data-variant')).toBe('auto');
@@ -83,7 +86,9 @@ describe('AerisScrollPanel', () => {
 
     const host = fixture.nativeElement.querySelector('aeris-scroll-panel') as HTMLElement;
     const frame = fixture.nativeElement.querySelector('.aeris-scroll-panel__frame') as HTMLElement;
-    const viewport = fixture.nativeElement.querySelector('.aeris-scroll-panel__viewport') as HTMLElement;
+    const viewport = fixture.nativeElement.querySelector(
+      '.aeris-scroll-panel__viewport',
+    ) as HTMLElement;
 
     expect(host.getAttribute('data-orientation')).toBe('both');
     expect(host.getAttribute('data-variant')).toBe('hover');
@@ -99,7 +104,9 @@ describe('AerisScrollPanel', () => {
     fixture.detectChanges();
 
     const host = fixture.nativeElement.querySelector('aeris-scroll-panel') as HTMLElement;
-    const viewport = fixture.nativeElement.querySelector('.aeris-scroll-panel__viewport') as HTMLElement;
+    const viewport = fixture.nativeElement.querySelector(
+      '.aeris-scroll-panel__viewport',
+    ) as HTMLElement;
     defineScrollMetrics(viewport, {
       scrollTop: 200,
       scrollLeft: 300,
@@ -132,7 +139,9 @@ describe('AerisScrollPanel', () => {
     fixture.detectChanges();
 
     const host = fixture.nativeElement.querySelector('aeris-scroll-panel') as HTMLElement;
-    const viewport = fixture.nativeElement.querySelector('.aeris-scroll-panel__viewport') as HTMLElement & {
+    const viewport = fixture.nativeElement.querySelector(
+      '.aeris-scroll-panel__viewport',
+    ) as HTMLElement & {
       scrollTo: (options: ScrollToOptions) => void;
       scrollBy: (options: ScrollToOptions) => void;
     };
@@ -166,6 +175,45 @@ describe('AerisScrollPanel', () => {
       { behavior: 'smooth', left: 400 },
     ]);
     expect(scrollByCalls).toEqual([{ top: 20 }]);
+  });
+
+  it('uses logical horizontal boundaries in RTL and preserves the native scroll offset', () => {
+    const fixture = TestBed.createComponent(ConfiguredScrollPanelHost);
+    fixture.detectChanges();
+    const panel = fixture.componentInstance.panel();
+    const host = fixture.nativeElement.querySelector('aeris-scroll-panel') as HTMLElement;
+    const viewport = host.querySelector('.aeris-scroll-panel__viewport') as HTMLElement;
+    viewport.style.direction = 'rtl';
+    const scrollTo = vi.fn();
+    viewport.scrollTo = scrollTo;
+    const metrics = {
+      scrollTop: 0,
+      scrollLeft: 0,
+      scrollHeight: 100,
+      scrollWidth: 500,
+      clientHeight: 100,
+      clientWidth: 200,
+    };
+    defineScrollMetrics(viewport, metrics);
+    panel.refresh();
+    fixture.detectChanges();
+    expect(host.getAttribute('data-scroll-start')).toBeNull();
+    expect(host.getAttribute('data-scroll-end')).toBe('true');
+    panel.scrollToEnd();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: -300 });
+
+    defineScrollMetrics(viewport, { ...metrics, scrollLeft: -300 });
+    viewport.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.endEvents[0]).toMatchObject({
+      atStart: false,
+      atEnd: true,
+      scrollLeft: -300,
+    });
+    expect(host.getAttribute('data-scroll-start')).toBe('true');
+    expect(host.getAttribute('data-scroll-end')).toBeNull();
+    panel.scrollToStart();
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 0 });
   });
 });
 

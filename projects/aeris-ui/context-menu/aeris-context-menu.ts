@@ -291,6 +291,7 @@ export class AerisContextMenu<T = unknown> {
   private readonly injector = inject(Injector);
   private readonly generatedId = `aeris-context-menu-${++nextContextMenuId}`;
   private readonly activeTarget = signal<Element | null>(null);
+  private clickTrigger: Element | null = null;
   private readonly anchorPoint = signal<AerisContextMenuCoordinates>({ x: 0, y: 0 });
   private pendingOriginalEvent: Event | null = null;
   private pendingCloseReason: AerisContextMenuCloseReason = 'api';
@@ -371,6 +372,11 @@ export class AerisContextMenu<T = unknown> {
 
   openAt(x: number, y: number, originalEvent: Event | null = null): void {
     if (this.disabled()) return;
+    // A button click can toggle the panel; a context-clicked surface is still outside it.
+    this.clickTrigger =
+      originalEvent?.type === 'click' && originalEvent.currentTarget instanceof Element
+        ? originalEvent.currentTarget
+        : null;
     this.pendingOriginalEvent = originalEvent;
     this.pendingCloseReason = 'api';
     this.anchorPoint.set({ x, y });
@@ -400,6 +406,7 @@ export class AerisContextMenu<T = unknown> {
     this.pendingCloseReason = reason;
     this.panelPortal()?.restore();
     this.open.set(false);
+    this.clickTrigger = null;
     this.positioned.set(false);
     this.activePathKey.set('');
     this.openPathKey.set('');
@@ -469,7 +476,8 @@ export class AerisContextMenu<T = unknown> {
     if (!this.open() || !this.closeOnOutsideClick()) return;
     const target = event.target;
     const panel = this.panel()?.nativeElement;
-    if (target instanceof Node && panel?.contains(target)) return;
+    if (target instanceof Node && (panel?.contains(target) || this.clickTrigger?.contains(target)))
+      return;
     this.hide(event, 'outside', false);
   }
 

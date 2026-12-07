@@ -56,10 +56,22 @@ let nextScrollPanelId = 0;
           <ng-content />
         </div>
       </div>
-      <span class="aeris-scroll-panel__fade aeris-scroll-panel__fade--top" aria-hidden="true"></span>
-      <span class="aeris-scroll-panel__fade aeris-scroll-panel__fade--bottom" aria-hidden="true"></span>
-      <span class="aeris-scroll-panel__fade aeris-scroll-panel__fade--start" aria-hidden="true"></span>
-      <span class="aeris-scroll-panel__fade aeris-scroll-panel__fade--end" aria-hidden="true"></span>
+      <span
+        class="aeris-scroll-panel__fade aeris-scroll-panel__fade--top"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="aeris-scroll-panel__fade aeris-scroll-panel__fade--bottom"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="aeris-scroll-panel__fade aeris-scroll-panel__fade--start"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="aeris-scroll-panel__fade aeris-scroll-panel__fade--end"
+        aria-hidden="true"
+      ></span>
     </div>
   `,
   styleUrl: './aeris-scroll-panel.scss',
@@ -140,7 +152,8 @@ export class AerisScrollPanel {
   scrollToEnd(options: ScrollOptions = {}): void {
     const viewport = this.viewportElement();
     if (!viewport) return;
-    this.scrollTo({ ...options, left: viewport.scrollWidth - viewport.clientWidth });
+    const distance = viewport.scrollWidth - viewport.clientWidth;
+    this.scrollTo({ ...options, left: this.scrollDirection(viewport) * distance });
   }
 
   refresh(): void {
@@ -166,12 +179,22 @@ export class AerisScrollPanel {
     return this.viewport()?.nativeElement ?? null;
   }
 
-  private createScrollEvent(viewport: HTMLElement, originalEvent: Event | null): AerisScrollPanelEvent {
+  private scrollDirection(viewport: HTMLElement): 1 | -1 {
+    return viewport.ownerDocument.defaultView?.getComputedStyle(viewport).direction === 'rtl'
+      ? -1
+      : 1;
+  }
+
+  private createScrollEvent(
+    viewport: HTMLElement,
+    originalEvent: Event | null,
+  ): AerisScrollPanelEvent {
     const tolerance = 1;
     const maxTop = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
     const maxLeft = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     const scrollTop = viewport.scrollTop;
     const scrollLeft = viewport.scrollLeft;
+    const inlineOffset = maxLeft > 0 ? this.scrollDirection(viewport) * scrollLeft : 0;
 
     return {
       originalEvent,
@@ -183,8 +206,8 @@ export class AerisScrollPanel {
       clientWidth: viewport.clientWidth,
       atTop: scrollTop <= tolerance,
       atBottom: maxTop - scrollTop <= tolerance,
-      atStart: scrollLeft <= tolerance,
-      atEnd: maxLeft - scrollLeft <= tolerance,
+      atStart: inlineOffset <= tolerance,
+      atEnd: maxLeft - inlineOffset <= tolerance,
     };
   }
 

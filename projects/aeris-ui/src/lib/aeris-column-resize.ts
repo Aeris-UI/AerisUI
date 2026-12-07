@@ -51,6 +51,15 @@ export function aerisInternalColumnWidthPixels(width: string | undefined): numbe
   return width.trim().endsWith('rem') ? value * 16 : value;
 }
 
+export function aerisInternalResolveColumnWidth(
+  measuredWidth: number | undefined,
+  configuredWidth: string | undefined,
+): number {
+  return measuredWidth != null && measuredWidth > 0
+    ? measuredWidth
+    : aerisInternalColumnWidthPixels(configuredWidth);
+}
+
 export function aerisInternalClampColumnResizeDelta(
   delta: number,
   width: number,

@@ -206,6 +206,60 @@ describe('AerisCodeBlock', () => {
     complete?.();
     expect(await second).toBe(true);
   });
+
+  it('ignores older copy feedback when switching away and back to a source', async () => {
+    const complete: (() => void)[] = [];
+    clipboard(() => new Promise<void>((resolve) => complete.push(resolve)));
+    const { fixture, component, element } = setup();
+    fixture.componentRef.setInput('sources', sources);
+    fixture.detectChanges();
+
+    const first = component.copy();
+    component.selectSource(1);
+    fixture.detectChanges();
+    component.selectSource(0);
+    fixture.detectChanges();
+    const second = component.copy();
+
+    complete[0]();
+    expect(await first).toBe(true);
+    fixture.detectChanges();
+    expect(element.querySelector<HTMLButtonElement>('.aeris-code-block__copy')?.disabled).toBe(
+      true,
+    );
+    expect(element.querySelector('[role="status"]')?.textContent).toBe('');
+
+    complete[1]();
+    expect(await second).toBe(true);
+    fixture.detectChanges();
+    expect(element.querySelector('[role="status"]')?.textContent).toContain('Code copied');
+  });
+
+  it('does not let a previous feedback timer reset a pending copy', async () => {
+    vi.useFakeTimers();
+    let complete: (() => void) | undefined;
+    clipboard(
+      vi
+        .fn()
+        .mockResolvedValueOnce(undefined)
+        .mockImplementationOnce(
+          () =>
+            new Promise<void>((resolve) => {
+              complete = resolve;
+            }),
+        ),
+    );
+    const { fixture, component, element } = setup();
+    expect(await component.copy()).toBe(true);
+    const pending = component.copy();
+    vi.advanceTimersByTime(1800);
+    fixture.detectChanges();
+    expect(element.querySelector<HTMLButtonElement>('.aeris-code-block__copy')?.disabled).toBe(
+      true,
+    );
+    complete?.();
+    expect(await pending).toBe(true);
+  });
 });
 
 describe('CodeBlock syntax coloring', () => {

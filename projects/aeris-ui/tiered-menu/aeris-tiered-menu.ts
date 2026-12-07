@@ -548,7 +548,9 @@ export class AerisTieredMenu<T = unknown> {
     const panel = this.panel()?.nativeElement;
     if (
       target instanceof Node &&
-      (this.host.nativeElement.contains(target) || panel?.contains(target))
+      (this.host.nativeElement.contains(target) ||
+        panel?.contains(target) ||
+        this.activeTarget()?.contains(target))
     )
       return;
     this.hide(event, 'outside', false);
