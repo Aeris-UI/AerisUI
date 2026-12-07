@@ -93,6 +93,7 @@ export {
   aerisInternalListenForColumnResize,
   aerisInternalMeasureColumnWidths,
   aerisInternalPixelWidth,
+  aerisInternalResolveColumnWidth,
   aerisInternalSetColumnPairWidths,
   type AerisInternalResizableColumn,
   type AerisInternalSeparatorValue,
@@ -107,6 +108,7 @@ export {
   aerisInternalOrderPinnedColumns,
   aerisInternalOrderPinnedRows,
   aerisInternalPinnedRowSides,
+  aerisInternalReorderColumns,
   type AerisTableColumnPin,
   type AerisTablePinnedRows,
 } from './lib/aeris-table-pinning';

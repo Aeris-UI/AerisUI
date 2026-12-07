@@ -29,6 +29,7 @@ import {
   aerisInternalOrderPinnedColumns,
   aerisInternalOrderPinnedRows,
   aerisInternalPinnedRowSides,
+  aerisInternalReorderColumns,
   type AerisTableColumnPin,
   type AerisTablePinnedRows,
   type AerisCellEditor,
@@ -36,10 +37,10 @@ import {
   aerisInternalClampColumnResizeDelta,
   aerisInternalColumnResizeDirection,
   aerisInternalColumnSeparatorValues,
-  aerisInternalColumnWidthPixels,
   aerisInternalListenForColumnResize,
   aerisInternalMeasureColumnWidths,
   aerisInternalPixelWidth,
+  aerisInternalResolveColumnWidth,
   aerisInternalSetColumnPairWidths,
   type AerisAppendTo,
 } from '@aeris-ui/core';
@@ -821,18 +822,16 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     const handle = originalEvent.currentTarget as HTMLElement;
     const header = handle.parentElement;
     const measuredWidths = this.lockMeasuredColumnWidths(header);
-    const measuredWidth = measuredWidths.get(field) ?? 0;
-    const measuredAdjacentWidth = measuredWidths.get(adjacentColumn.field) ?? 0;
     this.resizeState.set({
       field,
       adjacentField: adjacentColumn.field,
       startX: originalEvent.clientX,
-      startWidth: measuredWidth > 0 ? measuredWidth : this.columnWidthPixels(column.width),
-      startAdjacentWidth:
-        measuredAdjacentWidth > 0
-          ? measuredAdjacentWidth
-          : this.columnWidthPixels(adjacentColumn.width),
-      direction: this.resizeDirection(handle),
+      startWidth: aerisInternalResolveColumnWidth(measuredWidths.get(field), column.width),
+      startAdjacentWidth: aerisInternalResolveColumnWidth(
+        measuredWidths.get(adjacentColumn.field),
+        adjacentColumn.width,
+      ),
+      direction: aerisInternalColumnResizeDirection(handle),
     });
     this.startResizeListeners();
   }
@@ -875,16 +874,14 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     const handle = originalEvent.currentTarget as HTMLElement;
     const header = handle.parentElement;
     const measuredWidths = this.lockMeasuredColumnWidths(header);
-    const measuredWidth = measuredWidths.get(field) ?? 0;
-    const measuredAdjacentWidth = measuredWidths.get(adjacentColumn.field) ?? 0;
-    const current = measuredWidth > 0 ? measuredWidth : this.columnWidthPixels(column.width);
-    const adjacent =
-      measuredAdjacentWidth > 0
-        ? measuredAdjacentWidth
-        : this.columnWidthPixels(adjacentColumn.width);
+    const current = aerisInternalResolveColumnWidth(measuredWidths.get(field), column.width);
+    const adjacent = aerisInternalResolveColumnWidth(
+      measuredWidths.get(adjacentColumn.field),
+      adjacentColumn.width,
+    );
     const visualDelta = originalEvent.key === 'ArrowRight' ? 16 : -16;
     const delta = this.clampResizeDelta(
-      visualDelta * this.resizeDirection(handle),
+      visualDelta * aerisInternalColumnResizeDirection(handle),
       current,
       adjacent,
     );
@@ -893,7 +890,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     this.columnResized.emit({
       originalEvent,
       field,
-      width: this.pixelWidth(width),
+      width: aerisInternalPixelWidth(width),
       columns: this.columns(),
     });
   }
@@ -933,7 +930,9 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     const columns = this.renderedColumns();
     const index = columns.findIndex((column) => column.field === field);
     const visualOffset = originalEvent.key === 'ArrowRight' ? 1 : -1;
-    const direction = this.resizeDirection(originalEvent.currentTarget as HTMLElement);
+    const direction = aerisInternalColumnResizeDirection(
+      originalEvent.currentTarget as HTMLElement,
+    );
     const target = columns[index + visualOffset * direction];
     if (target) this.reorderColumn(field, target.field, originalEvent);
   }
@@ -1252,23 +1251,11 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     return aerisInternalClampColumnResizeDelta(delta, width, adjacentWidth, this.minColumnWidth());
   }
 
-  private columnWidthPixels(width: string | undefined): number {
-    return aerisInternalColumnWidthPixels(width);
-  }
-
   private lockMeasuredColumnWidths(header: HTMLElement | null): ReadonlyMap<string, number> {
     const measuredWidths = aerisInternalMeasureColumnWidths(header);
     if (!measuredWidths.size) return measuredWidths;
     this.columns.set(aerisInternalApplyMeasuredColumnWidths(this.columns(), measuredWidths));
     return measuredWidths;
-  }
-
-  private pixelWidth(width: number): string {
-    return aerisInternalPixelWidth(width);
-  }
-
-  private resizeDirection(element: HTMLElement): 1 | -1 {
-    return aerisInternalColumnResizeDirection(element);
   }
 
   private startResizeListeners(): void {
@@ -1287,24 +1274,10 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   }
 
   private reorderColumn(sourceField: string, targetField: string, originalEvent: Event): void {
-    const columns = [...this.columns()];
-    const fromIndex = columns.findIndex((column) => column.field === sourceField);
-    const targetIndex = columns.findIndex((column) => column.field === targetField);
-    if (fromIndex < 0 || targetIndex < 0) return;
-    if (columns[fromIndex].pinned !== columns[targetIndex].pinned) return;
-    const [column] = columns.splice(fromIndex, 1);
-    if (!column) return;
-    const targetAfterRemoval = columns.findIndex((item) => item.field === targetField);
-    const toIndex = fromIndex < targetIndex ? targetAfterRemoval + 1 : targetAfterRemoval;
-    columns.splice(toIndex, 0, column);
-    this.columns.set(columns);
-    this.columnReordered.emit({
-      originalEvent,
-      field: sourceField,
-      fromIndex,
-      toIndex,
-      columns,
-    });
+    const reorder = aerisInternalReorderColumns(this.columns(), sourceField, targetField);
+    if (!reorder) return;
+    this.columns.set(reorder.columns);
+    this.columnReordered.emit({ originalEvent, field: sourceField, ...reorder });
   }
 
   private updateNodeData(

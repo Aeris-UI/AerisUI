@@ -26,6 +26,25 @@ export function aerisInternalOrderPinnedColumns<
   ];
 }
 
+/** Move a column within its pin group, keeping the caller's column array unchanged. */
+export function aerisInternalReorderColumns<
+  T extends { readonly field: string; readonly pinned?: AerisTableColumnPin },
+>(
+  columns: readonly T[],
+  sourceField: string,
+  targetField: string,
+): { readonly columns: readonly T[]; readonly fromIndex: number; readonly toIndex: number } | null {
+  const fromIndex = columns.findIndex((column) => column.field === sourceField);
+  const targetIndex = columns.findIndex((column) => column.field === targetField);
+  if (fromIndex < 0 || targetIndex < 0 || fromIndex === targetIndex) return null;
+  if (columns[fromIndex].pinned !== columns[targetIndex].pinned) return null;
+
+  const reordered = [...columns];
+  const [column] = reordered.splice(fromIndex, 1);
+  reordered.splice(targetIndex, 0, column);
+  return { columns: reordered, fromIndex, toIndex: targetIndex };
+}
+
 export function aerisInternalPinnedRowSides(
   pins: AerisTablePinnedRows,
 ): ReadonlyMap<string, 'top' | 'bottom'> {
