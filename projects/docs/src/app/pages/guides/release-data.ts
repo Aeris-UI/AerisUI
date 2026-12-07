@@ -24,6 +24,22 @@ export const AERIS_COMPATIBILITY: readonly AerisCompatibilityEntry[] = [
 
 export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
   {
+    version: '22.0.0-alpha.15',
+    date: '7 December 2026',
+    status: 'Alpha',
+    changes: [
+      'Keep keyboard-active options visible in virtualized Select and MultiSelect when scroll events arrive during keyboard navigation.',
+      'Keep Menu, TieredMenu, and button-triggered ContextMenu popups closed after a second click on the trigger.',
+      'Give multiline Buttons consistent heights across variants and center their labels.',
+      'Respect RTL in ScrollPanel horizontal edge fades, start/end state, and scrolling to the end.',
+      'Prevent stale CodeBlock copy feedback after switching code tabs or starting another copy.',
+      'Simplify Table and TreeTable internals and verify keyboard column resizing and reordering.',
+      'Update Angular workspace packages to 22.3.2 and refresh compatible dependencies.',
+      'Make Toast exit animation tests wait for the rendered geometry.',
+      'Angular support is unchanged. There are no public API removals.',
+    ],
+  },
+  {
     version: '22.0.0-alpha.14',
     date: '6 December 2026',
     status: 'Alpha',

@@ -1,4 +1,4 @@
-export const AERIS_UI_VERSION = '22.0.0-alpha.14';
+export const AERIS_UI_VERSION = '22.0.0-alpha.15';
 
 export {
   provideAerisIcons,
