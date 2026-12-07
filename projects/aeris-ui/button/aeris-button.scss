@@ -37,17 +37,20 @@
   );
   --_aeris-button-on-soft: var(--aeris-on-primary-soft, var(--_aeris-button-text));
 
+  box-sizing: border-box;
   min-height: var(--_height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--aeris-action-gap, var(--aeris-density-gap, 0.5rem));
+  padding-block: 0.25rem;
   padding-inline: var(--aeris-action-padding-inline, 1.0625rem);
   border: 1px solid transparent;
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   font: inherit;
   font-size: var(--aeris-action-font-size, 0.8125rem);
   font-weight: var(--aeris-action-font-weight, 600);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:

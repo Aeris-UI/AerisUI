@@ -92,6 +92,19 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
           >Loading attached link</a
         >
       </aeris-input-group>
+      <div class="samples multiline" data-sample="multiline">
+        @for (variant of variants; track variant) {
+          @if (variant !== 'link') {
+            <button aerisButton type="button" [variant]="variant" fluid>
+              Review pending changes
+            </button>
+            <aeris-button [variant]="variant" label="Review pending changes" fluid />
+            <a aerisButton [variant]="variant" href="#button-foundation-title" fluid>
+              Review pending changes
+            </a>
+          }
+        }
+      </div>
     </section>
   `,
   styles: `
@@ -110,6 +123,11 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
       flex-wrap: wrap;
       align-items: start;
       gap: 0.75rem;
+    }
+    .multiline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, 9rem);
+      line-height: 1.75;
     }
     aeris-button-group,
     section > button {
