@@ -2,7 +2,9 @@ import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
 
-test('custom text and selection fields have accessible names from visible labels', async ({ page }) => {
+test('custom text and selection fields have accessible names from visible labels', async ({
+  page,
+}) => {
   await page.goto('/components/multi-select');
   const skills = page.getByRole('combobox', { name: 'Project skills', exact: true });
   await expect(skills).toBeVisible();
@@ -16,4 +18,25 @@ test('custom text and selection fields have accessible names from visible labels
   await expect(editor).toBeVisible();
   await editor.fill('New product notes');
   await expect(editor).toHaveAccessibleName('Product notes');
+});
+
+test('the basic FocusTrap demo wraps only when active and offers a keyboard exit', async ({
+  page,
+}) => {
+  await page.goto('/components/focus-trap');
+  const example = page.locator('#focus-trap-basic');
+  const start = example.getByRole('button', { name: 'Start focus trap' });
+  const name = example.getByRole('textbox', { name: 'Display name' });
+  const exit = example.getByRole('button', { name: 'Exit focus trap' });
+  const after = example.getByRole('button', { name: 'After trapped region' });
+
+  await start.press('Enter');
+  await expect(name).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(exit).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(start).toBeFocused();
+  await exit.focus();
+  await page.keyboard.press('Tab');
+  await expect(after).toBeFocused();
 });

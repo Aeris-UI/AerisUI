@@ -41,7 +41,9 @@ interface ApiRow {
   styleUrl: './focus-trap.page.scss',
 })
 export class FocusTrapPage {
-  protected readonly trapEnabled = signal(true);
+  protected readonly basicTrapEnabled = signal(false);
+  protected readonly trapEnabled = signal(false);
+  protected readonly dynamicTrapEnabled = signal(false);
   protected readonly secondaryFieldVisible = signal(false);
 
   protected readonly importCode = `import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';`;
@@ -102,7 +104,9 @@ ${this.cardCssCode}
   }
 }`;
 
-  protected readonly controlledTsCode = `protected readonly trapEnabled = signal(true);
+  protected readonly basicTsCode = `protected readonly basicTrapEnabled = signal(false);`;
+
+  protected readonly controlledTsCode = `protected readonly trapEnabled = signal(false);
 
 protected toggleTrap(): void {
   this.trapEnabled.update((enabled) => !enabled);
@@ -130,7 +134,8 @@ ${this.cardCssCode}
   }
 }`;
 
-  protected readonly dynamicTsCode = `protected readonly secondaryFieldVisible = signal(false);
+  protected readonly dynamicTsCode = `protected readonly dynamicTrapEnabled = signal(false);
+protected readonly secondaryFieldVisible = signal(false);
 
 protected toggleSecondaryField(): void {
   this.secondaryFieldVisible.update((visible) => !visible);

@@ -77672,12 +77672,12 @@ import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
 
 ##### Basic
 
-Tab through the form to see forward and backward focus wrap at its boundaries.
+Start the trap to see focus wrap. Press Escape or use Exit focus trap to leave.
 
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
 import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
@@ -77686,70 +77686,99 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
 @Component({
   selector: 'app-focus-trap-basic-demo',
   imports: [AerisButton, AerisCheckbox, AerisFocusTrapModule, AerisInputText],
-  template: `
-    <div>
-      <div class="focus-trap-flow">
-        <button aerisButton type="button" variant="outline">Before trapped region</button>
-        <section class="focus-trap-card" aerisFocusTrap aria-label="Profile preferences">
-          <label for="focus-trap-name">
-            Display name
-            <input id="focus-trap-name" aerisInputText autocomplete="name" />
-          </label>
-          <aeris-checkbox>Send product updates</aeris-checkbox>
-          <button aerisButton type="button">Save preferences</button>
-        </section>
-        <button aerisButton type="button" variant="outline">After trapped region</button>
-      </div>
-    </div>
-  `,
-  styles: `
-    .focus-trap-flow,
-    .controlled-trap-demo,
-    .focus-method-demo {
-      display: grid;
-      gap: 0.875rem;
-    }
-
-    .focus-trap-flow > button,
-    .controlled-trap-demo > button {
-      justify-self: start;
-    }
-
-    .focus-trap-card {
-      display: grid;
-      gap: 0.875rem;
-      width: min(100%, 32rem);
-      padding: 1rem;
-      border: 1px solid var(--aeris-border);
-      border-radius: var(--aeris-radius-lg);
-      background: var(--aeris-surface-2);
-    }
-
-    .focus-trap-card:focus-within {
-      border-color: var(--aeris-primary);
-      box-shadow: 0 0 0 1px var(--aeris-primary-soft);
-    }
-
-    .focus-trap-card label {
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    @media (max-width: 30rem) {
-      .focus-trap-card {
-          padding: 0.875rem;
-        }
-
-      .focus-trap-flow > button,
-        .controlled-trap-demo > button,
-        .dynamic-trap-actions > button,
-        .focus-method-actions > button {
-          width: 100%;
-        }
-    }
-  `
+  templateUrl: './focus-trap-basic.demo.html',
+  styleUrl: './focus-trap-basic.demo.scss'
 })
 export class FocusTrapBasicDemo {
+  protected readonly basicTrapEnabled = signal(false);
+}
+```
+
+###### HTML
+
+```html
+<div>
+  <div class="focus-trap-flow">
+    <button
+      #basicStart
+      aerisButton
+      type="button"
+      variant="outline"
+      (click)="basicTrapEnabled.set(true); basicTrap.focusFirst()"
+    >
+      Start focus trap
+    </button>
+    <section
+      #basicTrap="aerisFocusTrap"
+      class="focus-trap-card"
+      [aerisFocusTrap]="basicTrapEnabled()"
+      aria-label="Profile preferences"
+      (keydown.escape)="basicTrapEnabled.set(false); basicStart.focus()"
+    >
+      <label for="focus-trap-name">
+        Display name
+        <input id="focus-trap-name" aerisInputText autocomplete="name" />
+      </label>
+      <aeris-checkbox>Send product updates</aeris-checkbox>
+      <button
+        aerisButton
+        type="button"
+        (click)="basicTrapEnabled.set(false); basicStart.focus()"
+      >
+        Exit focus trap
+      </button>
+    </section>
+    <button aerisButton type="button" variant="outline">After trapped region</button>
+  </div>
+</div>
+```
+
+###### CSS
+
+```css
+.focus-trap-flow,
+.controlled-trap-demo,
+.focus-method-demo {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.focus-trap-flow > button,
+.controlled-trap-demo > button {
+  justify-self: start;
+}
+
+.focus-trap-card {
+  display: grid;
+  gap: 0.875rem;
+  width: min(100%, 32rem);
+  padding: 1rem;
+  border: 1px solid var(--aeris-border);
+  border-radius: var(--aeris-radius-lg);
+  background: var(--aeris-surface-2);
+}
+
+.focus-trap-card:focus-within {
+  border-color: var(--aeris-primary);
+  box-shadow: 0 0 0 1px var(--aeris-primary-soft);
+}
+
+.focus-trap-card label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (max-width: 30rem) {
+  .focus-trap-card {
+      padding: 0.875rem;
+    }
+
+  .focus-trap-flow > button,
+    .controlled-trap-demo > button,
+    .dynamic-trap-actions > button,
+    .focus-method-actions > button {
+      width: 100%;
+    }
 }
 ```
 
@@ -77772,7 +77801,7 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
   styleUrl: './focus-trap-controlled.demo.scss'
 })
 export class FocusTrapControlledDemo {
-  protected readonly trapEnabled = signal(true);
+  protected readonly trapEnabled = signal(false);
 
   protected toggleTrap(): void {
     this.trapEnabled.update((enabled) => !enabled);
@@ -77786,6 +77815,7 @@ export class FocusTrapControlledDemo {
 <div>
   <div class="controlled-trap-demo">
     <button
+      #controlledStart
       aerisButton
       type="button"
       variant="solid"
@@ -77798,6 +77828,7 @@ export class FocusTrapControlledDemo {
       class="focus-trap-card"
       [aerisFocusTrap]="trapEnabled()"
       aria-label="Controlled sign-in region"
+      (keydown.escape)="trapEnabled.set(false); controlledStart.focus()"
     >
       <label for="controlled-trap-email">
         Email address
@@ -77808,7 +77839,13 @@ export class FocusTrapControlledDemo {
           autocomplete="email"
         />
       </label>
-      <button aerisButton type="button">Continue</button>
+      <button
+        aerisButton
+        type="button"
+        (click)="trapEnabled.set(false); controlledStart.focus()"
+      >
+        Exit focus region
+      </button>
     </section>
     <p class="controlled-trap-status" aria-live="polite">
       Focus containment is {{ trapEnabled() ? 'enabled' : 'disabled' }}.
@@ -77895,6 +77932,7 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
   styleUrl: './focus-trap-dynamic.demo.scss'
 })
 export class FocusTrapDynamicDemo {
+  protected readonly dynamicTrapEnabled = signal(false);
   protected readonly secondaryFieldVisible = signal(false);
 
   protected toggleSecondaryField(): void {
@@ -77907,36 +77945,75 @@ export class FocusTrapDynamicDemo {
 
 ```html
 <div>
-  <section class="focus-trap-card" aerisFocusTrap aria-label="Team member form">
-    <label for="dynamic-trap-name">
-      Name
-      <input id="dynamic-trap-name" aerisInputText autocomplete="name" />
-    </label>
-    @if (secondaryFieldVisible()) {
-      <label for="dynamic-trap-role">
-        Role
-        <input id="dynamic-trap-role" aerisInputText autocomplete="organization-title" />
+  <div class="focus-trap-flow">
+    <button
+      #dynamicStart
+      aerisButton
+      type="button"
+      variant="outline"
+      (click)="dynamicTrapEnabled.set(true); dynamicTrap.focusFirst()"
+    >
+      Start dynamic focus trap
+    </button>
+    <section
+      #dynamicTrap="aerisFocusTrap"
+      class="focus-trap-card"
+      [aerisFocusTrap]="dynamicTrapEnabled()"
+      aria-label="Team member form"
+      (keydown.escape)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+    >
+      <label for="dynamic-trap-name">
+        Name
+        <input id="dynamic-trap-name" aerisInputText autocomplete="name" />
       </label>
-    }
-    <div class="dynamic-trap-actions">
-      <button
-        aerisButton
-        type="button"
-        variant="solid"
-        severity="secondary"
-        (click)="toggleSecondaryField()"
-      >
-        {{ secondaryFieldVisible() ? 'Remove role field' : 'Add role field' }}
-      </button>
-      <button aerisButton type="button">Save member</button>
-    </div>
-  </section>
+      @if (secondaryFieldVisible()) {
+        <label for="dynamic-trap-role">
+          Role
+          <input
+            id="dynamic-trap-role"
+            aerisInputText
+            autocomplete="organization-title"
+          />
+        </label>
+      }
+      <div class="dynamic-trap-actions">
+        <button
+          aerisButton
+          type="button"
+          variant="solid"
+          severity="secondary"
+          (click)="toggleSecondaryField()"
+        >
+          {{ secondaryFieldVisible() ? 'Remove role field' : 'Add role field' }}
+        </button>
+        <button
+          aerisButton
+          type="button"
+          (click)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+        >
+          Exit focus trap
+        </button>
+      </div>
+    </section>
+  </div>
 </div>
 ```
 
 ###### CSS
 
 ```css
+.focus-trap-flow,
+.controlled-trap-demo,
+.focus-method-demo {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.focus-trap-flow > button,
+.controlled-trap-demo > button {
+  justify-self: start;
+}
+
 .focus-trap-card {
   display: grid;
   gap: 0.875rem;
@@ -78026,7 +78103,7 @@ export class FocusTrapMethodsDemo {
     <section
       #methodTrap="aerisFocusTrap"
       class="focus-trap-card"
-      aerisFocusTrap
+      [aerisFocusTrap]="false"
       aria-label="Method demonstration"
     >
       <label for="method-trap-project">
@@ -78098,7 +78175,7 @@ export class FocusTrapMethodsDemo {
 #### Accessibility
 
 - Use a focus trap only while users must complete or dismiss a contained interaction.
-- Provide a visible, clearly named way to close or deactivate modal workflows.
+- Provide a visible, keyboard-accessible way to close or deactivate a trap and return focus to its trigger. The interactive examples handle Escape in their own templates.
 - The directive preserves native DOM tab order and ignores disabled, hidden, inert, and negative-tabindex descendants.
 - Focusable descendants are recalculated on each boundary check, so dynamically rendered controls participate immediately.
 - Nested traps are supported; the closest enabled trap owns the keyboard event.
