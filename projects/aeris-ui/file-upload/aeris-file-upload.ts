@@ -331,12 +331,13 @@ let nextFileUploadId = 0;
           </button>
 
           @if (showFileList()) {
+            @let selectedItems = items();
             <div
               class="aeris-file-upload__list"
-              role="list"
-              [attr.aria-label]="fileListAriaLabel()"
+              [attr.role]="selectedItems.length ? 'list' : null"
+              [attr.aria-label]="selectedItems.length ? fileListAriaLabel() : null"
             >
-              @for (item of items(); track item.id) {
+              @for (item of selectedItems; track item.id) {
                 @if (fileTemplate(); as fileTemplateRef) {
                   <ng-container
                     [ngTemplateOutlet]="fileTemplateRef.template"
