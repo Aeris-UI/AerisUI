@@ -20,11 +20,13 @@ const nullableNumberAttribute = (value: unknown): number | null => {
   selector: 'aeris-badge',
   template: `
     @if (!dot()) {
-      @if (hasInputValue()) {
-        {{ displayValue() }}
-      } @else {
-        <ng-content />
-      }
+      <span class="aeris-badge__label">
+        @if (hasInputValue()) {
+          {{ displayValue() }}
+        } @else {
+          <ng-content />
+        }
+      </span>
     }
   `,
   styleUrl: './aeris-badge.scss',

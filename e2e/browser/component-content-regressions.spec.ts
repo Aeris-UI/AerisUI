@@ -30,3 +30,25 @@ test('a ten-star Rating stays inside a narrow RTL preview', async ({ page }) => 
   await slider.press('End');
   await expect(slider).toHaveAttribute('aria-valuenow', '10');
 });
+
+test('a constrained Badge ellipsizes long text without losing the value', async ({ page }) => {
+  await page.goto('/components/badge');
+  const badge = page.locator('#badge-basic [preview] aeris-badge').first();
+  const label = badge.locator('.aeris-badge__label');
+  const value = 'InternationalOperationsReview2026'.repeat(4);
+  await expect(label).toHaveText('New');
+  await label.evaluate((element, text) => {
+    if (!element.parentElement?.parentElement) return;
+    element.parentElement.parentElement.style.inlineSize = '7rem';
+    element.textContent = text;
+  }, value);
+
+  await expect(label).toHaveText(value);
+  await expect(label).toHaveCSS('text-overflow', 'ellipsis');
+  expect(await label.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+  expect(
+    await badge.evaluate(
+      (element) => element.clientWidth <= (element.parentElement?.clientWidth ?? 0),
+    ),
+  ).toBe(true);
+});
