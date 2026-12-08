@@ -366,7 +366,8 @@
             retain their native semantics and focus behavior.
           </li>
           <li>
-            Horizontal overflow stays within the component and does not remove or reorder content.
+            An overflowing horizontal timeline is a named scroll region that can be reached with the
+            keyboard. Events that fit do not add an extra tab stop.
           </li>
         </ul>
         <h3>Keyboard support</h3>
@@ -378,8 +379,16 @@
               ><span><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></span></ng-template
             ><ng-template appReferenceCell
               ><span
-                >Moves through links, buttons, and other interactive content projected into event
-                templates.</span
+                >Reaches the horizontal region if it overflows, and moves through links and buttons
+                projected into event templates.</span
+              ></ng-template
+            >
+          </ng-container>
+          <ng-container appReferenceRow>
+            <ng-template appReferenceCell><span>Left / Right Arrow</span></ng-template>
+            <ng-template appReferenceCell
+              ><span
+                >Scrolls the focused horizontal region using native browser behavior.</span
               ></ng-template
             >
           </ng-container>

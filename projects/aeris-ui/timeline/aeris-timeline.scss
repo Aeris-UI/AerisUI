@@ -201,6 +201,11 @@
   overscroll-behavior-inline: contain;
 }
 
+.aeris-timeline[tabindex]:focus-visible {
+  outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus, #111111);
+  outline-offset: calc(-1 * var(--aeris-focus-ring-width, 3px));
+}
+
 .aeris-timeline[data-orientation='horizontal'] .aeris-timeline__list {
   min-width: max-content;
   display: flex;

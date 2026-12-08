@@ -40,3 +40,16 @@ test('the basic FocusTrap demo wraps only when active and offers a keyboard exit
   await page.keyboard.press('Tab');
   await expect(after).toBeFocused();
 });
+
+test('an overflowing horizontal Timeline can be scrolled with the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/components/timeline');
+  const example = page.locator('#timeline-horizontal');
+  const region = example.getByRole('region', { name: 'Horizontal release milestones' });
+  await expect(region).toHaveAttribute('tabindex', '0');
+  await region.focus();
+  await expect(region).toBeFocused();
+  await region.press('ArrowRight');
+  await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await expect(page.locator('#timeline-basic .aeris-timeline')).not.toHaveAttribute('tabindex');
+});

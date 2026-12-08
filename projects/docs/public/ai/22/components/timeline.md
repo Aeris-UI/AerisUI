@@ -688,12 +688,13 @@ export class TimelineEmptyDemo {
 - ariaLabel gives each timeline a concise accessible name.
 - The active event uses aria-current="step"; status and progress must also remain available in visible event text when they convey essential meaning.
 - Markers and connectors are decorative. Links and controls projected into templates retain their native semantics and focus behavior.
-- Horizontal overflow stays within the component and does not remove or reorder content.
+- An overflowing horizontal timeline is a named scroll region that can be reached with the keyboard. Events that fit do not add an extra tab stop.
 
 ### Keyboard support
 
 | Key | Function |
 | --- | --- |
-| `Tab / Shift + Tab` | Moves through links, buttons, and other interactive content projected into event templates. |
+| `Tab / Shift + Tab` | Reaches the horizontal region if it overflows, and moves through links and buttons projected into event templates. |
+| `Left / Right Arrow` | Scrolls the focused horizontal region using native browser behavior. |
 | `Enter` | Activates a focused native link or button inside event content. |
 | `Space` | Activates a focused native button inside event content. |

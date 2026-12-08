@@ -2,12 +2,16 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   Directive,
+  ElementRef,
   TemplateRef,
   booleanAttribute,
   computed,
   contentChild,
+  effect,
   inject,
   input,
+  signal,
+  viewChild,
 } from '@angular/core';
 
 export type AerisTimelineOrientation = 'vertical' | 'horizontal';
@@ -91,13 +95,17 @@ export class AerisTimelineEmptyTemplate {
   imports: [NgTemplateOutlet],
   template: `
     <div
+      #viewport
       class="aeris-timeline"
       [attr.data-orientation]="orientation()"
       [attr.data-align]="align()"
       [attr.data-responsive]="responsive()"
+      [attr.tabindex]="horizontalOverflow() ? 0 : null"
+      [attr.role]="horizontalOverflow() ? 'region' : null"
+      [attr.aria-label]="horizontalOverflow() ? ariaLabel() : null"
     >
       @if (renderedItems().length) {
-        <ol class="aeris-timeline__list" [attr.aria-label]="ariaLabel()">
+        <ol #events class="aeris-timeline__list" [attr.aria-label]="ariaLabel()">
           @for (entry of renderedItems(); track entry.key; let last = $last) {
             <li
               class="aeris-timeline__item"
@@ -119,7 +127,10 @@ export class AerisTimelineEmptyTemplate {
               </div>
 
               <div class="aeris-timeline__separator" aria-hidden="true">
-                <span class="aeris-timeline__marker" [attr.data-custom]="markerTemplate() ? 'true' : null">
+                <span
+                  class="aeris-timeline__marker"
+                  [attr.data-custom]="markerTemplate() ? 'true' : null"
+                >
                   @if (markerTemplate(); as customMarker) {
                     <ng-container
                       [ngTemplateOutlet]="customMarker.template"
@@ -175,6 +186,10 @@ export class AerisTimeline<TData = unknown> {
   readonly ariaLabel = input('Timeline');
   readonly emptyMessage = input('No timeline events available');
 
+  private readonly viewport = viewChild<ElementRef<HTMLElement>>('viewport');
+  private readonly events = viewChild<ElementRef<HTMLOListElement>>('events');
+  protected readonly horizontalOverflow = signal(false);
+
   protected readonly markerTemplate = contentChild(AerisTimelineMarkerTemplate<TData>);
   protected readonly contentTemplate = contentChild(AerisTimelineContentTemplate<TData>);
   protected readonly oppositeTemplate = contentChild(AerisTimelineOppositeTemplate<TData>);
@@ -207,6 +222,27 @@ export class AerisTimeline<TData = unknown> {
       };
     });
   });
+
+  constructor() {
+    effect((onCleanup) => {
+      const viewport = this.viewport()?.nativeElement;
+      const events = this.events()?.nativeElement;
+      if (this.orientation() !== 'horizontal' || !viewport || !events) {
+        this.horizontalOverflow.set(false);
+        return;
+      }
+
+      const measure = () =>
+        this.horizontalOverflow.set(viewport.scrollWidth > viewport.clientWidth + 1);
+      measure();
+      const Observer = viewport.ownerDocument.defaultView?.ResizeObserver;
+      if (!Observer) return;
+      const observer = new Observer(measure);
+      observer.observe(viewport);
+      observer.observe(events);
+      onCleanup(() => observer.disconnect());
+    });
+  }
 
   private itemSide(index: number): 'start' | 'end' {
     const alignment = this.align();
