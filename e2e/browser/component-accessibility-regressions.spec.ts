@@ -79,3 +79,16 @@ test('icon-only templated breadcrumbs expose text without adding interactive ite
   expect(snapshot).toContain('More sections');
   await expect(nav.getByRole('link').or(nav.getByRole('button'))).toHaveCount(0);
 });
+
+test('the required ColorPicker trigger preserves help text without unsupported ARIA', async ({
+  page,
+}) => {
+  await page.goto('/components/color-picker');
+  const example = page.locator('#color-picker-validation');
+  const trigger = example.getByRole('button', { name: 'Required color' });
+  await expect(trigger).toBeVisible();
+  await expect(trigger).not.toHaveAttribute('aria-required');
+  await expect(trigger).toHaveAccessibleDescription(/Required field\./);
+  await expect(trigger).toHaveAttribute('aria-describedby', /^color-validation-message /);
+  await expect(example.getByRole('textbox', { name: 'Color value' })).toHaveAttribute('required');
+});

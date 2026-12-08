@@ -6084,7 +6084,8 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 | `clearable` | `boolean` | `false` | Shows a clear action while a value exists. |
 | `disabled` | `boolean` | `false` | Disables interaction and form submission. |
 | `readonly` | `boolean` | `false` | Allows the value to be read without editing. |
-| `required` | `boolean` | `false` | Sets required semantics on the picker text input. For palette presentation, configure a required validator in your Angular form; the palette has no native text input. |
+| `required` | `boolean` | `false` | Marks the picker text input as required and describes the requirement on the popup trigger. For palette presentation, configure a required validator in your Angular form. |
+| `requiredDescription` | `string` | `'Required field.'` | Accessible description appended to the popup trigger when required. Override it to translate the message, or use an empty string if your own description already explains the requirement. |
 | `invalid` | `boolean` | `false` | Applies invalid styling and synchronizes aria-invalid. |
 | `touched` | `boolean &#124; null` | `null` | Controls when invalid presentation is shown. Null preserves immediate manual invalid state; false defers it; true displays it. |
 | `fluid` | `boolean` | `false` | Fills the available inline space. |

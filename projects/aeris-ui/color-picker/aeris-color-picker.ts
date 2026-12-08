@@ -151,9 +151,8 @@ let colorPickerId = 0;
           [disabled]="effectiveDisabled() || readonly()"
           [attr.aria-label]="ariaLabel() || triggerAriaLabel()"
           [attr.aria-labelledby]="ariaLabelledBy()"
-          [attr.aria-describedby]="ariaDescribedBy()"
+          [attr.aria-describedby]="triggerDescribedBy()"
           [attr.aria-invalid]="displayInvalid() || null"
-          [attr.aria-required]="required() || null"
           [attr.aria-expanded]="isOpen()"
           [attr.aria-controls]="isOpen() ? panelId : null"
           aria-haspopup="dialog"
@@ -175,6 +174,9 @@ let colorPickerId = 0;
           }
           <span class="aeris-color-picker__indicator" aria-hidden="true"></span>
         </button>
+        @if (required() && requiredDescription()) {
+          <span hidden [id]="requiredDescriptionId">{{ requiredDescription() }}</span>
+        }
 
         @if (showInput()) {
           <input
@@ -529,6 +531,7 @@ export class AerisColorPicker implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
+  readonly requiredDescription = input('Required field.');
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly touched = input<boolean | null>(null);
   protected readonly displayInvalid = computed(() =>
@@ -550,6 +553,12 @@ export class AerisColorPicker implements ControlValueAccessor {
   protected readonly eyeDropperAvailable = signal(false);
   protected readonly eyeDropperActive = signal(false);
   protected readonly resolvedInputId = computed(() => this.inputId() || this.generatedId);
+  protected readonly requiredDescriptionId = `${this.generatedId}-required`;
+  protected readonly triggerDescribedBy = computed(() => {
+    const description = this.ariaDescribedBy();
+    if (!this.required() || !this.requiredDescription()) return description;
+    return description ? `${description} ${this.requiredDescriptionId}` : this.requiredDescriptionId;
+  });
   protected readonly resolvedPanelAriaLabel = computed(
     () => this.panelAriaLabel() || this.nativeAriaLabel(),
   );
