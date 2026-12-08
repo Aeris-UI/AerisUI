@@ -32,3 +32,17 @@ for (const inputId of ['skills-basic', 'skills-filter']) {
     await expect(panel).toHaveCount(0);
   });
 }
+
+test('hardware Escape dismisses the portaled virtual list after a touch selection', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4300/');
+  const trigger = page.getByRole('combobox', { name: 'Choose several sections', exact: true });
+  await trigger.tap();
+  const panel = page.getByRole('listbox');
+  const option = panel.getByRole('option').first();
+  await option.tap();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});

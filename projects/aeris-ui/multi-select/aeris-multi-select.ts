@@ -227,6 +227,7 @@ let multiSelectId = 0;
           (pointerdown)="handlePanelPointerDown($event)"
           (pointercancel)="endPanelPointerInteraction()"
           (click)="endPanelPointerInteraction()"
+          (keydown.escape)="handlePanelEscape($event)"
           [aerisInternalAppendTo]="appendTo()"
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [aerisInternalAppendToAnchor]="this.control()?.nativeElement ?? null"
@@ -836,12 +837,15 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     }
   }
 
+  protected handlePanelEscape(event: KeyboardEvent): void {
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.closePanel(true);
+  }
+
   protected handleFilterKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopPropagation();
-      this.closePanel(true);
-    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       this.moveActive(event.key === 'ArrowDown' ? 1 : -1);
     } else if (event.key === 'Home' || event.key === 'End') {
