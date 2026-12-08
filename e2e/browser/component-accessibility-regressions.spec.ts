@@ -53,3 +53,17 @@ test('an overflowing horizontal Timeline can be scrolled with the keyboard', asy
   await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   await expect(page.locator('#timeline-basic .aeris-timeline')).not.toHaveAttribute('tabindex');
 });
+
+test('MultiSelect chips have a full 24px remove target', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/components/multi-select');
+  const remove = page.locator('#multi-select-chips').getByRole('button', { name: /^Remove / });
+  const target = remove.first();
+  await expect(target).toBeVisible();
+  const count = await remove.count();
+  const bounds = await target.boundingBox();
+  expect(bounds?.width ?? 0).toBeGreaterThanOrEqual(24);
+  expect(bounds?.height ?? 0).toBeGreaterThanOrEqual(24);
+  await target.click();
+  await expect(remove).toHaveCount(count - 1);
+});
