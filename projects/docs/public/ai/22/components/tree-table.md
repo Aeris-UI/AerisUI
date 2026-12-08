@@ -2466,8 +2466,8 @@ Typed templates customize content while Aeris retains treegrid structure, sortin
 #### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
-import { AerisBadgeModule } from '@aeris-ui/core/badge';
+import { Component } from '@angular/core';
+import { AerisBadgeModule, type AerisBadgeSeverity } from '@aeris-ui/core/badge';
 import { AerisTreeModule } from '@aeris-ui/core/tree';
 import { AerisTreeTableModule, type AerisTreeTableColumn, type AerisTreeTableData, type AerisTreeTableNode } from '@aeris-ui/core/tree-table';
 
@@ -2511,42 +2511,62 @@ export class TreeTableTemplatesDemo {
     },
   ];
 
-  protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);
+  protected readonly statusSeverities: Readonly<
+    Record<FileRecord['status'], AerisBadgeSeverity>
+  > = {
+    active: 'success',
+    review: 'warning',
+    archived: 'neutral',
+  };
 }
 ```
 
 #### HTML
 
 ```html
-<aeris-tree-table
-  ariaLabel="Project review hierarchy"
-  [value]="files"
-  [columns]="columns"
-  [expandedKeys]="['workspace', 'source']"
->
-  <ng-template aerisTreeTableHeader let-column let-sort="sort">
-    <span class="column-heading" [attr.data-sorted]="sort || null">{{ column.header }}</span>
-  </ng-template>
-
-  <ng-template aerisTreeTableCell let-value let-data="data" let-column="column">
-    @if (column.field === 'type') {
-      <aeris-badge
-        [value]="$any(value)"
-        [severity]="$any(statusSeverities)[$any(data).status]"
-        size="sm"
-        variant="soft"
-      />
-    } @else {
-      {{ value }}
-    }
-  </ng-template>
-</aeris-tree-table>
+<div class="tree-table-demo">
+  <aeris-tree-table
+    ariaLabel="Project review hierarchy"
+    [value]="files"
+    [columns]="columns"
+    [expandedKeys]="['workspace', 'source']"
+  >
+    <ng-template aerisTreeTableHeader let-column let-sort="sort">
+      <span class="column-heading" [attr.data-sorted]="sort || null">
+        {{ column.header }}
+      </span>
+    </ng-template>
+    <ng-template aerisTreeTableCell let-value let-data="data" let-column="column">
+      @if (column.field === 'type') {
+        <aeris-badge
+          [value]="$any(value)"
+          [severity]="$any(statusSeverities)[$any(data).status]"
+          size="sm"
+          variant="soft"
+        />
+      } @else {
+        {{ value }}
+      }
+    </ng-template>
+  </aeris-tree-table>
+</div>
 ```
 
 #### CSS
 
 ```css
-.column-heading[data-sorted] { color: var(--aeris-primary-text); }
+.tree-table-demo {
+  width: 100%;
+}
+
+.tree-table-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
+.column-heading[data-sorted] {
+  color: var(--aeris-primary-text);
+}
 ```
 
 ### States

@@ -111,7 +111,6 @@
               id="pick-list-template"
               title="Item template"
               description="One typed template renders both panes and receives the current side, selected state, and original item."
-              [htmlCode]="templateHtmlCode"
               [tsCode]="templateTsCode"
               [cssCode]="templateCssCode"
             >
@@ -135,6 +134,24 @@
                   </ng-template>
                 </aeris-pick-list>
               </div>
+              <pre code><code ngNonBindable>&lt;div class="pick-list-demo"&gt;
+  &lt;aeris-pick-list
+    showFilter
+    filterBy="label,category"
+    [(source)]="templateSource"
+    [(target)]="templateTarget"
+  &gt;
+    &lt;ng-template aerisPickListItem let-product let-side="side"&gt;
+      &lt;span class="product-row"&gt;
+        &lt;span class="product-row__marker" [attr.data-side]="side"&gt;&lt;/span&gt;
+        &lt;span&gt;
+          &lt;strong&gt;&#123;&#123; $any(product).label &#125;&#125;&lt;/strong&gt;
+          &lt;small&gt;&#123;&#123; $any(product).category &#125;&#125; - &#123;&#123; $any(product).status &#125;&#125;&lt;/small&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/ng-template&gt;
+  &lt;/aeris-pick-list&gt;
+&lt;/div&gt;</code></pre>
             </app-form-demo>
 
             <app-form-demo

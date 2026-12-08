@@ -112,21 +112,6 @@ protected eventItemLabel(item: object | undefined): string {
   color: var(--text-3);
 }`;
 
-  protected readonly templateHtmlCode = `<aeris-order-list
-  header="Inventory"
-  ariaLabel="Inventory order"
-  multiple
-  [(items)]="products"
-  [(selectedKeys)]="selectedKeys"
->
-  <ng-template aerisOrderListItem let-product>
-    <span class="product-row">
-      <strong>{{ product.label }}</strong>
-      <small>{{ product.category }} - {{ product.stock }}</small>
-    </span>
-  </ng-template>
-</aeris-order-list>`;
-
   protected readonly scrollingCssCode = `.scrolling-order-list {
   --aeris-order-list-max-height: 18rem;
 }`;

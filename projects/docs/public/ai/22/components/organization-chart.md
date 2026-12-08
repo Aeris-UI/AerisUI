@@ -568,9 +568,16 @@ Custom node content can show richer people cards while Aeris keeps connectors, s
 #### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisAvatarModule } from '@aeris-ui/core/avatar';
-import { AerisOrganizationChartModule } from '@aeris-ui/core/organization-chart';
+import { AerisOrganizationChartModule, type AerisOrganizationChartNode } from '@aeris-ui/core/organization-chart';
+
+interface Person {
+  readonly name: string;
+  readonly role: string;
+  readonly team: string;
+  readonly tone: 'sage' | 'blue' | 'gold' | 'rose';
+}
 
 @Component({
   selector: 'app-organization-chart-template-demo',
@@ -579,34 +586,140 @@ import { AerisOrganizationChartModule } from '@aeris-ui/core/organization-chart'
   styleUrl: './organization-chart-template.demo.scss'
 })
 export class OrganizationChartTemplateDemo {
+  protected readonly chart = this.createChart();
+
+  protected readonly selectedSingle = signal<readonly string[]>(['product']);
+
+  protected initials(name: string | undefined): string {
+      if (!name) return '?';
+      return name
+        .split(' ')
+        .map((part) => part.charAt(0))
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+    }
+
+  private person(name: string, role: string, team: string, tone: Person['tone']): Person {
+      return { name, role, team, tone };
+    }
+
+  private createChart(): readonly AerisOrganizationChartNode<Person>[] {
+      return [
+        {
+          key: 'ceo',
+          label: 'Maya Chen',
+          type: 'Executive',
+          data: this.person('Maya Chen', 'Chief Executive Officer', 'Leadership', 'sage'),
+          children: [
+            {
+              key: 'product',
+              label: 'Noah Williams',
+              type: 'Product',
+              data: this.person('Noah Williams', 'VP Product', 'Product', 'blue'),
+              children: [
+                {
+                  key: 'design',
+                  label: 'Lena Park',
+                  type: 'Design',
+                  data: this.person('Lena Park', 'Design Lead', 'Experience', 'rose'),
+                },
+                {
+                  key: 'research',
+                  label: 'Iris Novak',
+                  type: 'Research',
+                  data: this.person('Iris Novak', 'Research Lead', 'Insights', 'gold'),
+                },
+              ],
+            },
+            {
+              key: 'engineering',
+              label: 'Sofia Rossi',
+              type: 'Engineering',
+              data: this.person('Sofia Rossi', 'VP Engineering', 'Engineering', 'sage'),
+              children: [
+                {
+                  key: 'platform',
+                  label: 'Eli Brooks',
+                  type: 'Platform',
+                  data: this.person('Eli Brooks', 'Platform Lead', 'Core', 'blue'),
+                },
+                {
+                  key: 'quality',
+                  label: 'Ava Patel',
+                  type: 'Quality',
+                  data: this.person('Ava Patel', 'Quality Lead', 'QA', 'gold'),
+                },
+              ],
+            },
+            {
+              key: 'ops',
+              label: 'Liam Novak',
+              type: 'Operations',
+              data: this.person('Liam Novak', 'Operations Director', 'Operations', 'rose'),
+              children: [
+                {
+                  key: 'finance',
+                  label: 'Mila Costa',
+                  type: 'Finance',
+                  data: this.person('Mila Costa', 'Finance Lead', 'Finance', 'sage'),
+                },
+                {
+                  key: 'people',
+                  label: 'Theo Stone',
+                  type: 'People',
+                  data: this.person('Theo Stone', 'People Lead', 'People', 'blue'),
+                },
+              ],
+            },
+          ],
+        },
+      ];
+    }
 }
 ```
 
 #### HTML
 
 ```html
-<aeris-organization-chart
-  class="people-chart"
-  ariaLabel="Template organization chart"
-  selectionMode="single"
-  [value]="chart"
-  [(selectionKeys)]="selectedSingle"
->
-  <ng-template aerisOrganizationChartNode let-node>
-    <span class="person-card">
-      <aeris-avatar class="person-card__avatar" size="sm" [label]="initials(node.data?.name)" [ariaLabel]="node.data?.name ?? 'Team member'" />
-      <span>
-        <strong>{{ node.data?.name }}</strong>
-        <small>{{ node.data?.role }}</small>
+<div class="chart-demo">
+  <aeris-organization-chart
+    class="people-chart"
+    ariaLabel="Template organization chart"
+    selectionMode="single"
+    [value]="chart"
+    [(selectionKeys)]="selectedSingle"
+  >
+    <ng-template aerisOrganizationChartNode let-node>
+      <span class="person-card">
+        <aeris-avatar
+          class="person-card__avatar"
+          size="sm"
+          [label]="initials($any(node).data?.name)"
+          [ariaLabel]="$any(node).data?.name ?? 'Team member'"
+        />
+        <span>
+          <strong>{{ $any(node).data?.name }}</strong>
+          <small>{{ $any(node).data?.role }}</small>
+        </span>
       </span>
-    </span>
-  </ng-template>
-</aeris-organization-chart>
+    </ng-template>
+  </aeris-organization-chart>
+</div>
 ```
 
 #### CSS
 
 ```css
+.chart-demo {
+  width: 100%;
+}
+
+.chart-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
 .people-chart {
   --aeris-organization-chart-node-min-width: 11.5rem;
 }
@@ -618,15 +731,18 @@ export class OrganizationChartTemplateDemo {
   text-align: start;
 }
 
-.person-card__avatar { flex: 0 0 auto; }
+.person-card__avatar {
+  flex: 0 0 auto;
+}
 
 .person-card strong,
-.person-card small { display: block; }
+.person-card small {
+  display: block;
+}
 
 .person-card small {
   color: var(--aeris-text-3);
   font-size: 0.75rem;
-  font-weight: 600;
 }
 ```
 

@@ -246,7 +246,6 @@
               id="tree-template"
               title="Node template"
               description="This documentation example supplies Lucide icons through node data. Any icon component or SVG can be used without adding an icon dependency to Aeris."
-              [htmlCode]="templateHtmlCode"
               [tsCode]="templateTsCode"
               [cssCode]="templateCssCode"
             >
@@ -270,6 +269,26 @@
                   </ng-template>
                 </aeris-tree>
               </div>
+              <pre code><code ngNonBindable>&lt;div class="tree-demo"&gt;
+  &lt;aeris-tree
+    ariaLabel="Project files with details"
+    [value]="files"
+    [(expandedKeys)]="basicExpanded"
+  &gt;
+    &lt;ng-template aerisTreeNode let-node let-leaf="leaf"&gt;
+      &lt;span class="file-node"&gt;
+        &lt;svg [lucideIcon]="$any(node).data.icon"&gt;&lt;/svg&gt;
+        &lt;span&gt;
+          &lt;strong&gt;&#123;&#123; $any(node).label &#125;&#125;&lt;/strong&gt;
+          &lt;small&gt;&#123;&#123; $any(node).data.detail &#125;&#125;&lt;/small&gt;
+        &lt;/span&gt;
+        &#64;if (leaf) &#123;
+          &lt;span class="file-node__type"&gt;&#123;&#123; $any(node).data.type &#125;&#125;&lt;/span&gt;
+        &#125;
+      &lt;/span&gt;
+    &lt;/ng-template&gt;
+  &lt;/aeris-tree&gt;
+&lt;/div&gt;</code></pre>
             </app-form-demo>
 
             <app-form-demo

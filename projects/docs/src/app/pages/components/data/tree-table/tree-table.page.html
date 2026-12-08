@@ -956,8 +956,7 @@
               id="tree-table-templates"
               title="Header and cell templates"
               description="Typed templates customize content while Aeris retains treegrid structure, sorting, hierarchy, and responsive labels."
-              [htmlCode]="templateHtmlCode"
-              [tsCode]="basicTsCode"
+              [tsCode]="templateTsCode"
               [cssCode]="templateCssCode"
             >
               <div preview class="tree-table-demo">
@@ -986,6 +985,32 @@
                   </ng-template>
                 </aeris-tree-table>
               </div>
+              <pre code><code ngNonBindable>&lt;div class="tree-table-demo"&gt;
+  &lt;aeris-tree-table
+    ariaLabel="Project review hierarchy"
+    [value]="files"
+    [columns]="columns"
+    [expandedKeys]="['workspace', 'source']"
+  &gt;
+    &lt;ng-template aerisTreeTableHeader let-column let-sort="sort"&gt;
+      &lt;span class="column-heading" [attr.data-sorted]="sort || null"&gt;
+        &#123;&#123; column.header &#125;&#125;
+      &lt;/span&gt;
+    &lt;/ng-template&gt;
+    &lt;ng-template aerisTreeTableCell let-value let-data="data" let-column="column"&gt;
+      &#64;if (column.field === 'type') &#123;
+        &lt;aeris-badge
+          [value]="$any(value)"
+          [severity]="$any(statusSeverities)[$any(data).status]"
+          size="sm"
+          variant="soft"
+        /&gt;
+      &#125; &#64;else &#123;
+        &#123;&#123; value &#125;&#125;
+      &#125;
+    &lt;/ng-template&gt;
+  &lt;/aeris-tree-table&gt;
+&lt;/div&gt;</code></pre>
             </app-form-demo>
 
             <app-form-demo

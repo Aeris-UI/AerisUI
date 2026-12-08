@@ -104,24 +104,6 @@ protected handleCollapse(event: AerisOrganizationChartNodeEvent<Person>): void {
   this.eventText.set(\`Collapsed \${event.node.label ?? event.key}.\`);
 }`;
 
-  protected readonly templateHtmlCode = `<aeris-organization-chart
-  class="people-chart"
-  ariaLabel="Template organization chart"
-  selectionMode="single"
-  [value]="chart"
-  [(selectionKeys)]="selectedSingle"
->
-  <ng-template aerisOrganizationChartNode let-node>
-    <span class="person-card">
-      <aeris-avatar class="person-card__avatar" size="sm" [label]="initials(node.data?.name)" [ariaLabel]="node.data?.name ?? 'Team member'" />
-      <span>
-        <strong>{{ node.data?.name }}</strong>
-        <small>{{ node.data?.role }}</small>
-      </span>
-    </span>
-  </ng-template>
-</aeris-organization-chart>`;
-
   protected readonly templateCssCode = `.people-chart {
   --aeris-organization-chart-node-min-width: 11.5rem;
 }

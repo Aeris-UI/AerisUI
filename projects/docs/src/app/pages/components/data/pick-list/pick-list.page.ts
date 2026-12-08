@@ -110,13 +110,31 @@ protected readonly basicTarget = signal<readonly Product[]>([
 protected readonly basicSourceSelection = signal<readonly string[]>(['keyboard', 'lamp']);
 protected readonly basicTargetSelection = signal<readonly string[]>([]);`;
 
-  protected readonly filterTsCode = this.collectionTsCode('filterSource', 'filterTarget');
+  private readonly exampleSource = `signal<readonly Product[]>([
+  { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+  { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+  { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+  { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+  { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+  { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+])`;
 
-  protected readonly dragTsCode = this.collectionTsCode('dragSource', 'dragTarget');
+  private readonly exampleTarget = `signal<readonly Product[]>([
+  { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+  { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+])`;
 
-  protected readonly templateTsCode = this.collectionTsCode('templateSource', 'templateTarget');
+  protected readonly filterTsCode = `protected readonly filterSource = ${this.exampleSource};
+protected readonly filterTarget = ${this.exampleTarget};`;
 
-  protected readonly limitedTsCode = this.collectionTsCode('limitedSource', 'limitedTarget');
+  protected readonly dragTsCode = `protected readonly dragSource = ${this.exampleSource};
+protected readonly dragTarget = ${this.exampleTarget};`;
+
+  protected readonly templateTsCode = `protected readonly templateSource = ${this.exampleSource};
+protected readonly templateTarget = ${this.exampleTarget};`;
+
+  protected readonly limitedTsCode = `protected readonly limitedSource = ${this.exampleSource};
+protected readonly limitedTarget = ${this.exampleTarget};`;
 
   protected readonly scrollingTsCode = `protected readonly manySource = signal<readonly Product[]>(
   Array.from({ length: 24 }, (_, index) => ({
@@ -127,23 +145,6 @@ protected readonly basicTargetSelection = signal<readonly string[]>([]);`;
   })),
 );
 protected readonly manyTarget = signal<readonly Product[]>([]);`;
-
-  protected readonly templateHtmlCode = `<aeris-pick-list
-  showFilter
-  filterBy="label,category"
-  [(source)]="templateSource"
-  [(target)]="templateTarget"
->
-  <ng-template aerisPickListItem let-product let-side="side">
-    <span class="product-row">
-      <span class="product-row__marker" [attr.data-side]="side"></span>
-      <span>
-        <strong>{{ $any(product).label }}</strong>
-        <small>{{ $any(product).category }} - {{ $any(product).status }}</small>
-      </span>
-    </span>
-  </ng-template>
-</aeris-pick-list>`;
 
   protected readonly templateCssCode = `.product-row {
   display: flex;
@@ -162,7 +163,8 @@ protected readonly manyTarget = signal<readonly Product[]>([]);`;
   background: var(--aeris-primary);
 }`;
 
-  protected readonly eventsTsCode = `${this.collectionTsCode('eventSource', 'eventTarget')}
+  protected readonly eventsTsCode = `protected readonly eventSource = ${this.exampleSource};
+protected readonly eventTarget = ${this.exampleTarget};
 protected readonly eventText = signal('No PickList event yet.');
 
 protected handleTransfer(event: AerisPickListTransferEvent<Product>): void {
@@ -689,18 +691,4 @@ interface AerisPickListDragEvent<TItem> {
     }));
   }
 
-  private collectionTsCode(sourceName: string, targetName: string): string {
-    return `protected readonly ${sourceName} = signal<readonly Product[]>([
-  { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
-  { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
-  { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
-  { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
-  { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
-  { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
-]);
-protected readonly ${targetName} = signal<readonly Product[]>([
-  { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
-  { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
-]);`;
-  }
 }

@@ -248,7 +248,7 @@ Each pane can filter across one or more item properties with independently contr
 #### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
 
 interface Product {
@@ -285,6 +285,18 @@ interface Product {
   `
 })
 export class PickListFilteringDemo {
+  protected readonly filterSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly filterTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
@@ -295,7 +307,7 @@ Drag one selected item or an existing selection between panes. Drop within the s
 #### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
 
 interface Product {
@@ -332,6 +344,18 @@ interface Product {
   `
 })
 export class PickListDragDropDemo {
+  protected readonly dragSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly dragTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
@@ -342,8 +366,15 @@ One typed template renders both panes and receives the current side, selected st
 #### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
+
+interface Product {
+  readonly id: string;
+  readonly label: string;
+  readonly category: string;
+  readonly status: string;
+}
 
 @Component({
   selector: 'app-pick-list-template-demo',
@@ -352,47 +383,82 @@ import { AerisPickListModule } from '@aeris-ui/core/pick-list';
   styleUrl: './pick-list-template.demo.scss'
 })
 export class PickListTemplateDemo {
+  protected readonly templateSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly templateTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
 #### HTML
 
 ```html
-<aeris-pick-list
-  showFilter
-  filterBy="label,category"
-  [(source)]="templateSource"
-  [(target)]="templateTarget"
->
-  <ng-template aerisPickListItem let-product let-side="side">
-    <span class="product-row">
-      <span class="product-row__marker" [attr.data-side]="side"></span>
-      <span>
-        <strong>{{ $any(product).label }}</strong>
-        <small>{{ $any(product).category }} - {{ $any(product).status }}</small>
+<div class="pick-list-demo">
+  <aeris-pick-list
+    showFilter
+    filterBy="label,category"
+    [(source)]="templateSource"
+    [(target)]="templateTarget"
+  >
+    <ng-template aerisPickListItem let-product let-side="side">
+      <span class="product-row">
+        <span class="product-row__marker" [attr.data-side]="side"></span>
+        <span>
+          <strong>{{ $any(product).label }}</strong>
+          <small>{{ $any(product).category }} - {{ $any(product).status }}</small>
+        </span>
       </span>
-    </span>
-  </ng-template>
-</aeris-pick-list>
+    </ng-template>
+  </aeris-pick-list>
+</div>
 ```
 
 #### CSS
 
 ```css
+.pick-list-demo {
+  width: 100%;
+}
+
+.pick-list-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
 .product-row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
+.product-row > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 0.125rem;
+}
+
+.product-row small {
+  color: var(--aeris-text-3);
+  font-size: 0.75rem;
+}
+
 .product-row__marker {
   width: 0.625rem;
   height: 0.625rem;
+  flex: 0 0 auto;
   border-radius: 50%;
   background: var(--aeris-secondary);
 }
 
-.product-row__marker[data-side='target'] {
+.product-row__marker[data-side=target] {
   background: var(--aeris-primary);
 }
 ```
@@ -404,7 +470,7 @@ Limit target capacity while keeping source transfer controls and drag-and-drop b
 #### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
 
 interface Product {
@@ -440,6 +506,18 @@ interface Product {
   `
 })
 export class PickListLimitDemo {
+  protected readonly limitedSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly limitedTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
@@ -581,8 +659,8 @@ Typed outputs cover selection, filtering, transfer, reordering, and drag lifecyc
 #### TS
 
 ```ts
-import { Component } from '@angular/core';
-import { AerisPickListModule } from '@aeris-ui/core/pick-list';
+import { Component, signal } from '@angular/core';
+import { AerisPickListModule, type AerisPickListFilterEvent, type AerisPickListReorderEvent, type AerisPickListSelectionEvent, type AerisPickListTransferEvent } from '@aeris-ui/core/pick-list';
 
 interface Product {
   readonly id: string;
@@ -625,6 +703,39 @@ interface Product {
   `
 })
 export class PickListEventsDemo {
+  protected readonly eventSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly eventTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly eventText = signal('No PickList event yet.');
+
+  protected handleTransfer(event: AerisPickListTransferEvent<Product>): void {
+    this.eventText.set(
+      `${event.items.length} item(s) moved ${event.direction}.`,
+    );
+  }
+
+  protected handleSelection(event: AerisPickListSelectionEvent<Product>): void {
+    this.eventText.set(
+      `${event.selectedItems.length} ${event.side} item(s) selected.`,
+    );
+  }
+
+  protected handleReorder(event: AerisPickListReorderEvent<Product>): void {
+    this.eventText.set(`${event.side} list reordered.`);
+  }
+
+  protected handleFilter(event: AerisPickListFilterEvent): void {
+    this.eventText.set(`${event.side} filter changed to ${event.value}.`);
+  }
 }
 ```
 

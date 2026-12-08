@@ -549,29 +549,6 @@ protected handleLazyExpand(event: AerisTreeTableNodeEvent<FileRecord>): void {
     this.lazyLoadingKeys.set([]);
   }, 500);
 }`;
-  protected readonly templateHtmlCode = `<aeris-tree-table
-  ariaLabel="Project review hierarchy"
-  [value]="files"
-  [columns]="columns"
-  [expandedKeys]="['workspace', 'source']"
->
-  <ng-template aerisTreeTableHeader let-column let-sort="sort">
-    <span class="column-heading" [attr.data-sorted]="sort || null">{{ column.header }}</span>
-  </ng-template>
-
-  <ng-template aerisTreeTableCell let-value let-data="data" let-column="column">
-    @if (column.field === 'type') {
-      <aeris-badge
-        [value]="$any(value)"
-        [severity]="$any(statusSeverities)[$any(data).status]"
-        size="sm"
-        variant="soft"
-      />
-    } @else {
-      {{ value }}
-    }
-  </ng-template>
-</aeris-tree-table>`;
   protected readonly templateTsCode = `${this.dataCode}
 
 protected readonly statusSeverities: Readonly<
