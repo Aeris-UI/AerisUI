@@ -27,9 +27,10 @@
               [tsCode]="optionsCode"
             >
               <div preview class="field">
-                <label for="skills-basic">Project skills</label>
+                <span id="skills-basic-label">Project skills</span>
                 <aeris-multi-select
                   inputId="skills-basic"
+                  ariaLabelledBy="skills-basic-label"
                   [options]="skillOptions"
                   [(value)]="skills"
                   clearable
@@ -41,9 +42,10 @@
                 >
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="skills-basic"&gt;Project skills&lt;/label&gt;
+  &lt;span id="skills-basic-label"&gt;Project skills&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="skills-basic"
+    ariaLabelledBy="skills-basic-label"
     [options]="skillOptions"
     [(value)]="skills"
     clearable
@@ -62,9 +64,10 @@
               description="Chip display keeps selected values visible. Each remove action is a labeled native button."
             >
               <div preview class="field">
-                <label for="skills-chips">Review skills</label>
+                <span id="skills-chips-label">Review skills</span>
                 <aeris-multi-select
                   inputId="skills-chips"
+                  ariaLabelledBy="skills-chips-label"
                   [options]="skillOptions"
                   [(value)]="chipSkills"
                   display="chips"
@@ -73,9 +76,10 @@
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="skills-chips"&gt;Review skills&lt;/label&gt;
+  &lt;span id="skills-chips-label"&gt;Review skills&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="skills-chips"
+    ariaLabelledBy="skills-chips-label"
     [options]="skillOptions"
     [(value)]="chipSkills"
     display="chips"
@@ -91,9 +95,10 @@
               description="Search labels while retaining every selected value. Select all applies to the current filtered result."
             >
               <div preview class="field">
-                <label for="skills-filter">Skills</label>
+                <span id="skills-filter-label">Skills</span>
                 <aeris-multi-select
                   inputId="skills-filter"
+                  ariaLabelledBy="skills-filter-label"
                   [options]="skillOptions"
                   [(value)]="skills"
                   filter
@@ -103,9 +108,10 @@
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="skills-filter"&gt;Skills&lt;/label&gt;
+  &lt;span id="skills-filter-label"&gt;Skills&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="skills-filter"
+    ariaLabelledBy="skills-filter-label"
     [options]="skillOptions"
     [(value)]="skills"
     filter
@@ -123,9 +129,10 @@
               [tsCode]="groupCode"
             >
               <div preview class="field">
-                <label for="countries-grouped">Deployment countries</label>
+                <span id="countries-grouped-label">Deployment countries</span>
                 <aeris-multi-select
                   inputId="countries-grouped"
+                  ariaLabelledBy="countries-grouped-label"
                   [options]="countryOptions"
                   [(value)]="countries"
                   filter
@@ -134,9 +141,10 @@
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="countries-grouped"&gt;Deployment countries&lt;/label&gt;
+  &lt;span id="countries-grouped-label"&gt;Deployment countries&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="countries-grouped"
+    ariaLabelledBy="countries-grouped-label"
     [options]="countryOptions"
     [(value)]="countries"
     filter
@@ -153,9 +161,10 @@
               [tsCode]="richCode"
             >
               <div preview class="field">
-                <label for="teams-rich">Teams</label>
+                <span id="teams-rich-label">Teams</span>
                 <aeris-multi-select
                   inputId="teams-rich"
+                  ariaLabelledBy="teams-rich-label"
                   [options]="richOptions"
                   [(value)]="teams"
                   filter
@@ -164,9 +173,10 @@
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="teams-rich"&gt;Teams&lt;/label&gt;
+  &lt;span id="teams-rich-label"&gt;Teams&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="teams-rich"
+    ariaLabelledBy="teams-rich-label"
     [options]="richOptions"
     [(value)]="teams"
     filter
@@ -184,9 +194,10 @@
               [cssCode]="templateCssCode"
             >
               <div preview class="field">
-                <label for="teams-template">Assigned teams</label>
+                <span id="teams-template-label">Assigned teams</span>
                 <aeris-multi-select
                   inputId="teams-template"
+                  ariaLabelledBy="teams-template-label"
                   [options]="richOptions"
                   [(value)]="teams"
                   display="chips"
@@ -208,9 +219,10 @@
                 </aeris-multi-select>
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="teams-template"&gt;Assigned teams&lt;/label&gt;
+  &lt;span id="teams-template-label"&gt;Assigned teams&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="teams-template"
+    ariaLabelledBy="teams-template-label"
     [options]="richOptions"
     [(value)]="teams"
     display="chips"
@@ -239,9 +251,10 @@
               description="The panel action selects or clears enabled options, including only matching options when filtered."
             >
               <div preview class="field">
-                <label for="skills-all">Team capabilities</label>
+                <span id="skills-all-label">Team capabilities</span>
                 <aeris-multi-select
                   inputId="skills-all"
+                  ariaLabelledBy="skills-all-label"
                   [options]="skillOptions"
                   [(value)]="skills"
                   filter
@@ -251,9 +264,10 @@
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="skills-all"&gt;Team capabilities&lt;/label&gt;
+  &lt;span id="skills-all-label"&gt;Team capabilities&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="skills-all"
+    ariaLabelledBy="skills-all-label"
     [options]="skillOptions"
     [(value)]="skills"
     filter
@@ -270,9 +284,10 @@
               description="Prevent additional selections after a configurable maximum while keeping selected options removable."
             >
               <div preview class="field">
-                <label for="skills-limit">Primary skills</label>
+                <span id="skills-limit-label">Primary skills</span>
                 <aeris-multi-select
                   inputId="skills-limit"
+                  ariaLabelledBy="skills-limit-label"
                   [options]="skillOptions"
                   [(value)]="limitedSkills"
                   [selectionLimit]="3"
@@ -282,9 +297,10 @@
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="skills-limit"&gt;Primary skills&lt;/label&gt;
+  &lt;span id="skills-limit-label"&gt;Primary skills&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="skills-limit"
+    ariaLabelledBy="skills-limit-label"
     [options]="skillOptions"
     [(value)]="limitedSkills"
     [selectionLimit]="3"
@@ -302,9 +318,10 @@
               [tsCode]="virtualCode"
             >
               <div preview class="field">
-                <label for="workspaces-virtual">Workspaces</label>
+                <span id="workspaces-virtual-label">Workspaces</span>
                 <aeris-multi-select
                   inputId="workspaces-virtual"
+                  ariaLabelledBy="workspaces-virtual-label"
                   [options]="largeOptions"
                   [(value)]="virtualValues"
                   filter
@@ -318,9 +335,10 @@
                 <small aria-live="polite">{{ virtualRange() }}</small>
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="workspaces-virtual"&gt;Workspaces&lt;/label&gt;
+  &lt;span id="workspaces-virtual-label"&gt;Workspaces&lt;/span&gt;
   &lt;aeris-multi-select
     inputId="workspaces-virtual"
+    ariaLabelledBy="workspaces-virtual-label"
     [options]="largeOptions"
     [(value)]="virtualValues"
     filter
@@ -429,9 +447,10 @@
                   /><small class="state-message" aria-hidden="true">&nbsp;</small>
                 </div>
                 <div class="field">
-                  <label for="skills-invalid">Required</label
-                  ><aeris-multi-select
+                  <span id="skills-invalid-label">Required</span>
+                  <aeris-multi-select
                     inputId="skills-invalid"
+                    ariaLabelledBy="skills-invalid-label"
                     [options]="skillOptions"
                     [(value)]="invalidValues"
                     required
@@ -480,9 +499,10 @@
     &lt;small class="state-message" aria-hidden="true"&gt;&amp;nbsp;&lt;/small&gt;
   &lt;/div&gt;
   &lt;div class="field"&gt;
-    &lt;label for="skills-invalid"&gt;Required&lt;/label&gt;
+    &lt;span id="skills-invalid-label"&gt;Required&lt;/span&gt;
     &lt;aeris-multi-select
       inputId="skills-invalid"
+      ariaLabelledBy="skills-invalid-label"
       [options]="skillOptions"
       [(value)]="invalidValues"
       required
@@ -530,9 +550,10 @@
             >
               <div preview class="field-grid">
                 <div class="field">
-                  <label for="skills-reactive">Reactive Forms</label>
+                  <span id="skills-reactive-label">Reactive Forms</span>
                   <aeris-multi-select
                     inputId="skills-reactive"
+                    ariaLabelledBy="skills-reactive-label"
                     [options]="skillOptions"
                     [formControl]="reactiveSkills"
                     fluid
@@ -540,9 +561,10 @@
                   <small>Values: {{ reactiveSkills.value?.join(', ') || 'None' }}</small>
                 </div>
                 <div class="field">
-                  <label for="skills-template">Template-driven forms</label>
+                  <span id="skills-template-label">Template-driven forms</span>
                   <aeris-multi-select
                     inputId="skills-template"
+                    ariaLabelledBy="skills-template-label"
                     name="templateSkills"
                     [options]="skillOptions"
                     [(ngModel)]="templateSkills"
@@ -553,9 +575,10 @@
               </div>
               <pre code><code ngNonBindable>&lt;div class="field-grid"&gt;
   &lt;div class="field"&gt;
-    &lt;label for="skills-reactive"&gt;Reactive Forms&lt;/label&gt;
+    &lt;span id="skills-reactive-label"&gt;Reactive Forms&lt;/span&gt;
     &lt;aeris-multi-select
       inputId="skills-reactive"
+      ariaLabelledBy="skills-reactive-label"
       [options]="skillOptions"
       [formControl]="reactiveSkills"
       fluid
@@ -563,9 +586,10 @@
     &lt;small&gt;Values: &#123;&#123; reactiveSkills.value?.join(', ') || 'None' &#125;&#125;&lt;/small&gt;
   &lt;/div&gt;
   &lt;div class="field"&gt;
-    &lt;label for="skills-template"&gt;Template-driven forms&lt;/label&gt;
+    &lt;span id="skills-template-label"&gt;Template-driven forms&lt;/span&gt;
     &lt;aeris-multi-select
       inputId="skills-template"
+      ariaLabelledBy="skills-template-label"
       name="templateSkills"
       [options]="skillOptions"
       [(ngModel)]="templateSkills"
@@ -817,8 +841,9 @@
             <code>aria-disabled</code> and are skipped during navigation.
           </li>
           <li>
-            Use <code>inputId</code> with a visible label, or provide <code>ariaLabel</code> when no
-            visible label exists.
+            Use <code>ariaLabelledBy</code> to link to the ID of a visible label. The combobox is
+            not a native input, so <code>inputId</code> alone does not link a label. Use
+            <code>ariaLabel</code> when no visible label exists.
           </li>
           <li>
             Connect help and validation text with <code>ariaDescribedBy</code>. Required and invalid

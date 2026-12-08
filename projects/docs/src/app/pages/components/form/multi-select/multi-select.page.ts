@@ -263,7 +263,7 @@ interface AerisMultiSelectLazyLoadEvent {
       name: 'inputId',
       type: 'string',
       defaultValue: "''",
-      description: 'Visible-label association.',
+      description: 'ID applied to the combobox. Use ariaLabelledBy to associate a visible label.',
     },
     {
       name: 'name',

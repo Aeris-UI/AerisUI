@@ -38,7 +38,7 @@ import { AerisMultiSelect, type AerisSelectOption } from '@aeris-ui/core/multi-s
 | `viewportMargin` | `number &#124; AerisOverlayCollisionPadding` | `8` | Keeps the panel inside the visual viewport. Per-edge values reserve fixed interface regions. |
 | `options` | `readonly AerisSelectOption[]` | `required` | Available options in display order. |
 | `value` | `readonly string[] (model)` | `[]` | Selected option values with two-way binding and Forms support. |
-| `inputId` | `string` | `''` | Visible-label association. |
+| `inputId` | `string` | `''` | ID applied to the combobox. Use ariaLabelledBy to associate a visible label. |
 | `name` | `string` | `''` | Optional HTML form field name. |
 | `valueSeparator` | `string` | `','` | Separator used by the hidden HTML form value. |
 | `placeholder` | `string` | `'Select options'` | Text displayed when no option is selected. |
@@ -177,53 +177,8 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
 @Component({
   selector: 'app-multi-select-basic-demo',
   imports: [AerisMultiSelect],
-  template: `
-    <div class="field">
-      <label for="skills-basic">Project skills</label>
-      <aeris-multi-select
-        inputId="skills-basic"
-        [options]="skillOptions"
-        [(value)]="skills"
-        clearable
-        fluid
-        (changed)="recordChange($event)"
-      />
-      <small aria-live="polite">
-        {{ lastChange() }}. Values: {{ skills().join(', ') || 'None' }}
-      </small>
-    </div>
-  `,
-  styles: `
-    .field {
-      min-width: 0;
-      display: grid;
-      align-content: start;
-      grid-auto-rows: max-content;
-      gap: 0.45rem;
-    }
-
-    .field > label,
-    .field > span:first-child {
-      color: var(--aeris-text);
-      font-size: 0.875rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .field small {
-      color: var(--aeris-text-2);
-      font-size: 0.8125rem;
-      line-height: 1.5;
-    }
-
-    .field small.error {
-      color: var(--aeris-danger);
-    }
-
-    .field {
-      width: min(100%, 34rem);
-    }
-  `
+  templateUrl: './multi-select-basic.demo.html',
+  styleUrl: './multi-select-basic.demo.scss'
 })
 export class MultiSelectBasicDemo {
   protected readonly lastChange = signal('No interaction');
@@ -249,6 +204,60 @@ export class MultiSelectBasicDemo {
 }
 ```
 
+#### HTML
+
+```html
+<div class="field">
+  <span id="skills-basic-label">Project skills</span>
+  <aeris-multi-select
+    inputId="skills-basic"
+    ariaLabelledBy="skills-basic-label"
+    [options]="skillOptions"
+    [(value)]="skills"
+    clearable
+    fluid
+    (changed)="recordChange($event)"
+  />
+  <small aria-live="polite">
+    {{ lastChange() }}. Values: {{ skills().join(', ') || 'None' }}
+  </small>
+</div>
+```
+
+#### CSS
+
+```css
+.field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  gap: 0.45rem;
+}
+
+.field > label,
+.field > span:first-child {
+  color: var(--aeris-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field small {
+  color: var(--aeris-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.field small.error {
+  color: var(--aeris-danger);
+}
+
+.field {
+  width: min(100%, 34rem);
+}
+```
+
 ### Removable chips
 
 Chip display keeps selected values visible. Each remove action is a labeled native button.
@@ -265,9 +274,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-chips">Review skills</label>
+      <span id="skills-chips-label">Review skills</span>
       <aeris-multi-select
         inputId="skills-chips"
+        ariaLabelledBy="skills-chips-label"
         [options]="skillOptions"
         [(value)]="chipSkills"
         display="chips"
@@ -338,9 +348,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-filter">Skills</label>
+      <span id="skills-filter-label">Skills</span>
       <aeris-multi-select
         inputId="skills-filter"
+        ariaLabelledBy="skills-filter-label"
         [options]="skillOptions"
         [(value)]="skills"
         filter
@@ -412,9 +423,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="countries-grouped">Deployment countries</label>
+      <span id="countries-grouped-label">Deployment countries</span>
       <aeris-multi-select
         inputId="countries-grouped"
+        ariaLabelledBy="countries-grouped-label"
         [options]="countryOptions"
         [(value)]="countries"
         filter
@@ -483,9 +495,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="teams-rich">Teams</label>
+      <span id="teams-rich-label">Teams</span>
       <aeris-multi-select
         inputId="teams-rich"
+        ariaLabelledBy="teams-rich-label"
         [options]="richOptions"
         [(value)]="teams"
         filter
@@ -575,9 +588,10 @@ export class MultiSelectTemplatesDemo {
 
 ```html
 <div class="field">
-  <label for="teams-template">Assigned teams</label>
+  <span id="teams-template-label">Assigned teams</span>
   <aeris-multi-select
     inputId="teams-template"
+    ariaLabelledBy="teams-template-label"
     [options]="richOptions"
     [(value)]="teams"
     display="chips"
@@ -661,9 +675,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-all">Team capabilities</label>
+      <span id="skills-all-label">Team capabilities</span>
       <aeris-multi-select
         inputId="skills-all"
+        ariaLabelledBy="skills-all-label"
         [options]="skillOptions"
         [(value)]="skills"
         filter
@@ -735,9 +750,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-limit">Primary skills</label>
+      <span id="skills-limit-label">Primary skills</span>
       <aeris-multi-select
         inputId="skills-limit"
+        ariaLabelledBy="skills-limit-label"
         [options]="skillOptions"
         [(value)]="limitedSkills"
         [selectionLimit]="3"
@@ -832,9 +848,10 @@ export class MultiSelectVirtualDemo {
 
 ```html
 <div class="field">
-  <label for="workspaces-virtual">Workspaces</label>
+  <span id="workspaces-virtual-label">Workspaces</span>
   <aeris-multi-select
     inputId="workspaces-virtual"
+    ariaLabelledBy="workspaces-virtual-label"
     [options]="largeOptions"
     [(value)]="virtualValues"
     filter
@@ -1029,9 +1046,10 @@ export class MultiSelectStatesDemo {
     <small class="state-message" aria-hidden="true">&nbsp;</small>
   </div>
   <div class="field">
-    <label for="skills-invalid">Required</label>
+    <span id="skills-invalid-label">Required</span>
     <aeris-multi-select
       inputId="skills-invalid"
+      ariaLabelledBy="skills-invalid-label"
       [options]="skillOptions"
       [(value)]="invalidValues"
       required
@@ -1162,9 +1180,10 @@ export class MultiSelectFormsDemo {
 ```html
 <div class="field-grid">
   <div class="field">
-    <label for="skills-reactive">Reactive Forms</label>
+    <span id="skills-reactive-label">Reactive Forms</span>
     <aeris-multi-select
       inputId="skills-reactive"
+      ariaLabelledBy="skills-reactive-label"
       [options]="skillOptions"
       [formControl]="reactiveSkills"
       fluid
@@ -1172,9 +1191,10 @@ export class MultiSelectFormsDemo {
     <small>Values: {{ reactiveSkills.value?.join(', ') || 'None' }}</small>
   </div>
   <div class="field">
-    <label for="skills-template">Template-driven forms</label>
+    <span id="skills-template-label">Template-driven forms</span>
     <aeris-multi-select
       inputId="skills-template"
+      ariaLabelledBy="skills-template-label"
       name="templateSkills"
       [options]="skillOptions"
       [(ngModel)]="templateSkills"
@@ -1236,7 +1256,7 @@ export class MultiSelectFormsDemo {
 
 - The focusable trigger follows the ARIA combobox pattern and controls a separate multi-select listbox.
 - Options expose aria-selected; disabled options expose aria-disabled and are skipped during navigation.
-- Use inputId with a visible label, or provide ariaLabel when no visible label exists.
+- Use ariaLabelledBy to link to the ID of a visible label. The combobox is not a native input, so inputId alone does not link a label. Use ariaLabel when no visible label exists.
 - Connect help and validation text with ariaDescribedBy. Required and invalid state are synchronized with ARIA.
 - Chip remove and clear actions are native buttons with configurable accessible names.
 - Filtering uses a labeled search field. Loading, empty, and selection-limit messages use status semantics.

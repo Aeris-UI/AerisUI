@@ -198,9 +198,10 @@ import { AerisEditor } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="product-notes">Product notes</label>
+      <span id="product-notes-label">Product notes</span>
       <aeris-editor
         inputId="product-notes"
+        ariaLabelledBy="product-notes-label"
         [(value)]="content"
         placeholder="Write product notes..."
         fluid
@@ -266,9 +267,10 @@ import { AerisEditor } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="release-notes">Release notes</label>
+      <span id="release-notes-label">Release notes</span>
       <aeris-editor
         inputId="release-notes"
+        ariaLabelledBy="release-notes-label"
         value="&lt;h2&gt;Version notes&lt;/h2&gt;&lt;p&gt;Use the toolbar to format text.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Fast setup&lt;/li&gt;&lt;li&gt;Accessible controls&lt;/li&gt;&lt;/ul&gt;"
         minHeight="14rem"
         fluid
@@ -330,9 +332,10 @@ import { AERIS_EDITOR_ALL_FORMATS, AerisEditor } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field editor-comprehensive">
-      <label for="comprehensive-editor">Product brief</label>
+      <span id="comprehensive-editor-label">Product brief</span>
       <aeris-editor
         inputId="comprehensive-editor"
+        ariaLabelledBy="comprehensive-editor-label"
         [(value)]="comprehensiveContent"
         [formats]="allFormats"
         minHeight="20rem"
@@ -404,9 +407,10 @@ import { $getRoot } from 'lexical';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="extension-editor">Article draft</label>
+      <span id="extension-editor-label">Article draft</span>
       <aeris-editor
         inputId="extension-editor"
+        ariaLabelledBy="extension-editor-label"
         [(value)]="extensionContent"
         [extensions]="wordCountExtension"
         fluid
@@ -487,9 +491,10 @@ import { AerisEditor, type AerisEditorFormat } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="short-summary">Short summary</label>
+      <span id="short-summary-label">Short summary</span>
       <aeris-editor
         inputId="short-summary"
+        ariaLabelledBy="short-summary-label"
         [(value)]="compactContent"
         [formats]="inlineFormats"
         minHeight="8rem"
@@ -696,9 +701,10 @@ export class EditorValidationDemo {
 
 ```html
 <div class="field editor-field">
-  <label for="validated-editor">Article body</label>
+  <span id="validated-editor-label">Article body</span>
   <aeris-editor
     inputId="validated-editor"
+    ariaLabelledBy="validated-editor-label"
     [(value)]="validationContent"
     required
     [invalid]="validationInvalid()"
@@ -792,18 +798,20 @@ export class EditorFormsDemo {
 ```html
 <div class="field-grid editor-state-grid">
   <div class="field">
-    <label for="reactive-editor">Reactive Forms</label>
+    <span id="reactive-editor-label">Reactive Forms</span>
     <aeris-editor
       inputId="reactive-editor"
+      ariaLabelledBy="reactive-editor-label"
       [formControl]="reactiveContent"
       minHeight="8rem"
       fluid
     />
   </div>
   <div class="field">
-    <label for="template-editor">Template-driven forms</label>
+    <span id="template-editor-label">Template-driven forms</span>
     <aeris-editor
       inputId="template-editor"
+      ariaLabelledBy="template-editor-label"
       name="templateEditor"
       [(ngModel)]="templateContent"
       minHeight="8rem"
@@ -867,7 +875,7 @@ export class EditorFormsDemo {
 ## Accessibility
 
 - The editable area uses role="textbox" with aria-multiline="true".
-- Associate a visible label through inputId, or provide ariaLabel only when no visible label exists.
+- Use ariaLabelledBy to link to the ID of a visible label. The editable textbox is not a native input, so inputId alone does not link a label. Use ariaLabel when no visible label exists.
 - The toolbar uses native buttons inside a labeled role="toolbar"; active inline formats expose aria-pressed and a solid, contrasting active fill distinct from the hover state.
 - Checklist items expose Lexical's checkbox semantics and can be operated with a pointer or keyboard while editing.
 - Consumer extensions are responsible for the semantics, keyboard behavior, focus management, and announcements of any custom nodes or controls they register.
