@@ -158,6 +158,7 @@ import { AerisNavbarModule } from '@aeris-ui/core/navbar';
 import { AerisKbdModule } from '@aeris-ui/core/kbd';
 import { AerisNativeSelect } from '@aeris-ui/core/select/native';
 import { AerisInputNumber } from '@aeris-ui/core/input-number';
+import { AerisPassword } from '@aeris-ui/core/password';
 import { AerisProgressBar } from '@aeris-ui/core/progress-bar';
 import { AerisRadioButton } from '@aeris-ui/core/radio-button';
 import { AerisTable } from '@aeris-ui/core/table';
@@ -168,7 +169,7 @@ import { provideAeris } from '@aeris-ui/core/theming';
   selector: 'aeris-ssr-consumer',
   imports: [AerisToolbarModule, AerisKbdModule, AerisNavbarModule, AerisSidebarModule, AerisCommandPalette, AerisListbox, AerisChipModule, AerisButtonForms, ReactiveFormsModule, AerisButtonGroup, AerisDatePicker, AerisSelect, AerisTabsModule, AerisCheckbox,
     AerisColorPicker, AerisDrawer, AerisInputNumber, AerisProgressBar, AerisRadioButton,
-    AerisTable, AerisNativeSelect],
+    AerisTable, AerisNativeSelect, AerisPassword],
   template: \`
     <aeris-toolbar floating ariaLabel="Packed floating actions"><button aerisToolbarItem>Archive</button></aeris-toolbar>
     <aeris-toolbar floating floatingScope="container" ariaLabel="Packed contained actions"><button aerisToolbarItem>Restore</button></aeris-toolbar>
@@ -195,6 +196,9 @@ import { provideAeris } from '@aeris-ui/core/theming';
     <aeris-chip-group ariaLabel="Packed chips" selectionMode="single" value="one" [items]="[{ id: 'one', label: 'Packed choice' }]" />
     <aeris-color-picker ariaLabel="Accent" value="#33445580" alpha />
     <aeris-input-number ariaLabel="Quantity" [value]="2" />
+    <div style="width: min(100%, 18.5rem)">
+      <aeris-password ariaLabel="Packed password" value="Example-password" fluid toggleMask [feedback]="false" />
+    </div>
     <aeris-progress-bar ariaLabel="Progress" [value]="50" [steps]="steps" />
     <aeris-drawer header="Details" position="bottom" [snapPoints]="[0.5, 1]" swipeToClose />
     <aeris-sidebar ariaLabel="Packed sidebar">

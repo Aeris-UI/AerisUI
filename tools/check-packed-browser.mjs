@@ -163,6 +163,12 @@ try {
     );
     await page.getByRole('tab', { name: 'Statistics', exact: true }).click();
     await page.locator('[data-deferred-statistics]').waitFor({ state: 'visible' });
+    await page.setViewportSize({ width: 320, height: 740 });
+    const passwordWidths = await page.locator('aeris-password input').evaluate((input) => ({
+      field: input.getBoundingClientRect().width,
+      host: input.closest('aeris-password').getBoundingClientRect().width,
+    }));
+    assert.equal(passwordWidths.field, passwordWidths.host, 'Fluid Password overflowed its host.');
   }
   assert.deepEqual(errors, [], 'Browser hydration logged errors.');
   console.log(
