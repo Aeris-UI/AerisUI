@@ -837,7 +837,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     }
   }
 
-  protected handlePanelEscape(event: KeyboardEvent): void {
+  protected handlePanelEscape(event: Event): void {
     if (event.defaultPrevented) return;
     event.preventDefault();
     event.stopPropagation();
