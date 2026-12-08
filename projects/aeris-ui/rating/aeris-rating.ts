@@ -34,7 +34,6 @@ let ratingId = 0;
       [attr.data-size]="size()"
       [attr.data-disabled]="effectiveDisabled() || null"
       [attr.data-focused]="focusedState() || null"
-      [style.--aeris-rating-progress]="visualFillWidth()"
       [style.--aeris-rating-max]="maxStars()"
     >
       @if (name()) {
@@ -68,7 +67,11 @@ let ratingId = 0;
         (focus)="handleFocus($event)"
         (blur)="handleBlur($event)"
       >
-        <span class="aeris-rating__stars" aria-hidden="true">
+        <span
+          class="aeris-rating__stars"
+          aria-hidden="true"
+          [style.--aeris-rating-progress]="visualFillWidth()"
+        >
           <span class="aeris-rating__layer aeris-rating__layer--empty">
             @for (item of stars(); track item) {
               <span class="aeris-rating__star">
@@ -302,7 +305,7 @@ export class AerisRating implements ControlValueAccessor {
     const starUnits = partialStar > 0 ? fullStars + partialStar : fullStars;
     const gapUnits = partialStar > 0 ? fullStars : Math.max(0, fullStars - 1);
 
-    return `calc(${starUnits} * var(--_star-size) + ${gapUnits} * var(--_gap))`;
+    return `calc(${starUnits} * var(--_fitted-star-size) + ${gapUnits} * var(--_fitted-gap))`;
   }
 
   private normalizeValue(value: number): number {
