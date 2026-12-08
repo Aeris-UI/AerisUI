@@ -6475,7 +6475,7 @@
             {
               "language": "HTML",
               "label": "HTML",
-              "code": "<div class=\"field\">\n  <label for=\"color-validation\">Required color</label>\n  <aeris-color-picker\n    inputId=\"color-validation\"\n    [(value)]=\"invalidColor\"\n    [invalid]=\"invalid()\"\n    required\n    clearable\n    ariaDescribedBy=\"color-validation-message\"\n    (blurred)=\"touched.set(true)\"\n  />\n  <small\n    id=\"color-validation-message\"\n    class=\"validation-message\"\n    [class.error]=\"invalid()\"\n    aria-live=\"polite\"\n  >\n    {{ invalid() ? 'Select a color.' : 'Required.' }}\n  </small>\n</div>"
+              "code": "<div class=\"field\">\n  <label id=\"color-validation-label\" for=\"color-validation\">Required color</label>\n  <aeris-color-picker\n    inputId=\"color-validation\"\n    [(value)]=\"invalidColor\"\n    [invalid]=\"invalid()\"\n    required\n    clearable\n    ariaLabelledBy=\"color-validation-label\"\n    ariaDescribedBy=\"color-validation-message\"\n    (blurred)=\"touched.set(true)\"\n  />\n  <small\n    id=\"color-validation-message\"\n    class=\"validation-message\"\n    [class.error]=\"invalid()\"\n    aria-live=\"polite\"\n  >\n    {{ invalid() ? 'Select a color.' : 'Choose a color for this field.' }}\n  </small>\n</div>"
             },
             {
               "language": "CSS",

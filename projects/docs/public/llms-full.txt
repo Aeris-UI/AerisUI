@@ -7713,13 +7713,14 @@ export class ColorPickerValidationDemo {
 
 ```html
 <div class="field">
-  <label for="color-validation">Required color</label>
+  <label id="color-validation-label" for="color-validation">Required color</label>
   <aeris-color-picker
     inputId="color-validation"
     [(value)]="invalidColor"
     [invalid]="invalid()"
     required
     clearable
+    ariaLabelledBy="color-validation-label"
     ariaDescribedBy="color-validation-message"
     (blurred)="touched.set(true)"
   />
@@ -7729,7 +7730,7 @@ export class ColorPickerValidationDemo {
     [class.error]="invalid()"
     aria-live="polite"
   >
-    {{ invalid() ? 'Select a color.' : 'Required.' }}
+    {{ invalid() ? 'Select a color.' : 'Choose a color for this field.' }}
   </small>
 </div>
 ```
