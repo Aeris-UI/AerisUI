@@ -67,3 +67,15 @@ test('MultiSelect chips have a full 24px remove target', async ({ page }) => {
   await target.click();
   await expect(remove).toHaveCount(count - 1);
 });
+
+test('icon-only templated breadcrumbs expose text without adding interactive items', async ({
+  page,
+}) => {
+  await page.goto('/components/breadcrumb');
+  const nav = page.getByRole('navigation', { name: 'Product path with icons' });
+  await expect(nav).toBeVisible();
+  const snapshot = await nav.ariaSnapshot();
+  expect(snapshot).toContain('Home');
+  expect(snapshot).toContain('More sections');
+  await expect(nav.getByRole('link').or(nav.getByRole('button'))).toHaveCount(0);
+});

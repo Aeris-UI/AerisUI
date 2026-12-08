@@ -162,6 +162,15 @@ a.aeris-breadcrumb__item:focus-visible {
   opacity: var(--aeris-breadcrumb-disabled-opacity, 0.54);
 }
 
+.aeris-breadcrumb__sr-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .aeris-breadcrumb__item-icon {
   display: inline-grid;
   flex: 0 0 auto;

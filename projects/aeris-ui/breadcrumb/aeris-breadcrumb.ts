@@ -135,10 +135,12 @@ let nextBreadcrumbId = 0;
               @if (itemTemplate(); as template) {
                 <span
                   class="aeris-breadcrumb__item aeris-breadcrumb__item--custom"
-                  [attr.aria-label]="entry.accessibleLabel || null"
                   [attr.aria-current]="entry.current ? ariaCurrent() : null"
                   [attr.aria-disabled]="entry.disabled || null"
                 >
+                  @if (!item.label && entry.accessibleLabel) {
+                    <span class="aeris-breadcrumb__sr-label">{{ entry.accessibleLabel }}</span>
+                  }
                   <ng-container
                     [ngTemplateOutlet]="template.template"
                     [ngTemplateOutletContext]="{
@@ -153,7 +155,6 @@ let nextBreadcrumbId = 0;
               } @else if (entry.current || entry.disabled) {
                 <span
                   class="aeris-breadcrumb__item"
-                  [attr.aria-label]="entry.accessibleLabel || null"
                   [attr.aria-current]="entry.current ? ariaCurrent() : null"
                   [attr.aria-disabled]="entry.disabled || null"
                 >
@@ -163,7 +164,10 @@ let nextBreadcrumbId = 0;
                     }}</span>
                   }
                   @if (item.label) {
-                    <span>{{ item.label }}</span>
+                    <span [attr.aria-hidden]="item.ariaLabel ? 'true' : null">{{ item.label }}</span>
+                  }
+                  @if ((!item.label || item.ariaLabel) && entry.accessibleLabel) {
+                    <span class="aeris-breadcrumb__sr-label">{{ entry.accessibleLabel }}</span>
                   }
                 </span>
               } @else if (item.href) {
