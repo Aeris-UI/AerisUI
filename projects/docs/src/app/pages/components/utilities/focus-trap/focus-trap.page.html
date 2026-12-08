@@ -42,7 +42,9 @@
                     class="focus-trap-card"
                     [aerisFocusTrap]="basicTrapEnabled()"
                     aria-label="Profile preferences"
-                    (keydown.escape)="basicTrapEnabled.set(false); basicStart.focus()"
+                    (keydown.escape)="
+                      basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()
+                    "
                   >
                     <label for="focus-trap-name"
                       >Display name<input id="focus-trap-name" aerisInputText autocomplete="name"
@@ -51,7 +53,9 @@
                     <button
                       aerisButton
                       type="button"
-                      (click)="basicTrapEnabled.set(false); basicStart.focus()"
+                      (click)="
+                        basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()
+                      "
                     >
                       Exit focus trap
                     </button>
@@ -75,7 +79,9 @@
       class="focus-trap-card"
       [aerisFocusTrap]="basicTrapEnabled()"
       aria-label="Profile preferences"
-      (keydown.escape)="basicTrapEnabled.set(false); basicStart.focus()"
+      (keydown.escape)="
+        basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()
+      "
     &gt;
       &lt;label for="focus-trap-name"&gt;
         Display name
@@ -85,7 +91,7 @@
       &lt;button
         aerisButton
         type="button"
-        (click)="basicTrapEnabled.set(false); basicStart.focus()"
+        (click)="basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()"
       &gt;
         Exit focus trap
       &lt;/button&gt;
@@ -118,7 +124,9 @@
                     class="focus-trap-card"
                     [aerisFocusTrap]="trapEnabled()"
                     aria-label="Controlled sign-in region"
-                    (keydown.escape)="trapEnabled.set(false); controlledStart.focus()"
+                    (keydown.escape)="
+                      trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()
+                    "
                   >
                     <label for="controlled-trap-email"
                       >Email address<input
@@ -130,7 +138,9 @@
                     <button
                       aerisButton
                       type="button"
-                      (click)="trapEnabled.set(false); controlledStart.focus()"
+                      (click)="
+                        trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()
+                      "
                     >
                       Exit focus region
                     </button>
@@ -156,7 +166,9 @@
       class="focus-trap-card"
       [aerisFocusTrap]="trapEnabled()"
       aria-label="Controlled sign-in region"
-      (keydown.escape)="trapEnabled.set(false); controlledStart.focus()"
+      (keydown.escape)="
+        trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()
+      "
     &gt;
       &lt;label for="controlled-trap-email"&gt;
         Email address
@@ -170,7 +182,7 @@
       &lt;button
         aerisButton
         type="button"
-        (click)="trapEnabled.set(false); controlledStart.focus()"
+        (click)="trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()"
       &gt;
         Exit focus region
       &lt;/button&gt;
@@ -205,7 +217,9 @@
                     class="focus-trap-card"
                     [aerisFocusTrap]="dynamicTrapEnabled()"
                     aria-label="Team member form"
-                    (keydown.escape)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+                    (keydown.escape)="
+                      dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+                    "
                   >
                     <label for="dynamic-trap-name"
                       >Name<input id="dynamic-trap-name" aerisInputText autocomplete="name"
@@ -231,7 +245,9 @@
                       <button
                         aerisButton
                         type="button"
-                        (click)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+                        (click)="
+                          dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+                        "
                       >
                         Exit focus trap
                       </button>
@@ -255,7 +271,9 @@
       class="focus-trap-card"
       [aerisFocusTrap]="dynamicTrapEnabled()"
       aria-label="Team member form"
-      (keydown.escape)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+      (keydown.escape)="
+        dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+      "
     &gt;
       &lt;label for="dynamic-trap-name"&gt;
         Name
@@ -284,7 +302,9 @@
         &lt;button
           aerisButton
           type="button"
-          (click)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+          (click)="
+            dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+          "
         &gt;
           Exit focus trap
         &lt;/button&gt;

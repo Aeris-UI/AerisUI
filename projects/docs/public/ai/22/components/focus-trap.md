@@ -48,7 +48,7 @@ Start the trap to see focus wrap. Press Escape or use Exit focus trap to leave.
 #### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
 import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
@@ -62,6 +62,7 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
 })
 export class FocusTrapBasicDemo {
   protected readonly basicTrapEnabled = signal(false);
+  protected readonly basicStartButton = viewChild('basicStart', { read: ElementRef<HTMLButtonElement> });
 }
 ```
 
@@ -84,7 +85,9 @@ export class FocusTrapBasicDemo {
       class="focus-trap-card"
       [aerisFocusTrap]="basicTrapEnabled()"
       aria-label="Profile preferences"
-      (keydown.escape)="basicTrapEnabled.set(false); basicStart.focus()"
+      (keydown.escape)="
+        basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()
+      "
     >
       <label for="focus-trap-name">
         Display name
@@ -94,7 +97,7 @@ export class FocusTrapBasicDemo {
       <button
         aerisButton
         type="button"
-        (click)="basicTrapEnabled.set(false); basicStart.focus()"
+        (click)="basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()"
       >
         Exit focus trap
       </button>
@@ -160,7 +163,7 @@ Disable the boundary when a workflow no longer needs to contain keyboard focus.
 #### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
 import { AerisInputText } from '@aeris-ui/core/input-text';
@@ -173,6 +176,7 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
 })
 export class FocusTrapControlledDemo {
   protected readonly trapEnabled = signal(false);
+  protected readonly controlledStartButton = viewChild('controlledStart', { read: ElementRef<HTMLButtonElement> });
 
   protected toggleTrap(): void {
     this.trapEnabled.update((enabled) => !enabled);
@@ -199,7 +203,9 @@ export class FocusTrapControlledDemo {
       class="focus-trap-card"
       [aerisFocusTrap]="trapEnabled()"
       aria-label="Controlled sign-in region"
-      (keydown.escape)="trapEnabled.set(false); controlledStart.focus()"
+      (keydown.escape)="
+        trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()
+      "
     >
       <label for="controlled-trap-email">
         Email address
@@ -213,7 +219,7 @@ export class FocusTrapControlledDemo {
       <button
         aerisButton
         type="button"
-        (click)="trapEnabled.set(false); controlledStart.focus()"
+        (click)="trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()"
       >
         Exit focus region
       </button>
@@ -291,7 +297,7 @@ Focusable descendants are discovered as content is added, removed, disabled, or 
 #### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
 import { AerisInputText } from '@aeris-ui/core/input-text';
@@ -304,6 +310,7 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
 })
 export class FocusTrapDynamicDemo {
   protected readonly dynamicTrapEnabled = signal(false);
+  protected readonly dynamicStartButton = viewChild('dynamicStart', { read: ElementRef<HTMLButtonElement> });
   protected readonly secondaryFieldVisible = signal(false);
 
   protected toggleSecondaryField(): void {
@@ -331,7 +338,9 @@ export class FocusTrapDynamicDemo {
       class="focus-trap-card"
       [aerisFocusTrap]="dynamicTrapEnabled()"
       aria-label="Team member form"
-      (keydown.escape)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+      (keydown.escape)="
+        dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+      "
     >
       <label for="dynamic-trap-name">
         Name
@@ -360,7 +369,9 @@ export class FocusTrapDynamicDemo {
         <button
           aerisButton
           type="button"
-          (click)="dynamicTrapEnabled.set(false); dynamicStart.focus()"
+          (click)="
+            dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+          "
         >
           Exit focus trap
         </button>
