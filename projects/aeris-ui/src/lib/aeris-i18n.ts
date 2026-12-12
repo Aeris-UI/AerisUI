@@ -36,8 +36,18 @@ export class AerisI18nService {
   readonly locale = computed(() => this.language()?.locale ?? this.fallbackLocale);
   readonly messages = computed<AerisMessages>(() => this.language()?.messages ?? {});
   private readonly digits = computed(
-    () => new Intl.NumberFormat(this.locale(), { useGrouping: false }),
+    () =>
+      new Intl.NumberFormat(this.locale(), { useGrouping: false, maximumSignificantDigits: 21 }),
   );
+
+  private readonly percentFormat = computed(
+    () => new Intl.NumberFormat(this.locale(), { style: 'percent' }),
+  );
+
+  /** @internal Format a percentage already expressed on the 0–100 scale. */
+  percent(value: number): string {
+    return this.percentFormat().format(value / 100);
+  }
 
   /** Replace, rather than merge, so a previous language cannot leak into a partial translation. */
   setLanguage(language: AerisLanguage): void {
@@ -100,5 +110,6 @@ export function ɵaerisMessages<G extends Group>(
     format,
     locale: service.locale,
     number: (value: number) => service.number(value),
+    percent: (value: number) => service.percent(value),
   };
 }

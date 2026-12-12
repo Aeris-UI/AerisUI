@@ -168,7 +168,9 @@ let multiSelectId = 0;
                   <button
                     class="aeris-multi-select__chip-remove"
                     type="button"
-                    [attr.aria-label]="i18n.format('removeItem', { label: option.label })"
+                    [attr.aria-label]="
+                      i18n.format('removeItem', { action: removeText(), label: option.label })
+                    "
                     [disabled]="effectiveDisabled()"
                     (click)="removeChip(option, $event)"
                   >
@@ -184,7 +186,7 @@ let multiSelectId = 0;
               }
               @if (hiddenSelectedCount() > 0) {
                 <span class="aeris-multi-select__chip aeris-multi-select__chip--count">
-                  +{{ hiddenSelectedCount() }}
+                  +{{ i18n.number(hiddenSelectedCount()) }}
                 </span>
               }
             </span>
@@ -270,7 +272,11 @@ let multiSelectId = 0;
                 ></span
               ></span>
               <span>{{ selectAllLabel() }}</span>
-              <small>{{ selectedOptions().length }}/{{ selectableOptions().length }}</small>
+              <small
+                >{{ i18n.number(selectedOptions().length) }}/{{
+                  i18n.number(selectableOptions().length)
+                }}</small
+              >
             </button>
           }
 
@@ -463,6 +469,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
   readonly name = input('');
   readonly valueSeparator = input(',');
   protected readonly i18n = ɵaerisMessages('multiSelect', multiSelectMessages);
+  protected readonly removeText = this.i18n.text('remove', undefined, 'remove');
   readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
   readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input('');

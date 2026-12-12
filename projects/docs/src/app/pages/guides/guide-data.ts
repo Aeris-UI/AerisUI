@@ -2389,6 +2389,7 @@ export class LanguageExample {
           'Copy the English JSON into your translation system. The file lists every component key, including screen-reader text. Keep the keys and placeholders unchanged. Remove unused entries so shared overrides can take effect. Pass the resulting object as messages, not as the whole language.',
           'The optional common group provides shortcuts: close, cancel, clear, search, loading, optional, confirm, remove, noOptions, noMatches, expand and collapse. Use component keys for more specific wording.',
           'Translate application data, column headers, templates and your own errors separately. Set the document language and direction in your application. A locale input takes priority over the Aeris locale, which falls back to Angular’s LOCALE_ID.',
+          'DatePicker localizes labels, digits and the first day of the week while keeping the Gregorian calendar. Changing the locale does not change the selected date.',
         ],
         links: [
           { label: 'English messages (JSON)', href: '/aeris-messages.en.json', external: true },

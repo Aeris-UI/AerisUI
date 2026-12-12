@@ -480,6 +480,7 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
   readonly emptyFilterMessage = this.i18n.text(
     'emptyFilterMessage',
     this.emptyFilterMessageOverride,
+    'noMatches',
   );
   readonly panelMaxHeight = input('18rem');
   readonly appendTo = input<AerisAppendTo>();

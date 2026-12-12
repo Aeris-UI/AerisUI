@@ -219,7 +219,7 @@ let nextPickListId = 0;
         <section class="aeris-pick-list__pane" [attr.aria-label]="paneHeader(side)">
           <header class="aeris-pick-list__header">
             <strong>{{ paneHeader(side) }}</strong>
-            <span>{{ collection(side).length }}</span>
+            <span>{{ i18n.number(collection(side).length) }}</span>
           </header>
 
           @if (showFilter()) {

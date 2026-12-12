@@ -11,5 +11,6 @@ export const multiSelectMessages = {
   emptyMessage: 'No options available',
   emptyFilterMessage: 'No matching options',
   loadingMessage: 'Loading options',
-  removeItem: 'Remove {label}',
+  remove: 'Remove',
+  removeItem: '{action} {label}',
 } as const;

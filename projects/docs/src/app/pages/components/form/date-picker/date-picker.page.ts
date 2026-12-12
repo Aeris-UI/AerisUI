@@ -395,8 +395,9 @@ interface AerisDatePickerChangeEvent {
     {
       name: 'locale',
       type: 'string',
-      defaultValue: "'en-US'",
-      description: 'BCP 47 locale used for labels and formatted values.',
+      defaultValue: 'Aeris locale',
+      description:
+        'BCP 47 locale for labels and formatted dates. Defaults to the Aeris locale, then Angular’s LOCALE_ID.',
     },
     {
       name: 'dateStyle',

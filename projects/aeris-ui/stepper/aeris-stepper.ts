@@ -157,7 +157,7 @@ export class AerisStep {
               } @else if (state.completed) {
                 <span aerisInternalIcon="check" class="aeris-stepper__check"></span>
               } @else {
-                {{ state.index + 1 }}
+                {{ i18n.number(state.index + 1) }}
               }
             </span>
             <span class="aeris-stepper__header">

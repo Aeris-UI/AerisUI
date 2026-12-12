@@ -57,7 +57,7 @@ export function calendarCells(
 ): readonly AerisCalendarCell[] {
   const monthStart = localDate(month.getFullYear(), month.getMonth(), 1);
   const gridStart = startOfWeek(monthStart, firstDayOfWeek);
-  const formatter = new Intl.DateTimeFormat(locale, { dateStyle: 'full' });
+  const formatter = new Intl.DateTimeFormat(locale, { calendar: 'gregory', dateStyle: 'full' });
 
   return Array.from({ length: 42 }, (_, index) => {
     const date = addDays(gridStart, index);

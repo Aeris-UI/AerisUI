@@ -2051,6 +2051,8 @@ The optional common group provides shortcuts: close, cancel, clear, search, load
 
 Translate application data, column headers, templates and your own errors separately. Set the document language and direction in your application. A locale input takes priority over the Aeris locale, which falls back to Angular’s LOCALE_ID.
 
+DatePicker localizes labels, digits and the first day of the week while keeping the Gregorian calendar. Changing the locale does not change the selected date.
+
 - [English messages (JSON)](https://aeris-ui.dev/aeris-messages.en.json)
 - [Right-to-left layouts](https://aeris-ui.dev/guides/rtl)
 
@@ -8209,7 +8211,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
 | `calendarAriaLabel` | `string` | `'Choose a date'` | Accessible name for the calendar dialog. |
 | `size` | `AerisDatePickerSize` | `'md'` | Control density from extra small through large. Options: 'xs', 'sm', 'md', 'lg'. |
 | `appearance` | `AerisDatePickerAppearance` | `'outline'` | Outlined or filled field treatment. Options: 'outline', 'filled'. |
-| `locale` | `string` | `'en-US'` | BCP 47 locale used for labels and formatted values. |
+| `locale` | `string` | `Aeris locale` | BCP 47 locale for labels and formatted dates. Defaults to the Aeris locale, then Angular’s LOCALE_ID. |
 | `dateStyle` | `AerisDatePickerDateStyle` | `'medium'` | Intl.DateTimeFormat date style used in the trigger for day selection. Month and year views show only their selected precision. Options: 'short', 'medium', 'long', 'full'. |
 | `hourCycle` | `AerisDatePickerHourCycle` | `'24'` | Formats and edits time with 00–23 hours in 24-hour mode, or 1–12 hours and AM/PM in 12-hour mode, including midnight. Options: 12, 24. |
 | `showSeconds` | `boolean` | `false` | Adds a seconds field to date-time and time-only modes, including editable entry. Existing hidden seconds are retained when editable entry changes other parts. |
@@ -13923,7 +13925,7 @@ import { AerisInputNumber } from '@aeris-ui/core/input-number';
 | `ariaLabel` | `string &#124; undefined` | `undefined` | Accessible name when a visible label cannot be associated. |
 | `ariaLabelledBy` | `string &#124; undefined` | `undefined` | IDs of elements that label the input. |
 | `ariaDescribedBy` | `string &#124; undefined` | `undefined` | IDs of help and validation messages. |
-| `locale` | `string` | `'en-US'` | BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols. |
+| `locale` | `string` | `Aeris locale` | BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols. Defaults to the Aeris locale, then Angular’s LOCALE_ID. |
 | `mode` | `'decimal' &#124; 'currency'` | `'decimal'` | Number formatting mode. |
 | `currency` | `string` | `'USD'` | ISO 4217 currency code used in currency mode. |
 | `currencyDisplay` | `AerisInputNumberCurrencyDisplay` | `'symbol'` | Currency label style. Options: 'symbol', 'narrowSymbol', 'code', 'name'. |
@@ -18673,7 +18675,7 @@ import { AerisMultiSelect, type AerisSelectOption } from '@aeris-ui/core/multi-s
 | `filterValue` | `string (model)` | `''` | Controlled filter query. |
 | `filterMatchMode` | `contains &#124; startsWith &#124; endsWith &#124; equals` | `'contains'` | Local matching strategy. |
 | `filterFields` | `readonly ('label' &#124; 'description' &#124; 'group')[]` | `['label']` | Option fields included in filtering. |
-| `filterLocale` | `string &#124; undefined` | `undefined` | Locale used for case normalization. |
+| `filterLocale` | `string &#124; undefined` | `undefined` | Locale for case-insensitive filtering. Defaults to the Aeris locale. |
 | `filterPlaceholder` | `string` | `'Search options'` | Visible filter placeholder. |
 | `filterAriaLabel` | `string` | `'Search options'` | Accessible name for the filter field. |
 | `filterClearAriaLabel` | `string` | `'Clear search'` | Accessible name for clearing the filter. |
@@ -22564,7 +22566,7 @@ import { AerisSelect, type AerisSelectOption } from '@aeris-ui/core/select';
 | `filterValue` | `string (model)` | `''` | Controlled filter query with two-way binding. |
 | `filterMatchMode` | `AerisSelectFilterMatchMode` | `'contains'` | Matching strategy for local filtering. Options: 'contains', 'startsWith', 'endsWith', 'equals'. |
 | `filterFields` | `readonly ('label' &#124; 'description' &#124; 'group')[]` | `['label']` | Option fields included in local filtering. |
-| `filterLocale` | `string &#124; undefined` | `undefined` | Locale used for case normalization. |
+| `filterLocale` | `string &#124; undefined` | `undefined` | Locale for case-insensitive filtering. Defaults to the Aeris locale. |
 | `filterPlaceholder` | `string` | `'Search options'` | Visible filter placeholder. |
 | `filterAriaLabel` | `string` | `'Search options'` | Accessible name for the filter field. |
 | `showFilterClear` | `boolean` | `false` | Shows a button that clears the current filter query. |

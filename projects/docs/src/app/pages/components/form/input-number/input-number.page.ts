@@ -166,9 +166,9 @@ type AerisInputNumberCurrencyDisplay =
     {
       name: 'locale',
       type: 'string',
-      defaultValue: "'en-US'",
+      defaultValue: 'Aeris locale',
       description:
-        'BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols.',
+        'BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols. Defaults to the Aeris locale, then Angular’s LOCALE_ID.',
     },
     {
       name: 'mode',

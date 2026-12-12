@@ -78,6 +78,8 @@ test('popup time controls use styled steppers and toggle AM/PM without closing',
     await expect(hour).toHaveValue('11');
   } else {
     await expect(hour).toHaveAttribute('aria-valuenow', '10');
+    const localizedHour = await page.evaluate(() => new Intl.NumberFormat('ar-EG').format(10));
+    await expect(hour.locator('[data-selected]')).toHaveText(localizedHour);
     for (const input of await panel.locator('input[type="number"]').all())
       await expect(input).toBeHidden();
   }

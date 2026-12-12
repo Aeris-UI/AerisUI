@@ -170,7 +170,7 @@ export class AerisProgressSpinner {
   protected readonly valueText = computed(() => {
     const formatter = this.valueFormatter();
     if (formatter) return formatter(this.valueContext());
-    return `${Math.round(this.percent())}%`;
+    return this.i18n.percent(this.percent());
   });
 
   protected readonly resolvedAriaValueText = computed(() => {

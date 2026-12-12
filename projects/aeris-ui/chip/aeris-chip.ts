@@ -165,7 +165,9 @@ export class AerisChip {
     const name = this.label().trim() || this.ariaLabel().trim();
     return (
       this.removeAriaLabel().trim() ||
-      (name ? this.i18n.format('removeItem', { name }) : this.i18n.get('removeChip', 'remove'))
+      (name
+        ? this.i18n.format('removeItem', { action: this.removeText(), name })
+        : this.i18n.get('removeChip', 'remove'))
     );
   });
   protected readonly resolvedRemoveLabelledBy = computed(() =>

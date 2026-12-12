@@ -288,7 +288,7 @@ let colorPickerId = 0;
 
             <label class="aeris-color-picker__hue">
               <span
-                >{{ hueLabel() }} <output>{{ hsvValue().h }}°</output></span
+                >{{ hueLabel() }} <output>{{ i18n.number(hsvValue().h) }}°</output></span
               >
               <input
                 type="range"
@@ -308,7 +308,7 @@ let colorPickerId = 0;
             @if (alpha()) {
               <label class="aeris-color-picker__hue aeris-color-picker__alpha">
                 <span
-                  >{{ opacityLabel() }} <output>{{ opacityPercent() }}%</output></span
+                  >{{ opacityLabel() }} <output>{{ opacityText() }}</output></span
                 >
                 <input
                   type="range"
@@ -317,7 +317,7 @@ let colorPickerId = 0;
                   step="1"
                   [value]="opacityPercent()"
                   [attr.aria-label]="alphaAriaLabel()"
-                  [attr.aria-valuetext]="opacityPercent() + '%'"
+                  [attr.aria-valuetext]="opacityText()"
                   [style.--aeris-color-picker-alpha-color]="opaqueHex()"
                   [style.--aeris-color-picker-hue-color]="opaqueHex()"
                   (input)="handleAlphaInput($event)"
@@ -666,10 +666,12 @@ export class AerisColorPicker implements ControlValueAccessor {
         return this.opacityPercent();
     }
   });
-  protected readonly channelText = computed(
-    () =>
-      `${Math.round(this.channelValue())}${this.channel() === 'hue' ? '°' : this.channelMax() === 100 ? '%' : ''}`,
-  );
+  protected readonly opacityText = computed(() => this.i18n.percent(this.opacityPercent()));
+  protected readonly channelText = computed(() => {
+    const value = Math.round(this.channelValue());
+    if (this.channelMax() === 100) return this.i18n.percent(value);
+    return this.i18n.number(value) + (this.channel() === 'hue' ? '°' : '');
+  });
   protected readonly channelGradient = computed(() => {
     const colors =
       this.channel() === 'hue'

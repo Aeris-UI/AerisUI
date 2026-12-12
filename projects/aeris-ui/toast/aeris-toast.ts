@@ -444,7 +444,7 @@ export class AerisToastService {
           animate.enter="aeris-toast__overflow--entering"
           animate.leave="aeris-toast__overflow--leaving"
         >
-          +{{ hiddenCount() }}
+          +{{ i18n.number(hiddenCount()) }}
         </span>
       }
     </section>

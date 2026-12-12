@@ -49,9 +49,9 @@ class TextVisitor extends TmplAstRecursiveVisitor {
   }
   checkExpression(expression) {
     // Include fallback and concatenated text, but not identifiers such as 'dayPeriod'.
-    for (const match of expression.source.matchAll(/'([^']+)'/g)) {
-      if (/^[A-Z][a-z]|\s[a-zA-Z]|[a-zA-Z]\s/.test(match[1])) {
-        checkText(this.path, match[1]);
+    for (const match of expression.source.matchAll(/(['"])(.*?)\1/g)) {
+      if (/^[A-Z][a-z]|\s[a-zA-Z]|[a-zA-Z]\s/.test(match[2])) {
+        checkText(this.path, match[2]);
       }
     }
   }
@@ -87,9 +87,21 @@ function checkSource(source) {
       checkTemplate(source.fileName, node.initializer.text);
     }
     if (
+      ts.isPropertyAssignment(node) &&
+      ts.isStringLiteralLike(node.name) &&
+      textAttribute.test(node.name.text) &&
+      ts.isStringLiteralLike(node.initializer) &&
+      ts.isPropertyAssignment(node.parent.parent) &&
+      node.parent.parent.name.getText() === 'host'
+    ) {
+      checkText(source.fileName, node.initializer.text);
+    }
+    if (
       ts.isPropertyDeclaration(node) &&
       node.name.getText() !== 'optionLabel' &&
-      /(label|text|message|placeholder|title|description|hint)$/i.test(node.name.getText())
+      /(label|text|message|placeholder|title|description|hint|header|caption|tooltip|summary)$/i.test(
+        node.name.getText(),
+      )
     ) {
       const init = node.initializer;
       if (

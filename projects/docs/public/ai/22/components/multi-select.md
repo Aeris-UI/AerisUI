@@ -61,7 +61,7 @@ import { AerisMultiSelect, type AerisSelectOption } from '@aeris-ui/core/multi-s
 | `filterValue` | `string (model)` | `''` | Controlled filter query. |
 | `filterMatchMode` | `contains &#124; startsWith &#124; endsWith &#124; equals` | `'contains'` | Local matching strategy. |
 | `filterFields` | `readonly ('label' &#124; 'description' &#124; 'group')[]` | `['label']` | Option fields included in filtering. |
-| `filterLocale` | `string &#124; undefined` | `undefined` | Locale used for case normalization. |
+| `filterLocale` | `string &#124; undefined` | `undefined` | Locale for case-insensitive filtering. Defaults to the Aeris locale. |
 | `filterPlaceholder` | `string` | `'Search options'` | Visible filter placeholder. |
 | `filterAriaLabel` | `string` | `'Search options'` | Accessible name for the filter field. |
 | `filterClearAriaLabel` | `string` | `'Clear search'` | Accessible name for clearing the filter. |

@@ -39,7 +39,7 @@
     "ariaLabel": "Chips",
     "emptyMessage": "No chips",
     "remove": "Remove",
-    "removeItem": "Remove {name}",
+    "removeItem": "{action} {name}",
     "removeChip": "Remove chip"
   },
   "codeBlock": {
@@ -336,7 +336,8 @@
     "emptyMessage": "No options available",
     "emptyFilterMessage": "No matching options",
     "loadingMessage": "Loading options",
-    "removeItem": "Remove {label}"
+    "remove": "Remove",
+    "removeItem": "{action} {label}"
   },
   "navbar": {
     "ariaLabel": "Primary navigation",

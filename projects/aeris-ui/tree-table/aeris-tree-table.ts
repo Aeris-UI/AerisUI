@@ -372,6 +372,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   readonly emptyFilterMessage = this.i18n.text(
     'emptyFilterMessage',
     this.emptyFilterMessageOverride,
+    'noMatches',
   );
   readonly editable = input(false, { transform: booleanAttribute });
   readonly cellEditable = input<AerisTreeTableCellEditable<TData>>();

@@ -124,9 +124,9 @@ let textareaId = 0;
           [attr.aria-live]="countLive() ? 'polite' : null"
         >
           @if (maxLength(); as maximum) {
-            {{ characterCount() }} / {{ maximum }}
+            {{ i18n.number(characterCount()) }} / {{ i18n.number(maximum) }}
           } @else {
-            {{ characterCount() }}
+            {{ i18n.number(characterCount()) }}
           }
         </span>
       }

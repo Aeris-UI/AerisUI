@@ -96,7 +96,7 @@ export class AerisFilterService {
     const constraint = this.registry().get(mode);
     if (!constraint) return [];
 
-    const context = { mode, locale: options.locale } satisfies AerisFilterContext;
+    const context = { mode, locale: options.locale ?? this.locale() } satisfies AerisFilterContext;
     const fields = options.fields?.filter((field) =>
       typeof field === 'function' ? true : field.trim().length > 0,
     );
@@ -123,7 +123,7 @@ export class AerisFilterService {
     if (!constraint) return false;
     return this.applyConstraint(constraint, value, filter, {
       mode: normalizedMode,
-      locale,
+      locale: locale ?? this.locale(),
     });
   }
 
@@ -273,12 +273,15 @@ export class AerisFilterService {
 
   private normalizeText(value: unknown, locale?: AerisFilterLocale): string | null {
     try {
-      const text = String(value).normalize('NFKD').replace(/\p{M}/gu, '');
+      // Case mapping must see the original dot on Turkish İ before accent folding.
+      const text = String(value);
+      let lower: string;
       try {
-        return text.toLocaleLowerCase(this.localeArgument(locale));
+        lower = text.toLocaleLowerCase(this.localeArgument(locale));
       } catch {
-        return text.toLowerCase();
+        lower = text.toLowerCase();
       }
+      return lower.normalize('NFKD').replace(/\p{M}/gu, '');
     } catch {
       return null;
     }
@@ -347,6 +350,6 @@ export class AerisFilterService {
   }
 
   private normalizeName(value: string): string {
-    return value.trim().toLocaleLowerCase();
+    return value.trim().toLowerCase();
   }
 }

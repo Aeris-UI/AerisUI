@@ -57,7 +57,7 @@ export interface AerisMessages {
     readonly ariaLabel?: string;
     readonly emptyMessage?: string;
     readonly remove?: string;
-    readonly removeItem?: AerisMessageTemplate<{ name: string }>;
+    readonly removeItem?: AerisMessageTemplate<{ action: string; name: string }>;
     readonly removeChip?: string;
   };
   readonly codeBlock?: {
@@ -355,7 +355,8 @@ export interface AerisMessages {
     readonly emptyMessage?: string;
     readonly emptyFilterMessage?: string;
     readonly loadingMessage?: string;
-    readonly removeItem?: AerisMessageTemplate<{ label: string }>;
+    readonly remove?: string;
+    readonly removeItem?: AerisMessageTemplate<{ action: string; label: string }>;
   };
   readonly navbar?: {
     readonly ariaLabel?: string;

@@ -90,6 +90,7 @@ export class ɵAerisDatePickerTimeControl {
   readonly step = input(1);
   readonly label = input.required<string>();
   readonly labelId = input.required<string>();
+  readonly digits = input.required<Intl.NumberFormat>();
   readonly disabled = input(false);
   readonly changed = output<TimeControlChange>();
 
@@ -113,7 +114,7 @@ export class ɵAerisDatePickerTimeControl {
   protected readonly rows = computed(() =>
     [-1, 0, 1].map((offset) => ({
       offset,
-      text: String(this.wrap(this.wheelValue() + offset * this.step())).padStart(2, '0'),
+      text: this.digits().format(this.wrap(this.wheelValue() + offset * this.step())),
     })),
   );
 

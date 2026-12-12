@@ -517,7 +517,11 @@ export class AerisFileUpload {
   readonly fileListAriaLabelOverride = input<string>(undefined, { alias: 'fileListAriaLabel' });
   readonly fileListAriaLabel = this.i18n.text('fileListAriaLabel', this.fileListAriaLabelOverride);
   readonly removeAriaLabelOverride = input<string>(undefined, { alias: 'removeAriaLabel' });
-  readonly removeAriaLabel = this.i18n.text('removeAriaLabel', this.removeAriaLabelOverride);
+  readonly removeAriaLabel = this.i18n.text(
+    'removeAriaLabel',
+    this.removeAriaLabelOverride,
+    'remove',
+  );
   readonly invalidFileTypeMessageOverride = input<string>(undefined, {
     alias: 'invalidFileTypeMessage',
   });

@@ -473,6 +473,7 @@ let datePickerId = 0;
                 #hourControl
                 [label]="hourLabel()"
                 [labelId]="panelId + '-hour'"
+                [digits]="clockDigits()"
                 [min]="hourMinimum()"
                 [max]="hourMaximum()"
                 [value]="displayHour()"
@@ -485,6 +486,7 @@ let datePickerId = 0;
               <aeris-internal-date-picker-time-control
                 [label]="minuteLabel()"
                 [labelId]="panelId + '-minute'"
+                [digits]="clockDigits()"
                 [step]="normalizedMinuteStep()"
                 [value]="timeValue().minutes"
                 [disabled]="effectiveDisabled()"
@@ -497,6 +499,7 @@ let datePickerId = 0;
                 <aeris-internal-date-picker-time-control
                   [label]="secondLabel()"
                   [labelId]="panelId + '-second'"
+                  [digits]="clockDigits()"
                   [step]="normalizedSecondStep()"
                   [value]="timeValue().seconds"
                   [disabled]="effectiveDisabled()"
@@ -579,6 +582,9 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
   protected readonly weekLabel = this.i18n.text('week');
   protected readonly chooseMonthLabel = this.i18n.text('chooseMonth');
   protected readonly chooseYearLabel = this.i18n.text('chooseYear');
+  protected readonly clockDigits = computed(
+    () => new Intl.NumberFormat(this.locale(), { minimumIntegerDigits: 2, useGrouping: false }),
+  );
   protected readonly periods = computed(() => aerisInternalDayPeriods(this.locale()));
   protected readonly digits = computed(
     () => new Intl.NumberFormat(this.locale(), { useGrouping: false }),
@@ -778,6 +784,7 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
       return {
         key: `${monthDate.getFullYear()}-${monthDate.getMonth()}`,
         label: new Intl.DateTimeFormat(this.locale(), {
+          calendar: 'gregory',
           month: 'long',
           year: 'numeric',
         }).format(monthDate),
@@ -789,7 +796,9 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
     }),
   );
   protected readonly visibleMonthLabel = computed(() =>
-    new Intl.DateTimeFormat(this.locale(), { month: 'long' }).format(this.visibleDate()),
+    new Intl.DateTimeFormat(this.locale(), { calendar: 'gregory', month: 'long' }).format(
+      this.visibleDate(),
+    ),
   );
   protected readonly visibleYear = computed(() => this.visibleDate().getFullYear());
   protected readonly yearRangeStart = computed(() => Math.floor(this.visibleYear() / 12) * 12);
@@ -798,7 +807,10 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
       `${this.digits().format(this.yearRangeStart())}–${this.digits().format(this.yearRangeStart() + 11)}`,
   );
   protected readonly monthChoices = computed(() => {
-    const formatter = new Intl.DateTimeFormat(this.locale(), { month: 'short' });
+    const formatter = new Intl.DateTimeFormat(this.locale(), {
+      calendar: 'gregory',
+      month: 'short',
+    });
     return Array.from({ length: 12 }, (_, month) => {
       const date = localDate(this.visibleYear(), month, 1);
       return {
@@ -1382,7 +1394,10 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
         : this.view() === 'month'
           ? { year: 'numeric', month: 'long' }
           : { dateStyle: this.dateStyle() };
-    const dateFormatter = new Intl.DateTimeFormat(this.locale(), dateOptions);
+    const dateFormatter = new Intl.DateTimeFormat(this.locale(), {
+      calendar: 'gregory',
+      ...dateOptions,
+    });
     const timeFormatter = new Intl.DateTimeFormat(this.locale(), {
       hour: '2-digit',
       minute: '2-digit',

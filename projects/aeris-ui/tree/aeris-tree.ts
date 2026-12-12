@@ -368,6 +368,7 @@ export class AerisTree<TData = unknown> {
   readonly emptyFilterMessage = this.i18n.text(
     'emptyFilterMessage',
     this.emptyFilterMessageOverride,
+    'noMatches',
   );
   readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
   readonly loadingMessage = this.i18n.text(

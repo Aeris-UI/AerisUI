@@ -404,7 +404,7 @@ let nextGalleriaId = 0;
                       <output
                         class="aeris-galleria__zoom-value"
                         [attr.aria-label]="zoomLevelAriaLabel()"
-                        >{{ zoomPercent() }}%</output
+                        >{{ i18n.percent(zoomPercent()) }}</output
                       >
                       <button
                         type="button"
@@ -653,7 +653,7 @@ let nextGalleriaId = 0;
                               draggable="false"
                             />
                           } @else {
-                            <span>{{ view.index + 1 }}</span>
+                            <span>{{ i18n.number(view.index + 1) }}</span>
                           }
                         </span>
                       </button>

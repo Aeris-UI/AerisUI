@@ -113,7 +113,11 @@ export class AerisListboxComponent implements ControlValueAccessor {
     'search',
   );
   readonly filterAriaLabelOverride = input<string>(undefined, { alias: 'filterAriaLabel' });
-  readonly filterAriaLabel = this.i18n.text('filterAriaLabel', this.filterAriaLabelOverride);
+  readonly filterAriaLabel = this.i18n.text(
+    'filterAriaLabel',
+    this.filterAriaLabelOverride,
+    'search',
+  );
   readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
   readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride, 'noOptions');
   readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });

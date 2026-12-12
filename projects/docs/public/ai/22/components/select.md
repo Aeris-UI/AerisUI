@@ -66,7 +66,7 @@ import { AerisSelect, type AerisSelectOption } from '@aeris-ui/core/select';
 | `filterValue` | `string (model)` | `''` | Controlled filter query with two-way binding. |
 | `filterMatchMode` | `AerisSelectFilterMatchMode` | `'contains'` | Matching strategy for local filtering. Options: 'contains', 'startsWith', 'endsWith', 'equals'. |
 | `filterFields` | `readonly ('label' &#124; 'description' &#124; 'group')[]` | `['label']` | Option fields included in local filtering. |
-| `filterLocale` | `string &#124; undefined` | `undefined` | Locale used for case normalization. |
+| `filterLocale` | `string &#124; undefined` | `undefined` | Locale for case-insensitive filtering. Defaults to the Aeris locale. |
 | `filterPlaceholder` | `string` | `'Search options'` | Visible filter placeholder. |
 | `filterAriaLabel` | `string` | `'Search options'` | Accessible name for the filter field. |
 | `showFilterClear` | `boolean` | `false` | Shows a button that clears the current filter query. |

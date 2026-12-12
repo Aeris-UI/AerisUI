@@ -9,6 +9,7 @@ import {
   model,
   numberAttribute,
   output,
+  linkedSignal,
   signal,
   viewChild,
   TemplateRef,
@@ -217,7 +218,6 @@ export class AerisInputNumber implements ControlValueAccessor {
   private readonly inputElement = viewChild<ElementRef<HTMLInputElement>>('numberInput');
   private readonly generatedId = `aeris-input-number-${++inputNumberId}`;
   private readonly editing = signal(false);
-  private readonly editValue = signal('');
   private readonly formDisabled = signal(false);
   private onChange: (value: number | null) => void = () => undefined;
   private onTouched: () => void = () => undefined;
@@ -326,6 +326,16 @@ export class AerisInputNumber implements ControlValueAccessor {
         ]),
       ),
     };
+  });
+  // Preserve incomplete drafts (including a trailing decimal) across locale changes.
+  private readonly editValue = linkedSignal<AerisInputNumberSymbols, string>({
+    source: this.numberSymbols,
+    computation: (symbols, previous) =>
+      previous
+        ? previous.value
+            .replace(previous.source.decimal, symbols.decimal)
+            .replace(previous.source.minus, symbols.minus)
+        : '',
   });
   protected readonly formattedValue = computed(() => {
     const value = this.value();
@@ -467,8 +477,8 @@ export class AerisInputNumber implements ControlValueAccessor {
   private editableValue(): string {
     const value = this.value();
     if (value === null) return '';
-    const decimal = this.decimalSeparator();
-    return String(value).replace('.', decimal);
+    const { decimal, minus } = this.numberSymbols();
+    return String(value).replace('.', decimal).replace('-', minus);
   }
 
   private parse(rawValue: string): number | null | undefined {
@@ -525,10 +535,6 @@ export class AerisInputNumber implements ControlValueAccessor {
       max ?? Number.POSITIVE_INFINITY,
       Math.max(min ?? Number.NEGATIVE_INFINITY, value),
     );
-  }
-
-  private decimalSeparator(): string {
-    return this.numberSymbols().decimal;
   }
 }
 

@@ -269,7 +269,7 @@ export class AerisCompare implements ControlValueAccessor {
   }));
   protected readonly resolvedValueText = computed(() => {
     const formatter = this.valueText();
-    return formatter ? formatter(this.normalizedValue()) : `${Math.round(this.percentage())}%`;
+    return formatter ? formatter(this.normalizedValue()) : this.i18n.percent(this.percentage());
   });
 
   private onChange: (value: number) => void = () => undefined;

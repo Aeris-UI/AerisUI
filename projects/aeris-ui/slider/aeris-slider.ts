@@ -375,7 +375,7 @@ export class AerisSlider implements ControlValueAccessor {
   }
 
   protected formatValue(value: number): string {
-    return this.valueText()?.(value) ?? String(value);
+    return this.valueText()?.(value) ?? this.i18n.number(value);
   }
 
   protected handleTrackPointerDown(event: PointerEvent): void {
