@@ -153,11 +153,11 @@
                     role="separator"
                     tabindex="0"
                     aria-orientation="vertical"
-                    [attr.aria-label]="'Resize ' + column.header + ' column'"
+                    [attr.aria-label]="i18n.format('resizeColumn', { column: column.header })"
                     [attr.aria-valuemin]="resizeHandleValues()[columnIndex]?.min"
                     [attr.aria-valuemax]="resizeHandleValues()[columnIndex]?.max"
                     [attr.aria-valuenow]="resizeHandleValues()[columnIndex]?.now"
-                    [attr.aria-valuetext]="column.width || 'Automatic width'"
+                    [attr.aria-valuetext]="column.width || i18n.get('automaticWidth')"
                     [attr.data-resizing]="resizingField() === column.field ? true : null"
                     (pointerdown)="handleResizeStart(column.field, columnIndex, $event)"
                     (keydown)="handleResizeKeydown(column.field, $event)"
@@ -177,7 +177,7 @@
                 >
                   @if (column.filterable !== false) {
                     <label>
-                      <span class="aeris-tree-table__sr">Filter {{ column.header }}</span>
+                      <span class="aeris-tree-table__sr">{{ i18n.format('filterColumn', { column: column.header }) }}</span>
                       <input
                         type="search"
                         [value]="columnFilterValue(column.field)"
@@ -338,7 +338,7 @@
                               class="aeris-tree-table__editor"
                               type="text"
                               [value]="editValue()"
-                              [attr.aria-label]="'Edit ' + column.header"
+                              [attr.aria-label]="i18n.format('editColumn', { column: column.header })"
                               (input)="
                                 editorContext()?.editor.value.set($any($event.target).value)
                               "

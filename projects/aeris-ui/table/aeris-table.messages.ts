@@ -1,0 +1,28 @@
+export const tableMessages = {
+  loadingMessage: 'Loading data',
+  emptyMessage: 'No records found',
+  filterLabel: 'Search',
+  filterPlaceholder: 'Search records',
+  rowReorderAriaLabel: 'Reorder row',
+  rowReorderInstructions:
+    'Drag, or activate this handle and then a destination handle. Alt plus Arrow Up or Arrow Down also moves the row. Escape cancels.',
+  selectAllAriaLabel: 'Select all visible rows',
+  rowSelectionAriaLabel: 'Select row',
+  expandRowAriaLabel: 'Expand row',
+  collapseRowAriaLabel: 'Collapse row',
+  paginatorAriaLabel: 'Table pagination',
+  resizeColumn: 'Resize {column} column',
+  automaticWidth: 'Automatic width',
+  editColumn: 'Edit {column}',
+  filterColumn: 'Filter {column}',
+  sortBy: 'Sort by {column}',
+  details: 'Toggle row details',
+  rowNumber: '{label} {number}',
+  sortDescending: 'Sort {column} descending',
+  clearSort: 'Clear {column} sorting',
+  moved: 'Row {from} moved to position {to} of {total}.',
+  moveStart:
+    'Row {number} selected to move. Activate a destination row handle, or press Escape to cancel.',
+  moveCancelled: 'Row move cancelled.',
+  moveBlocked: 'This row cannot move across a fixed row.',
+} as const;

@@ -17,6 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   aerisInternalFocusInitialElement,
@@ -28,6 +29,7 @@ import {
   ɵunlockAerisDocumentScroll,
   type AerisAppendTo,
 } from '@aeris-ui/core';
+import { dialogMessages } from './aeris-dialog.messages';
 
 export type AerisDialogCloseReason = 'api' | 'close-button' | 'escape' | 'mask';
 export type AerisDialogRole = 'dialog' | 'alertdialog';
@@ -151,7 +153,7 @@ const DIALOG_FOCUS_OPTIONS = {
                       <button
                         type="button"
                         class="aeris-dialog__action"
-                        [attr.aria-label]="maximized() ? 'Restore dialog size' : 'Maximize dialog'"
+                        [attr.aria-label]="i18n.get(maximized() ? 'restore' : 'maximize')"
                         [attr.aria-pressed]="maximized()"
                         (click)="toggleMaximized()"
                       >
@@ -303,7 +305,9 @@ export class AerisDialog {
   readonly maxHeight = input('');
   readonly mobileWidth = input('');
   readonly footerLayout = input<AerisDialogFooterLayout>('responsive');
-  readonly closeAriaLabel = input('Close dialog');
+  protected readonly i18n = ɵaerisMessages('dialog', dialogMessages);
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');

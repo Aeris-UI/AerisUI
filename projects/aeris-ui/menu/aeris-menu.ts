@@ -19,6 +19,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   aerisInternalClampOverlayPoint,
@@ -26,6 +27,7 @@ import {
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { menuMessages } from './aeris-menu.messages';
 
 export type AerisMenuSize = 'sm' | 'md' | 'lg';
 export type AerisMenuCloseReason = 'api' | 'escape' | 'outside' | 'select';
@@ -394,7 +396,9 @@ export class AerisMenu<T = unknown> {
   readonly closeOnSelect = input(true, { transform: booleanAttribute });
   readonly autoFocus = input(true, { transform: booleanAttribute });
   readonly restoreFocus = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Menu');
+  protected readonly i18n = ɵaerisMessages('menu', menuMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly panelStyleClass = input('');
   readonly navigationHandler = input<AerisMenuNavigationHandler>();

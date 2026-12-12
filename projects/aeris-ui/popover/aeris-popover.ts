@@ -18,6 +18,7 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   aerisInternalFocusInitialElement,
@@ -29,6 +30,7 @@ import {
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
 import { aerisInternalCreateHoverInteraction } from './aeris-hover-interaction';
+import { popoverMessages } from './aeris-popover.messages';
 
 export type AerisPopoverPlacement = 'auto' | 'top' | 'right' | 'bottom' | 'left';
 export type AerisPopoverAlignment = 'start' | 'center' | 'end';
@@ -265,7 +267,9 @@ export class AerisPopover {
   readonly autoFocus = input(true, { transform: booleanAttribute });
   readonly initialFocus = input('');
   readonly showArrow = input(true, { transform: booleanAttribute });
-  readonly closeAriaLabel = input('Close popover');
+  protected readonly i18n = ɵaerisMessages('popover', popoverMessages);
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');

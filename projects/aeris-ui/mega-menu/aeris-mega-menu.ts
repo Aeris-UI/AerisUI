@@ -16,7 +16,13 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { ɵAerisIcon, ɵregisterAerisOverlay, ɵunregisterAerisOverlay } from '@aeris-ui/core';
+import {
+  ɵaerisMessages,
+  ɵAerisIcon,
+  ɵregisterAerisOverlay,
+  ɵunregisterAerisOverlay,
+} from '@aeris-ui/core';
+import { megaMenuMessages } from './aeris-mega-menu.messages';
 
 export type AerisMegaMenuOrientation = 'horizontal' | 'vertical';
 export type AerisMegaMenuSize = 'sm' | 'md' | 'lg';
@@ -381,7 +387,9 @@ export class AerisMegaMenu<T = unknown> {
   readonly model = input<readonly AerisMegaMenuItem<T>[]>([]);
   readonly orientation = input<AerisMegaMenuOrientation>('horizontal');
   readonly size = input<AerisMegaMenuSize>('md');
-  readonly ariaLabel = input('Mega menu');
+  protected readonly i18n = ɵaerisMessages('megaMenu', megaMenuMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly openOnHover = input(true, { transform: booleanAttribute });
   readonly closeOnMouseLeave = input(true, { transform: booleanAttribute });

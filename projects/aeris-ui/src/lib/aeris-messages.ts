@@ -79,6 +79,20 @@ export interface AerisMessages {
     readonly closeAriaLabel?: string;
     readonly resultCount?: AerisMessage<{ count: number; label: string }>;
   };
+  readonly confirmDialog?: {
+    readonly header?: string;
+    readonly acceptLabel?: string;
+    readonly rejectLabel?: string;
+    readonly closeAriaLabel?: string;
+  };
+  readonly confirmPopup?: {
+    readonly header?: string;
+    readonly acceptLabel?: string;
+    readonly rejectLabel?: string;
+  };
+  readonly contextMenu?: {
+    readonly ariaLabel?: string;
+  };
   readonly datePicker?: {
     readonly ariaLabel?: string;
     readonly placeholder?: string;
@@ -106,6 +120,18 @@ export interface AerisMessages {
     readonly unavailable?: string;
     readonly configuration?: string;
   };
+  readonly dialog?: {
+    readonly closeAriaLabel?: string;
+    readonly restore?: string;
+    readonly maximize?: string;
+  };
+  readonly drawer?: {
+    readonly snapAriaLabel?: string;
+    readonly closeAriaLabel?: string;
+    readonly restore?: string;
+    readonly maximize?: string;
+    readonly height?: AerisMessage<{ percent: number }>;
+  };
   readonly formField?: {
     readonly optionalText?: string;
   };
@@ -129,6 +155,16 @@ export interface AerisMessages {
     readonly emptyMessage?: string;
     readonly loadingMessage?: string;
   };
+  readonly megaMenu?: {
+    readonly ariaLabel?: string;
+  };
+  readonly menu?: {
+    readonly ariaLabel?: string;
+  };
+  readonly menubar?: {
+    readonly ariaLabel?: string;
+    readonly toggleAriaLabel?: string;
+  };
   readonly multiSelect?: {
     readonly placeholder?: string;
     readonly listboxAriaLabel?: string;
@@ -143,6 +179,27 @@ export interface AerisMessages {
     readonly emptyFilterMessage?: string;
     readonly loadingMessage?: string;
     readonly removeItem?: AerisMessage<{ label: string }>;
+  };
+  readonly navbar?: {
+    readonly ariaLabel?: string;
+    readonly openAriaLabel?: string;
+    readonly closeAriaLabel?: string;
+  };
+  readonly orderList?: {
+    readonly emptyMessage?: string;
+    readonly ariaLabel?: string;
+    readonly moveTopAriaLabel?: string;
+    readonly moveUpAriaLabel?: string;
+    readonly moveDownAriaLabel?: string;
+    readonly moveBottomAriaLabel?: string;
+    readonly reorderControls?: string;
+  };
+  readonly organizationChart?: {
+    readonly ariaLabel?: string;
+    readonly emptyMessage?: string;
+    readonly expandAriaLabel?: string;
+    readonly collapseAriaLabel?: string;
+    readonly node?: string;
   };
   readonly paginator?: {
     readonly ariaLabel?: string;
@@ -174,6 +231,37 @@ export interface AerisMessages {
     readonly medium?: string;
     readonly strong?: string;
   };
+  readonly pickList?: {
+    readonly sourceHeader?: string;
+    readonly targetHeader?: string;
+    readonly sourceAriaLabel?: string;
+    readonly targetAriaLabel?: string;
+    readonly ariaLabel?: string;
+    readonly sourceFilterPlaceholder?: string;
+    readonly targetFilterPlaceholder?: string;
+    readonly sourceFilterAriaLabel?: string;
+    readonly targetFilterAriaLabel?: string;
+    readonly sourceEmptyMessage?: string;
+    readonly targetEmptyMessage?: string;
+    readonly sourceFilterEmptyMessage?: string;
+    readonly targetFilterEmptyMessage?: string;
+    readonly moveToTargetAriaLabel?: string;
+    readonly moveAllToTargetAriaLabel?: string;
+    readonly moveToSourceAriaLabel?: string;
+    readonly moveAllToSourceAriaLabel?: string;
+    readonly transferControls?: string;
+    readonly reorderControls?: AerisMessage<{ list: string }>;
+    readonly moveTop?: AerisMessage<{ list: string }>;
+    readonly moveUp?: AerisMessage<{ list: string }>;
+    readonly moveDown?: AerisMessage<{ list: string }>;
+    readonly moveBottom?: AerisMessage<{ list: string }>;
+    readonly moved?: AerisMessage<{ count: number; list: string }>;
+    readonly movedOne?: AerisMessage<{ count: number; list: string }>;
+    readonly reordered?: AerisMessage<{ list: string }>;
+  };
+  readonly popover?: {
+    readonly closeAriaLabel?: string;
+  };
   readonly rating?: {
     readonly ariaLabel?: string;
     readonly valueText?: AerisMessage<{ value: number; max: number }>;
@@ -189,13 +277,78 @@ export interface AerisMessages {
     readonly clearButtonAriaLabel?: string;
     readonly loadingMessage?: string;
   };
+  readonly sidebar?: {
+    readonly ariaLabel?: string;
+    readonly collapseAriaLabel?: string;
+    readonly expandAriaLabel?: string;
+    readonly closeAriaLabel?: string;
+  };
   readonly slider?: {
     readonly ariaLabel?: string;
     readonly lowerAriaLabel?: string;
     readonly upperAriaLabel?: string;
   };
+  readonly speedDial?: {
+    readonly ariaLabel?: string;
+    readonly close?: string;
+  };
+  readonly splitButton?: {
+    readonly menuAriaLabel?: string;
+    readonly moreActions?: string;
+  };
+  readonly table?: {
+    readonly loadingMessage?: string;
+    readonly emptyMessage?: string;
+    readonly filterLabel?: string;
+    readonly filterPlaceholder?: string;
+    readonly rowReorderAriaLabel?: string;
+    readonly rowReorderInstructions?: string;
+    readonly selectAllAriaLabel?: string;
+    readonly rowSelectionAriaLabel?: string;
+    readonly expandRowAriaLabel?: string;
+    readonly collapseRowAriaLabel?: string;
+    readonly paginatorAriaLabel?: string;
+    readonly resizeColumn?: AerisMessage<{ column: string }>;
+    readonly automaticWidth?: string;
+    readonly editColumn?: AerisMessage<{ column: string }>;
+    readonly filterColumn?: AerisMessage<{ column: string }>;
+    readonly sortBy?: AerisMessage<{ column: string }>;
+    readonly details?: string;
+    readonly rowNumber?: AerisMessage<{ label: string; number: number }>;
+    readonly sortDescending?: AerisMessage<{ column: string }>;
+    readonly clearSort?: AerisMessage<{ column: string }>;
+    readonly moved?: AerisMessage<{ from: number; to: number; total: number }>;
+    readonly moveStart?: AerisMessage<{ number: number }>;
+    readonly moveCancelled?: string;
+    readonly moveBlocked?: string;
+  };
+  readonly tabs?: {
+    readonly backward?: string;
+    readonly forward?: string;
+  };
   readonly textarea?: {
     readonly clearButtonAriaLabel?: string;
+  };
+  readonly tieredMenu?: {
+    readonly ariaLabel?: string;
+  };
+  readonly toast?: {
+    readonly ariaLabel?: string;
+    readonly closeAriaLabel?: string;
+  };
+  readonly tree?: {
+    readonly ariaLabel?: string;
+    readonly filterPlaceholder?: string;
+    readonly filterAriaLabel?: string;
+    readonly filterClearAriaLabel?: string;
+    readonly emptyMessage?: string;
+    readonly emptyFilterMessage?: string;
+    readonly loadingMessage?: string;
+    readonly moving?: AerisMessage<{ label: string }>;
+    readonly before?: AerisMessage<{ source: string; target: string }>;
+    readonly inside?: AerisMessage<{ source: string; target: string }>;
+    readonly after?: AerisMessage<{ source: string; target: string }>;
+    readonly reorderHelp?: string;
   };
   readonly treeSelect?: {
     readonly placeholder?: string;
@@ -209,5 +362,24 @@ export interface AerisMessages {
     readonly collapseNode?: AerisMessage<{ label: string }>;
     readonly expandNode?: AerisMessage<{ label: string }>;
     readonly selectedItemsLabel?: AerisMessage<{ count: number }>;
+  };
+  readonly treeTable?: {
+    readonly ariaLabel?: string;
+    readonly globalFilterLabel?: string;
+    readonly globalFilterPlaceholder?: string;
+    readonly loadingMessage?: string;
+    readonly emptyMessage?: string;
+    readonly emptyFilterMessage?: string;
+    readonly expandAriaLabel?: string;
+    readonly collapseAriaLabel?: string;
+    readonly selectRowAriaLabel?: string;
+    readonly paginatorAriaLabel?: string;
+    readonly resizeColumn?: AerisMessage<{ column: string }>;
+    readonly automaticWidth?: string;
+    readonly editColumn?: AerisMessage<{ column: string }>;
+    readonly filterColumn?: AerisMessage<{ column: string }>;
+    readonly sortBy?: AerisMessage<{ column: string }>;
+    readonly sortedAscending?: AerisMessage<{ column: string }>;
+    readonly sortedDescending?: AerisMessage<{ column: string }>;
   };
 }

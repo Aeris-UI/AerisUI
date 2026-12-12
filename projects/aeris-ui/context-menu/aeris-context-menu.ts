@@ -19,12 +19,14 @@ import {
   viewChildren,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   aerisInternalClampOverlayPoint,
   aerisInternalCreateFrameScheduler,
   type AerisAppendTo,
 } from '@aeris-ui/core';
+import { contextMenuMessages } from './aeris-context-menu.messages';
 
 export type AerisContextMenuSize = 'sm' | 'md' | 'lg';
 export type AerisContextMenuCloseReason =
@@ -330,7 +332,9 @@ export class AerisContextMenu<T = unknown> {
   readonly autoFocus = input(true, { transform: booleanAttribute });
   readonly restoreFocus = input(true, { transform: booleanAttribute });
   readonly useMenubarRole = input(false, { transform: booleanAttribute });
-  readonly ariaLabel = input('Context menu');
+  protected readonly i18n = ɵaerisMessages('contextMenu', contextMenuMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly panelStyleClass = input('');
   readonly navigationHandler = input<AerisContextMenuNavigationHandler>();

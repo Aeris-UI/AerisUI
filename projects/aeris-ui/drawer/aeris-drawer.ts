@@ -19,6 +19,7 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   aerisInternalFocusInitialElement,
@@ -38,6 +39,7 @@ import {
   normalizeDrawerSnapPoints,
   type AerisDrawerSnapPoint,
 } from './aeris-drawer-snap';
+import { drawerMessages } from './aeris-drawer.messages';
 
 export type { AerisDrawerSnapPoint } from './aeris-drawer-snap';
 
@@ -198,7 +200,7 @@ const DRAWER_FOCUS_OPTIONS = {
                       <button
                         type="button"
                         class="aeris-drawer__action"
-                        [attr.aria-label]="maximized() ? 'Restore drawer size' : 'Maximize drawer'"
+                        [attr.aria-label]="i18n.get(maximized() ? 'restore' : 'maximize')"
                         [attr.aria-pressed]="maximized()"
                         (click)="toggleMaximized()"
                       >
@@ -339,9 +341,12 @@ export class AerisDrawer {
   protected readonly maximumSnapHeight = computed(
     () => this.normalizedSnapPoints().at(-1)?.height ?? 0,
   );
-  protected readonly snapValueText = computed(
-    () =>
-      `${Math.round((this.currentSnapHeight() / Math.max(1, this.availableSnapHeight())) * 100)}% of available height`,
+  protected readonly snapValueText = computed(() =>
+    this.i18n.format('height', {
+      percent: Math.round(
+        (this.currentSnapHeight() / Math.max(1, this.availableSnapHeight())) * 100,
+      ),
+    }),
   );
   protected readonly swiping = signal(false);
   private readonly swipeOffset = signal(0);
@@ -425,7 +430,9 @@ export class AerisDrawer {
   readonly maximized = model(false);
   readonly activeSnapPoint = model<AerisDrawerSnapPoint | null>(null);
   readonly snapPoints = input<readonly AerisDrawerSnapPoint[]>([]);
-  readonly snapAriaLabel = input('Resize drawer');
+  protected readonly i18n = ɵaerisMessages('drawer', drawerMessages);
+  readonly snapAriaLabelOverride = input<string>(undefined, { alias: 'snapAriaLabel' });
+  readonly snapAriaLabel = this.i18n.text('snapAriaLabel', this.snapAriaLabelOverride);
 
   readonly header = input('');
   readonly appendTo = input<AerisAppendTo>();
@@ -455,7 +462,8 @@ export class AerisDrawer {
   readonly mobileHeight = input('');
   readonly mobileFullScreen = input(false, { transform: booleanAttribute });
   readonly footerLayout = input<AerisDrawerFooterLayout>('responsive');
-  readonly closeAriaLabel = input('Close drawer');
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');

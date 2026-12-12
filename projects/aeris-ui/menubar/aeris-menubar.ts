@@ -18,12 +18,14 @@ import {
   viewChildren,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   aerisInternalCreateFrameScheduler,
   ɵregisterAerisOverlay,
   ɵunregisterAerisOverlay,
 } from '@aeris-ui/core';
 import type { AerisButtonSeverity, AerisButtonVariant } from '@aeris-ui/core/button';
+import { menubarMessages } from './aeris-menubar.messages';
 
 export type AerisMenubarSize = 'sm' | 'md' | 'lg';
 export type AerisMenubarCloseReason = 'api' | 'escape' | 'outside' | 'select' | 'mouseleave';
@@ -387,11 +389,14 @@ export class AerisMenubar<T = unknown> {
   readonly closeOnOutsideClick = input(true, { transform: booleanAttribute });
   readonly closeOnEscape = input(true, { transform: booleanAttribute });
   readonly collapsible = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Menubar');
+  protected readonly i18n = ɵaerisMessages('menubar', menubarMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly navAriaLabel = input('');
   readonly navAriaLabelledBy = input('');
-  readonly toggleAriaLabel = input('Toggle navigation menu');
+  readonly toggleAriaLabelOverride = input<string>(undefined, { alias: 'toggleAriaLabel' });
+  readonly toggleAriaLabel = this.i18n.text('toggleAriaLabel', this.toggleAriaLabelOverride);
   readonly navigationHandler = input<AerisMenubarNavigationHandler>();
 
   readonly opened = output<AerisMenubarVisibilityEvent<T>>();

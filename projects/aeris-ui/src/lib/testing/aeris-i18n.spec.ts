@@ -1,3 +1,4 @@
+import { AerisConfirmDialogService } from '../../../confirm-dialog/aeris-confirm-dialog';
 import { LOCALE_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AerisI18nService, provideAerisI18n, type AerisLanguage } from '@aeris-ui/core';
@@ -10,6 +11,28 @@ import { AerisInputNumber } from '../../../input-number/aeris-input-number';
 import { AerisPasswordComponent } from '../../../password/aeris-password';
 
 describe('Aeris internationalization', () => {
+  it('updates an open confirmation and retains its caller-supplied label', async () => {
+    const service = TestBed.inject(AerisI18nService);
+    const ref = TestBed.inject(AerisConfirmDialogService).confirm({
+      message: 'Continue?',
+      acceptLabel: 'Proceed',
+    });
+    try {
+      TestBed.tick();
+      const reject = document.querySelector('.aeris-confirm-dialog__reject');
+      expect(reject?.textContent?.trim()).toBe('Cancel');
+      service.setLanguage({ messages: { common: { cancel: 'Otkaži', confirm: 'Potvrdi' } } });
+      TestBed.tick();
+      expect(reject?.textContent?.trim()).toBe('Otkaži');
+      expect(reject?.getAttribute('aria-label')).toBe('Otkaži');
+      expect(document.querySelector('.aeris-confirm-dialog__accept')?.textContent?.trim()).toBe(
+        'Proceed',
+      );
+    } finally {
+      ref.close();
+      await Promise.resolve();
+    }
+  });
   it('updates locale-aware form controls without replacing explicit locales or validation rules', () => {
     const date = TestBed.createComponent(AerisDatePicker);
     const number = TestBed.createComponent(AerisInputNumber);

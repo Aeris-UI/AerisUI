@@ -19,9 +19,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ɵAerisIcon, aerisInternalFocusableElements } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, aerisInternalFocusableElements } from '@aeris-ui/core';
 import { AerisDrawerModule } from '@aeris-ui/core/drawer';
 import { AerisTooltip } from '@aeris-ui/core/tooltip';
+import { sidebarMessages } from './aeris-sidebar.messages';
 
 export type AerisSidebarMode = 'auto' | 'desktop' | 'mobile';
 export type AerisSidebarSide = 'start' | 'end';
@@ -150,11 +151,16 @@ export class AerisSidebar {
   readonly collapsible = input(true, { transform: booleanAttribute });
   readonly closeOnNavigate = input(true, { transform: booleanAttribute });
   readonly swipeToClose = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Navigation');
+  protected readonly i18n = ɵaerisMessages('sidebar', sidebarMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
-  readonly collapseAriaLabel = input('Collapse navigation');
-  readonly expandAriaLabel = input('Expand navigation');
-  readonly closeAriaLabel = input('Close navigation');
+  readonly collapseAriaLabelOverride = input<string>(undefined, { alias: 'collapseAriaLabel' });
+  readonly collapseAriaLabel = this.i18n.text('collapseAriaLabel', this.collapseAriaLabelOverride);
+  readonly expandAriaLabelOverride = input<string>(undefined, { alias: 'expandAriaLabel' });
+  readonly expandAriaLabel = this.i18n.text('expandAriaLabel', this.expandAriaLabelOverride);
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly navigationId = `aeris-sidebar-${nextSidebarId++}`;
   readonly mobile = computed(
     () => this.mode() === 'mobile' || (this.mode() === 'auto' && this.responsiveMobile()),

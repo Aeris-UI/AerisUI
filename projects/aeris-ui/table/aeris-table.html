@@ -49,7 +49,7 @@
             }
             @if (expandableRows()) {
               <th class="aeris-table__control-cell" scope="col">
-                <span class="aeris-table__sr">Toggle row details</span>
+                <span class="aeris-table__sr">{{ i18n.get('details') }}</span>
               </th>
             }
             @if (selectionMode() && selectionControl() === 'control') {
@@ -63,7 +63,7 @@
                     (changed)="toggleVisibleRows($event.originalEvent)"
                   />
                 } @else {
-                  <span class="aeris-table__sr">Select row</span>
+                  <span class="aeris-table__sr">{{ rowSelectionAriaLabel() }}</span>
                 }
               </th>
             }
@@ -175,11 +175,11 @@
                     role="separator"
                     tabindex="0"
                     aria-orientation="vertical"
-                    [attr.aria-label]="'Resize ' + column.header + ' column'"
+                    [attr.aria-label]="i18n.format('resizeColumn', { column: column.header })"
                     [attr.aria-valuemin]="resizeHandleValues()[columnIndex]?.min"
                     [attr.aria-valuemax]="resizeHandleValues()[columnIndex]?.max"
                     [attr.aria-valuenow]="resizeHandleValues()[columnIndex]?.now"
-                    [attr.aria-valuetext]="column.width || 'Automatic width'"
+                    [attr.aria-valuetext]="column.width || i18n.get('automaticWidth')"
                     [attr.data-resizing]="resizingField() === column.field ? true : null"
                     (pointerdown)="handleResizeStart(column.field, columnIndex, $event)"
                     (keydown)="handleResizeKeydown(column.field, $event)"
@@ -223,7 +223,7 @@
                 >
                   @if (column.filterable !== false) {
                     <label>
-                      <span class="aeris-table__sr">Filter {{ column.header }}</span>
+                      <span class="aeris-table__sr">{{ i18n.format('filterColumn', { column: column.header }) }}</span>
                       <input
                         type="search"
                         [value]="columnFilterValue(column.field)"
@@ -309,7 +309,7 @@
                       type="button"
                       class="aeris-table__icon-button aeris-table__row-reorder"
                       [disabled]="!rowReorderEnabled() || rowReorderIsDisabled(row, rowIndex)"
-                      [attr.aria-label]="rowReorderAriaLabel() + ' ' + (rowIndex + 1)"
+                      [attr.aria-label]="i18n.format('rowNumber', { label: rowReorderAriaLabel(), number: rowIndex + 1 })"
                       [attr.aria-describedby]="tableId + '-reorder-help'"
                       [attr.aria-pressed]="pickedRowKey() === rowKey(row)"
                       (pointerdown)="startRowReorder(rowIndex, $event)"
@@ -411,7 +411,7 @@
                           <input
                             class="aeris-table__cell-editor"
                             type="text"
-                            [attr.aria-label]="'Edit ' + column.header"
+                            [attr.aria-label]="i18n.format('editColumn', { column: column.header })"
                             [value]="editValue()"
                             (input)="
                               editorContext()?.editor.value.set($any($event.target).value)

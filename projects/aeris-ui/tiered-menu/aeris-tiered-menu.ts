@@ -20,6 +20,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   aerisInternalClampOverlayPoint,
@@ -27,6 +28,7 @@ import {
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { tieredMenuMessages } from './aeris-tiered-menu.messages';
 
 export type AerisTieredMenuSize = 'sm' | 'md' | 'lg';
 export type AerisTieredMenuCloseReason = 'api' | 'escape' | 'outside' | 'select';
@@ -336,7 +338,9 @@ export class AerisTieredMenu<T = unknown> {
   readonly closeOnSelect = input(true, { transform: booleanAttribute });
   readonly autoFocus = input(true, { transform: booleanAttribute });
   readonly restoreFocus = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Tiered menu');
+  protected readonly i18n = ɵaerisMessages('tieredMenu', tieredMenuMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly panelStyleClass = input('');
   readonly navigationHandler = input<AerisTieredMenuNavigationHandler>();

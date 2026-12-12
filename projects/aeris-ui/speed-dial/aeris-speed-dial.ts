@@ -14,7 +14,13 @@ import {
   output,
   viewChildren,
 } from '@angular/core';
-import { ɵAerisIcon, ɵregisterAerisOverlay, ɵunregisterAerisOverlay } from '@aeris-ui/core';
+import {
+  ɵaerisMessages,
+  ɵAerisIcon,
+  ɵregisterAerisOverlay,
+  ɵunregisterAerisOverlay,
+} from '@aeris-ui/core';
+import { speedDialMessages } from './aeris-speed-dial.messages';
 
 export type AerisSpeedDialDirection =
   'up' | 'down' | 'left' | 'right' | 'up-left' | 'up-right' | 'down-left' | 'down-right';
@@ -95,7 +101,7 @@ let speedDialId = 0;
         [attr.data-backdrop-blur]="backdropBlur() || null"
         [style.--aeris-speed-dial-backdrop-blur]="backdropBlurAmount() || null"
         tabindex="-1"
-        aria-label="Close action menu"
+        [attr.aria-label]="i18n.get('close', 'close')"
         (click)="hide($event)"
       ></button>
     }
@@ -289,7 +295,9 @@ export class AerisSpeedDial<T = unknown> {
   readonly showIcon = input('+');
   readonly hideIcon = input('');
   readonly rotateAnimation = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Open actions');
+  protected readonly i18n = ɵaerisMessages('speedDial', speedDialMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input<string>();
   readonly buttonProps = input<AerisSpeedDialButtonProps>();
   readonly buttonTemplate = input<TemplateRef<AerisSpeedDialIconTemplateContext>>();

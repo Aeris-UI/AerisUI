@@ -24,6 +24,7 @@ import {
 } from '@angular/core';
 import { AerisButtonDirective, type AerisButtonSeverity } from '@aeris-ui/core/button';
 import {
+  ɵaerisMessages,
   ɵAerisAppendTo,
   aerisInternalFocusInitialElement,
   aerisInternalCreateFrameScheduler,
@@ -31,6 +32,7 @@ import {
   aerisInternalTrapTabFocus,
   type AerisAppendTo,
 } from '@aeris-ui/core';
+import { confirmPopupMessages } from './aeris-confirm-popup.messages';
 
 export type AerisConfirmPopupSeverity =
   'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral';
@@ -288,6 +290,7 @@ export class AerisConfirmPopupRef<TData = unknown> {
 
 @Service()
 export class AerisConfirmPopupService {
+  private readonly i18n = ɵaerisMessages('confirmPopup', confirmPopupMessages);
   private readonly appRef = inject(ApplicationRef);
   private readonly document = inject(DOCUMENT);
   private readonly environmentInjector = inject(EnvironmentInjector);
@@ -408,23 +411,34 @@ export class AerisConfirmPopupService {
   private resolveConfig<TData>(
     config: AerisConfirmPopupConfig<TData>,
   ): AerisConfirmPopupResolvedConfig<TData> {
+    const i18n = this.i18n;
     return {
       key: config.key ?? '',
       target: this.resolveTarget(config.target),
       appendTo: config.appendTo,
-      header: config.header ?? 'Confirm action',
+      get header() {
+        return config.header ?? i18n.get('header');
+      },
       message: config.message ?? '',
       data: config.data,
       icon: config.icon ?? 'question',
       severity: config.severity ?? 'primary',
-      acceptLabel: config.acceptLabel ?? 'Confirm',
-      rejectLabel: config.rejectLabel ?? 'Cancel',
+      get acceptLabel() {
+        return config.acceptLabel ?? i18n.get('acceptLabel', 'confirm');
+      },
+      get rejectLabel() {
+        return config.rejectLabel ?? i18n.get('rejectLabel', 'cancel');
+      },
       acceptVisible: config.acceptVisible ?? true,
       rejectVisible: config.rejectVisible ?? true,
       acceptDisabled: config.acceptDisabled ?? false,
       rejectDisabled: config.rejectDisabled ?? false,
-      acceptAriaLabel: config.acceptAriaLabel ?? config.acceptLabel ?? 'Confirm',
-      rejectAriaLabel: config.rejectAriaLabel ?? config.rejectLabel ?? 'Cancel',
+      get acceptAriaLabel() {
+        return config.acceptAriaLabel ?? this.acceptLabel;
+      },
+      get rejectAriaLabel() {
+        return config.rejectAriaLabel ?? this.rejectLabel;
+      },
       defaultFocus: config.defaultFocus ?? 'accept',
       placement: config.placement ?? 'auto',
       alignment: config.alignment ?? 'center',
@@ -740,13 +754,17 @@ export class AerisConfirmPopup {
 
   readonly key = input('');
   readonly appendTo = input<AerisAppendTo>();
-  readonly header = input('Confirm action');
+  protected readonly i18n = ɵaerisMessages('confirmPopup', confirmPopupMessages);
+  readonly headerOverride = input<string>(undefined, { alias: 'header' });
+  readonly header = this.i18n.text('header', this.headerOverride);
   readonly message = input('');
   readonly data = input<unknown>();
   readonly icon = input<AerisConfirmPopupIcon>('question');
   readonly severity = input<AerisConfirmPopupSeverity>('primary');
-  readonly acceptLabel = input('Confirm');
-  readonly rejectLabel = input('Cancel');
+  readonly acceptLabelOverride = input<string>(undefined, { alias: 'acceptLabel' });
+  readonly acceptLabel = this.i18n.text('acceptLabel', this.acceptLabelOverride, 'confirm');
+  readonly rejectLabelOverride = input<string>(undefined, { alias: 'rejectLabel' });
+  readonly rejectLabel = this.i18n.text('rejectLabel', this.rejectLabelOverride, 'cancel');
   readonly acceptVisible = input(true, { transform: booleanAttribute });
   readonly rejectVisible = input(true, { transform: booleanAttribute });
   readonly acceptDisabled = input(false, { transform: booleanAttribute });

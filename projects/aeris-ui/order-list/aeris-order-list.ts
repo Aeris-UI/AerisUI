@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -11,6 +12,7 @@ import {
   model,
   output,
 } from '@angular/core';
+import { orderListMessages } from './aeris-order-list.messages';
 
 export type AerisOrderListItem = object;
 
@@ -64,7 +66,7 @@ export class AerisOrderListEmptyTemplate {
 
       <div class="aeris-order-list__body">
         @if (showControls()) {
-          <div class="aeris-order-list__controls" aria-label="Reorder controls">
+          <div class="aeris-order-list__controls" [attr.aria-label]="i18n.get('reorderControls')">
             <button
               type="button"
               [disabled]="!canMoveUp()"
@@ -214,16 +216,26 @@ export class AerisOrderList<TItem extends AerisOrderListItem = AerisOrderListIte
   readonly optionLabel = input('label');
   readonly dataKey = input('id');
   readonly header = input('');
-  readonly emptyMessage = input('No items available');
-  readonly ariaLabel = input('Ordered list');
+  protected readonly i18n = ɵaerisMessages('orderList', orderListMessages);
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly fluid = input(true, { transform: booleanAttribute });
   readonly showControls = input(true, { transform: booleanAttribute });
-  readonly moveTopAriaLabel = input('Move selected items to top');
-  readonly moveUpAriaLabel = input('Move selected items up');
-  readonly moveDownAriaLabel = input('Move selected items down');
-  readonly moveBottomAriaLabel = input('Move selected items to bottom');
+  readonly moveTopAriaLabelOverride = input<string>(undefined, { alias: 'moveTopAriaLabel' });
+  readonly moveTopAriaLabel = this.i18n.text('moveTopAriaLabel', this.moveTopAriaLabelOverride);
+  readonly moveUpAriaLabelOverride = input<string>(undefined, { alias: 'moveUpAriaLabel' });
+  readonly moveUpAriaLabel = this.i18n.text('moveUpAriaLabel', this.moveUpAriaLabelOverride);
+  readonly moveDownAriaLabelOverride = input<string>(undefined, { alias: 'moveDownAriaLabel' });
+  readonly moveDownAriaLabel = this.i18n.text('moveDownAriaLabel', this.moveDownAriaLabelOverride);
+  readonly moveBottomAriaLabelOverride = input<string>(undefined, { alias: 'moveBottomAriaLabel' });
+  readonly moveBottomAriaLabel = this.i18n.text(
+    'moveBottomAriaLabel',
+    this.moveBottomAriaLabelOverride,
+  );
 
   readonly selectionChanged = output<AerisOrderListSelectionEvent<TItem>>();
   readonly reordered = output<AerisOrderListReorderEvent<TItem>>();
