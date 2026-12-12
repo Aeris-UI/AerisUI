@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { paginatorMessages } from './aeris-paginator.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -24,6 +26,7 @@ interface PageButton {
   readonly key: string | number;
   readonly page: number;
   readonly label: string;
+  readonly number?: string;
   readonly disabled?: boolean;
   readonly icon?: 'chevron' | 'chevrons';
   readonly template?: TemplateRef<void>;
@@ -63,8 +66,11 @@ export class AerisPaginator {
   readonly rowsPerPageOptions = input<readonly number[]>([]);
   readonly appendTo = input<AerisAppendTo>();
   readonly viewportMargin = input(defaults.viewportMargin);
-  readonly ariaLabel = input('Pagination');
-  readonly rowsPerPageLabel = input(defaults.rowsPerPageLabel);
+  protected readonly i18n = ɵaerisMessages('paginator', paginatorMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly rowsPerPageLabelOverride = input<string>(undefined, { alias: 'rowsPerPageLabel' });
+  readonly rowsPerPageLabel = this.i18n.text('rowsPerPageLabel', this.rowsPerPageLabelOverride);
   readonly rowsPerPageLabelVisibility = input(defaults.rowsPerPageLabelVisibility);
   readonly showCurrentPageReport = input(defaults.showCurrentPageReport, {
     transform: booleanAttribute,
@@ -73,12 +79,23 @@ export class AerisPaginator {
     transform: booleanAttribute,
   });
   readonly responsive = input(defaults.responsive, { transform: booleanAttribute });
-  readonly currentPageReportTemplate = input(defaults.currentPageReportTemplate);
-  readonly firstAriaLabel = input(defaults.firstAriaLabel);
-  readonly previousAriaLabel = input(defaults.previousAriaLabel);
-  readonly nextAriaLabel = input(defaults.nextAriaLabel);
-  readonly lastAriaLabel = input(defaults.lastAriaLabel);
-  readonly pageAriaLabel = input(defaults.pageAriaLabel);
+  readonly currentPageReportTemplateOverride = input<string>(undefined, {
+    alias: 'currentPageReportTemplate',
+  });
+  readonly currentPageReportTemplate = this.i18n.text(
+    'currentPageReportTemplate',
+    this.currentPageReportTemplateOverride,
+  );
+  readonly firstAriaLabelOverride = input<string>(undefined, { alias: 'firstAriaLabel' });
+  readonly firstAriaLabel = this.i18n.text('firstAriaLabel', this.firstAriaLabelOverride);
+  readonly previousAriaLabelOverride = input<string>(undefined, { alias: 'previousAriaLabel' });
+  readonly previousAriaLabel = this.i18n.text('previousAriaLabel', this.previousAriaLabelOverride);
+  readonly nextAriaLabelOverride = input<string>(undefined, { alias: 'nextAriaLabel' });
+  readonly nextAriaLabel = this.i18n.text('nextAriaLabel', this.nextAriaLabelOverride);
+  readonly lastAriaLabelOverride = input<string>(undefined, { alias: 'lastAriaLabel' });
+  readonly lastAriaLabel = this.i18n.text('lastAriaLabel', this.lastAriaLabelOverride);
+  readonly pageAriaLabelOverride = input<string>(undefined, { alias: 'pageAriaLabel' });
+  readonly pageAriaLabel = this.i18n.text('pageAriaLabel', this.pageAriaLabelOverride);
   readonly page = output<AerisPaginatorPageEvent>();
   private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
   private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
@@ -147,7 +164,8 @@ export class AerisPaginator {
       buttons.push({
         key: page,
         page,
-        label: this.pageAriaLabel().replaceAll('{page}', String(page + 1)),
+        number: this.i18n.number(page + 1),
+        label: this.i18n.format('pageAriaLabel', { page: page + 1 }, this.pageAriaLabelOverride()),
       });
     }
     buttons.push({
@@ -173,16 +191,17 @@ export class AerisPaginator {
   protected readonly pageReport = computed(() => {
     const total = Math.max(0, this.totalRecords());
     const offset = aerisInternalPageStart(this.first(), this.rows(), total);
-    const values: Record<string, number> = {
+    const values = {
       first: total ? offset + 1 : 0,
       last: Math.min(offset + this.rows(), total),
       totalRecords: total,
       currentPage: this.currentPage() + 1,
       totalPages: this.pageCount(),
     };
-    return this.currentPageReportTemplate().replace(
-      /\{(first|last|totalRecords|currentPage|totalPages)\}/g,
-      (_, key: string) => String(values[key]),
+    return this.i18n.format(
+      'currentPageReportTemplate',
+      values,
+      this.currentPageReportTemplateOverride(),
     );
   });
 

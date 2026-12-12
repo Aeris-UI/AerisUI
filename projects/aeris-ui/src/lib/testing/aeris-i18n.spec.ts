@@ -1,0 +1,81 @@
+import { LOCALE_ID, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { AerisI18nService, provideAerisI18n, type AerisLanguage } from '@aeris-ui/core';
+import { AerisSelectComponent } from '../../../select/aeris-select';
+import { AerisMultiSelectComponent } from '../../../multi-select/aeris-multi-select';
+import { AerisTable } from '../../../table/aeris-table';
+
+describe('Aeris internationalization', () => {
+  it('resolves component, common and English defaults reactively and preserves explicit empty strings', () => {
+    const source = signal<AerisLanguage>({
+      messages: { common: { search: 'Find' }, select: { filterPlaceholder: 'Find countries' } },
+    });
+    TestBed.configureTestingModule({
+      providers: [{ provide: LOCALE_ID, useValue: 'de-DE' }, provideAerisI18n(source)],
+    });
+    const fixture = TestBed.createComponent(AerisSelectComponent);
+    fixture.componentRef.setInput('options', []);
+    const select = fixture.componentInstance;
+    const service = TestBed.inject(AerisI18nService);
+    expect(service.locale()).toBe('de-DE');
+    expect(select.filterPlaceholder()).toBe('Find countries');
+    expect(select.filterAriaLabel()).toBe('Find');
+    source.set({ locale: 'sr-Latn', messages: { select: { placeholder: 'Izaberi' } } });
+    fixture.detectChanges();
+    expect(select.filterAriaLabel()).toBe('Search options');
+    expect(fixture.nativeElement.textContent).toContain('Izaberi');
+    fixture.componentRef.setInput('placeholder', '');
+    service.setLanguage({ locale: 'fr', messages: { select: { placeholder: 'Choisir' } } });
+    expect(select.placeholder()).toBe('');
+    expect(service.locale()).toBe('fr');
+    service.reset();
+    expect(service.locale()).toBe('sr-Latn');
+  });
+
+  it('supports typed count formatters, named templates and legacy positional overrides', () => {
+    const fixture = TestBed.createComponent(AerisMultiSelectComponent);
+    const service = TestBed.inject(AerisI18nService);
+    fixture.componentRef.setInput(
+      'options',
+      ['a', 'b'].map((value) => ({ label: value, value })),
+    );
+    fixture.componentRef.setInput('maxSelectedLabels', 1);
+    fixture.componentInstance.value.set(['a', 'b']);
+    service.setLanguage({
+      messages: {
+        multiSelect: { selectedItemsLabel: ({ count }) => (count === 2 ? 'Pair' : 'Other') },
+      },
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Pair');
+    service.setLanguage({ messages: { multiSelect: { selectedItemsLabel: 'Count: {count}' } } });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Count: 2');
+    fixture.componentRef.setInput('selectedItemsLabel', 'Selected: {0}');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Selected: 2');
+  });
+
+  it('allows embedded paginators to inherit translations except where explicitly overridden', () => {
+    const fixture = TestBed.createComponent(AerisTable);
+    fixture.componentRef.setInput('columns', [{ field: 'id', header: 'ID' }]);
+    fixture.componentRef.setInput('data', [{ id: 1 }]);
+    fixture.componentRef.setInput('paginator', true);
+    fixture.componentRef.setInput('paginatorOptions', { nextAriaLabel: 'Forward' });
+    fixture.detectChanges();
+    TestBed.inject(AerisI18nService).setLanguage({
+      messages: {
+        paginator: {
+          nextAriaLabel: 'Next',
+          previousAriaLabel: 'Back',
+          currentPageReportTemplate: 'Page {currentPage}/{totalPages}',
+        },
+      },
+    });
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelector('[aria-label="Forward"]')).not.toBeNull();
+    expect(host.querySelector('[aria-label="Back"]')).not.toBeNull();
+    expect(host.textContent).toContain('Page 1/1');
+  });
+});

@@ -1,6 +1,14 @@
 export const AERIS_UI_VERSION = '22.0.0-alpha.15';
 
 export {
+  AerisI18nService,
+  provideAerisI18n,
+  ɵaerisMessages,
+  type AerisLanguage,
+} from './lib/aeris-i18n';
+export type { AerisMessages, AerisMessage } from './lib/aeris-messages';
+
+export {
   provideAerisIcons,
   ɵAerisIcon,
   type AerisIconName,

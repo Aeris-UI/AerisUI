@@ -37,7 +37,7 @@
             ></span>
           }
         } @else {
-          {{ item.page + 1 }}
+          {{ item.number }}
         }
       </button>
     }
@@ -60,7 +60,7 @@
         (click)="toggleRowsPanel()"
         (keydown)="handleRowsTriggerKeydown($event)"
       >
-        <span [style.min-width.ch]="rowDigits()" [id]="rowsValueId">{{ rows() }}</span>
+        <span [style.min-width.ch]="rowDigits()" [id]="rowsValueId">{{ i18n.number(rows()) }}</span>
         @if (dropdownIconTemplate(); as customIcon) {
           <span class="aeris-paginator__chevron" aria-hidden="true" data-aeris-custom-icon
             ><ng-container [ngTemplateOutlet]="customIcon"
@@ -98,7 +98,7 @@
               [attr.aria-selected]="option === rows()"
               (click)="selectRows(option)"
             >
-              <span>{{ option }}</span>
+              <span>{{ i18n.number(option) }}</span>
               @if (option === rows()) {
                 @if (checkIconTemplate(); as customIcon) {
                   <span class="aeris-paginator__check" aria-hidden="true" data-aeris-custom-icon

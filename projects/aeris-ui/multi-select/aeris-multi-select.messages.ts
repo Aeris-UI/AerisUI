@@ -1,0 +1,15 @@
+export const multiSelectMessages = {
+  placeholder: 'Select options',
+  listboxAriaLabel: 'Options',
+  selectedItemsLabel: '{0} items selected',
+  selectionLimitMessage: 'Selection limit reached',
+  selectAllLabel: 'Select all',
+  clearButtonAriaLabel: 'Clear selections',
+  filterPlaceholder: 'Search options',
+  filterAriaLabel: 'Search options',
+  filterClearAriaLabel: 'Clear search',
+  emptyMessage: 'No options available',
+  emptyFilterMessage: 'No matching options',
+  loadingMessage: 'Loading options',
+  removeItem: 'Remove {label}',
+} as const;

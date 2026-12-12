@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { multiSelectMessages } from './aeris-multi-select.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -166,7 +168,7 @@ let multiSelectId = 0;
                   <button
                     class="aeris-multi-select__chip-remove"
                     type="button"
-                    [attr.aria-label]="'Remove ' + option.label"
+                    [attr.aria-label]="i18n.format('removeItem', { label: option.label })"
                     [disabled]="effectiveDisabled()"
                     (click)="removeChip(option, $event)"
                   >
@@ -460,38 +462,87 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
   readonly inputId = input('');
   readonly name = input('');
   readonly valueSeparator = input(',');
-  readonly placeholder = input('Select options');
+  protected readonly i18n = ɵaerisMessages('multiSelect', multiSelectMessages);
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly listboxAriaLabel = input('Options');
+  readonly listboxAriaLabelOverride = input<string>(undefined, { alias: 'listboxAriaLabel' });
+  readonly listboxAriaLabel = this.i18n.text('listboxAriaLabel', this.listboxAriaLabelOverride);
   readonly size = input<AerisMultiSelectSize>('md');
   readonly appearance = input<AerisMultiSelectAppearance>('outline');
   readonly display = input<AerisMultiSelectDisplay>('summary');
-  readonly selectedItemsLabel = input('{0} items selected');
+  readonly selectedItemsLabelOverride = input<string>(undefined, { alias: 'selectedItemsLabel' });
+  readonly selectedItemsLabel = this.i18n.text(
+    'selectedItemsLabel',
+    this.selectedItemsLabelOverride,
+  );
   readonly maxSelectedLabels = input(3, { transform: numberAttribute });
   readonly selectionLimit = input<number | undefined, unknown>(undefined, {
     transform: optionalNumber,
   });
-  readonly selectionLimitMessage = input('Selection limit reached');
+  readonly selectionLimitMessageOverride = input<string>(undefined, {
+    alias: 'selectionLimitMessage',
+  });
+  readonly selectionLimitMessage = this.i18n.text(
+    'selectionLimitMessage',
+    this.selectionLimitMessageOverride,
+  );
   readonly showSelectAll = input(true, { transform: booleanAttribute });
-  readonly selectAllLabel = input('Select all');
+  readonly selectAllLabelOverride = input<string>(undefined, { alias: 'selectAllLabel' });
+  readonly selectAllLabel = this.i18n.text('selectAllLabel', this.selectAllLabelOverride);
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear selections');
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
   readonly filter = input(false, { transform: booleanAttribute });
   readonly filterValue = model('');
   readonly filterMatchMode = input<AerisSelectFilterMatchMode>('contains');
   readonly filterFields = input<readonly ('label' | 'description' | 'group')[]>(['label']);
   readonly filterLocale = input<string>();
-  readonly filterPlaceholder = input('Search options');
-  readonly filterAriaLabel = input('Search options');
-  readonly filterClearAriaLabel = input('Clear search');
+  readonly filterPlaceholderOverride = input<string>(undefined, { alias: 'filterPlaceholder' });
+  readonly filterPlaceholder = this.i18n.text(
+    'filterPlaceholder',
+    this.filterPlaceholderOverride,
+    'search',
+  );
+  readonly filterAriaLabelOverride = input<string>(undefined, { alias: 'filterAriaLabel' });
+  readonly filterAriaLabel = this.i18n.text(
+    'filterAriaLabel',
+    this.filterAriaLabelOverride,
+    'search',
+  );
+  readonly filterClearAriaLabelOverride = input<string>(undefined, {
+    alias: 'filterClearAriaLabel',
+  });
+  readonly filterClearAriaLabel = this.i18n.text(
+    'filterClearAriaLabel',
+    this.filterClearAriaLabelOverride,
+    'clear',
+  );
   readonly resetFilterOnClose = input(true, { transform: booleanAttribute });
   readonly autofocusFilter = input(true, { transform: booleanAttribute });
-  readonly emptyMessage = input('No options available');
-  readonly emptyFilterMessage = input('No matching options');
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride, 'noOptions');
+  readonly emptyFilterMessageOverride = input<string>(undefined, { alias: 'emptyFilterMessage' });
+  readonly emptyFilterMessage = this.i18n.text(
+    'emptyFilterMessage',
+    this.emptyFilterMessageOverride,
+    'noMatches',
+  );
   readonly loading = input(false, { transform: booleanAttribute });
-  readonly loadingMessage = input('Loading options');
+  readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
+  readonly loadingMessage = this.i18n.text(
+    'loadingMessage',
+    this.loadingMessageOverride,
+    'loading',
+  );
   readonly panelMaxHeight = input('18rem');
   readonly appendTo = input<AerisAppendTo>();
   readonly viewportMargin = input<number | AerisOverlayCollisionPadding>(8);
@@ -539,7 +590,11 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
     if (selected.length <= Math.max(1, this.maxSelectedLabels())) {
       return selected.map((option) => option.label).join(', ');
     }
-    return this.selectedItemsLabel().replace('{0}', String(selected.length));
+    return this.i18n.format(
+      'selectedItemsLabel',
+      { count: selected.length },
+      this.selectedItemsLabelOverride(),
+    );
   });
   protected readonly filteredOptions = computed(() =>
     filterSelectOptions(
@@ -547,7 +602,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
       this.filterValue(),
       this.filterFields(),
       this.filterMatchMode(),
-      this.filterLocale(),
+      this.filterLocale() ?? this.i18n.locale(),
     ),
   );
   protected readonly groupedOptions = computed(() => groupSelectOptions(this.filteredOptions()));

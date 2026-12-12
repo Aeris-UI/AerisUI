@@ -66,6 +66,7 @@ __screenshots__/
 aeris-update-plan.md
 /aeris-component-improvements-plan.md
 /aeris-component-additions-plan.md
+/aeris-i18n-plan.md
 
 # End-to-end test output
 /playwright-report/
