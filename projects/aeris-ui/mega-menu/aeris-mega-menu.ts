@@ -324,7 +324,9 @@ let nextMegaMenuId = 0;
                 class="aeris-mega-menu__panel"
                 role="menu"
                 [id]="entry.id + '-panel'"
-                [attr.aria-label]="entry.item.label ? entry.item.label + ' menu' : null"
+                [attr.aria-label]="
+                  entry.item.label ? i18n.format('submenu', { label: entry.item.label }) : null
+                "
                 animate.enter="aeris-overlay-enter"
                 animate.leave="aeris-overlay-leave"
               >

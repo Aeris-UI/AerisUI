@@ -6,7 +6,7 @@ export {
   ɵaerisMessages,
   type AerisLanguage,
 } from './lib/aeris-i18n';
-export type { AerisMessages, AerisMessage } from './lib/aeris-messages';
+export type { AerisMessages, AerisMessageTemplate } from './lib/aeris-messages';
 
 export {
   provideAerisIcons,
@@ -64,6 +64,7 @@ export {
   aerisInternalToTwelveHour,
   aerisInternalFromTwelveHour,
   aerisInternalCalendarDayIndex,
+  aerisInternalDayPeriods,
   aerisInternalLocaleFirstDay,
   aerisInternalDaysInMonth,
   aerisInternalResolveDateDraft,

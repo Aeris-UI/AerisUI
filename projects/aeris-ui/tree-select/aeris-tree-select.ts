@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { treeSelectMessages } from './aeris-tree-select.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -22,6 +20,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   ɵaerisOptionPointerMoved,
@@ -32,6 +31,7 @@ import {
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { treeSelectMessages } from './aeris-tree-select.messages';
 
 export type AerisTreeSelectSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisTreeSelectAppearance = 'outline' | 'filled';

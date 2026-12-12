@@ -67,6 +67,12 @@ export const routes: Routes = [
     data: { guideId: 'icons' },
   },
   {
+    path: 'guides/i18n',
+    title: 'Internationalization - Aeris UI',
+    loadComponent: () => import('./pages/guides/guide.page').then((page) => page.GuidePage),
+    data: { guideId: 'i18n' },
+  },
+  {
     path: 'guides/rtl',
     title: 'RTL - Aeris UI',
     loadComponent: () => import('./pages/guides/guide.page').then((page) => page.GuidePage),

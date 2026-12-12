@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { autoCompleteMessages } from './aeris-auto-complete.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -19,12 +17,18 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid, ɵaerisRevealOption } from '@aeris-ui/core';
+import {
+  ɵaerisMessages,
+  ɵAerisIcon,
+  ɵaerisDisplayInvalid,
+  ɵaerisRevealOption,
+} from '@aeris-ui/core';
 import {
   ɵAerisAppendTo,
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { autoCompleteMessages } from './aeris-auto-complete.messages';
 
 export type AerisAutoCompleteSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisAutoCompleteAppearance = 'outline' | 'filled';

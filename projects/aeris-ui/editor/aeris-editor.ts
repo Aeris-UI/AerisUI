@@ -319,7 +319,7 @@ let editorId = 0;
           @if (availableFormats().has('code')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('inlinecode')"
+              [attr.aria-label]="i18n.get('inlineCode')"
               [attr.aria-pressed]="activeCode()"
               [disabled]="toolbarDisabled()"
               (click)="format('code')"
@@ -683,7 +683,7 @@ let editorId = 0;
           @if (availableFormats().has('bulletList')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('bulletedlist')"
+              [attr.aria-label]="i18n.get('bulletedList')"
               [attr.aria-pressed]="activeList() === 'bullet'"
               [disabled]="toolbarDisabled()"
               (click)="toggleBulletList()"
@@ -707,7 +707,7 @@ let editorId = 0;
           @if (availableFormats().has('numberedList')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('numberedlist')"
+              [attr.aria-label]="i18n.get('numberedList')"
               [attr.aria-pressed]="activeList() === 'number'"
               [disabled]="toolbarDisabled()"
               (click)="toggleNumberedList()"
@@ -758,7 +758,7 @@ let editorId = 0;
           @if (availableFormats().has('alignLeft')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('alignleft')"
+              [attr.aria-label]="i18n.get('alignLeft')"
               [attr.aria-pressed]="activeAlignment() === 'left'"
               [disabled]="toolbarDisabled()"
               (click)="align('left')"
@@ -779,7 +779,7 @@ let editorId = 0;
           @if (availableFormats().has('alignStart')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('alignstart')"
+              [attr.aria-label]="i18n.get('alignStart')"
               [attr.aria-pressed]="activeAlignment() === 'start'"
               [disabled]="toolbarDisabled()"
               (click)="align('start')"
@@ -803,7 +803,7 @@ let editorId = 0;
           @if (availableFormats().has('alignCenter')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('aligncenter')"
+              [attr.aria-label]="i18n.get('alignCenter')"
               [attr.aria-pressed]="activeAlignment() === 'center'"
               [disabled]="toolbarDisabled()"
               (click)="align('center')"
@@ -824,7 +824,7 @@ let editorId = 0;
           @if (availableFormats().has('alignRight')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('alignright')"
+              [attr.aria-label]="i18n.get('alignRight')"
               [attr.aria-pressed]="activeAlignment() === 'right'"
               [disabled]="toolbarDisabled()"
               (click)="align('right')"
@@ -845,7 +845,7 @@ let editorId = 0;
           @if (availableFormats().has('alignEnd')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('alignend')"
+              [attr.aria-label]="i18n.get('alignEnd')"
               [attr.aria-pressed]="activeAlignment() === 'end'"
               [disabled]="toolbarDisabled()"
               (click)="align('end')"
@@ -894,7 +894,7 @@ let editorId = 0;
           @if (availableFormats().has('outdent')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('decreaseindent')"
+              [attr.aria-label]="i18n.get('decreaseIndent')"
               [disabled]="toolbarDisabled()"
               (click)="outdent()"
             >
@@ -915,7 +915,7 @@ let editorId = 0;
           @if (availableFormats().has('indent')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('increaseindent')"
+              [attr.aria-label]="i18n.get('increaseIndent')"
               [disabled]="toolbarDisabled()"
               (click)="indent()"
             >
@@ -936,7 +936,7 @@ let editorId = 0;
           @if (availableFormats().has('clear')) {
             <button
               type="button"
-              [attr.aria-label]="i18n.get('clearformatting')"
+              [attr.aria-label]="i18n.get('clearFormatting')"
               [disabled]="toolbarDisabled()"
               (click)="clearFormatting()"
             >

@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { inputTextMessages } from './aeris-input-text.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -17,7 +15,8 @@ import {
   TemplateRef,
 } from '@angular/core';
 import { COMPOSITION_BUFFER_MODE, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { inputTextMessages } from './aeris-input-text.messages';
 
 export type AerisInputTextSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisInputTextAppearance = 'outline' | 'filled';

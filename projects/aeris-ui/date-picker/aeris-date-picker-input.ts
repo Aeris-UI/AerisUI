@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { datePickerMessages } from './aeris-date-picker.messages';
 import {
   Component,
   ElementRef,
@@ -17,7 +15,9 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import {
+  ɵaerisMessages,
   ɵaerisDisplayInvalid,
+  aerisInternalDayPeriods,
   aerisInternalDaysInMonth,
   aerisInternalFromTwelveHour,
   aerisInternalToTwelveHour,
@@ -29,7 +29,6 @@ import {
   datePickerInputLayout,
   datePickerInputPaste,
   datePickerInputPeriod,
-  datePickerInputPeriods,
   resolveDatePickerInput,
   type DatePickerInputRules,
 } from './aeris-date-picker-input.utils';
@@ -38,6 +37,7 @@ import type {
   AerisDatePickerInputGranularity,
   AerisDatePickerInputSegment,
 } from './aeris-date-picker-input.utils';
+import { datePickerInputMessages } from './aeris-date-picker-input.messages';
 
 let fieldId = 0;
 @Component({
@@ -73,7 +73,7 @@ export class ɵAerisDatePickerInput {
   readonly required = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly touched = input<boolean | null>(null);
-  protected readonly i18n = ɵaerisMessages('datePicker', datePickerMessages);
+  protected readonly i18n = ɵaerisMessages('datePickerInput', datePickerInputMessages);
   readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
   readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
@@ -146,7 +146,7 @@ export class ɵAerisDatePickerInput {
       Boolean(this.validationError() && (this.touched() ?? this.interacted())),
   );
   private readonly digits = computed(() => datePickerInputDigits(this.locale()));
-  private readonly periods = computed(() => datePickerInputPeriods(this.locale()));
+  private readonly periods = computed(() => aerisInternalDayPeriods(this.locale()));
   private readonly layout = computed(() =>
     datePickerInputLayout(this.locale(), this.granularity(), {
       mode: this.mode(),

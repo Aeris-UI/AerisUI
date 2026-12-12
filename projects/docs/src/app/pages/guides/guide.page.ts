@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { LanguageExample } from './language-example';
 import { RouterLink } from '@angular/router';
 import { AerisCardModule } from '@aeris-ui/core/card';
 import { AerisMessage } from '@aeris-ui/core/message';
@@ -16,6 +17,7 @@ import type { GuideId } from './guide-navigation';
 @Component({
   selector: 'app-guide-page',
   imports: [
+    LanguageExample,
     ReferenceTableImports,
     RouterLink,
     AerisCardModule,

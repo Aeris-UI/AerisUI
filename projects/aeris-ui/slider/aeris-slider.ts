@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { sliderMessages } from './aeris-slider.messages';
 import {
   Component,
   ElementRef,
@@ -14,9 +12,10 @@ import {
   viewChildren,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 
 import { alignSliderValue, normalizeSliderRange, sliderPercentage } from './aeris-slider.utils';
+import { sliderMessages } from './aeris-slider.messages';
 
 export type AerisSliderSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisSliderOrientation = 'horizontal' | 'vertical';

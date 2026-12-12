@@ -1,5 +1,4 @@
 import { ɵaerisMessages } from '@aeris-ui/core';
-import { ratingMessages } from './aeris-rating.messages';
 import {
   Component,
   ElementRef,
@@ -17,6 +16,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ratingMessages } from './aeris-rating.messages';
 
 export type AerisRatingSize = 'xs' | 'sm' | 'md' | 'lg';
 

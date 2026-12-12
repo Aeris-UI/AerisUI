@@ -380,9 +380,17 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   readonly minColumnWidth = input(96);
   readonly showOverflowTooltip = input(false, { transform: booleanAttribute });
   readonly expandAriaLabelOverride = input<string>(undefined, { alias: 'expandAriaLabel' });
-  readonly expandAriaLabel = this.i18n.text('expandAriaLabel', this.expandAriaLabelOverride);
+  readonly expandAriaLabel = this.i18n.text(
+    'expandAriaLabel',
+    this.expandAriaLabelOverride,
+    'expand',
+  );
   readonly collapseAriaLabelOverride = input<string>(undefined, { alias: 'collapseAriaLabel' });
-  readonly collapseAriaLabel = this.i18n.text('collapseAriaLabel', this.collapseAriaLabelOverride);
+  readonly collapseAriaLabel = this.i18n.text(
+    'collapseAriaLabel',
+    this.collapseAriaLabelOverride,
+    'collapse',
+  );
   readonly selectRowAriaLabelOverride = input<string>(undefined, { alias: 'selectRowAriaLabel' });
   readonly selectRowAriaLabel = this.i18n.text(
     'selectRowAriaLabel',

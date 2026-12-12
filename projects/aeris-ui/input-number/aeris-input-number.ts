@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { inputNumberMessages } from './aeris-input-number.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -16,7 +14,8 @@ import {
   TemplateRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { inputNumberMessages } from './aeris-input-number.messages';
 
 export type AerisInputNumberSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisInputNumberAppearance = 'outline' | 'filled';

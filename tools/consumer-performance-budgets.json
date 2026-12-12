@@ -27,34 +27,34 @@
     },
     "forms": {
       "baseline": {
-        "raw": 205391,
-        "gzip": 54993
+        "raw": 222973,
+        "gzip": 59006
       },
-      "raw": 217088,
-      "gzip": 58368,
+      "raw": 234496,
+      "gzip": 62464,
       "initial": {
         "baseline": {
-          "raw": 184680,
-          "gzip": 48362
+          "raw": 202007,
+          "gzip": 52298
         },
-        "raw": 196608,
-        "gzip": 51200
+        "raw": 212992,
+        "gzip": 55296
       }
     },
     "editable-date-picker": {
       "baseline": {
-        "raw": 159187,
-        "gzip": 44759
+        "raw": 173187,
+        "gzip": 48626
       },
-      "raw": 168960,
-      "gzip": 48128,
+      "raw": 182272,
+      "gzip": 51200,
       "initial": {
         "baseline": {
-          "raw": 138483,
-          "gzip": 38132
+          "raw": 152223,
+          "gzip": 41916
         },
-        "raw": 148480,
-        "gzip": 40960
+        "raw": 160768,
+        "gzip": 44032
       }
     },
     "data-overlays": {

@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { passwordMessages } from './aeris-password.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -18,12 +16,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 import {
   ɵAerisAppendTo,
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { passwordMessages } from './aeris-password.messages';
 
 export type AerisPasswordSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisPasswordAppearance = 'outline' | 'filled';

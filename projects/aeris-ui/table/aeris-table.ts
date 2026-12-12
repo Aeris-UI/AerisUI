@@ -417,6 +417,7 @@ export class AerisTable {
   readonly expandRowAriaLabel = this.i18n.text(
     'expandRowAriaLabel',
     this.expandRowAriaLabelOverride,
+    'expand',
   );
   readonly collapseRowAriaLabelOverride = input<string>(undefined, {
     alias: 'collapseRowAriaLabel',
@@ -424,6 +425,7 @@ export class AerisTable {
   readonly collapseRowAriaLabel = this.i18n.text(
     'collapseRowAriaLabel',
     this.collapseRowAriaLabelOverride,
+    'collapse',
   );
   readonly paginatorAriaLabelOverride = input<string>(undefined, { alias: 'paginatorAriaLabel' });
   readonly paginatorAriaLabel = this.i18n.text(

@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { multiSelectMessages } from './aeris-multi-select.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -22,6 +20,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   ɵaerisOptionPointerMoved,
@@ -40,6 +39,7 @@ import {
   type AerisSelectOption,
   type AerisSelectOptionGroup,
 } from '@aeris-ui/core';
+import { multiSelectMessages } from './aeris-multi-select.messages';
 
 export type AerisMultiSelectSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisMultiSelectAppearance = 'outline' | 'filled';

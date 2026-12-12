@@ -7,10 +7,26 @@ import { AerisMultiSelectComponent } from '../../../multi-select/aeris-multi-sel
 import { AerisTable } from '../../../table/aeris-table';
 import { AerisFileUpload } from '../../../file-upload/aeris-file-upload';
 import { AerisDatePicker } from '../../../date-picker/aeris-date-picker';
+import { ɵAerisDatePickerInput } from '../../../date-picker/aeris-date-picker-input';
 import { AerisInputNumber } from '../../../input-number/aeris-input-number';
 import { AerisPasswordComponent } from '../../../password/aeris-password';
 
 describe('Aeris internationalization', () => {
+  it('updates native validity text for the editable DatePicker without changing form state', () => {
+    const fixture = TestBed.createComponent(ɵAerisDatePickerInput);
+    fixture.componentRef.setInput('required', true);
+    fixture.detectChanges();
+    const segment: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(segment.validationMessage).toBe('Date required.');
+    TestBed.inject(AerisI18nService).setLanguage({
+      messages: { datePickerInput: { required: 'Datum je obavezan.' } },
+    });
+    fixture.detectChanges();
+    expect(segment.validationMessage).toBe('Datum je obavezan.');
+    expect(fixture.componentInstance.validationError()).toBe('required');
+    expect(segment.hasAttribute('aria-invalid')).toBe(false);
+  });
+
   it('refreshes an existing upload failure without translating the file name or a custom error', () => {
     const fixture = TestBed.createComponent(AerisFileUpload);
     const control = fixture.componentInstance;

@@ -18,7 +18,7 @@ for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
       await picker.scrollIntoViewIfNeeded();
       await picker.locator('[data-segment="hour"]').press('Alt+ArrowDown');
       const panel = page.getByRole('dialog', { name: 'Choose a time', exact: true });
-      const period = panel.getByRole('button', { name: 'Period AM', exact: true });
+      const period = panel.getByRole('button', { name: 'Period ص', exact: true });
       const hoverColor = await panel.evaluate((element) =>
         getComputedStyle(element).getPropertyValue('--aeris-interactive-hover').trim(),
       );
@@ -52,7 +52,7 @@ for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
         );
         expect(aerisContrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5);
         await period.tap();
-        await expect(panel.getByRole('button', { name: 'Period PM', exact: true })).toBeVisible();
+        await expect(panel.getByRole('button', { name: 'Period م', exact: true })).toBeVisible();
       }
     });
   }
@@ -81,16 +81,16 @@ test('popup time controls use styled steppers and toggle AM/PM without closing',
     for (const input of await panel.locator('input[type="number"]').all())
       await expect(input).toBeHidden();
   }
-  const period = panel.getByRole('button', { name: 'Period AM', exact: true });
+  const period = panel.getByRole('button', { name: 'Period ص', exact: true });
   if (hasTouch) await period.tap();
   else await period.click();
-  const pm = panel.getByRole('button', { name: 'Period PM', exact: true });
+  const pm = panel.getByRole('button', { name: 'Period م', exact: true });
   await expect(pm).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('input[name="typedArabicTime"]')).toHaveValue(
     hasTouch ? '22:15' : '23:15',
   );
   await pm.press('Space');
-  await expect(panel.getByRole('button', { name: 'Period AM', exact: true })).toHaveAttribute(
+  await expect(panel.getByRole('button', { name: 'Period ص', exact: true })).toHaveAttribute(
     'aria-pressed',
     'false',
   );

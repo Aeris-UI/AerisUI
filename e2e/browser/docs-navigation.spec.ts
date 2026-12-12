@@ -1,6 +1,23 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
+test('language example updates accessible names and preserves pagination', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/guides/i18n');
+  const example = page.locator('app-language-example');
+  await example.getByRole('button', { name: 'Next page' }).click();
+  await example.getByRole('button', { name: 'Switch to German' }).click();
+  const nav = example.getByRole('navigation', { name: 'Seitennavigation' });
+  await expect(nav).toContainText('Seite 2 von 8');
+  await expect(nav.locator('[aria-current="page"]')).toHaveAccessibleName('Seite 2');
+  await expect(nav.getByRole('button', { name: 'Nächste Seite' })).toBeVisible();
+  const audit = await new AxeBuilder({ page }).include('app-language-example').analyze();
+  expect(audit.violations).toEqual([]);
+  await example.getByRole('button', { name: 'Switch to English' }).click();
+  await expect(example.locator('[aria-current="page"]')).toHaveAccessibleName('Page 2');
+  await expect(page.getByRole('heading', { name: 'Internationalization', level: 1 })).toBeVisible();
+});
+
 test('component API references render through Aeris Table without page overflow', async ({
   page,
 }) => {

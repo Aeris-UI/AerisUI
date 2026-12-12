@@ -1,5 +1,4 @@
 export const datePickerMessages = {
-  ariaLabel: 'Date',
   placeholder: 'Choose a date',
   calendarAriaLabel: 'Choose a date',
   timeAriaLabel: 'Choose a time',
@@ -17,11 +16,4 @@ export const datePickerMessages = {
   chooseYear: 'Choose year',
   increase: 'Increase {unit}',
   decrease: 'Decrease {unit}',
-  required: 'Date required.',
-  incomplete: 'Date incomplete.',
-  invalid: 'Date invalid.',
-  min: 'Date min.',
-  max: 'Date max.',
-  unavailable: 'Date unavailable.',
-  configuration: 'Date configuration.',
 } as const;

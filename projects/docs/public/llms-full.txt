@@ -548,7 +548,7 @@ The core library has no required runtime package beyond Angular and tslib. Insta
 
 > Configure Aeris at application startup and update supported settings at runtime.
 
-Aeris keeps global configuration intentionally small: theme, color mode, persistence, direction, and overlay mounting are managed through one provider and service.
+Configure theme, color mode, persistence, direction and overlay mounting with provideAeris. To change built-in text and locale, add provideAerisI18n separately. It works with runtime and build-time themes.
 
 Human-readable documentation: [https://aeris-ui.dev/guides/configuration](https://aeris-ui.dev/guides/configuration)
 
@@ -686,6 +686,7 @@ Use global configuration for coherent application defaults and component inputs 
 - [Installation](https://aeris-ui.dev/guides/installation)
 - [Forms](https://aeris-ui.dev/guides/forms)
 - [Theming](https://aeris-ui.dev/guides/theming)
+- [I18n](https://aeris-ui.dev/guides/i18n)
 
 ### Forms and validation
 
@@ -1956,6 +1957,154 @@ Most Aeris controls size projected SVG elements from the current density tokens.
 - [Accessibility](https://aeris-ui.dev/guides/accessibility)
 - [Theming](https://aeris-ui.dev/guides/theming)
 
+### Internationalization
+
+> Translate visible text and accessible names, format values and switch languages at runtime.
+
+Aeris ships English only. Supply just the messages you want to change. No translation package, network request or extra setup is needed for English.
+
+Human-readable documentation: [https://aeris-ui.dev/guides/i18n](https://aeris-ui.dev/guides/i18n)
+
+#### Change the defaults
+
+Add provideAerisI18n alongside your existing application providers. A locale controls formatting; it does not translate text. This example changes the wording in an English app.
+
+> Note: An explicit component input wins, even an empty string. Next comes a component translation, then a shared message where supported, then the built-in English text. Keep accessible names meaningful.
+
+##### TS
+
+```ts
+import type { ApplicationConfig } from '@angular/core';
+import { provideAerisI18n, type AerisMessages } from '@aeris-ui/core';
+
+const messages = {
+  common: { search: 'Find', cancel: 'Go back' },
+  select: { placeholder: 'Choose an option', emptyMessage: 'Nothing available' },
+} satisfies AerisMessages;
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideAerisI18n({ locale: 'en-GB', messages })],
+};
+```
+
+#### Switch languages
+
+Use the paginator to move to page 2, then switch languages. The current page stays selected. The report and accessible names change together.
+
+This example provides a separate service for the preview. For an app-wide switch, inject the root service without adding component providers. setLanguage replaces all overrides, so an omitted message never comes from the previous language. reset returns to the configured source.
+
+##### TS
+
+```ts
+import { Component, inject } from '@angular/core';
+import { AerisI18nService, provideAerisI18n } from '@aeris-ui/core';
+import { AerisButton } from '@aeris-ui/core/button';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+
+@Component({
+  selector: 'app-language-example',
+  imports: [AerisButton, AerisPaginator],
+  providers: [AerisI18nService, provideAerisI18n({ locale: 'en' })],
+  styles: ':host { display: grid; gap: 1rem; min-width: 0; justify-items: start; }',
+  template: `
+    <button aerisButton type="button" (click)="switchLanguage()">
+      {{ i18n.locale() === 'en' ? 'Switch to German' : 'Switch to English' }}
+    </button>
+    <aeris-paginator
+      [attr.lang]="i18n.locale()"
+      [totalRecords]="80"
+      [showCurrentPageReport]="true"
+    />
+  `,
+})
+export class LanguageExample {
+  protected readonly i18n = inject(AerisI18nService);
+
+  protected switchLanguage(): void {
+    if (this.i18n.locale() === 'de') {
+      this.i18n.reset();
+      return;
+    }
+    this.i18n.setLanguage({
+      locale: 'de',
+      messages: {
+        paginator: {
+          ariaLabel: 'Seitennavigation',
+          currentPageReportTemplate: 'Seite {currentPage} von {totalPages}',
+          pageAriaLabel: 'Seite {page}',
+          firstAriaLabel: 'Erste Seite',
+          previousAriaLabel: 'Vorherige Seite',
+          nextAriaLabel: 'Nächste Seite',
+          lastAriaLabel: 'Letzte Seite',
+        },
+      },
+    });
+  }
+}
+```
+
+#### Translate the catalog
+
+Copy the English JSON into your translation system. The file lists every component key, including screen-reader text. Keep the keys and placeholders unchanged. Remove unused entries so shared overrides can take effect. Pass the resulting object as messages, not as the whole language.
+
+The optional common group provides shortcuts: close, cancel, clear, search, loading, optional, confirm, remove, noOptions, noMatches, expand and collapse. Use component keys for more specific wording.
+
+Translate application data, column headers, templates and your own errors separately. Set the document language and direction in your application. A locale input takes priority over the Aeris locale, which falls back to Angular’s LOCALE_ID.
+
+- [English messages (JSON)](https://aeris-ui.dev/aeris-messages.en.json)
+- [Right-to-left layouts](https://aeris-ui.dev/guides/rtl)
+
+#### Handle plurals and placeholders
+
+Use named placeholders like {count} to reorder values. Numbers in message strings use the active locale. For plural rules or richer wording, supply a formatter instead of a string. Its arguments are typed and numeric counts are passed as numbers. Return plain text, not HTML.
+
+##### TS
+
+```ts
+import type { AerisMessages } from '@aeris-ui/core';
+
+const numbers = new Intl.NumberFormat('en');
+const plurals = new Intl.PluralRules('en');
+
+export const messages = {
+  multiSelect: {
+    selectedItemsLabel: ({ count }) => {
+      const noun = plurals.select(count) === 'one' ? 'item' : 'items';
+      return numbers.format(count) + ' ' + noun + ' selected';
+    },
+  },
+} satisfies AerisMessages;
+```
+
+#### Connect an existing translation system
+
+Pass a signal or a function that reads signals to provideAerisI18n. Load messages in the app and update the locale and messages together. Use a new object on each switch. If you call setLanguage, that override stays active until reset.
+
+> Note: For server rendering, keep the active language in a request-scoped provider instead of a module-level writable signal.
+
+##### TS
+
+```ts
+import { signal, type ApplicationConfig } from '@angular/core';
+import { provideAerisI18n, type AerisLanguage } from '@aeris-ui/core';
+
+export const language = signal<AerisLanguage>({ locale: 'en' });
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideAerisI18n(language)],
+};
+
+export function applyLanguage(next: AerisLanguage): void {
+  language.set(next);
+}
+```
+
+#### Related guides
+
+- [Rtl](https://aeris-ui.dev/guides/rtl)
+- [Configuration](https://aeris-ui.dev/guides/configuration)
+- [Accessibility](https://aeris-ui.dev/guides/accessibility)
+
 ### Right-to-left layouts
 
 > Enable RTL globally and keep application styles, overlays, and projected content direction-aware.
@@ -2031,6 +2180,7 @@ Projected content and application wrappers remain application code. Use logical 
 
 #### Related guides
 
+- [I18n](https://aeris-ui.dev/guides/i18n)
 - [Configuration](https://aeris-ui.dev/guides/configuration)
 - [Accessibility](https://aeris-ui.dev/guides/accessibility)
 - [Browser support](https://aeris-ui.dev/guides/browser-support)
@@ -2383,6 +2533,7 @@ Automated coverage does not replace testing the finished application. Aeris does
 #### Related guides
 
 - [Icons](https://aeris-ui.dev/guides/icons)
+- [I18n](https://aeris-ui.dev/guides/i18n)
 - [Rtl](https://aeris-ui.dev/guides/rtl)
 - [Theming](https://aeris-ui.dev/guides/theming)
 

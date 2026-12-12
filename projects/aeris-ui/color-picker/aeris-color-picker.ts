@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { colorPickerMessages } from './aeris-color-picker.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -19,12 +17,13 @@ import {
   TemplateRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 import {
   ɵAerisAppendTo,
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { colorPickerMessages } from './aeris-color-picker.messages';
 
 export type AerisColorPickerSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisColorPickerAppearance = 'outline' | 'filled';

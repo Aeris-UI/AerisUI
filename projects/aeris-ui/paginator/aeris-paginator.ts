@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { paginatorMessages } from './aeris-paginator.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -14,13 +12,14 @@ import {
   viewChild,
   TemplateRef,
 } from '@angular/core';
-import { ɵAerisIcon, ɵAerisAppendTo, type AerisAppendTo } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵAerisAppendTo, type AerisAppendTo } from '@aeris-ui/core';
 
 import { fitPaginator, type PaginatorMetrics } from './aeris-paginator-layout';
 import {
   aerisInternalPageStart,
   aerisInternalPaginatorDefaults as defaults,
 } from './aeris-paginator-options';
+import { paginatorMessages } from './aeris-paginator.messages';
 
 interface PageButton {
   readonly key: string | number;

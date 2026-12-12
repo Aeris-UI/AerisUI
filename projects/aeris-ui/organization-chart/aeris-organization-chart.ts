@@ -218,9 +218,17 @@ export class AerisOrganizationChart<TData = unknown> {
   readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
   readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
   readonly expandAriaLabelOverride = input<string>(undefined, { alias: 'expandAriaLabel' });
-  readonly expandAriaLabel = this.i18n.text('expandAriaLabel', this.expandAriaLabelOverride);
+  readonly expandAriaLabel = this.i18n.text(
+    'expandAriaLabel',
+    this.expandAriaLabelOverride,
+    'expand',
+  );
   readonly collapseAriaLabelOverride = input<string>(undefined, { alias: 'collapseAriaLabel' });
-  readonly collapseAriaLabel = this.i18n.text('collapseAriaLabel', this.collapseAriaLabelOverride);
+  readonly collapseAriaLabel = this.i18n.text(
+    'collapseAriaLabel',
+    this.collapseAriaLabelOverride,
+    'collapse',
+  );
 
   readonly nodeSelected = output<AerisOrganizationChartSelectionEvent<TData>>();
   readonly nodeUnselected = output<AerisOrganizationChartSelectionEvent<TData>>();

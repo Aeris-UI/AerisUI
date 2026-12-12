@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { datePickerMessages } from './aeris-date-picker.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -34,15 +32,14 @@ import {
 import { transformedValue, type TransformedValueSignal } from '@angular/forms/signals';
 import { ɵAerisDatePickerInput } from './aeris-date-picker-input';
 import { ɵAerisDatePickerTimeControl } from './aeris-date-picker-time-control';
+import type { AerisDatePickerInputEditEvent } from './aeris-date-picker-input.utils';
 import {
-  datePickerInputPeriods,
-  type AerisDatePickerInputEditEvent,
-} from './aeris-date-picker-input.utils';
-import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   aerisInternalReadTime as timeFromDate,
   aerisInternalFormatTimeParts,
+  aerisInternalDayPeriods,
   aerisInternalLocaleFirstDay,
   aerisInternalToTwelveHour as toTwelveHour,
   aerisInternalFromTwelveHour as fromTwelveHour,
@@ -72,6 +69,7 @@ import {
   weekdayLabels,
   weekNumber,
 } from './aeris-date-picker.utils';
+import { datePickerMessages } from './aeris-date-picker.messages';
 
 export type AerisDatePickerSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisDatePickerAppearance = 'outline' | 'filled';
@@ -581,7 +579,7 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
   protected readonly weekLabel = this.i18n.text('week');
   protected readonly chooseMonthLabel = this.i18n.text('chooseMonth');
   protected readonly chooseYearLabel = this.i18n.text('chooseYear');
-  protected readonly periods = computed(() => datePickerInputPeriods(this.locale()));
+  protected readonly periods = computed(() => aerisInternalDayPeriods(this.locale()));
   protected readonly digits = computed(
     () => new Intl.NumberFormat(this.locale(), { useGrouping: false }),
   );

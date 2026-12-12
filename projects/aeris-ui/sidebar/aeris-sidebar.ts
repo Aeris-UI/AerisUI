@@ -156,9 +156,17 @@ export class AerisSidebar {
   readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly collapseAriaLabelOverride = input<string>(undefined, { alias: 'collapseAriaLabel' });
-  readonly collapseAriaLabel = this.i18n.text('collapseAriaLabel', this.collapseAriaLabelOverride);
+  readonly collapseAriaLabel = this.i18n.text(
+    'collapseAriaLabel',
+    this.collapseAriaLabelOverride,
+    'collapse',
+  );
   readonly expandAriaLabelOverride = input<string>(undefined, { alias: 'expandAriaLabel' });
-  readonly expandAriaLabel = this.i18n.text('expandAriaLabel', this.expandAriaLabelOverride);
+  readonly expandAriaLabel = this.i18n.text(
+    'expandAriaLabel',
+    this.expandAriaLabelOverride,
+    'expand',
+  );
   readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
   readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly navigationId = `aeris-sidebar-${nextSidebarId++}`;

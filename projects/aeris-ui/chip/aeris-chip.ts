@@ -1,6 +1,4 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { chipMessages } from './aeris-chip.messages';
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -17,6 +15,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { chipMessages } from './aeris-chip.messages';
 
 export type AerisChipSize = 'sm' | 'md' | 'lg';
 export type AerisChipVariant = 'soft' | 'outline';

@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { commandPaletteMessages } from './aeris-command-palette.messages';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -23,6 +21,7 @@ import { AerisDialogModule } from '@aeris-ui/core/dialog';
 import { AerisInputTextDirective } from '@aeris-ui/core/input-text';
 import { AerisIconFieldComponent, AerisIconStartDirective } from '@aeris-ui/core/icon-field';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   boundarySelectValue,
   filterSelectOptions,
@@ -30,6 +29,7 @@ import {
   nextEnabledSelectValue,
   type AerisAppendTo,
 } from '@aeris-ui/core';
+import { commandPaletteMessages } from './aeris-command-palette.messages';
 
 export interface AerisCommandPaletteCommand {
   readonly id: string;

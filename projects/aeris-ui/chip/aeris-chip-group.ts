@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { chipMessages } from './aeris-chip.messages';
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
@@ -17,7 +15,7 @@ import {
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
 import type { FormValueControl } from '@angular/forms/signals';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 import {
   AerisChip,
   type AerisChipRemovingEvent,
@@ -26,6 +24,7 @@ import {
   type AerisChipTone,
   type AerisChipVariant,
 } from './aeris-chip';
+import { chipMessages } from './aeris-chip.messages';
 
 export type AerisChipGroupSelectionMode = 'none' | 'single' | 'multiple';
 export type AerisChipGroupValue = string | readonly string[] | null;

@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { inputOtpMessages } from './aeris-input-otp.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -20,7 +18,8 @@ import {
   viewChildren,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { inputOtpMessages } from './aeris-input-otp.messages';
 
 export type AerisInputOtpSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisInputOtpAppearance = 'outline' | 'filled';

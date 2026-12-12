@@ -106,7 +106,7 @@ let chartJsRegistered = false;
         (toggle)="dataTableOpen.set(dataDetails.open)"
       >
         <summary class="aeris-chart__data-toggle">
-          {{ table.disclosureLabel || 'View data' }}
+          {{ table.disclosureLabel ?? i18n.get('disclosureLabel') }}
         </summary>
         @if (dataTableOpen()) {
           <div

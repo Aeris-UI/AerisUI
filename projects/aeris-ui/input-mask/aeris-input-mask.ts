@@ -1,5 +1,3 @@
-import { ɵaerisMessages } from '@aeris-ui/core';
-import { inputMaskMessages } from './aeris-input-mask.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -15,7 +13,8 @@ import {
   TemplateRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { inputMaskMessages } from './aeris-input-mask.messages';
 
 export type AerisInputMaskSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisInputMaskAppearance = 'outline' | 'filled';

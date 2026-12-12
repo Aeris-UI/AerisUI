@@ -1,4 +1,5 @@
 import {
+  aerisInternalDayPeriods,
   aerisInternalDateTimeLayout,
   aerisInternalFormatDateParts,
   aerisInternalParseDateParts,
@@ -283,7 +284,7 @@ export function datePickerInputPaste(
     return datePickerInputDraft(`${text}-01`);
   const layout = datePickerInputLayout(locale, granularity, options);
   const periods =
-    options.hourCycle === '12' ? datePickerInputPeriods(locale) : { AM: 'AM', PM: 'PM' };
+    options.hourCycle === '12' ? aerisInternalDayPeriods(locale) : { AM: 'AM', PM: 'PM' };
   const pattern = layout
     .map((part) =>
       part.type === 'literal'
@@ -315,19 +316,6 @@ export function datePickerInputPaste(
 
 function escapePattern(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-export function datePickerInputPeriods(locale: string): Readonly<Record<'AM' | 'PM', string>> {
-  const format = new Intl.DateTimeFormat(locale, {
-    hour: 'numeric',
-    hourCycle: 'h12',
-    timeZone: 'UTC',
-  });
-  const label = (hour: number) =>
-    format
-      .formatToParts(new Date(Date.UTC(2006, 10, 22, hour)))
-      .find((part) => part.type === 'dayPeriod')?.value;
-  return { AM: label(0) ?? 'AM', PM: label(12) ?? 'PM' };
 }
 
 export function datePickerInputPeriod(
