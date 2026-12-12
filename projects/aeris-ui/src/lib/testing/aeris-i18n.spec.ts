@@ -5,7 +5,33 @@ import { AerisSelectComponent } from '../../../select/aeris-select';
 import { AerisMultiSelectComponent } from '../../../multi-select/aeris-multi-select';
 import { AerisTable } from '../../../table/aeris-table';
 
+import { AerisDatePicker } from '../../../date-picker/aeris-date-picker';
+import { AerisInputNumber } from '../../../input-number/aeris-input-number';
+import { AerisPasswordComponent } from '../../../password/aeris-password';
+
 describe('Aeris internationalization', () => {
+  it('updates locale-aware form controls without replacing explicit locales or validation rules', () => {
+    const date = TestBed.createComponent(AerisDatePicker);
+    const number = TestBed.createComponent(AerisInputNumber);
+    const password = TestBed.createComponent(AerisPasswordComponent);
+    const service = TestBed.inject(AerisI18nService);
+    number.componentRef.setInput('locale', 'fr-FR');
+    service.setLanguage({
+      locale: 'de-DE',
+      messages: {
+        datePicker: { todayLabel: 'Heute' },
+        password: { weak: 'Schwach', minLength: ({ count }) => 'Minimum: ' + count },
+      },
+    });
+    expect(date.componentInstance.locale()).toBe('de-DE');
+    expect(date.componentInstance.todayLabel()).toBe('Heute');
+    expect(number.componentInstance.locale()).toBe('fr-FR');
+    const strength = password.componentInstance.strengthEvaluator()('a', 8);
+    expect(strength.label).toBe('Schwach');
+    expect(strength.requirements[0]).toEqual({ label: 'Minimum: 8', met: false });
+    service.reset();
+    expect(date.componentInstance.todayLabel()).toBe('Today');
+  });
   it('resolves component, common and English defaults reactively and preserves explicit empty strings', () => {
     const source = signal<AerisLanguage>({
       messages: { common: { search: 'Find' }, select: { filterPlaceholder: 'Find countries' } },

@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { inputOtpMessages } from './aeris-input-otp.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -143,7 +145,9 @@ export class AerisInputOtpComponent implements ControlValueAccessor {
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly slotAriaLabel = input('Character {0} of {1}');
+  protected readonly i18n = ɵaerisMessages('inputOtp', inputOtpMessages);
+  readonly slotAriaLabelOverride = input<string>(undefined, { alias: 'slotAriaLabel' });
+  readonly slotAriaLabel = this.i18n.text('slotAriaLabel', this.slotAriaLabelOverride);
   readonly size = input<AerisInputOtpSize>('md');
   readonly appearance = input<AerisInputOtpAppearance>('outline');
   readonly mask = input(false, { transform: booleanAttribute });
@@ -176,9 +180,11 @@ export class AerisInputOtpComponent implements ControlValueAccessor {
       position: index + 1,
       id: index === 0 && this.inputId() ? this.inputId() : `${this.generatedId}-${index + 1}`,
       value: value[index] ?? '',
-      ariaLabel: this.slotAriaLabel()
-        .replace('{0}', String(index + 1))
-        .replace('{1}', String(this.length())),
+      ariaLabel: this.i18n.format(
+        'slotAriaLabel',
+        { index: index + 1, length: this.length() },
+        this.slotAriaLabelOverride(),
+      ),
     }));
   });
   protected readonly normalizedValue = computed(() =>

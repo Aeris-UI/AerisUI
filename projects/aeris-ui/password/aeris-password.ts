@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { passwordMessages } from './aeris-password.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -71,29 +73,36 @@ const scoreFor = (metCount: number): 0 | 1 | 2 | 3 => {
   return 3;
 };
 
-export const evaluateAerisPassword: AerisPasswordStrengthEvaluator = (value, minLength) => {
+export const evaluateAerisPassword: AerisPasswordStrengthEvaluator = (value, minLength) =>
+  passwordResult(value, minLength);
+
+function passwordResult(
+  value: string,
+  minLength: number,
+  messages?: ReturnType<typeof ɵaerisMessages<'password'>>,
+): AerisPasswordStrengthResult {
+  const label = (key: keyof typeof passwordMessages) => messages?.get(key) ?? passwordMessages[key];
   const requirements: readonly AerisPasswordRequirement[] = [
-    { label: `At least ${minLength} characters`, met: value.length >= minLength },
-    { label: 'One uppercase letter', met: /[A-Z]/.test(value) },
-    { label: 'One lowercase letter', met: /[a-z]/.test(value) },
-    { label: 'One number', met: /\d/.test(value) },
-    { label: 'One symbol', met: /[^A-Za-z0-9\s]/.test(value) },
+    {
+      label:
+        messages?.format('minLength', { count: minLength }) ??
+        passwordMessages.minLength.replace('{count}', String(minLength)),
+      met: value.length >= minLength,
+    },
+    { label: label('uppercase'), met: /[A-Z]/.test(value) },
+    { label: label('lowercase'), met: /[a-z]/.test(value) },
+    { label: label('digit'), met: /\d/.test(value) },
+    { label: label('symbol'), met: /[^A-Za-z0-9\s]/.test(value) },
   ];
 
   if (!value) {
-    return { score: 0, strength: 'empty', label: 'Enter a password', requirements };
+    return { score: 0, strength: 'empty', label: label('empty'), requirements };
   }
 
   const score = scoreFor(requirements.filter((requirement) => requirement.met).length);
   const strength = score === 1 ? 'weak' : score === 2 ? 'medium' : 'strong';
-  const label =
-    strength === 'weak'
-      ? 'Weak password'
-      : strength === 'medium'
-        ? 'Medium password'
-        : 'Strong password';
-  return { score, strength, label, requirements };
-};
+  return { score, strength, label: label(strength), requirements };
+}
 
 let passwordId = 0;
 
@@ -303,10 +312,32 @@ export class AerisPasswordComponent implements ControlValueAccessor {
   readonly feedback = input(true, { transform: booleanAttribute });
   readonly showRequirements = input(true, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear password');
-  readonly showPasswordAriaLabel = input('Show password');
-  readonly hidePasswordAriaLabel = input('Hide password');
-  readonly strengthEvaluator = input<AerisPasswordStrengthEvaluator>(evaluateAerisPassword);
+  protected readonly i18n = ɵaerisMessages('password', passwordMessages);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
+  readonly showPasswordAriaLabelOverride = input<string>(undefined, {
+    alias: 'showPasswordAriaLabel',
+  });
+  readonly showPasswordAriaLabel = this.i18n.text(
+    'showPasswordAriaLabel',
+    this.showPasswordAriaLabelOverride,
+  );
+  readonly hidePasswordAriaLabelOverride = input<string>(undefined, {
+    alias: 'hidePasswordAriaLabel',
+  });
+  readonly hidePasswordAriaLabel = this.i18n.text(
+    'hidePasswordAriaLabel',
+    this.hidePasswordAriaLabelOverride,
+  );
+  readonly strengthEvaluator = input<AerisPasswordStrengthEvaluator>((value, minimum) =>
+    passwordResult(value, minimum, this.i18n),
+  );
 
   readonly visibilityChanged = output<boolean>();
   readonly focused = output<FocusEvent>();

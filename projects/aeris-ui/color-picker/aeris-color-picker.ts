@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { colorPickerMessages } from './aeris-color-picker.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -245,7 +247,7 @@ let colorPickerId = 0;
               ></span>
               <span>
                 <strong>{{ value() || emptyLabel() }}</strong>
-                <small>{{ format().toUpperCase() }} color</small>
+                <small>{{ formatColorLabel() }}</small>
               </span>
               <span class="aeris-color-picker__panel-actions">
                 @if (showEyeDropper() && eyeDropperAvailable()) {
@@ -287,7 +289,7 @@ let colorPickerId = 0;
 
             <label class="aeris-color-picker__hue">
               <span
-                >Hue <output>{{ hsvValue().h }}°</output></span
+                >{{ hueLabel() }} <output>{{ hsvValue().h }}°</output></span
               >
               <input
                 type="range"
@@ -346,7 +348,7 @@ let colorPickerId = 0;
             }
 
             <label class="aeris-color-picker__panel-value">
-              <span>{{ format().toUpperCase() }} value</span>
+              <span>{{ formatValueLabel() }}</span>
               <input
                 type="text"
                 [value]="textValue()"
@@ -495,27 +497,65 @@ export class AerisColorPicker implements ControlValueAccessor {
   readonly formats = input<readonly AerisColorFormat[]>(['hex', 'rgb', 'hsl']);
   readonly appendTo = input<AerisAppendTo>();
   readonly viewportMargin = input<number | AerisOverlayCollisionPadding>(8);
-  readonly placeholder = input('Enter color');
+  protected readonly i18n = ɵaerisMessages('colorPicker', colorPickerMessages);
+  protected readonly formatColorLabel = computed(() =>
+    this.i18n.format('colorFormat', { format: this.format().toUpperCase() }),
+  );
+  protected readonly formatValueLabel = computed(() =>
+    this.i18n.format('valueFormat', { format: this.format().toUpperCase() }),
+  );
+  protected readonly hueLabel = this.i18n.text('hue');
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input<string>();
   readonly ariaLabelledBy = input<string>();
   readonly ariaDescribedBy = input<string>();
-  readonly triggerAriaLabel = input('Choose color');
+  readonly triggerAriaLabelOverride = input<string>(undefined, { alias: 'triggerAriaLabel' });
+  readonly triggerAriaLabel = this.i18n.text('triggerAriaLabel', this.triggerAriaLabelOverride);
   /** @deprecated Use panelAriaLabel instead. */
-  readonly nativeAriaLabel = input('Color picker');
+  readonly nativeAriaLabelOverride = input<string>(undefined, { alias: 'nativeAriaLabel' });
+  readonly nativeAriaLabel = this.i18n.text('nativeAriaLabel', this.nativeAriaLabelOverride);
   readonly panelAriaLabel = input('');
-  readonly textAriaLabel = input('Color value');
-  readonly formatAriaLabel = input('Color format');
-  readonly hueAriaLabel = input('Hue');
+  readonly textAriaLabelOverride = input<string>(undefined, { alias: 'textAriaLabel' });
+  readonly textAriaLabel = this.i18n.text('textAriaLabel', this.textAriaLabelOverride);
+  readonly formatAriaLabelOverride = input<string>(undefined, { alias: 'formatAriaLabel' });
+  readonly formatAriaLabel = this.i18n.text('formatAriaLabel', this.formatAriaLabelOverride);
+  readonly hueAriaLabelOverride = input<string>(undefined, { alias: 'hueAriaLabel' });
+  readonly hueAriaLabel = this.i18n.text('hueAriaLabel', this.hueAriaLabelOverride);
   readonly alpha = input(false, { transform: booleanAttribute });
-  readonly opacityLabel = input('Opacity');
-  readonly alphaAriaLabel = input('Opacity');
-  readonly planeAriaLabel = input('Saturation and brightness');
-  readonly presetsAriaLabel = input('Preset colors');
-  readonly presetsLabel = input('Presets');
-  readonly emptyLabel = input('No color');
-  readonly clearButtonAriaLabel = input('Clear color');
-  readonly closeButtonAriaLabel = input('Close color picker');
-  readonly eyeDropperAriaLabel = input('Pick a color from the screen');
+  readonly opacityLabelOverride = input<string>(undefined, { alias: 'opacityLabel' });
+  readonly opacityLabel = this.i18n.text('opacityLabel', this.opacityLabelOverride);
+  readonly alphaAriaLabelOverride = input<string>(undefined, { alias: 'alphaAriaLabel' });
+  readonly alphaAriaLabel = this.i18n.text('alphaAriaLabel', this.alphaAriaLabelOverride);
+  readonly planeAriaLabelOverride = input<string>(undefined, { alias: 'planeAriaLabel' });
+  readonly planeAriaLabel = this.i18n.text('planeAriaLabel', this.planeAriaLabelOverride);
+  readonly presetsAriaLabelOverride = input<string>(undefined, { alias: 'presetsAriaLabel' });
+  readonly presetsAriaLabel = this.i18n.text('presetsAriaLabel', this.presetsAriaLabelOverride);
+  readonly presetsLabelOverride = input<string>(undefined, { alias: 'presetsLabel' });
+  readonly presetsLabel = this.i18n.text('presetsLabel', this.presetsLabelOverride);
+  readonly emptyLabelOverride = input<string>(undefined, { alias: 'emptyLabel' });
+  readonly emptyLabel = this.i18n.text('emptyLabel', this.emptyLabelOverride);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
+  readonly closeButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'closeButtonAriaLabel',
+  });
+  readonly closeButtonAriaLabel = this.i18n.text(
+    'closeButtonAriaLabel',
+    this.closeButtonAriaLabelOverride,
+    'close',
+  );
+  readonly eyeDropperAriaLabelOverride = input<string>(undefined, { alias: 'eyeDropperAriaLabel' });
+  readonly eyeDropperAriaLabel = this.i18n.text(
+    'eyeDropperAriaLabel',
+    this.eyeDropperAriaLabelOverride,
+  );
   readonly size = input<AerisColorPickerSize>('md');
   readonly appearance = input<AerisColorPickerAppearance>('outline');
   readonly presentation = input<AerisColorPickerPresentation>('picker');
@@ -531,7 +571,11 @@ export class AerisColorPicker implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
-  readonly requiredDescription = input('Required field.');
+  readonly requiredDescriptionOverride = input<string>(undefined, { alias: 'requiredDescription' });
+  readonly requiredDescription = this.i18n.text(
+    'requiredDescription',
+    this.requiredDescriptionOverride,
+  );
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly touched = input<boolean | null>(null);
   protected readonly displayInvalid = computed(() =>
@@ -557,7 +601,9 @@ export class AerisColorPicker implements ControlValueAccessor {
   protected readonly triggerDescribedBy = computed(() => {
     const description = this.ariaDescribedBy();
     if (!this.required() || !this.requiredDescription()) return description;
-    return description ? `${description} ${this.requiredDescriptionId}` : this.requiredDescriptionId;
+    return description
+      ? `${description} ${this.requiredDescriptionId}`
+      : this.requiredDescriptionId;
   });
   protected readonly resolvedPanelAriaLabel = computed(
     () => this.panelAriaLabel() || this.nativeAriaLabel(),
@@ -595,7 +641,7 @@ export class AerisColorPicker implements ControlValueAccessor {
   });
   protected readonly channelLabel = computed(() => {
     const channel = this.channel();
-    return channel === 'alpha' ? this.opacityLabel() : channel[0].toUpperCase() + channel.slice(1);
+    return channel === 'alpha' ? this.opacityLabel() : this.i18n.get(channel);
   });
   protected readonly channelMax = computed(() =>
     this.channel() === 'hue' ? 359 : ['red', 'green', 'blue'].includes(this.channel()) ? 255 : 100,
@@ -635,8 +681,11 @@ export class AerisColorPicker implements ControlValueAccessor {
           });
     return `linear-gradient(${this.orientation() === 'vertical' ? 'to top' : 'to right'}, ${colors.join(', ')})`;
   });
-  protected readonly planeAriaValue = computed(
-    () => `Saturation ${this.hsvValue().s}%, brightness ${this.hsvValue().v}%`,
+  protected readonly planeAriaValue = computed(() =>
+    this.i18n.format('planeValue', {
+      saturation: this.hsvValue().s,
+      brightness: this.hsvValue().v,
+    }),
   );
   protected readonly textValue = computed(() => this.textDraft() || this.value());
   protected readonly textInvalid = computed(
@@ -659,7 +708,7 @@ export class AerisColorPicker implements ControlValueAccessor {
       const opacity = parsed.hasAlpha ? parsed.alpha : this.opacity();
       unique.set(`${parsed.hex}:${parsed.hasAlpha ? parsed.alpha : 'inherit'}`, {
         value,
-        label: entry.label?.trim() || `Select ${value}`,
+        label: entry.label?.trim() || this.i18n.format('selectPreset', { value }),
         disabled: entry.disabled ?? false,
         color: formatColor(parsed.rgb, opacity < 1 ? 'rgb' : 'hex', opacity),
         selected:

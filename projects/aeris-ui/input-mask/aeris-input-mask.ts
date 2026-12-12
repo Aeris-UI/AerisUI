@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { inputMaskMessages } from './aeris-input-mask.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -116,7 +118,15 @@ export class AerisInputMask implements ControlValueAccessor {
   readonly unmask = input(false, { transform: booleanAttribute });
   readonly autoClear = input(false, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear value');
+  protected readonly i18n = ɵaerisMessages('inputMask', inputMaskMessages);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
   readonly size = input<AerisInputMaskSize>('md');
   readonly appearance = input<AerisInputMaskAppearance>('outline');
   readonly disabled = input(false, { transform: booleanAttribute });

@@ -1,4 +1,5 @@
-import { Service, signal } from '@angular/core';
+import { AerisI18nService } from '@aeris-ui/core';
+import { Service, inject, signal } from '@angular/core';
 
 export const AERIS_FILTER_MODES = [
   'starts-with',
@@ -47,6 +48,7 @@ const BLOCKED_PATH_SEGMENTS = new Set(['__proto__', 'prototype', 'constructor'])
 
 @Service()
 export class AerisFilterService {
+  private readonly locale = inject(AerisI18nService).locale;
   private readonly builtIns = new Map<string, AerisFilterConstraint>([
     ['starts-with', (value, filter, context) => this.textMatch(value, filter, context, 'start')],
     ['contains', (value, filter, context) => this.textMatch(value, filter, context, 'anywhere')],
@@ -283,7 +285,7 @@ export class AerisFilterService {
   }
 
   private localeArgument(locale?: AerisFilterLocale): string | string[] | undefined {
-    return Array.isArray(locale) ? [...locale] : (locale as string | undefined);
+    return Array.isArray(locale) ? [...locale] : ((locale as string | undefined) ?? this.locale());
   }
 
   private resolveField<T>(item: T, field: AerisFilterField<T>): unknown {

@@ -68,14 +68,14 @@ export function ɵaerisMessages<G extends Group>(
   const service = inject(AerisI18nService);
   const messages = computed(() => service.messages()[group]);
   type Key = keyof Messages<G>;
+  function get(key: Key, common?: Common): string {
+    const message = messages()?.[key];
+    if (typeof message === 'string') return message;
+    return (common && service.messages().common?.[common]) ?? english[key];
+  }
+
   function text(key: Key, override?: Signal<string | undefined>, common?: Common): Signal<string> {
-    return computed(() => {
-      const local = override?.();
-      if (local != null) return local;
-      const message = messages()?.[key];
-      if (typeof message === 'string') return message;
-      return (common && service.messages().common?.[common]) ?? english[key];
-    });
+    return computed(() => override?.() ?? get(key, common));
   }
 
   function format<K extends Key>(
@@ -94,5 +94,11 @@ export function ɵaerisMessages<G extends Group>(
     });
   }
 
-  return { text, format, locale: service.locale, number: (value: number) => service.number(value) };
+  return {
+    get,
+    text,
+    format,
+    locale: service.locale,
+    number: (value: number) => service.number(value),
+  };
 }

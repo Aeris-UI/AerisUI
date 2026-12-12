@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { textareaMessages } from './aeris-textarea.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -176,7 +178,15 @@ export class AerisTextareaComponent implements ControlValueAccessor {
   readonly showCount = input(false, { transform: booleanAttribute });
   readonly countLive = input(false, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear text');
+  protected readonly i18n = ɵaerisMessages('textarea', textareaMessages);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
 
   readonly focused = output<FocusEvent>();
   readonly blurred = output<FocusEvent>();

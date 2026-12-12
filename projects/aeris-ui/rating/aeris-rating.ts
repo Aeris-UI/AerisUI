@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { ratingMessages } from './aeris-rating.messages';
 import {
   Component,
   ElementRef,
@@ -142,7 +144,9 @@ export class AerisRating implements ControlValueAccessor {
   readonly showValue = input(false, { transform: booleanAttribute });
   readonly name = input('');
   readonly inputId = input('');
-  readonly ariaLabel = input('Rating');
+  protected readonly i18n = ɵaerisMessages('rating', ratingMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
   readonly valueText = input<((value: number, max: number) => string) | null>(null);
@@ -164,7 +168,7 @@ export class AerisRating implements ControlValueAccessor {
   protected readonly formattedValue = computed(
     () =>
       this.valueText()?.(this.normalizedValue(), this.maxStars()) ??
-      `${this.normalizedValue()} of ${this.maxStars()}`,
+      this.i18n.format('valueText', { value: this.normalizedValue(), max: this.maxStars() }),
   );
   protected readonly stars = computed(() =>
     Array.from({ length: this.maxStars() }, (_, index) => index + 1),

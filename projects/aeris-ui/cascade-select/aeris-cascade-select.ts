@@ -1,3 +1,5 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
+import { cascadeSelectMessages } from './aeris-cascade-select.messages';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -263,7 +265,7 @@ let nextCascadeSelectId = 0;
           (aerisInternalAppendToOutside)="handleOutside($event)"
           [id]="panelId"
           role="tree"
-          [attr.aria-label]="ariaLabel() || 'Options'"
+          [attr.aria-label]="ariaLabel() || optionsLabel()"
           [style.max-height]="panelMaxHeight()"
         >
           @if (options().length === 0) {
@@ -357,12 +359,23 @@ export class AerisCascadeSelect implements ControlValueAccessor {
   readonly options = input<readonly AerisCascadeSelectOption[]>([]);
   readonly inputId = input('');
   readonly name = input('');
-  readonly placeholder = input('Select an option');
+  protected readonly i18n = ɵaerisMessages('cascadeSelect', cascadeSelectMessages);
+  protected readonly optionsLabel = this.i18n.text('options');
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input<string>();
   readonly ariaLabelledBy = input<string>();
   readonly ariaDescribedBy = input<string>();
-  readonly clearButtonAriaLabel = input('Clear value');
-  readonly emptyMessage = input('No options available');
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride, 'noOptions');
   readonly size = input<AerisCascadeSelectSize>('md');
   readonly appearance = input<AerisCascadeSelectAppearance>('outline');
   readonly separator = input(' / ');
