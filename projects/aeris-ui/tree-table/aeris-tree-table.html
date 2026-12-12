@@ -383,6 +383,7 @@
   </div>
 
   @if (paginator()) {
+    @let settings = paginatorSettings();
     <aeris-paginator
       [ariaLabel]="paginatorAriaLabel()"
       [(first)]="first"
@@ -391,6 +392,18 @@
       [pageLinkSize]="pageLinkSize()"
       [rowsPerPageOptions]="rowsPerPageOptions()"
       [appendTo]="paginatorDropdownAppendTo()"
+      [viewportMargin]="settings.viewportMargin"
+      [rowsPerPageLabel]="settings.rowsPerPageLabel"
+      [rowsPerPageLabelVisibility]="settings.rowsPerPageLabelVisibility"
+      [showCurrentPageReport]="settings.showCurrentPageReport"
+      [showFirstLastButtons]="settings.showFirstLastButtons"
+      [responsive]="settings.responsive"
+      [currentPageReportTemplate]="settings.currentPageReportTemplate"
+      [firstAriaLabel]="settings.firstAriaLabel"
+      [previousAriaLabel]="settings.previousAriaLabel"
+      [nextAriaLabel]="settings.nextAriaLabel"
+      [lastAriaLabel]="settings.lastAriaLabel"
+      [pageAriaLabel]="settings.pageAriaLabel"
       (page)="handlePage($event)"
     />
   }

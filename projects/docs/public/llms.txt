@@ -76,7 +76,7 @@ Prefer the component Markdown files for focused implementation context, `llms-fu
 
 - [OrderList](https://aeris-ui.dev/ai/22/components/order-list.md): Reorder a single item collection with accessible selection and templates.
 - [OrganizationChart](https://aeris-ui.dev/ai/22/components/organization-chart.md): Hierarchical team chart with templates, selection, and collapsible branches.
-- [Paginator](https://aeris-ui.dev/ai/22/components/paginator.md): Navigate large record sets with page links, row count selection, and controlled state.
+- [Paginator](https://aeris-ui.dev/ai/22/components/paginator.md): Responsive page links, localized reports, row count selection, and controlled pagination.
 - [PickList](https://aeris-ui.dev/ai/22/components/pick-list.md): Transfer and reorder items across two collections with filtering and drag-and-drop.
 - [Table](https://aeris-ui.dev/ai/22/components/table.md): Tabular data with sorting, filtering, pagination, custom cell editors, row reordering, and row and column pinning.
 - [Timeline](https://aeris-ui.dev/ai/22/components/timeline.md): Chronological event display with responsive orientation, progress, alignment, and templates.

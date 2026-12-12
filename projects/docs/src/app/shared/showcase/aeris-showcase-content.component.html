@@ -665,7 +665,7 @@ Share a short update with your team.</textarea>
               (rowSelected)="handleCrmSelection($event)"
               paginator
               [(first)]="crmFirst"
-              [rows]="5"
+              [(rows)]="crmRows"
               [rowsPerPageOptions]="[5, 10]"
               [pageLinkSize]="3"
               paginatorAriaLabel="Opportunity pages"

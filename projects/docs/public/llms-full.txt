@@ -34413,7 +34413,7 @@ export class OrganizationChartScrollingDemo {
 
 ### Paginator
 
-> Navigate large record sets with page links, row count selection, and controlled state.
+> Responsive page links, localized reports, row count selection, and controlled pagination.
 
 #### Import
 
@@ -34439,6 +34439,16 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
 | `rows` | `number (model)` | `10` | Number of records shown per page. |
 | `totalRecords` | `number` | `0` | Total number of records available for pagination. |
 | `pageLinkSize` | `number` | `5` | Maximum number of page number buttons shown at once. |
+| `responsive` | `boolean` | `true` | Fits page links to the available container width. Turn off to keep the configured link count and allow wrapping. |
+| `showFirstLastButtons` | `boolean` | `true` | Offer first and last controls when space permits. Previous and next remain available. |
+| `showCurrentPageReport` | `boolean` | `true` | Display the live record range. |
+| `currentPageReportTemplate` | `string` | `{first}–{last} of {totalRecords}` | Report placeholders: {first}, {last}, {totalRecords}, {currentPage} and {totalPages}. Page numbers start at 1. |
+| `rowsPerPageLabelVisibility` | `'auto' &#124; 'always' &#124; 'never'` | `'auto'` | Show the label when it fits, always show it or hide it visually. The accessible name remains. |
+| `firstAriaLabel` | `string` | `'First page'` | Accessible name of the first page button. |
+| `previousAriaLabel` | `string` | `'Previous page'` | Accessible name of the previous page button. |
+| `nextAriaLabel` | `string` | `'Next page'` | Accessible name of the next page button. |
+| `lastAriaLabel` | `string` | `'Last page'` | Accessible name of the last page button. |
+| `pageAriaLabel` | `string` | `'Page {page}'` | Accessible name for each page button. Include {page} for its one-based page number. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Rows-per-page options. When empty, the menu is hidden. |
 | `ariaLabel` | `string` | `'Pagination'` | Accessible name for the paginator navigation landmark. |
 | `rowsPerPageLabel` | `string` | `'Rows per page'` | Visible and accessible label for the rows menu. |
@@ -34447,6 +34457,8 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
+| `firstChange` | `number` | `-` | Emitted when the starting record index changes. |
+| `rowsChange` | `number` | `-` | Emitted when the selected page size changes. |
 | `page` | `AerisPaginatorPageEvent` | `-` | Emitted when the user changes page or row count. |
 
 #### Interfaces and types
@@ -34494,6 +34506,7 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -34508,7 +34521,7 @@ export class PaginatorBasicDemo {
 
 ##### Rows per page
 
-Rows-per-page options use the Aeris popup style instead of the browser default select menu.
+The selector fits the widest option and returns to the first page when the page size changes.
 
 ###### TS
 
@@ -34523,14 +34536,15 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
     <div class="paginator-demo">
       <aeris-paginator
         ariaLabel="Rows menu pagination"
-        [totalRecords]="92"
-        [rowsPerPageOptions]="[5, 10, 20, 50]"
+        [totalRecords]="2500"
+        [rowsPerPageOptions]="[10, 25, 50, 100, 1000]"
       />
     </div>
   `,
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -34572,10 +34586,12 @@ import { AerisPaginator, type AerisPaginatorPageEvent } from '@aeris-ui/core/pag
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo--stack {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.75rem;
     }
 
@@ -34598,7 +34614,7 @@ export class PaginatorControlledDemo {
 
 ##### Page link count
 
-pageLinkSize controls how many numbered page buttons remain visible around the current page.
+Set pageLinkSize to cap the number of links. The current page stays visible even when fewer links fit.
 
 ###### TS
 
@@ -34622,6 +34638,7 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -34634,11 +34651,133 @@ export class PaginatorLinksDemo {
 }
 ```
 
+##### Responsive layout
+
+Resize the container with the slider. Paginator hides the rows label, moves the report above the controls and reduces the link count as space runs out. The preview stops at the available width.
+
+###### TS
+
+```ts
+import { Component, signal } from '@angular/core';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+import { AerisSlider } from '@aeris-ui/core/slider';
+
+@Component({
+  selector: 'app-paginator-responsive-demo',
+  imports: [AerisPaginator, AerisSlider],
+  templateUrl: './paginator-responsive.demo.html',
+  styleUrl: './paginator-responsive.demo.scss'
+})
+export class PaginatorResponsiveDemo {
+  protected readonly width = signal(375);
+
+  protected resize(value: number | readonly [number, number]): void {
+    if (typeof value === 'number') this.width.set(value);
+  }
+}
+```
+
+###### HTML
+
+```html
+<div class="paginator-demo paginator-demo--stack">
+  <aeris-slider
+    ariaLabel="Container width in pixels"
+    [min]="280"
+    [max]="1024"
+    [step]="5"
+    [value]="width()"
+    (valueChange)="resize($event)"
+    showValue
+    fluid
+  />
+  <div class="paginator-frame" [style.width.px]="width()">
+    <aeris-paginator
+      ariaLabel="Responsive pagination"
+      [first]="735"
+      [rows]="15"
+      [totalRecords]="1500"
+      [rowsPerPageOptions]="[15, 30, 60]"
+    />
+  </div>
+</div>
+```
+
+###### CSS
+
+```css
+.paginator-demo {
+  width: 100%;
+  min-width: 0;
+}
+
+.paginator-demo--stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.paginator-frame {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.paginator-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+```
+
+##### Localization
+
+Translate the report, control labels and page numbers. The rows label still names the selector when the visible text is hidden.
+
+###### TS
+
+```ts
+import { Component } from '@angular/core';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+
+@Component({
+  selector: 'app-paginator-localization-demo',
+  imports: [AerisPaginator],
+  template: `
+    <div class="paginator-demo" lang="de">
+      <aeris-paginator
+        ariaLabel="Seitennavigation"
+        [totalRecords]="250"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        currentPageReportTemplate="Seite {currentPage} von {totalPages}"
+        firstAriaLabel="Erste Seite"
+        previousAriaLabel="Vorherige Seite"
+        pageAriaLabel="Seite {page}"
+        nextAriaLabel="Nächste Seite"
+        lastAriaLabel="Letzte Seite"
+        rowsPerPageLabel="Zeilen pro Seite"
+      />
+    </div>
+  `,
+  styles: `
+    .paginator-demo {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .paginator-demo small {
+      color: var(--aeris-text-2);
+      font-weight: 600;
+    }
+  `
+})
+export class PaginatorLocalizationDemo {
+}
+```
+
 #### Accessibility
 
 - Paginator is a native nav landmark with a configurable accessible label.
 - Page buttons are native buttons and the active page uses aria-current="page".
-- The current range is announced through polite live text.
+- When visible, the report announces changes through a polite live region.
 - The rows-per-page menu uses listbox semantics and closes when focus leaves the control.
 
 ##### Keyboard support
@@ -34646,9 +34785,10 @@ export class PaginatorLinksDemo {
 | Key | Function |
 | --- | --- |
 | `Tab` | Moves through page controls and the rows menu. |
-| `Enter / Space` | Activates a page button or opens the rows menu trigger. |
-| `ArrowDown` | Opens the rows menu from the trigger. |
-| `Escape` | Closes the rows menu. |
+| `Enter / Space` | Activates a page button, opens the selector or chooses the focused option. |
+| `ArrowDown / ArrowUp` | Opens the rows menu or moves between options. |
+| `Home / End` | Moves to the first or last row count. |
+| `Escape` | Closes the menu without changing the selection and restores trigger focus. |
 
 ### PickList
 
@@ -35451,7 +35591,8 @@ import { AerisTableModule } from '@aeris-ui/core/table';
 | `first` | `number (model)` | `0` | Index of the first visible row. |
 | `rows` | `number (model)` | `10` | Rows displayed per page. |
 | `lazy` | `boolean` | `false` | Emits lazyLoad request state on sort, filter, and page actions. Local processing of supplied data still applies; it does not select or represent unloaded server records. |
-| `pageLinkSize` | `number` | `5` | Paginator page button count. |
+| `paginatorOptions` | `AerisPaginatorOptions` | `{}` | Optional Paginator labels, report template, visibility, responsive layout and viewport margins. Omitted settings use the standalone Paginator defaults. |
+| `pageLinkSize` | `number` | `5` | Maximum page links. The built-in Paginator adapts to the table width. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Rows-per-page menu options. |
 | `selectionMode` | `single &#124; multiple &#124; null` | `null` | Enables single or multiple row selection. |
 | `selectionControl` | `row &#124; control` | `'control'` | Uses row clicks or rendered checkbox/radio controls. |
@@ -35583,6 +35724,21 @@ type AerisTableSelectionMode = 'single' | 'multiple';
 type AerisTableResponsiveMode = 'scroll' | 'stack';
 type AerisTableData = Record<string, unknown>;
 type AerisTableColumnPin = 'start' | 'end';
+interface AerisPaginatorOptions {
+  readonly viewportMargin?: number | AerisOverlayCollisionPadding;
+  readonly rowsPerPageLabel?: string;
+  readonly rowsPerPageLabelVisibility?: 'auto' | 'always' | 'never';
+  readonly showCurrentPageReport?: boolean;
+  readonly showFirstLastButtons?: boolean;
+  readonly responsive?: boolean;
+  readonly currentPageReportTemplate?: string;
+  readonly firstAriaLabel?: string;
+  readonly previousAriaLabel?: string;
+  readonly nextAriaLabel?: string;
+  readonly lastAriaLabel?: string;
+  readonly pageAriaLabel?: string;
+}
+
 interface AerisTablePinnedRows {
   readonly top: readonly string[];
   readonly bottom: readonly string[];
@@ -36052,7 +36208,7 @@ export class TableColumnFilterDemo {
 
 ##### Pagination
 
-Client-side pagination exposes page metadata and keeps the visible row range announced politely.
+Client-side pagination reports the current range. Set rowsPerPageLabel in paginatorOptions to describe the records.
 
 ###### TS
 
@@ -36072,6 +36228,7 @@ import { AerisTableModule, type AerisTableColumn, type AerisTableData } from '@a
         paginator
         [rows]="5"
         [rowsPerPageOptions]="[5, 10, 20]"
+        [paginatorOptions]="{ rowsPerPageLabel: 'Members per page' }"
       />
     </div>
   `
@@ -40508,7 +40665,8 @@ import { AerisTreeTableModule } from '@aeris-ui/core/tree-table';
 | `globalFilterPlaceholder` | `string` | `'Search rows'` | Global filter placeholder. |
 | `columnFilterPlaceholder` | `string` | `''` | Shared column filter placeholder; column-specific text is generated when empty. |
 | `paginator` | `boolean` | `false` | Paginates root nodes using the Aeris paginator. |
-| `pageLinkSize` | `number` | `5` | Maximum visible page links. |
+| `paginatorOptions` | `AerisPaginatorOptions` | `{}` | Optional Paginator labels, report template, visibility, responsive layout and viewport margins. Omitted settings use the standalone Paginator defaults. |
+| `pageLinkSize` | `number` | `5` | Maximum page links. The built-in Paginator adapts to the table width. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Selectable root-row page sizes. |
 | `lazy` | `boolean` | `false` | Delegates sorting, filtering, and paging to lazyLoad. |
 | `totalRecords` | `number` | `0` | Logical root-row count in lazy mode. |
@@ -40625,6 +40783,21 @@ interface AerisTreeTableEditorContext<TData extends AerisTreeTableData> {
 ```ts
 type AerisTreeTableData = Readonly<Record<string, unknown>>;
 type AerisTableColumnPin = 'start' | 'end';
+interface AerisPaginatorOptions {
+  readonly viewportMargin?: number | AerisOverlayCollisionPadding;
+  readonly rowsPerPageLabel?: string;
+  readonly rowsPerPageLabelVisibility?: 'auto' | 'always' | 'never';
+  readonly showCurrentPageReport?: boolean;
+  readonly showFirstLastButtons?: boolean;
+  readonly responsive?: boolean;
+  readonly currentPageReportTemplate?: string;
+  readonly firstAriaLabel?: string;
+  readonly previousAriaLabel?: string;
+  readonly nextAriaLabel?: string;
+  readonly lastAriaLabel?: string;
+  readonly pageAriaLabel?: string;
+}
+
 interface AerisTablePinnedRows {
   readonly top: readonly string[];
   readonly bottom: readonly string[];
@@ -40837,9 +41010,26 @@ export class TreeTableBasicDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly statusSeverities: Readonly<
@@ -40932,9 +41122,26 @@ export class TreeTableControlledDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly controlledExpanded = signal<readonly string[]>(['workspace']);
@@ -41015,9 +41222,26 @@ export class TreeTableSortingDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly sorts = signal<readonly AerisTreeTableSort[]>([]);
@@ -41101,9 +41325,26 @@ export class TreeTableFilteringDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly globalQuery = signal('');
@@ -41191,9 +41432,26 @@ export class TreeTableSingleSelectionDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly singleSelection = signal<readonly string[]>(['readme']);
@@ -41270,9 +41528,26 @@ export class TreeTableMultipleSelectionDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly multipleSelection = signal<readonly string[]>(['app', 'readme']);
@@ -41345,9 +41620,26 @@ export class TreeTableCheckboxSelectionDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly checkboxSelection = signal<readonly string[]>(['assets', 'logo', 'cover']);
@@ -41738,7 +42030,7 @@ export class TreeTableSelectionWorkflowDemo {
 
 ##### Pagination
 
-Pagination counts root nodes while descendants remain attached to their parent page.
+Pages count root folders and files, not expanded children. Use paginatorOptions to label the page size and customize the report.
 
 ###### TS
 
@@ -41758,29 +42050,8 @@ type FileRecord = AerisTreeTableData & {
 @Component({
   selector: 'app-tree-table-pagination-demo',
   imports: [AerisTreeModule, AerisTreeTableModule],
-  template: `
-    <div class="tree-table-demo">
-      <aeris-tree-table
-        paginator
-        ariaLabel="Paginated project files"
-        [rowsPerPageOptions]="[1, 2, 3]"
-        [value]="files"
-        [columns]="columns"
-        [(first)]="pageFirst"
-        [(rows)]="pageRows"
-      />
-    </div>
-  `,
-  styles: `
-    .tree-table-demo {
-      width: 100%;
-    }
-
-    .tree-table-demo small {
-      color: var(--aeris-text-2);
-      font-weight: 600;
-    }
-  `
+  templateUrl: './tree-table-pagination.demo.html',
+  styleUrl: './tree-table-pagination.demo.scss'
 })
 export class TreeTablePaginationDemo {
   protected readonly columns: readonly AerisTreeTableColumn[] = [
@@ -41803,13 +42074,63 @@ export class TreeTablePaginationDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly pageFirst = signal(0);
   protected readonly pageRows = signal(2);
+}
+```
+
+###### HTML
+
+```html
+<div class="tree-table-demo">
+  <aeris-tree-table
+    paginator
+    ariaLabel="Paginated project files"
+    [rowsPerPageOptions]="[1, 2, 3]"
+    [paginatorOptions]="{
+      rowsPerPageLabel: 'Roots per page',
+      currentPageReportTemplate: 'Roots {first}–{last} of {totalRecords}',
+    }"
+    [value]="files"
+    [columns]="columns"
+    [(first)]="pageFirst"
+    [(rows)]="pageRows"
+  />
+</div>
+```
+
+###### CSS
+
+```css
+.tree-table-demo {
+  width: 100%;
+}
+
+.tree-table-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
 }
 ```
 
@@ -41918,9 +42239,26 @@ export class TreeTableEditingDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly editableFiles = signal<readonly AerisTreeTableNode<FileRecord>[]>(this.files);
@@ -42215,9 +42553,26 @@ export class TreeTableColumnsDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly managedColumns = signal<readonly AerisTreeTableColumn[]>(
@@ -42707,9 +43062,26 @@ export class TreeTableScrollingDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);
@@ -42775,7 +43147,7 @@ export class TreeTableScrollingDemo {
 
 ##### Lazy loading
 
-Lazy mode reports paging, sorting, and filtering state while branch expansion requests children independently.
+Each page request replaces the loaded roots. Expand a workspace to load its children independently. This example simulates the server locally.
 
 ###### TS
 
@@ -42815,32 +43187,27 @@ export class TreeTableLazyDemo {
     { field: 'modified', header: 'Modified', sortable: true, filterable: true, width: '10rem' },
   ];
 
-  protected readonly files: readonly AerisTreeTableNode<FileRecord>[] = [
-    {
-      key: 'workspace',
-      data: { name: 'Aeris workspace', size: 48, type: 'folder', modified: 'Today', status: 'active' },
-      children: [
-        {
-          key: 'source',
-          data: { name: 'Source', size: 24, type: 'folder', modified: 'Today', status: 'active' },
-          children: [
-            { key: 'app', data: { name: 'app.ts', size: 6, type: 'typescript', modified: 'Today', status: 'active' }, leaf: true },
-            { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
-          ],
-        },
-        { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
-      ],
-    },
-  ];
-
-  protected readonly lazyRows = signal<readonly AerisTreeTableNode<FileRecord>[]>([
-    { key: 'remote-1', data: { name: 'Remote workspace 1', size: 0, type: 'folder', modified: 'Today', status: 'active' }, leaf: false },
-  ]);
+  protected readonly lazyRows = signal(this.remotePage(0, 5));
   protected readonly lazyLoadingKeys = signal<readonly string[]>([]);
 
+  private remotePage(first: number, rows: number): readonly AerisTreeTableNode<FileRecord>[] {
+    return Array.from({ length: Math.min(rows, 100 - first) }, (_, index) => {
+      const number = first + index + 1;
+      return {
+        key: 'remote-' + number,
+        data: { name: 'Remote workspace ' + number, size: 0, type: 'folder', modified: 'Today', status: 'active' },
+        leaf: false,
+      };
+    });
+  }
+
   protected handleLazyLoad(event: AerisTreeTableLazyLoadEvent): void {
+    const roots = this.remotePage(event.first, event.rows);
+    this.lazyRows.set(roots);
+    this.lazyExpanded.set([]);
+    this.lazyLoadingKeys.set([]);
     this.eventText.set(
-      'Requested roots ' + (event.first + 1) + '–' + (event.first + event.rows) + '.',
+      'Loaded roots ' + (event.first + 1) + '–' + (event.first + roots.length) + '.',
     );
   }
 
@@ -42877,6 +43244,7 @@ export class TreeTableLazyDemo {
     lazy
     paginator
     [totalRecords]="100"
+    [rowsPerPageOptions]="[5, 10, 20]"
     ariaLabel="Remote project files"
     [(value)]="lazyRows"
     [columns]="columns"
@@ -42956,9 +43324,26 @@ export class TreeTableTemplatesDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly statusSeverities: Readonly<
@@ -43065,9 +43450,26 @@ export class TreeTableStatesDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);

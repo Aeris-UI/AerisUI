@@ -7,6 +7,18 @@ release line.
 
 ## [Unreleased]
 
+### Added
+
+- Paginator adapts page links and the rows selector to its container, including inside Table
+  and TreeTable. Customize report text, navigation labels and control visibility, and use
+  arrow keys, Home and End to choose a page size. Both tables accept these settings through
+  `paginatorOptions`.
+
+### Fixed
+
+- Table and TreeTable now show the last available local page when fewer records remain
+  than the requested offset, keeping the rows and page report in sync.
+
 ## [22.0.0-alpha.15] - 2026-12-07
 
 ### Fixed

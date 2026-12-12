@@ -134,7 +134,7 @@
             <app-form-demo
               id="table-pagination"
               title="Pagination"
-              description="Client-side pagination exposes page metadata and keeps the visible row range announced politely."
+              description="Client-side pagination reports the current range. Set rowsPerPageLabel in paginatorOptions to describe the records."
             >
               <div preview>
                 <aeris-table
@@ -144,6 +144,7 @@
                   paginator
                   [rows]="5"
                   [rowsPerPageOptions]="[5, 10, 20]"
+                  [paginatorOptions]="{ rowsPerPageLabel: 'Members per page' }"
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
@@ -154,6 +155,7 @@
     paginator
     [rows]="5"
     [rowsPerPageOptions]="[5, 10, 20]"
+    [paginatorOptions]="&#123; rowsPerPageLabel: 'Members per page' &#125;"
   /&gt;
 &lt;/div&gt;</code></pre>
             </app-form-demo>

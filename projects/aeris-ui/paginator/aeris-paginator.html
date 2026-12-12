@@ -1,0 +1,121 @@
+<nav
+  #nav
+  class="aeris-paginator"
+  [attr.aria-label]="ariaLabel()"
+  [class.aeris-paginator--compact]="layout().compact"
+  [class.aeris-paginator--wrap]="!responsive()"
+>
+  @if (showCurrentPageReport()) {
+    <span class="aeris-paginator__summary" aria-live="polite" aria-atomic="true">
+      <span #report class="aeris-paginator__report">{{ pageReport() }}</span>
+    </span>
+  }
+
+  <div #pages class="aeris-paginator__pages" [style.--_digits]="pageDigits()">
+    @for (item of buttons(); track item.key) {
+      <button
+        type="button"
+        [attr.aria-label]="item.label"
+        [attr.data-page]="item.icon ? null : item.page"
+        [attr.aria-current]="!item.icon && item.page === currentPage() ? 'page' : null"
+        [disabled]="item.disabled"
+        (click)="goToPage(item.page)"
+      >
+        @if (item.icon) {
+          @if (item.template; as customIcon) {
+            <span
+              class="aeris-paginator__page-icon aeris-paginator__page-icon--{{ item.key }}"
+              aria-hidden="true"
+              data-aeris-custom-icon
+              ><ng-container [ngTemplateOutlet]="customIcon"
+            /></span>
+          } @else {
+            <span
+              [aerisInternalIcon]="item.icon"
+              class="aeris-paginator__page-icon aeris-paginator__page-icon--{{ item.key }}"
+              aria-hidden="true"
+            ></span>
+          }
+        } @else {
+          {{ item.page + 1 }}
+        }
+      </button>
+    }
+  </div>
+
+  @if (rowsPerPageOptions().length) {
+    <div class="aeris-paginator__rows" (focusout)="handleRowsFocusOut($event)">
+      <span [class.aeris-paginator__label--hidden]="!layout().label" [id]="rowsLabelId">
+        <span #label class="aeris-paginator__label">{{ rowsPerPageLabel() }}</span>
+      </span>
+      <button
+        #rowsTrigger
+        class="aeris-paginator__rows-trigger"
+        type="button"
+        aria-haspopup="listbox"
+        [attr.aria-labelledby]="rowsLabelId + ' ' + rowsValueId"
+        [attr.aria-expanded]="rowsPanelOpen()"
+        [attr.aria-controls]="rowsPanelOpen() ? rowsListboxId : null"
+        (mousedown)="rowsPanelOpen() && $event.preventDefault()"
+        (click)="toggleRowsPanel()"
+        (keydown)="handleRowsTriggerKeydown($event)"
+      >
+        <span [style.min-width.ch]="rowDigits()" [id]="rowsValueId">{{ rows() }}</span>
+        @if (dropdownIconTemplate(); as customIcon) {
+          <span class="aeris-paginator__chevron" aria-hidden="true" data-aeris-custom-icon
+            ><ng-container [ngTemplateOutlet]="customIcon"
+          /></span>
+        } @else {
+          <span
+            aerisInternalIcon="chevron"
+            class="aeris-paginator__chevron"
+            aria-hidden="true"
+          ></span>
+        }
+      </button>
+
+      @if (rowsPanelOpen()) {
+        <div
+          #rowsPanel
+          class="aeris-paginator__rows-panel"
+          [aerisInternalAppendTo]="appendTo()"
+          [aerisInternalAppendToDismiss]="dismissOverlay"
+          [aerisInternalAppendToAnchor]="this.rowsTrigger()?.nativeElement ?? null"
+          [aerisInternalAppendToCollisionPadding]="viewportMargin()"
+          (aerisInternalAppendToOutside)="closeRowsPanel()"
+          (aerisInternalAppendToFocusOut)="handleRowsFocusOut($event)"
+          [id]="rowsListboxId"
+          role="listbox"
+          [attr.aria-label]="rowsPerPageLabel()"
+          (keydown)="handleRowsPanelKeydown($event)"
+        >
+          @for (option of rowsPerPageOptions(); track option) {
+            <button
+              type="button"
+              role="option"
+              tabindex="-1"
+              (mousedown)="$event.preventDefault()"
+              [attr.aria-selected]="option === rows()"
+              (click)="selectRows(option)"
+            >
+              <span>{{ option }}</span>
+              @if (option === rows()) {
+                @if (checkIconTemplate(); as customIcon) {
+                  <span class="aeris-paginator__check" aria-hidden="true" data-aeris-custom-icon
+                    ><ng-container [ngTemplateOutlet]="customIcon"
+                  /></span>
+                } @else {
+                  <span
+                    aerisInternalIcon="check"
+                    class="aeris-paginator__check"
+                    aria-hidden="true"
+                  ></span>
+                }
+              }
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</nav>

@@ -19,7 +19,13 @@ import {
   untracked,
   viewChildren,
 } from '@angular/core';
-import { AerisPaginator, type AerisPaginatorPageEvent } from '@aeris-ui/core/paginator';
+import {
+  AerisPaginator,
+  aerisInternalPageStart,
+  aerisInternalPaginatorDefaults,
+  type AerisPaginatorOptions,
+  type AerisPaginatorPageEvent,
+} from '@aeris-ui/core/paginator';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
 import { AerisTooltip } from '@aeris-ui/core/tooltip';
 import {
@@ -329,6 +335,11 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   readonly pageLinkSize = input(5);
   readonly rowsPerPageOptions = input<readonly number[]>([]);
   readonly paginatorDropdownAppendTo = input<AerisAppendTo>();
+  readonly paginatorOptions = input<AerisPaginatorOptions>({});
+  protected readonly paginatorSettings = computed(() => ({
+    ...aerisInternalPaginatorDefaults,
+    ...this.paginatorOptions(),
+  }));
   readonly lazy = input(false, { transform: booleanAttribute });
   readonly totalRecords = input(0);
   readonly loading = input(false, { transform: booleanAttribute });
@@ -437,10 +448,11 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     );
   });
   private readonly pageRoots = computed(() => {
-    const roots =
-      !this.paginator() || this.lazy()
-        ? this.sortedRoots()
-        : this.sortedRoots().slice(this.first(), this.first() + this.rows());
+    let roots = this.sortedRoots();
+    if (this.paginator() && !this.lazy()) {
+      const start = aerisInternalPageStart(this.first(), this.rows(), roots.length);
+      roots = roots.slice(start, start + Math.max(1, this.rows()));
+    }
     return aerisInternalOrderPinnedRows(roots, this.rowPinSides(), (node) => node.key);
   });
   private readonly structure = computed(() =>

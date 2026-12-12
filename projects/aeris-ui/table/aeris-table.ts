@@ -18,7 +18,13 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { AerisPaginator, type AerisPaginatorPageEvent } from '@aeris-ui/core/paginator';
+import {
+  AerisPaginator,
+  aerisInternalPageStart,
+  aerisInternalPaginatorDefaults,
+  type AerisPaginatorOptions,
+  type AerisPaginatorPageEvent,
+} from '@aeris-ui/core/paginator';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
 import { AerisContextMenu, AerisContextMenuItemTemplate } from '@aeris-ui/core/context-menu';
 import { AerisTooltip } from '@aeris-ui/core/tooltip';
@@ -332,6 +338,11 @@ export class AerisTable {
   readonly pageLinkSize = input(5);
   readonly rowsPerPageOptions = input<readonly number[]>([]);
   readonly paginatorDropdownAppendTo = input<AerisAppendTo>();
+  readonly paginatorOptions = input<AerisPaginatorOptions>({});
+  protected readonly paginatorSettings = computed(() => ({
+    ...aerisInternalPaginatorDefaults,
+    ...this.paginatorOptions(),
+  }));
   readonly globalFilter = input(false, { transform: booleanAttribute });
   readonly filterValue = model('');
   readonly columnFilter = input(false, { transform: booleanAttribute });
@@ -427,7 +438,7 @@ export class AerisTable {
     const key = context.row[this.rowKeyField()];
     const row =
       key == null
-        ? rows[context.rowIndex - this.first()]
+        ? rows[context.rowIndex - this.pageStart()]
         : rows.find((candidate) => candidate[this.rowKeyField()] === key);
     if (row && this.editableCells().get(this.rowKey(row))?.has(context.column.field)) {
       if (row !== context.row) untracked(() => this.editorContext.set({ ...context, row }));
@@ -524,8 +535,10 @@ export class AerisTable {
       this.compareValues(left[sort.field], right[sort.field], sort.direction),
     );
   });
-  protected readonly pageCount = computed(() =>
-    Math.max(1, Math.ceil(this.filteredSortedRows().length / Math.max(1, this.rows()))),
+  protected readonly pageStart = computed(() =>
+    this.paginator()
+      ? aerisInternalPageStart(this.first(), this.rows(), this.filteredSortedRows().length)
+      : 0,
   );
   protected readonly renderedColumns = computed(() =>
     aerisInternalOrderPinnedColumns(this.columns()),
@@ -546,7 +559,10 @@ export class AerisTable {
   });
   protected readonly pageRows = computed(() => {
     const rows = this.paginator()
-      ? this.filteredSortedRows().slice(this.first(), this.first() + this.rows())
+      ? this.filteredSortedRows().slice(
+          this.pageStart(),
+          this.pageStart() + Math.max(1, this.rows()),
+        )
       : this.filteredSortedRows();
     return aerisInternalOrderPinnedRows(rows, this.rowPinSides(), (row) => this.rowKey(row));
   });
@@ -567,13 +583,6 @@ export class AerisTable {
       !this.allVisibleRowsSelected() &&
       this.pageRows().some((row) => this.selectedKeySet().has(this.rowKey(row))),
   );
-  protected readonly pageReport = computed(() => {
-    const total = this.filteredSortedRows().length;
-    if (total === 0) return '0 of 0';
-    const start = Math.min(this.first() + 1, total);
-    const end = Math.min(this.first() + this.rows(), total);
-    return `${start}-${end} of ${total}`;
-  });
 
   constructor() {
     this.destroyRef.onDestroy(() => {
@@ -1320,7 +1329,7 @@ export class AerisTable {
       editor,
       row,
       column,
-      rowIndex: this.first() + this.pageRows().indexOf(row),
+      rowIndex: this.pageStart() + this.pageRows().indexOf(row),
     });
     this.editStarted.emit({
       originalEvent,

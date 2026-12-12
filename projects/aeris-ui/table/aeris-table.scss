@@ -466,8 +466,7 @@ td[data-editable]:focus-within .aeris-table__edit-icon {
   }
 }
 .aeris-table__sort:focus-visible,
-.aeris-table__icon-button:focus-visible,
-.aeris-table__paginator button:focus-visible {
+.aeris-table__icon-button:focus-visible {
   outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus, #{aeris-fallbacks.$focus});
   outline-offset: var(--aeris-focus-ring-offset, 2px);
 }

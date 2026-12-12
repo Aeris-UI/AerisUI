@@ -2,11 +2,18 @@
 
 .paginator-demo {
   width: 100%;
+  min-width: 0;
 }
 
 .paginator-demo--stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+}
+
+.paginator-frame {
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .paginator-demo small {

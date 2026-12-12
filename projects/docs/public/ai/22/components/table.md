@@ -66,7 +66,8 @@ import { AerisTableModule } from '@aeris-ui/core/table';
 | `first` | `number (model)` | `0` | Index of the first visible row. |
 | `rows` | `number (model)` | `10` | Rows displayed per page. |
 | `lazy` | `boolean` | `false` | Emits lazyLoad request state on sort, filter, and page actions. Local processing of supplied data still applies; it does not select or represent unloaded server records. |
-| `pageLinkSize` | `number` | `5` | Paginator page button count. |
+| `paginatorOptions` | `AerisPaginatorOptions` | `{}` | Optional Paginator labels, report template, visibility, responsive layout and viewport margins. Omitted settings use the standalone Paginator defaults. |
+| `pageLinkSize` | `number` | `5` | Maximum page links. The built-in Paginator adapts to the table width. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Rows-per-page menu options. |
 | `selectionMode` | `single &#124; multiple &#124; null` | `null` | Enables single or multiple row selection. |
 | `selectionControl` | `row &#124; control` | `'control'` | Uses row clicks or rendered checkbox/radio controls. |
@@ -198,6 +199,21 @@ type AerisTableSelectionMode = 'single' | 'multiple';
 type AerisTableResponsiveMode = 'scroll' | 'stack';
 type AerisTableData = Record<string, unknown>;
 type AerisTableColumnPin = 'start' | 'end';
+interface AerisPaginatorOptions {
+  readonly viewportMargin?: number | AerisOverlayCollisionPadding;
+  readonly rowsPerPageLabel?: string;
+  readonly rowsPerPageLabelVisibility?: 'auto' | 'always' | 'never';
+  readonly showCurrentPageReport?: boolean;
+  readonly showFirstLastButtons?: boolean;
+  readonly responsive?: boolean;
+  readonly currentPageReportTemplate?: string;
+  readonly firstAriaLabel?: string;
+  readonly previousAriaLabel?: string;
+  readonly nextAriaLabel?: string;
+  readonly lastAriaLabel?: string;
+  readonly pageAriaLabel?: string;
+}
+
 interface AerisTablePinnedRows {
   readonly top: readonly string[];
   readonly bottom: readonly string[];
@@ -667,7 +683,7 @@ export class TableColumnFilterDemo {
 
 ### Pagination
 
-Client-side pagination exposes page metadata and keeps the visible row range announced politely.
+Client-side pagination reports the current range. Set rowsPerPageLabel in paginatorOptions to describe the records.
 
 #### TS
 
@@ -687,6 +703,7 @@ import { AerisTableModule, type AerisTableColumn, type AerisTableData } from '@a
         paginator
         [rows]="5"
         [rowsPerPageOptions]="[5, 10, 20]"
+        [paginatorOptions]="{ rowsPerPageLabel: 'Members per page' }"
       />
     </div>
   `

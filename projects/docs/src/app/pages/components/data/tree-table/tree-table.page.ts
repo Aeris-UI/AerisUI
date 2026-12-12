@@ -262,10 +262,7 @@ export class TreeTablePage {
   protected readonly managedColumns = signal<readonly AerisTreeTableColumn[]>(
     FILE_COLUMNS.map((column) => ({ ...column })),
   );
-  protected readonly lazyRows = signal<readonly AerisTreeTableNode<FileRecord>[]>([
-    this.fileNode('remote-1', 'Remote workspace 1', 0, 'folder', 'Today', 'active', false),
-    this.fileNode('remote-2', 'Remote workspace 2', 0, 'folder', 'Today', 'review', false),
-  ]);
+  protected readonly lazyRows = signal(this.remotePage(0, 5));
   protected readonly lazyExpanded = signal<readonly string[]>([]);
   protected readonly lazyLoadingKeys = signal<readonly string[]>([]);
   protected readonly lazyFirst = signal(0);
@@ -411,7 +408,7 @@ export class TreeTablePage {
 
   protected readonly importCode = `import { AerisTreeTableModule } from '@aeris-ui/core/tree-table';`;
 
-  private readonly dataCode = `type FileRecord = AerisTreeTableData & {
+  private readonly columnsCode = `type FileRecord = AerisTreeTableData & {
   readonly name: string;
   readonly size: number;
   readonly type: string;
@@ -424,7 +421,9 @@ protected readonly columns: readonly AerisTreeTableColumn[] = [
   { field: 'size', header: 'Size (KB)', sortable: true, filterable: true, align: 'end', width: '8rem' },
   { field: 'type', header: 'Type', sortable: true, filterable: true, width: '9rem' },
   { field: 'modified', header: 'Modified', sortable: true, filterable: true, width: '10rem' },
-];
+];`;
+
+  private readonly dataCode = `${this.columnsCode}
 
 protected readonly files: readonly AerisTreeTableNode<FileRecord>[] = [
   {
@@ -439,9 +438,26 @@ protected readonly files: readonly AerisTreeTableNode<FileRecord>[] = [
           { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
         ],
       },
+      {
+        key: 'assets',
+        data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+        children: [
+          { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+          { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+        ],
+      },
       { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
     ],
   },
+  {
+    key: 'packages',
+    data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+    children: [
+      { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+      { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+    ],
+  },
+  { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
 ];`;
 
   protected readonly basicTsCode = `${this.dataCode}
@@ -514,16 +530,29 @@ protected handleResize(event: AerisTreeTableColumnResizeEvent): void {
 protected handleReorder(event: AerisTreeTableColumnReorderEvent): void {
   this.eventText.set(\`Moved \${event.field} to column \${event.toIndex + 1}.\`);
 }`;
-  protected readonly lazyTsCode = `${this.dataCode}
+  protected readonly lazyTsCode = `${this.columnsCode}
 
-protected readonly lazyRows = signal<readonly AerisTreeTableNode<FileRecord>[]>([
-  { key: 'remote-1', data: { name: 'Remote workspace 1', size: 0, type: 'folder', modified: 'Today', status: 'active' }, leaf: false },
-]);
+protected readonly lazyRows = signal(this.remotePage(0, 5));
 protected readonly lazyLoadingKeys = signal<readonly string[]>([]);
 
+private remotePage(first: number, rows: number): readonly AerisTreeTableNode<FileRecord>[] {
+  return Array.from({ length: Math.min(rows, 100 - first) }, (_, index) => {
+    const number = first + index + 1;
+    return {
+      key: 'remote-' + number,
+      data: { name: 'Remote workspace ' + number, size: 0, type: 'folder', modified: 'Today', status: 'active' },
+      leaf: false,
+    };
+  });
+}
+
 protected handleLazyLoad(event: AerisTreeTableLazyLoadEvent): void {
+  const roots = this.remotePage(event.first, event.rows);
+  this.lazyRows.set(roots);
+  this.lazyExpanded.set([]);
+  this.lazyLoadingKeys.set([]);
   this.eventText.set(
-    'Requested roots ' + (event.first + 1) + '–' + (event.first + event.rows) + '.',
+    'Loaded roots ' + (event.first + 1) + '–' + (event.first + roots.length) + '.',
   );
 }
 
@@ -584,6 +613,21 @@ interface AerisTreeTableEditorContext<TData extends AerisTreeTableData> {
 
   protected readonly interfacesCode = `type AerisTreeTableData = Readonly<Record<string, unknown>>;
 type AerisTableColumnPin = 'start' | 'end';
+interface AerisPaginatorOptions {
+  readonly viewportMargin?: number | AerisOverlayCollisionPadding;
+  readonly rowsPerPageLabel?: string;
+  readonly rowsPerPageLabelVisibility?: 'auto' | 'always' | 'never';
+  readonly showCurrentPageReport?: boolean;
+  readonly showFirstLastButtons?: boolean;
+  readonly responsive?: boolean;
+  readonly currentPageReportTemplate?: string;
+  readonly firstAriaLabel?: string;
+  readonly previousAriaLabel?: string;
+  readonly nextAriaLabel?: string;
+  readonly lastAriaLabel?: string;
+  readonly pageAriaLabel?: string;
+}
+
 interface AerisTablePinnedRows {
   readonly top: readonly string[];
   readonly bottom: readonly string[];
@@ -887,10 +931,17 @@ interface AerisTreeTableCellContext<TData extends AerisTreeTableData = AerisTree
       description: 'Paginates root nodes using the Aeris paginator.',
     },
     {
+      name: 'paginatorOptions',
+      type: 'AerisPaginatorOptions',
+      defaultValue: '{}',
+      description:
+        'Optional Paginator labels, report template, visibility, responsive layout and viewport margins. Omitted settings use the standalone Paginator defaults.',
+    },
+    {
       name: 'pageLinkSize',
       type: 'number',
       defaultValue: '5',
-      description: 'Maximum visible page links.',
+      description: 'Maximum page links. The built-in Paginator adapts to the table width.',
     },
     {
       name: 'rowsPerPageOptions',
@@ -1240,8 +1291,31 @@ interface AerisTreeTableCellContext<TData extends AerisTreeTableData = AerisTree
     this.eventText.set(`Moved ${event.field} to column ${event.toIndex + 1}.`);
   }
 
+  private remotePage(first: number, rows: number): readonly AerisTreeTableNode<FileRecord>[] {
+    return Array.from({ length: Math.min(rows, 100 - first) }, (_, index) => {
+      const number = first + index + 1;
+      return {
+        key: 'remote-' + number,
+        data: {
+          name: 'Remote workspace ' + number,
+          size: 0,
+          type: 'folder',
+          modified: 'Today',
+          status: 'active',
+        },
+        leaf: false,
+      };
+    });
+  }
+
   protected handleLazyLoad(event: AerisTreeTableLazyLoadEvent): void {
-    this.eventText.set(`Requested roots ${event.first + 1}–${event.first + event.rows}.`);
+    const roots = this.remotePage(event.first, event.rows);
+    this.lazyRows.set(roots);
+    this.lazyExpanded.set([]);
+    this.lazyLoadingKeys.set([]);
+    this.eventText.set(
+      'Loaded roots ' + (event.first + 1) + '–' + (event.first + roots.length) + '.',
+    );
   }
 
   protected handleLazyExpand(event: AerisTreeTableNodeEvent<FileRecord>): void {

@@ -167,7 +167,7 @@ export class ɵAerisAppendTo {
         this.element.removeAttribute('data-aeris-auto-portaled');
       }
 
-      const reposition = () => this.schedulePosition(anchor, positioningTarget);
+      const reposition = () => this.schedulePosition();
       const pointerdown = (event: PointerEvent) => {
         const eventTarget = event.target;
         if (!isDomNode(eventTarget)) return;
@@ -224,8 +224,11 @@ export class ɵAerisAppendTo {
     return ɵisTopmostAerisOverlay(this.document, this.element);
   }
 
-  private schedulePosition(anchor: HTMLElement | null, target: HTMLElement): void {
-    if (!anchor || this.frame !== null) return;
+  /** Reposition when a layout change moves the anchor without resizing it. */
+  schedulePosition(): void {
+    const anchor = this.aerisInternalAppendToAnchor();
+    const target = this.element.parentElement;
+    if (!anchor || !target || this.frame !== null) return;
     const view = this.document.defaultView;
     if (!view) return;
     this.frame = view.requestAnimationFrame(() => {

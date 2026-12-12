@@ -35,20 +35,20 @@
             <app-form-demo
               id="paginator-rows"
               title="Rows per page"
-              description="Rows-per-page options use the Aeris popup style instead of the browser default select menu."
+              description="The selector fits the widest option and returns to the first page when the page size changes."
             >
               <div preview class="paginator-demo">
                 <aeris-paginator
                   ariaLabel="Rows menu pagination"
-                  [totalRecords]="92"
-                  [rowsPerPageOptions]="[5, 10, 20, 50]"
+                  [totalRecords]="2500"
+                  [rowsPerPageOptions]="[10, 25, 50, 100, 1000]"
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="paginator-demo"&gt;
   &lt;aeris-paginator
     ariaLabel="Rows menu pagination"
-    [totalRecords]="92"
-    [rowsPerPageOptions]="[5, 10, 20, 50]"
+    [totalRecords]="2500"
+    [rowsPerPageOptions]="[10, 25, 50, 100, 1000]"
   /&gt;
 &lt;/div&gt;</code></pre>
             </app-form-demo>
@@ -86,7 +86,7 @@
             <app-form-demo
               id="paginator-links"
               title="Page link count"
-              description="pageLinkSize controls how many numbered page buttons remain visible around the current page."
+              description="Set pageLinkSize to cap the number of links. The current page stays visible even when fewer links fit."
             >
               <div preview class="paginator-demo">
                 <aeris-paginator
@@ -102,6 +102,91 @@
     [totalRecords]="260"
     [rows]="10"
     [pageLinkSize]="3"
+  /&gt;
+&lt;/div&gt;</code></pre>
+            </app-form-demo>
+
+            <app-form-demo
+              id="paginator-responsive"
+              title="Responsive layout"
+              description="Resize the container with the slider. Paginator hides the rows label, moves the report above the controls and reduces the link count as space runs out. The preview stops at the available width."
+              [tsCode]="resizeCode"
+            >
+              <div preview class="paginator-demo paginator-demo--stack">
+                <aeris-slider
+                  ariaLabel="Container width in pixels"
+                  [min]="280"
+                  [max]="1024"
+                  [step]="5"
+                  [value]="width()"
+                  (valueChange)="resize($event)"
+                  showValue
+                  fluid
+                />
+                <div class="paginator-frame" [style.width.px]="width()">
+                  <aeris-paginator
+                    ariaLabel="Responsive pagination"
+                    [first]="735"
+                    [rows]="15"
+                    [totalRecords]="1500"
+                    [rowsPerPageOptions]="[15, 30, 60]"
+                  />
+                </div>
+              </div>
+              <pre code><code ngNonBindable>&lt;div class="paginator-demo paginator-demo--stack"&gt;
+  &lt;aeris-slider
+    ariaLabel="Container width in pixels"
+    [min]="280"
+    [max]="1024"
+    [step]="5"
+    [value]="width()"
+    (valueChange)="resize($event)"
+    showValue
+    fluid
+  /&gt;
+  &lt;div class="paginator-frame" [style.width.px]="width()"&gt;
+    &lt;aeris-paginator
+      ariaLabel="Responsive pagination"
+      [first]="735"
+      [rows]="15"
+      [totalRecords]="1500"
+      [rowsPerPageOptions]="[15, 30, 60]"
+    /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </app-form-demo>
+
+            <app-form-demo
+              id="paginator-localization"
+              title="Localization"
+              description="Translate the report, control labels and page numbers. The rows label still names the selector when the visible text is hidden."
+            >
+              <div preview class="paginator-demo" lang="de">
+                <aeris-paginator
+                  ariaLabel="Seitennavigation"
+                  [totalRecords]="250"
+                  [rowsPerPageOptions]="[10, 25, 50]"
+                  currentPageReportTemplate="Seite {currentPage} von {totalPages}"
+                  firstAriaLabel="Erste Seite"
+                  previousAriaLabel="Vorherige Seite"
+                  pageAriaLabel="Seite {page}"
+                  nextAriaLabel="Nächste Seite"
+                  lastAriaLabel="Letzte Seite"
+                  rowsPerPageLabel="Zeilen pro Seite"
+                />
+              </div>
+              <pre code><code ngNonBindable>&lt;div class="paginator-demo" lang="de"&gt;
+  &lt;aeris-paginator
+    ariaLabel="Seitennavigation"
+    [totalRecords]="250"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    currentPageReportTemplate="Seite &#123;currentPage&#125; von &#123;totalPages&#125;"
+    firstAriaLabel="Erste Seite"
+    previousAriaLabel="Vorherige Seite"
+    pageAriaLabel="Seite &#123;page&#125;"
+    nextAriaLabel="Nächste Seite"
+    lastAriaLabel="Letzte Seite"
+    rowsPerPageLabel="Zeilen pro Seite"
   /&gt;
 &lt;/div&gt;</code></pre>
             </app-form-demo>
@@ -217,7 +302,7 @@
             Page buttons are native buttons and the active page uses
             <code>aria-current="page"</code>.
           </li>
-          <li>The current range is announced through polite live text.</li>
+          <li>When visible, the report announces changes through a polite live region.</li>
           <li>
             The rows-per-page menu uses listbox semantics and closes when focus leaves the control.
           </li>
@@ -236,18 +321,24 @@
             <ng-template appReferenceCell
               ><span><kbd>Enter</kbd> / <kbd>Space</kbd></span></ng-template
             ><ng-template appReferenceCell
-              ><span>Activates a page button or opens the rows menu trigger.</span></ng-template
+              ><span>Activates a page button, opens the selector or chooses the focused option.</span></ng-template
             >
           </ng-container>
           <ng-container appReferenceRow>
-            <ng-template appReferenceCell><kbd>ArrowDown</kbd></ng-template
+            <ng-template appReferenceCell><span><kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd></span></ng-template
             ><ng-template appReferenceCell
-              ><span>Opens the rows menu from the trigger.</span></ng-template
+              ><span>Opens the rows menu or moves between options.</span></ng-template
+            >
+          </ng-container>
+          <ng-container appReferenceRow>
+            <ng-template appReferenceCell><span><kbd>Home</kbd> / <kbd>End</kbd></span></ng-template
+            ><ng-template appReferenceCell
+              ><span>Moves to the first or last row count.</span></ng-template
             >
           </ng-container>
           <ng-container appReferenceRow>
             <ng-template appReferenceCell><kbd>Escape</kbd></ng-template
-            ><ng-template appReferenceCell><span>Closes the rows menu.</span></ng-template>
+            ><ng-template appReferenceCell><span>Closes the menu without changing the selection and restores trigger focus.</span></ng-template>
           </ng-container>
         </app-reference-table>
       </section>
