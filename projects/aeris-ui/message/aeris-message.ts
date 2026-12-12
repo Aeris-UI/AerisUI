@@ -13,7 +13,8 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
-import { ɵAerisIcon, AerisSeverity } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, AerisSeverity } from '@aeris-ui/core';
+import { messageMessages } from './aeris-message.messages';
 
 export type AerisMessageSeverity = AerisSeverity;
 
@@ -135,7 +136,9 @@ export class AerisMessage {
   readonly ariaLive = input<AerisMessageLive | ''>('');
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
-  readonly closeAriaLabel = input('Close message');
+  protected readonly i18n = ɵaerisMessages('message', messageMessages);
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
 
   readonly closed = output<AerisMessageCloseEvent>();
   readonly visibilityChanged = output<boolean>();

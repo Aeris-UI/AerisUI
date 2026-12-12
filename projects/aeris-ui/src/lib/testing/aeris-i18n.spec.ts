@@ -5,12 +5,35 @@ import { AerisI18nService, provideAerisI18n, type AerisLanguage } from '@aeris-u
 import { AerisSelectComponent } from '../../../select/aeris-select';
 import { AerisMultiSelectComponent } from '../../../multi-select/aeris-multi-select';
 import { AerisTable } from '../../../table/aeris-table';
-
+import { AerisFileUpload } from '../../../file-upload/aeris-file-upload';
 import { AerisDatePicker } from '../../../date-picker/aeris-date-picker';
 import { AerisInputNumber } from '../../../input-number/aeris-input-number';
 import { AerisPasswordComponent } from '../../../password/aeris-password';
 
 describe('Aeris internationalization', () => {
+  it('refreshes an existing upload failure without translating the file name or a custom error', () => {
+    const fixture = TestBed.createComponent(AerisFileUpload);
+    const control = fixture.componentInstance;
+    const file = new File(['example'], 'invoice.txt');
+    control.files.set([file]);
+    fixture.detectChanges();
+    control.markError([file]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Upload failed.');
+    const service = TestBed.inject(AerisI18nService);
+    service.setLanguage({
+      messages: { fileUpload: { failed: 'Greška', removeAriaLabel: 'Ukloni' } },
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Greška');
+    expect(fixture.nativeElement.textContent).toContain(file.name);
+    expect(fixture.nativeElement.querySelector('[aria-label="Ukloni invoice.txt"]')).not.toBeNull();
+    control.markError([file], 'Offline');
+    service.reset();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Offline');
+  });
+
   it('updates an open confirmation and retains its caller-supplied label', async () => {
     const service = TestBed.inject(AerisI18nService);
     const ref = TestBed.inject(AerisConfirmDialogService).confirm({

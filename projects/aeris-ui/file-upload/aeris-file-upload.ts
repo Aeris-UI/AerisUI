@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -19,6 +19,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { AerisButtonDirective } from '@aeris-ui/core/button';
+import { fileUploadMessages } from './aeris-file-upload.messages';
 
 export type AerisFileUploadMode = 'basic' | 'advanced';
 export type AerisFileUploadStatus = 'ready' | 'uploading' | 'uploaded' | 'error';
@@ -124,7 +125,8 @@ export class AerisFileUploadClearIconTemplate {
   readonly template = inject<TemplateRef<AerisFileUploadTemplateContext>>(TemplateRef);
 }
 
-interface AerisFileUploadItemState extends AerisFileUploadItem {
+interface AerisFileUploadItemState extends Omit<AerisFileUploadItem, 'displaySize' | 'error'> {
+  readonly error?: string;
   readonly objectUrlCreated: boolean;
 }
 
@@ -355,7 +357,7 @@ let nextFileUploadId = 0;
                       <img
                         class="aeris-file-upload__preview"
                         [src]="item.previewUrl"
-                        [alt]="'Preview of ' + item.name"
+                        [alt]="i18n.format('preview', { name: item.name })"
                       />
                     } @else {
                       @if (fileIconTemplate(); as customIcon) {
@@ -384,7 +386,7 @@ let nextFileUploadId = 0;
                         <div
                           class="aeris-file-upload__progress"
                           role="progressbar"
-                          [attr.aria-label]="'Upload progress for ' + item.name"
+                          [attr.aria-label]="i18n.format('progress', { name: item.name })"
                           aria-valuemin="0"
                           aria-valuemax="100"
                           [attr.aria-valuenow]="item.progress"
@@ -397,7 +399,9 @@ let nextFileUploadId = 0;
                     <button
                       type="button"
                       class="aeris-file-upload__remove"
-                      [attr.aria-label]="removeAriaLabel() + ' ' + item.name"
+                      [attr.aria-label]="
+                        i18n.format('removeFile', { action: removeAriaLabel(), name: item.name })
+                      "
                       [disabled]="disabled() || item.status === 'uploading'"
                       (click)="remove(item.file, $event)"
                     >
@@ -462,7 +466,14 @@ export class AerisFileUpload {
   private readonly generatedId = `aeris-file-upload-${++nextFileUploadId}`;
   private dragDepth = 0;
 
-  protected readonly items = signal<readonly AerisFileUploadItemState[]>([]);
+  private readonly storedItems = signal<readonly AerisFileUploadItemState[]>([]);
+  protected readonly items = computed(() =>
+    this.storedItems().map((item) => ({
+      ...item,
+      displaySize: this.formatSize(item.size),
+      error: item.error ?? this.i18n.get('failed'),
+    })),
+  );
   protected readonly rejections = signal<readonly AerisFileUploadRejectedFile[]>([]);
   protected readonly dragActive = signal(false);
   protected readonly dragRejected = signal(false);
@@ -487,21 +498,54 @@ export class AerisFileUpload {
   readonly showSize = input(true, { transform: booleanAttribute });
   readonly showUploadButton = input(true, { transform: booleanAttribute });
   readonly showClearButton = input(true, { transform: booleanAttribute });
-  readonly chooseLabel = input('Choose');
-  readonly uploadLabel = input('Upload');
-  readonly clearLabel = input('Clear');
-  readonly dropLabel = input('Drop files or click to browse');
-  readonly emptyLabel = input('No files selected.');
+  protected readonly i18n = ɵaerisMessages('fileUpload', fileUploadMessages);
+  readonly chooseLabelOverride = input<string>(undefined, { alias: 'chooseLabel' });
+  readonly chooseLabel = this.i18n.text('chooseLabel', this.chooseLabelOverride);
+  readonly uploadLabelOverride = input<string>(undefined, { alias: 'uploadLabel' });
+  readonly uploadLabel = this.i18n.text('uploadLabel', this.uploadLabelOverride);
+  readonly clearLabelOverride = input<string>(undefined, { alias: 'clearLabel' });
+  readonly clearLabel = this.i18n.text('clearLabel', this.clearLabelOverride, 'clear');
+  readonly dropLabelOverride = input<string>(undefined, { alias: 'dropLabel' });
+  readonly dropLabel = this.i18n.text('dropLabel', this.dropLabelOverride);
+  readonly emptyLabelOverride = input<string>(undefined, { alias: 'emptyLabel' });
+  readonly emptyLabel = this.i18n.text('emptyLabel', this.emptyLabelOverride);
   readonly helperText = input('');
   readonly name = input('');
   readonly inputId = input(`${this.generatedId}-input`);
-  readonly inputAriaLabel = input('Choose files');
-  readonly fileListAriaLabel = input('Selected files');
-  readonly removeAriaLabel = input('Remove file');
-  readonly invalidFileTypeMessage = input('File type is not allowed.');
-  readonly invalidMinFileSizeMessage = input('File is smaller than the minimum size.');
-  readonly invalidMaxFileSizeMessage = input('File exceeds the maximum size.');
-  readonly invalidFileLimitMessage = input('Too many files selected.');
+  readonly inputAriaLabelOverride = input<string>(undefined, { alias: 'inputAriaLabel' });
+  readonly inputAriaLabel = this.i18n.text('inputAriaLabel', this.inputAriaLabelOverride);
+  readonly fileListAriaLabelOverride = input<string>(undefined, { alias: 'fileListAriaLabel' });
+  readonly fileListAriaLabel = this.i18n.text('fileListAriaLabel', this.fileListAriaLabelOverride);
+  readonly removeAriaLabelOverride = input<string>(undefined, { alias: 'removeAriaLabel' });
+  readonly removeAriaLabel = this.i18n.text('removeAriaLabel', this.removeAriaLabelOverride);
+  readonly invalidFileTypeMessageOverride = input<string>(undefined, {
+    alias: 'invalidFileTypeMessage',
+  });
+  readonly invalidFileTypeMessage = this.i18n.text(
+    'invalidFileTypeMessage',
+    this.invalidFileTypeMessageOverride,
+  );
+  readonly invalidMinFileSizeMessageOverride = input<string>(undefined, {
+    alias: 'invalidMinFileSizeMessage',
+  });
+  readonly invalidMinFileSizeMessage = this.i18n.text(
+    'invalidMinFileSizeMessage',
+    this.invalidMinFileSizeMessageOverride,
+  );
+  readonly invalidMaxFileSizeMessageOverride = input<string>(undefined, {
+    alias: 'invalidMaxFileSizeMessage',
+  });
+  readonly invalidMaxFileSizeMessage = this.i18n.text(
+    'invalidMaxFileSizeMessage',
+    this.invalidMaxFileSizeMessageOverride,
+  );
+  readonly invalidFileLimitMessageOverride = input<string>(undefined, {
+    alias: 'invalidFileLimitMessage',
+  });
+  readonly invalidFileLimitMessage = this.i18n.text(
+    'invalidFileLimitMessage',
+    this.invalidFileLimitMessageOverride,
+  );
 
   readonly selected = output<AerisFileUploadSelectEvent>();
   readonly removed = output<AerisFileUploadRemoveEvent>();
@@ -520,19 +564,20 @@ export class AerisFileUpload {
   );
   protected readonly summaryText = computed(() => {
     const count = this.items().length;
-    if (count === 0) return 'No file chosen';
-    if (count === 1) return this.items()[0]?.name ?? '1 file selected';
-    return `${count} files selected`;
+    if (count === 0) return this.i18n.get('noFile');
+    if (count === 1) return this.items()[0]?.name ?? this.i18n.get('oneFile');
+    return this.i18n.format('filesSelected', { count });
   });
   protected readonly resolvedHelpText = computed(() => {
     const custom = this.helperText();
     if (custom) return custom;
 
     const parts: string[] = [];
-    if (this.accept()) parts.push(`Accepted: ${this.accept()}`);
-    if (this.maxFileSize() > 0) parts.push(`Up to ${this.formatSize(this.maxFileSize())} each`);
-    if (this.maxFiles() > 0) parts.push(`Maximum ${this.maxFiles()} files`);
-    return parts.join(' · ') || 'Use the choose button or drop files here.';
+    if (this.accept()) parts.push(this.i18n.format('accepted', { types: this.accept() }));
+    if (this.maxFileSize() > 0)
+      parts.push(this.i18n.format('maxSize', { size: this.formatSize(this.maxFileSize()) }));
+    if (this.maxFiles() > 0) parts.push(this.i18n.format('maxFiles', { count: this.maxFiles() }));
+    return parts.join(' · ') || this.i18n.get('hint');
   });
   protected readonly templateContext = computed<AerisFileUploadTemplateContext>(() => ({
     $implicit: this.items(),
@@ -560,7 +605,7 @@ export class AerisFileUpload {
 
     effect(() => {
       const nextFiles = this.files();
-      this.items.update((current) => this.reconcileItems(current, nextFiles));
+      this.storedItems.update((current) => this.reconcileItems(current, nextFiles));
     });
 
     effect(() => {
@@ -593,7 +638,7 @@ export class AerisFileUpload {
       items: uploadItems,
       setProgress: (file, progress) => this.setProgress(file, progress),
       complete: (files = uploadFiles) => this.markUploaded(files),
-      error: (message = 'Upload failed.', files = uploadFiles) => this.markError(files, message),
+      error: (message, files = uploadFiles) => this.markError(files, message),
     };
     this.uploadRequested.emit(event);
 
@@ -607,7 +652,7 @@ export class AerisFileUpload {
     if (current.length === 0) return;
 
     this.revokeItems(current);
-    this.items.set([]);
+    this.storedItems.set([]);
     this.files.set([]);
     this.rejections.set([]);
     this.resetInput();
@@ -619,7 +664,7 @@ export class AerisFileUpload {
     if (!item) return;
 
     this.revokeItems([item]);
-    this.items.update((items) => items.filter((candidate) => candidate.file !== file));
+    this.storedItems.update((items) => items.filter((candidate) => candidate.file !== file));
     this.files.update((files) => files.filter((candidate) => candidate !== file));
     this.removed.emit({ originalEvent, file, item });
   }
@@ -636,7 +681,7 @@ export class AerisFileUpload {
     this.updateItems(files, { status: 'uploaded', progress: 100, error: '' });
   }
 
-  markError(files: readonly File[] = this.files(), message = 'Upload failed.'): void {
+  markError(files: readonly File[] = this.files(), message?: string): void {
     this.updateItems(files, { status: 'error', error: message });
   }
 
@@ -707,7 +752,7 @@ export class AerisFileUpload {
     const nextAccepted = this.multiple() ? accepted : accepted.slice(0, 1);
     const nextFiles = this.multiple() ? [...this.files(), ...nextAccepted] : nextAccepted;
     this.files.set(nextFiles);
-    this.items.update((current) => this.reconcileItems(current, nextFiles));
+    this.storedItems.update((current) => this.reconcileItems(current, nextFiles));
     this.rejections.set(rejected);
     this.selected.emit({
       originalEvent,
@@ -729,30 +774,39 @@ export class AerisFileUpload {
     maxFiles: number,
   ): AerisFileUploadRejectedFile | null {
     if (maxFiles > 0 && nextIndex >= maxFiles) {
-      return this.reject(file, 'limit', this.invalidFileLimitMessage());
+      return this.reject(file, 'limit');
     }
 
     if (!this.acceptsType(file)) {
-      return this.reject(file, 'type', this.invalidFileTypeMessage());
+      return this.reject(file, 'type');
     }
 
     if (this.minFileSize() > 0 && file.size < this.minFileSize()) {
-      return this.reject(file, 'size-min', this.invalidMinFileSizeMessage());
+      return this.reject(file, 'size-min');
     }
 
     if (this.maxFileSize() > 0 && file.size > this.maxFileSize()) {
-      return this.reject(file, 'size-max', this.invalidMaxFileSizeMessage());
+      return this.reject(file, 'size-max');
     }
 
     return null;
   }
 
-  private reject(
-    file: File,
-    reason: AerisFileUploadValidationReason,
-    message: string,
-  ): AerisFileUploadRejectedFile {
-    return { file, reason, message: `${file.name}: ${message}` };
+  private reject(file: File, reason: AerisFileUploadValidationReason): AerisFileUploadRejectedFile {
+    const label = {
+      type: this.invalidFileTypeMessage,
+      'size-min': this.invalidMinFileSizeMessage,
+      'size-max': this.invalidMaxFileSizeMessage,
+      limit: this.invalidFileLimitMessage,
+    }[reason];
+    const i18n = this.i18n;
+    return {
+      file,
+      reason,
+      get message() {
+        return i18n.format('rejection', { name: file.name, message: label() });
+      },
+    };
   }
 
   private acceptsType(file: File): boolean {
@@ -799,7 +853,6 @@ export class AerisFileUpload {
       name: file.name,
       size: file.size,
       type: file.type,
-      displaySize: this.formatSize(file.size),
       status: 'ready',
       progress: 0,
       previewUrl: preview.url,
@@ -834,7 +887,7 @@ export class AerisFileUpload {
     patch: Partial<Pick<AerisFileUploadItemState, 'status' | 'progress' | 'error'>>,
   ): void {
     const targets = new Set(files);
-    this.items.update((items) =>
+    this.storedItems.update((items) =>
       items.map((item) => (targets.has(item.file) ? { ...item, ...patch } : item)),
     );
   }
@@ -849,12 +902,27 @@ export class AerisFileUpload {
     if (input) input.value = '';
   }
 
+  private readonly sizes = computed(() => {
+    const format = (unit: string, digits = 0) =>
+      new Intl.NumberFormat(this.i18n.locale(), {
+        style: 'unit',
+        unit,
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+    return {
+      bytes: format('byte'),
+      kb: [format('kilobyte'), format('kilobyte', 1)],
+      mb: [format('megabyte'), format('megabyte', 1)],
+    };
+  });
+
   private formatSize(bytes: number): string {
-    if (bytes < 1024) return `${bytes} B`;
-    const kilobytes = bytes / 1024;
-    if (kilobytes < 1024) return `${kilobytes.toFixed(kilobytes >= 10 ? 0 : 1)} KB`;
-    const megabytes = kilobytes / 1024;
-    return `${megabytes.toFixed(megabytes >= 10 ? 0 : 1)} MB`;
+    const sizes = this.sizes();
+    if (bytes < 1024) return sizes.bytes.format(bytes);
+    const kb = bytes / 1024;
+    const value = kb < 1024 ? kb : kb / 1024;
+    return (kb < 1024 ? sizes.kb : sizes.mb)[value < 10 ? 1 : 0].format(value);
   }
 }
 

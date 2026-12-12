@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -13,6 +14,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { timelineMessages } from './aeris-timeline.messages';
 
 export type AerisTimelineOrientation = 'vertical' | 'horizontal';
 export type AerisTimelineAlign = 'start' | 'end' | 'alternate';
@@ -183,8 +185,11 @@ export class AerisTimeline<TData = unknown> {
   readonly activeIndex = input(-1);
   readonly reverse = input(false, { transform: booleanAttribute });
   readonly responsive = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Timeline');
-  readonly emptyMessage = input('No timeline events available');
+  protected readonly i18n = ɵaerisMessages('timeline', timelineMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
 
   private readonly viewport = viewChild<ElementRef<HTMLElement>>('viewport');
   private readonly events = viewChild<ElementRef<HTMLOListElement>>('events');

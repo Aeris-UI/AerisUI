@@ -16,9 +16,10 @@ import {
   viewChild,
 } from '@angular/core';
 import type { InputSignal, InputSignalWithTransform } from '@angular/core';
-import { aerisInternalCreateFrameScheduler } from '@aeris-ui/core';
+import { ɵaerisMessages, aerisInternalCreateFrameScheduler } from '@aeris-ui/core';
 import { Chart, registerables } from 'chart.js';
 import type { ChartConfiguration, ChartData, ChartOptions, ChartType, Plugin } from 'chart.js';
+import { chartMessages } from './aeris-chart.messages';
 
 export type AerisChartType = ChartType;
 export type AerisChartData<TType extends ChartType = ChartType> = ChartData<TType>;
@@ -184,10 +185,13 @@ export class AerisChart<TType extends ChartType = ChartType> {
   readonly redraw: InputSignalWithTransform<boolean, unknown> = input(false, {
     transform: booleanAttribute,
   });
-  readonly ariaLabel: InputSignal<string> = input('Chart');
+  protected readonly i18n = ɵaerisMessages('chart', chartMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaDescription: InputSignal<string> = input('');
   readonly dataTable = input<AerisChartDataTable | null>(null);
-  readonly emptyMessage: InputSignal<string> = input('No chart data available');
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
 
   readonly chartReady = output<AerisChartReadyEvent>();
   readonly chartError = output<AerisChartErrorEvent>();
@@ -200,7 +204,9 @@ export class AerisChart<TType extends ChartType = ChartType> {
     [this.ariaDescription() ? this.descriptionId() : '', this.summaryId].filter(Boolean).join(' '),
   );
   protected readonly descriptionId = computed(() => `${this.chartId}-description`);
-  protected readonly resolvedAriaLabel = computed(() => this.ariaLabel() || 'Chart');
+  protected readonly resolvedAriaLabel = computed(
+    () => this.ariaLabel() || this.i18n.get('ariaLabel'),
+  );
   protected readonly accessibleSummary = computed(() => this.chartSummary(this.data()));
   protected readonly dataTableOpen = signal(false);
 
@@ -401,6 +407,7 @@ export class AerisChart<TType extends ChartType = ChartType> {
 
     return {
       ...source,
+      locale: source.locale ?? this.i18n.locale(),
       responsive,
       color: source.color ?? text,
       font: { ...font, ...source.font },
@@ -491,25 +498,48 @@ export class AerisChart<TType extends ChartType = ChartType> {
     if (!this.hasData() || !data) return this.emptyMessage();
     const labels = (data.labels ?? []).map((label) => String(label));
     const datasets = data.datasets.map((dataset, index) => {
-      const label = dataset.label || `Dataset ${index + 1}`;
+      const label = dataset.label || this.i18n.format('dataset', { index: index + 1 });
       const values = dataset.data.map((value) => this.valueText(value)).join(', ');
       return `${label}: ${values}`;
     });
-    return [labels.length ? `Labels: ${labels.join(', ')}.` : '', ...datasets]
+    return [
+      labels.length ? this.i18n.format('labels', { labels: labels.join(', ') }) : '',
+      ...datasets,
+    ]
       .filter(Boolean)
       .join(' ');
   }
 
+  private readonly summaryNumber = computed(
+    () =>
+      new Intl.NumberFormat(String(this.options()?.locale ?? this.i18n.locale()), {
+        maximumSignificantDigits: 21,
+      }),
+  );
+
   private valueText(value: unknown): string {
+    if (typeof value === 'number') return this.summaryNumber().format(value);
     if (value && typeof value === 'object') {
       const point = value as Record<string, unknown>;
       const x = point['x'];
       const y = point['y'];
       const r = point['r'];
       return [
-        x !== undefined ? `x ${x}` : '',
-        y !== undefined ? `y ${y}` : '',
-        r !== undefined ? `r ${r}` : '',
+        x !== undefined
+          ? this.i18n.format('pointX', {
+              value: typeof x === 'number' ? this.summaryNumber().format(x) : String(x),
+            })
+          : '',
+        y !== undefined
+          ? this.i18n.format('pointY', {
+              value: typeof y === 'number' ? this.summaryNumber().format(y) : String(y),
+            })
+          : '',
+        r !== undefined
+          ? this.i18n.format('pointRadius', {
+              value: typeof r === 'number' ? this.summaryNumber().format(r) : String(r),
+            })
+          : '',
       ]
         .filter(Boolean)
         .join(', ');

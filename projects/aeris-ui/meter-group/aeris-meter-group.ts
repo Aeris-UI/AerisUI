@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -10,6 +11,7 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
+import { meterGroupMessages } from './aeris-meter-group.messages';
 
 export type AerisMeterGroupOrientation = 'horizontal' | 'vertical';
 export type AerisMeterGroupLegendLayout = 'auto' | 'row' | 'column';
@@ -205,7 +207,9 @@ export class AerisMeterGroup {
   readonly showValues = input(true, { transform: booleanAttribute });
   readonly rounded = input(true, { transform: booleanAttribute });
   readonly valueSuffix = input('%');
-  readonly ariaLabel = input('Meter group');
+  protected readonly i18n = ɵaerisMessages('meterGroup', meterGroupMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
   readonly ariaValueText = input('');
@@ -296,12 +300,17 @@ export class AerisMeterGroup {
       .map((view) => `${view.item.label} ${view.formattedValue}`)
       .join(', ');
     const suffix = this.valueSuffix();
-    const total = `${this.formatNumber(this.total())}${suffix} of ${this.formatNumber(this.normalizedMax())}${suffix}`;
-    return items ? `${items}. Total ${total}.` : `No measurements. Total ${total}.`;
+    const total = this.i18n.format('total', {
+      value: this.formatNumber(this.total()) + suffix,
+      max: this.formatNumber(this.normalizedMax()) + suffix,
+    });
+    return items
+      ? this.i18n.format('summary', { items, total })
+      : this.i18n.format('empty', { total });
   });
 
   private formatNumber(value: number): string {
-    return Number.isInteger(value) ? String(value) : String(this.round(value));
+    return this.i18n.number(this.round(value));
   }
 
   private round(value: number): number {

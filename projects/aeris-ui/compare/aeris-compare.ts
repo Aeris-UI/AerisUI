@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -17,6 +18,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { compareMessages } from './aeris-compare.messages';
 
 export type AerisCompareOrientation = 'horizontal' | 'vertical';
 export type AerisCompareObjectFit = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
@@ -213,8 +215,11 @@ export class AerisCompare implements ControlValueAccessor {
   readonly afterSrc = input('');
   readonly beforeAlt = input('');
   readonly afterAlt = input('');
-  readonly beforeLabel = input('Before');
-  readonly afterLabel = input('After');
+  protected readonly i18n = ɵaerisMessages('compare', compareMessages);
+  readonly beforeLabelOverride = input<string>(undefined, { alias: 'beforeLabel' });
+  readonly beforeLabel = this.i18n.text('beforeLabel', this.beforeLabelOverride);
+  readonly afterLabelOverride = input<string>(undefined, { alias: 'afterLabel' });
+  readonly afterLabel = this.i18n.text('afterLabel', this.afterLabelOverride);
   readonly showLabels = input(false, { transform: booleanAttribute });
   readonly showHandle = input(true, { transform: booleanAttribute });
   readonly objectFit = input<AerisCompareObjectFit>('cover');
@@ -222,7 +227,8 @@ export class AerisCompare implements ControlValueAccessor {
   readonly loading = input<'eager' | 'lazy'>('lazy');
   readonly name = input('');
   readonly inputId = input('');
-  readonly ariaLabel = input('Comparison position');
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
   readonly valueText = input<((value: number) => string) | null>(null);

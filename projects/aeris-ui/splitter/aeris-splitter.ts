@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -16,6 +17,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { splitterMessages } from './aeris-splitter.messages';
 
 export type AerisSplitterOrientation = 'horizontal' | 'vertical';
 export type AerisSplitterVariant = 'outlined' | 'filled' | 'plain';
@@ -207,10 +209,13 @@ export class AerisSplitter {
   readonly width = input('100%');
   readonly maxWidth = input('');
   readonly role = input<'group' | 'region' | null>('group');
-  readonly ariaLabel = input('Resizable panels');
+  protected readonly i18n = ɵaerisMessages('splitter', splitterMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly separatorLabel = input('Resize panels');
+  readonly separatorLabelOverride = input<string>(undefined, { alias: 'separatorLabel' });
+  readonly separatorLabel = this.i18n.text('separatorLabel', this.separatorLabelOverride);
 
   readonly resizeStart = output<AerisSplitterResizeEvent>();
   readonly resized = output<AerisSplitterResizeEvent>();

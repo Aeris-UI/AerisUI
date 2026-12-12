@@ -14,7 +14,8 @@ import {
   signal,
   TemplateRef,
 } from '@angular/core';
-import { aerisInternalObserveViewport } from '@aeris-ui/core';
+import { ɵaerisMessages, aerisInternalObserveViewport } from '@aeris-ui/core';
+import { scrollTopMessages } from './aeris-scroll-top.messages';
 
 export type AerisScrollTopBehavior = 'auto' | 'smooth';
 export type AerisScrollTopPosition = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
@@ -73,7 +74,9 @@ export class AerisScrollTop {
   readonly position = input<AerisScrollTopPosition>('bottom-right');
   readonly size = input<AerisScrollTopSize>('md');
   readonly strategy = input<AerisScrollTopStrategy>('fixed');
-  readonly ariaLabel = input('Scroll to top');
+  protected readonly i18n = ɵaerisMessages('scrollTop', scrollTopMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly alwaysVisible = input(false, { transform: booleanAttribute });
 
   readonly clicked = output<MouseEvent>();

@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -12,6 +13,7 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
+import { breadcrumbMessages } from './aeris-breadcrumb.messages';
 
 export type AerisBreadcrumbVariant = 'outlined' | 'filled' | 'plain';
 export type AerisBreadcrumbSize = 'sm' | 'md' | 'lg';
@@ -164,7 +166,9 @@ let nextBreadcrumbId = 0;
                     }}</span>
                   }
                   @if (item.label) {
-                    <span [attr.aria-hidden]="item.ariaLabel ? 'true' : null">{{ item.label }}</span>
+                    <span [attr.aria-hidden]="item.ariaLabel ? 'true' : null">{{
+                      item.label
+                    }}</span>
                   }
                   @if ((!item.label || item.ariaLabel) && entry.accessibleLabel) {
                     <span class="aeris-breadcrumb__sr-label">{{ entry.accessibleLabel }}</span>
@@ -265,11 +269,14 @@ export class AerisBreadcrumb {
   readonly maxItems = input<number | null>(null, { transform: nullableNumberAttribute });
   readonly wrap = input(true, { transform: booleanAttribute });
   readonly fluid = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Breadcrumb');
+  protected readonly i18n = ɵaerisMessages('breadcrumb', breadcrumbMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
   readonly ariaCurrent = input<AerisBreadcrumbAriaCurrent>('page');
-  readonly ellipsisLabel = input('Show hidden breadcrumb items');
+  readonly ellipsisLabelOverride = input<string>(undefined, { alias: 'ellipsisLabel' });
+  readonly ellipsisLabel = this.i18n.text('ellipsisLabel', this.ellipsisLabelOverride);
 
   readonly itemSelected = output<AerisBreadcrumbItemEvent>();
   readonly ellipsisSelected = output<AerisBreadcrumbEllipsisEvent>();

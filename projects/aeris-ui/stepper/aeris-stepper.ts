@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -16,6 +16,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { stepperMessages } from './aeris-stepper.messages';
 
 export type AerisStepperOrientation = 'horizontal' | 'vertical';
 export type AerisStepperActivationMode = 'automatic' | 'manual';
@@ -220,7 +221,9 @@ export class AerisStepper {
   readonly stepsOnly = input(false, { transform: booleanAttribute });
   readonly size = input<AerisStepperSize>('md');
   readonly variant = input<AerisStepperVariant>('line');
-  readonly optionalLabel = input('Optional');
+  protected readonly i18n = ɵaerisMessages('stepper', stepperMessages);
+  readonly optionalLabelOverride = input<string>(undefined, { alias: 'optionalLabel' });
+  readonly optionalLabel = this.i18n.text('optionalLabel', this.optionalLabelOverride, 'optional');
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly panelTabIndex = input<0 | -1>(0);
