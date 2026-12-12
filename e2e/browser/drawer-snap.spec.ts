@@ -59,6 +59,64 @@ test('bottom snap points support controlled buttons, slider keys, semantics and 
   expect(fieldBounds.y + fieldBounds.height).toBeLessThanOrEqual(640);
 });
 
+test('short snap points keep the footer and a usable body above the safe area', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto(url);
+  await page.addStyleTag({
+    content: ':root { --aeris-safe-area-bottom: 21px; --aeris-safe-area-top: 47px; }',
+  });
+  await page.getByRole('button', { name: 'Open snap drawer' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Project details', exact: true });
+  const handle = drawer.getByRole('slider');
+  await handle.press('Home');
+  await expect(drawer).toHaveCSS('padding-top', '16px');
+  await expect
+    .poll(() =>
+      drawer.evaluate((panel) => {
+        const footer = panel.querySelector('footer');
+        const body = panel.querySelector('.aeris-drawer__body');
+        if (!footer || !body) return false;
+        const style = getComputedStyle(body);
+        return (
+          footer.getBoundingClientRect().bottom <= panel.getBoundingClientRect().bottom - 20 &&
+          body.clientHeight - parseFloat(style.paddingTop) >= 44
+        );
+      }),
+    )
+    .toBe(true);
+  const height = (await drawer.boundingBox())?.height ?? 0;
+  expect(height).toBeGreaterThan(390 * 0.35);
+  expect(Number(await handle.getAttribute('aria-valuenow'))).toBeCloseTo(height, 0);
+  await handle.press('End');
+  await expect(handle).toHaveAttribute('aria-valuetext', '90% of available height');
+  await expect(drawer).toHaveCSS('padding-top', '24px');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await handle.press('Home');
+  await expect(handle).toHaveAttribute('aria-valuetext', '35% of available height');
+  await expect(drawer).toHaveCSS('padding-top', '16px');
+
+  await page.setViewportSize({ width: 640, height: 180 });
+  await expect
+    .poll(() =>
+      drawer.evaluate((panel) => {
+        const body = panel.querySelector('.aeris-drawer__body');
+        const footer = panel.querySelector('footer');
+        return (
+          body &&
+          footer &&
+          panel.scrollHeight > panel.clientHeight &&
+          body.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top + 1
+        );
+      }),
+    )
+    .toBe(true);
+  const lastAction = drawer.getByRole('button', { name: '90%', exact: true });
+  await lastAction.focus();
+  await expect(lastAction).toBeInViewport({ ratio: 1 });
+});
+
 test('dragging settles in either direction and cannot dismiss a non-dismissible snap drawer', async ({
   page,
 }) => {

@@ -64,6 +64,18 @@ describe('Drawer snap points', () => {
     expect(drawerSnapIndex(normalizeDrawerSnapPoints([0.2, 0.8], 1000), '200px', 1000)).toBe(0);
   });
 
+  it('coalesces short points at the content minimum and caps it at the viewport', () => {
+    const points = normalizeDrawerSnapPoints([0.25, '180px', 0.7], 400, 220);
+    expect(points).toEqual([
+      { value: 0.25, height: 220 },
+      { value: 0.7, height: 280 },
+    ]);
+    expect(drawerSnapIndex(points, '180px', 400, 220)).toBe(0);
+    expect(normalizeDrawerSnapPoints([0.25, 0.7], 200, 220)).toEqual([
+      { value: 0.25, height: 200 },
+    ]);
+  });
+
   it('defaults to the smallest point without rewriting consumer state and exposes slider semantics', async () => {
     const fixture = TestBed.createComponent(SnapHost);
     await fixture.whenStable();

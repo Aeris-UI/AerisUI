@@ -9,6 +9,7 @@ export interface DrawerSnapPoint {
 export function normalizeDrawerSnapPoints(
   values: readonly AerisDrawerSnapPoint[],
   availableHeight: number,
+  minimumHeight = 1,
 ): readonly DrawerSnapPoint[] {
   if (!Number.isFinite(availableHeight) || availableHeight <= 0) return [];
   const points: DrawerSnapPoint[] = [];
@@ -22,7 +23,7 @@ export function normalizeDrawerSnapPoints(
           ? Number.parseFloat(value)
           : NaN;
     if (!Number.isFinite(height) || height <= 0) continue;
-    points.push({ value, height: Math.max(1, Math.min(availableHeight, height)) });
+    points.push({ value, height: Math.min(availableHeight, Math.max(1, minimumHeight, height)) });
   }
   return points
     .sort((a, b) => a.height - b.height)
@@ -35,9 +36,10 @@ export function drawerSnapIndex(
   points: readonly DrawerSnapPoint[],
   value: AerisDrawerSnapPoint | null,
   availableHeight: number,
+  minimumHeight = 1,
 ): number {
   if (value === null) return 0;
-  const requested = normalizeDrawerSnapPoints([value], availableHeight)[0];
+  const requested = normalizeDrawerSnapPoints([value], availableHeight, minimumHeight)[0];
   if (!requested) return 0;
   const index = points.findIndex((point) => Math.abs(point.height - requested.height) < 0.5);
   return Math.max(0, index);

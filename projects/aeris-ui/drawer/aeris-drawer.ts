@@ -137,7 +137,8 @@ const DRAWER_FOCUS_OPTIONS = {
           [style.--aeris-drawer-max-height]="maxHeight() || null"
           [style.--aeris-drawer-mobile-width]="mobileWidth() || null"
           [style.--aeris-drawer-mobile-height]="mobileHeight() || null"
-          [style.height.px]="snapEnabled() ? (snapDragHeight() ?? currentSnapHeight()) : null"
+          [style.--_edge-gap.px]="edgeGap()"
+          [style.height.px]="snapEnabled() ? displayedSnapHeight() : null"
           [style.max-height.px]="snapEnabled() ? availableSnapHeight() : null"
           (keydown)="handlePanelKeydown($event)"
           (pointerdown)="startSwipe($event)"
@@ -148,6 +149,7 @@ const DRAWER_FOCUS_OPTIONS = {
         >
           @if (snapEnabled() && swipeHandle()) {
             <div
+              #snapHandle
               class="aeris-drawer__swipe-handle"
               role="slider"
               tabindex="0"
@@ -178,7 +180,7 @@ const DRAWER_FOCUS_OPTIONS = {
             />
           } @else {
             @if (hasHeader()) {
-              <header class="aeris-drawer__header">
+              <header #drawerHeader class="aeris-drawer__header">
                 <div class="aeris-drawer__title" [id]="titleId">
                   @if (headerTemplate(); as headerTemplateRef) {
                     <ng-container
@@ -250,12 +252,16 @@ const DRAWER_FOCUS_OPTIONS = {
               </header>
             }
 
-            <div class="aeris-drawer__body">
+            <div #drawerBody class="aeris-drawer__body">
               <ng-content />
             </div>
 
             @if (footerTemplate(); as footerTemplateRef) {
-              <footer class="aeris-drawer__footer" [attr.data-footer-layout]="footerLayout()">
+              <footer
+                #drawerFooter
+                class="aeris-drawer__footer"
+                [attr.data-footer-layout]="footerLayout()"
+              >
                 <ng-container
                   [ngTemplateOutlet]="footerTemplateRef.template"
                   [ngTemplateOutletContext]="templateContext()"
@@ -292,9 +298,21 @@ export class AerisDrawer {
   private closeRenderTimer: ReturnType<typeof setTimeout> | undefined;
   protected readonly availableSnapHeight = signal(0);
   protected readonly snapDragHeight = signal<number | null>(null);
+  private readonly snapContentMinimum = signal(1);
+  private readonly panelGap = signal(0);
+  protected readonly displayedSnapHeight = computed(
+    () => this.snapDragHeight() ?? this.currentSnapHeight(),
+  );
+  protected readonly edgeGap = computed(() =>
+    this.snapEnabled() ? this.availableSnapHeight() - this.displayedSnapHeight() : this.panelGap(),
+  );
   private snapStartHeight = 0;
   private readonly normalizedSnapPoints = computed(() =>
-    normalizeDrawerSnapPoints(this.snapPoints(), this.availableSnapHeight()),
+    normalizeDrawerSnapPoints(
+      this.snapPoints(),
+      this.availableSnapHeight(),
+      this.snapContentMinimum(),
+    ),
   );
   protected readonly snapEnabled = computed(
     () =>
@@ -309,6 +327,7 @@ export class AerisDrawer {
       this.normalizedSnapPoints(),
       this.activeSnapPoint(),
       this.availableSnapHeight(),
+      this.snapContentMinimum(),
     ),
   );
   protected readonly currentSnapHeight = computed(
@@ -375,6 +394,10 @@ export class AerisDrawer {
   );
 
   protected readonly drawerPanel = viewChild<ElementRef<HTMLElement>>('drawerPanel');
+  private readonly snapHandle = viewChild<ElementRef<HTMLElement>>('snapHandle');
+  private readonly drawerHeader = viewChild<ElementRef<HTMLElement>>('drawerHeader');
+  private readonly drawerBody = viewChild<ElementRef<HTMLElement>>('drawerBody');
+  private readonly drawerFooter = viewChild<ElementRef<HTMLElement>>('drawerFooter');
   private readonly overlayPortal = viewChild(ɵAerisAppendTo);
   protected readonly rendered = signal(false);
   protected readonly animationState = computed(() => (this.visible() ? 'open' : 'closed'));
@@ -486,18 +509,53 @@ export class AerisDrawer {
     });
 
     effect((onCleanup) => {
+      if (!this.visible() || this.snapEnabled()) return;
+      const panel = this.drawerPanel()?.nativeElement;
+      const container = panel?.parentElement;
+      if (!panel || !container) return;
+      const horizontal = this.position() === 'left' || this.position() === 'right';
+      const measure = () =>
+        this.panelGap.set(
+          Math.max(
+            0,
+            horizontal
+              ? container.clientWidth - panel.offsetWidth
+              : container.clientHeight - panel.offsetHeight,
+          ),
+        );
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(container);
+      observer.observe(panel, { box: 'border-box' });
+      onCleanup(() => observer.disconnect());
+    });
+
+    effect((onCleanup) => {
       if (!this.visible() || this.position() !== 'bottom' || !this.snapPoints().length) return;
       const panel = this.drawerPanel()?.nativeElement;
       const view = this.document.defaultView;
       if (!panel || !view) return;
+      const header = this.drawerHeader()?.nativeElement;
+      const body = this.drawerBody()?.nativeElement;
+      const footer = this.drawerFooter()?.nativeElement;
+      const snapping = this.snapEnabled();
+      const handle = this.snapHandle()?.nativeElement;
       let previousWidth = 0;
       const measure = () => {
         const viewport = aerisInternalViewportBounds(view);
         const container = panel.parentElement?.getBoundingClientRect();
         const height = Math.min(viewport.height, container?.height || viewport.height);
         const width = container?.width || viewport.width;
-        if (height !== untracked(this.availableSnapHeight) || width !== previousWidth) {
+        const minimum =
+          snapping && body ? drawerMinimumHeight(panel, handle, header, body, footer) : 1;
+        if (
+          height !== untracked(this.availableSnapHeight) ||
+          width !== previousWidth ||
+          minimum !== untracked(this.snapContentMinimum)
+        ) {
           untracked(() => this.swipe.cancel());
+          this.snapContentMinimum.set(minimum);
           this.availableSnapHeight.set(height);
           previousWidth = width;
         }
@@ -507,6 +565,8 @@ export class AerisDrawer {
       const observer =
         typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(frame.schedule);
       if (panel.parentElement) observer?.observe(panel.parentElement);
+      if (header) observer?.observe(header, { box: 'border-box' });
+      if (footer) observer?.observe(footer, { box: 'border-box' });
       view.addEventListener('resize', frame.schedule);
       view.visualViewport?.addEventListener('resize', frame.schedule);
       onCleanup(() => {
@@ -620,7 +680,7 @@ export class AerisDrawer {
     const requested = normalizeDrawerSnapPoints([point], this.availableSnapHeight())[0];
     const match =
       requested &&
-      this.normalizedSnapPoints().find(
+      normalizeDrawerSnapPoints(this.snapPoints(), this.availableSnapHeight()).find(
         (candidate) => Math.abs(candidate.height - requested.height) < 0.5,
       );
     if (!match) return;
@@ -768,6 +828,28 @@ export class AerisDrawer {
   ): AerisDrawerVisibilityChangeEvent {
     return { originalEvent, visible, reason };
   }
+}
+
+/** Reserve the fixed rows and enough scrolling body for a control, even after wrapping. */
+function drawerMinimumHeight(
+  panel: HTMLElement,
+  handle: HTMLElement | undefined,
+  header: HTMLElement | undefined,
+  body: HTMLElement,
+  footer: HTMLElement | undefined,
+): number {
+  if (!panel.offsetHeight) return 1;
+  const panelStyle = getComputedStyle(panel);
+  // The top device inset at a tall stop does not apply to the shortest stop.
+  const handleSpace = handle ? parseFloat(panelStyle.paddingTop) - handle.offsetTop : 0;
+  return Math.ceil(
+    (header?.offsetHeight ?? 0) +
+      (footer?.offsetHeight ?? 0) +
+      parseFloat(panelStyle.borderTopWidth) +
+      handleSpace +
+      parseFloat(panelStyle.paddingBottom) +
+      parseFloat(getComputedStyle(body).minHeight),
+  );
 }
 
 export const AerisDrawerModule = [

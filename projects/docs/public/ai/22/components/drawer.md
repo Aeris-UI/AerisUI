@@ -29,7 +29,7 @@ import { AerisDrawerModule } from '@aeris-ui/core/drawer';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `snapPoints` | `readonly AerisDrawerSnapPoint[]` | `[]` | Bottom-drawer heights: numbers in (0, 1] are fractions of available height; strings such as 320px are pixels. Sorted by resolved height, duplicates removed, invalid values ignored, pixels capped to the available viewport/container. Ignored for other edges, size full, maximized or mobileFullScreen. Snap sizing replaces height, mobileHeight and maxHeight; express the maximum through the largest point instead. An empty valid set retains ordinary sizing. |
+| `snapPoints` | `readonly AerisDrawerSnapPoint[]` | `[]` | Bottom-drawer heights: numbers in (0, 1] are fractions of available height; strings such as 320px are pixels. Short points grow to fit the standard header, footer and a scrollable body, capped at the available height. Stops are sorted by height, duplicates merged and invalid points ignored. Replaces height, mobileHeight and maxHeight. Ignored for other edges, size full, maximized, mobileFullScreen or no valid points. |
 | `snapAriaLabel` | `string` | `'Resize drawer'` | Accessible name for the optional snap-point slider shown by swipeHandle. |
 | `swipeToClose` | `boolean` | `false` | Allows swiping non-interactive drawer content toward its physical screen edge. Scrollable content keeps the gesture when it can scroll in that direction. Inputs, buttons, links and nested interactive controls do not start dismissal. Disabled while maximized. |
 | `swipeHandle` | `boolean` | `false` | Shows an optional handle with no reserved space when false. With snap points it is a keyboard-operable height slider, not a close button. Otherwise swipeToClose makes it a draggable close button that closes on tap, Enter or Space. Hidden while maximized. |
@@ -134,7 +134,7 @@ interface AerisDrawerTemplateContext {
 | Token | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--aeris-drawer-swipe-handle-color` | `CSS custom property` | — | Swipe handle color. |
-| `--aeris-drawer-swipe-handle-space` | `CSS custom property` | — | Reserved space at the draggable edge. |
+| `--aeris-drawer-swipe-handle-space` | `CSS custom property` | — | Space reserved for the handle. Its touch target stays at least 2rem deep. |
 | `--aeris-drawer-width` | `CSS custom property` | — | Side drawer width. |
 | `--aeris-drawer-height` | `CSS custom property` | — | Top and bottom drawer height. |
 | `--aeris-drawer-max-width` | `CSS custom property` | — | Maximum side drawer width. |
@@ -1189,7 +1189,7 @@ export class DrawerHeadlessDemo {
 - Use maximizable or bind maximized when the drawer should support full-screen workflows.
 - Set mobileFullScreen for complex workflows that need more space on narrow screens.
 - Drawer motion is disabled for users who request reduced motion.
-- For snap points, enable swipeHandle to expose the height slider, or provide buttons that call snapTo(point). The example provides both. Points use the available visual viewport, so the sheet stays above an on-screen keyboard; its body scrolls to keep a focused form field visible. The largest snap point defines the maximum height instead of maxHeight. Choose points that leave room for your header and footer. Nested overlays retain their own gestures; only the topmost drawer can be dragged.
+- For snap points, enable swipeHandle to expose the height slider, or provide buttons that call snapTo(point). The example provides both. Points use the available visual viewport, so the sheet stays above an on-screen keyboard; its body scrolls to keep a focused form field visible. A short snap point grows to fit the header, footer and a usable portion of the body, up to the available height. Points that resolve to the same height share one stop. Nested overlays retain their own gestures; only the topmost drawer can be dragged.
 
 ### Keyboard support
 

@@ -172,12 +172,43 @@ test('custom append targets, headless content, safe areas and RTL retain correct
   const panelBounds = await drawer.boundingBox();
   const handleBounds = await drawer.locator('.aeris-drawer__swipe-handle').boundingBox();
   if (!panelBounds || !handleBounds) throw new Error('Expected visible custom drawer geometry');
-  expect(handleBounds.y + handleBounds.height).toBeLessThanOrEqual(
-    panelBounds.y + panelBounds.height - 20,
+  const viewportHeight = page.viewportSize()?.height ?? 0;
+  expect(handleBounds.y + handleBounds.height).toBeLessThanOrEqual(viewportHeight - 20);
+  expect(handleBounds.y + handleBounds.height).toBeCloseTo(
+    Math.min(panelBounds.y + panelBounds.height, viewportHeight - 20) - 1,
+    0,
   );
   await drag(page, drawer.locator('.aeris-drawer__swipe-handle'), 0, -220);
   await expect(drawer).not.toBeVisible();
   await expect(fixture.getByRole('status', { name: 'Gesture close reason' })).toHaveText('swipe');
+});
+
+test('handles preserve a generous target without reserving the opposite screen inset', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 740 });
+  await page.goto('/?direction=rtl');
+  await page.addStyleTag({
+    content:
+      ':root { --aeris-safe-area-top: 47px; --aeris-safe-area-bottom: 34px; --aeris-safe-area-left: 45px; --aeris-safe-area-right: 43px; }',
+  });
+  for (const [edge, freeEdge, inset] of [
+    ['bottom', 'top', 34],
+    ['top', 'bottom', 47],
+    ['left', 'right', 45],
+    ['right', 'left', 43],
+  ] as const) {
+    await page.getByRole('button', { name: `Open swipe ${edge}`, exact: true }).click();
+    const drawer = page.getByRole('dialog', { name: 'Gesture drawer' });
+    const handle = drawer.locator('.aeris-drawer__swipe-handle');
+    await expect(drawer).toHaveCSS(`padding-${freeEdge}`, '16px');
+    await expect(drawer).toHaveCSS(`padding-${edge}`, `${inset}px`);
+    const vertical = edge === 'top' || edge === 'bottom';
+    await expect(handle).toHaveCSS(vertical ? 'height' : 'width', '32px');
+    await expect(handle).toHaveCSS(freeEdge, '0px');
+    await handle.press('Escape');
+    await expect(drawer).toHaveCount(0);
+  }
 });
 
 test('rapid reopen clears drag state and reduced motion removes return transitions', async ({
