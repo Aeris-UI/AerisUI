@@ -20,6 +20,7 @@ await verifyRuntimeSetup();
 await verifyBuildTimeSetup();
 await verifySetupFile();
 await verifyValidation();
+await verifyThemeImports();
 
 process.stdout.write('Aeris ng add schematic smoke tests passed.\n');
 
@@ -177,6 +178,67 @@ async function verifyValidation() {
     failed = String(error).includes('primary must be an opaque');
   }
   assert(failed, 'Invalid custom seeds did not fail transactionally.');
+}
+
+async function verifyThemeImports() {
+  const workspace = createWorkspace();
+  workspace.overwrite('/src/index.html', '<html dir="rtl"></html>');
+  const branded = await runner.runSchematic('ng-add', { brand: '#7020cc' }, workspace);
+  assert(branded.readContent('/src/app/aeris.config.ts').includes('#7020cc'), 'Brand ignored.');
+  assert(
+    branded.readContent('/src/index.html').includes('dir="rtl"'),
+    'Existing direction replaced.',
+  );
+  const document = {
+    version: 1,
+    mode: 'dark',
+    controlContrast: 'enhanced',
+    theme: {
+      preset: 'orchid',
+      radius: 'pill',
+      density: 'compact',
+      light: { text: '#ffffff' },
+      dark: { tones: { primary: { hover: '#7766ff', base: null } } },
+    },
+  };
+  for (const strategy of ['runtime', 'build-time']) {
+    const tree = createWorkspace();
+    tree.create('/aeris.setup.json', JSON.stringify(document));
+    const result = await runner.runSchematic(
+      'ng-add',
+      { config: 'aeris.setup.json', strategy },
+      tree,
+    );
+    const runtime = strategy === 'runtime';
+    const config = result.readContent(runtime ? '/src/app/aeris.config.ts' : '/aeris.theme.json');
+    assert(
+      config.includes('#7766ff') && config.includes('pill') && config.includes('compact'),
+      'Design Lab overrides lost.',
+    );
+    assert(
+      (runtime ? config : result.readContent('/src/index.html')).includes('enhanced'),
+      'Control contrast lost.',
+    );
+  }
+  const tree = createWorkspace();
+  tree.create(
+    '/unsafe.json',
+    JSON.stringify({ ...document, theme: { light: { page: 'url(unsafe)' } } }),
+  );
+  await rejects(
+    () => runner.runSchematic('ng-add', { config: 'unsafe.json' }, tree),
+    /Invalid CSS/,
+  );
+}
+
+async function rejects(action, pattern) {
+  try {
+    await action();
+  } catch (error) {
+    if (pattern.test(error.message)) return;
+    throw error;
+  }
+  throw new Error('Expected rejection: ' + pattern);
 }
 
 function createWorkspace(options = {}) {

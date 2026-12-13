@@ -64,7 +64,7 @@ export async function applyAerisSetup(
   preflightManagedFiles(tree, files, setup.force);
 
   for (const [path, content] of files) writeFile(tree, path, content);
-  updateDocumentDirection(tree, project, sourceRoot, setup.direction);
+  updateDocumentAttributes(tree, project, sourceRoot, setup);
   if (setup.strategy === 'build-time') updatePackageScripts(tree);
 
   const stylePaths = [
@@ -143,18 +143,15 @@ function prepareRuntimeFiles(
   const configDirectory = findApplicationConfigDirectory(tree, sourceRoot, mainPath);
   const path = normalize(posix.join(configDirectory, 'aeris.config.ts'));
   const presetImport = setup.preset ? 'AERIS_THEME_PRESETS, ' : '';
-  const theme = setup.preset
-    ? `{
-    ...AERIS_THEME_PRESETS.${setup.preset},
+  const base = setup.preset
+    ? `...AERIS_THEME_PRESETS.${setup.preset}`
+    : setup.overrides
+      ? `...${formatObject(setup.overrides)}`
+      : `palette: ${formatObject(setup.seeds ?? {})}`;
+  const theme = `{
+    ${base},
     density: '${setup.density}',
-    radius: '${setup.corners}',
-    direction: '${setup.direction}',
-  }`
-    : `{
-    palette: ${formatObject(setup.seeds ?? {})},
-    density: '${setup.density}',
-    radius: '${setup.corners}',
-    direction: '${setup.direction}',
+    radius: '${setup.corners}',${setup.direction === 'inherit' ? '' : `\n    direction: '${setup.direction}',`}
   }`;
   const mode = setup.schemes === 'both' ? setup.defaultMode : setup.schemes;
   const storage = setup.persistMode ? "'aeris-theme-mode'" : 'false';
@@ -164,6 +161,7 @@ import { ${presetImport}type AerisConfig } from '@aeris-ui/core/theming';
 export const aerisConfig: AerisConfig = {
   mode: '${mode}',
   themeModeStorageKey: ${storage},
+  controlContrast: '${setup.controlContrast}',
   theme: ${theme},
 };
 `;
@@ -175,18 +173,20 @@ function prepareBuildTimeFiles(
   generatedCssPath: string,
 ): ReadonlyMap<string, string> {
   const theme = {
+    ...setup.overrides,
     ...(setup.seeds ? { palette: setup.seeds } : {}),
     density: setup.density,
     radius: setup.corners,
-    direction: setup.direction,
+    ...(setup.direction === 'inherit' ? {} : { direction: setup.direction }),
   };
   const config = {
     $schema: './node_modules/@aeris-ui/core/theme-config.schema.json',
     generatedBy: MANAGED_CONFIG_MARKER,
     derivationVersion: AERIS_COLOR_DERIVATION_VERSION,
-    preset: setup.preset ?? 'monochrome',
+    preset: setup.preset ?? setup.overrides?.preset ?? 'monochrome',
     output: generatedCssPath.slice(1),
     css: {
+      ...(setup.validateContrast === false ? { validateContrast: false } : {}),
       schemes: setup.schemes,
       defaultMode: setup.defaultMode,
       includeSystemMode: setup.schemes === 'both',
@@ -194,10 +194,8 @@ function prepareBuildTimeFiles(
     theme,
   };
   const css = compileAerisTheme(createThemeOverride(setup), {
+    ...config.css,
     expectedDerivationVersion: AERIS_COLOR_DERIVATION_VERSION,
-    schemes: setup.schemes,
-    defaultMode: setup.defaultMode,
-    includeSystemMode: setup.schemes === 'both',
   }).css;
   return new Map([
     ['/aeris.theme.json', `${JSON.stringify(config, null, 2)}\n`],
@@ -264,11 +262,11 @@ function resolveMainPath(project: ProjectDefinition, sourceRoot: string): string
   return normalize(typeof browser === 'string' ? browser : posix.join(sourceRoot, 'main.ts'));
 }
 
-function updateDocumentDirection(
+function updateDocumentAttributes(
   tree: Tree,
   project: ProjectDefinition,
   sourceRoot: string,
-  direction: 'ltr' | 'rtl',
+  setup: AerisResolvedSetup,
 ): void {
   const indexOption = project.targets.get('build')?.options?.['index'];
   const indexPath = normalize(
@@ -281,9 +279,19 @@ function updateDocumentDirection(
   if (!tree.exists(indexPath)) return;
   const source = tree.readText(indexPath);
   const updated = source.replace(/<html\b([^>]*)>/i, (_match, attributes: string) => {
-    const next = /\bdir\s*=/.test(attributes)
-      ? attributes.replace(/\bdir\s*=\s*(["']).*?\1/i, `dir="${direction}"`)
-      : `${attributes} dir="${direction}"`;
+    let next = attributes;
+    const set = (name: string, value: string) => {
+      const attribute = new RegExp(`(\\s)${name}\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s>]+)`, 'i');
+      const token = ` ${name}="${value}"`;
+      next = attribute.test(next) ? next.replace(attribute, token) : next + token;
+    };
+    if (setup.direction !== 'inherit') set('dir', setup.direction);
+    if (
+      setup.strategy === 'build-time' &&
+      (setup.controlContrast !== 'system' || next.includes('data-aeris-control-contrast'))
+    ) {
+      set('data-aeris-control-contrast', setup.controlContrast);
+    }
     return `<html${next}>`;
   });
   if (updated !== source) tree.overwrite(indexPath, updated);

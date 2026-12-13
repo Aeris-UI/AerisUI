@@ -501,11 +501,11 @@ export const appConfig: ApplicationConfig = {
     }
   }
 
-  protected downloadTheme(): void {
+  protected downloadTheme(filename = 'aeris-theme.json'): void {
     const url = URL.createObjectURL(new Blob([this.exportJson()], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'aeris-theme.json';
+    link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

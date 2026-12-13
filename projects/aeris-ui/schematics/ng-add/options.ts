@@ -3,6 +3,8 @@ import { createInterface, type Interface } from 'node:readline/promises';
 
 import {
   AERIS_THEME_PRESETS,
+  AERIS_SEMANTIC_TONE_NAMES,
+  validateAerisTheme,
   AerisThemeGenerationError,
   compileAerisTheme,
   parseAerisColor,
@@ -24,11 +26,17 @@ export interface AerisResolvedSetup {
   readonly defaultMode: AerisGeneratedThemeMode;
   readonly strategy: AerisInstallStrategy;
   readonly persistMode: boolean;
-  readonly direction: 'ltr' | 'rtl';
+  readonly direction: NonNullable<AerisNgAddSchema['direction']>;
+  readonly controlContrast: NonNullable<AerisNgAddSchema['controlContrast']>;
+  readonly overrides?: AerisThemeOverride;
   readonly force: boolean;
+  readonly validateContrast?: boolean;
 }
 
 interface AerisSetupFile {
+  readonly brand?: string;
+  readonly overrides?: AerisThemeOverride;
+  readonly controlContrast?: AerisResolvedSetup['controlContrast'];
   readonly project?: string;
   readonly theme?:
     { readonly preset: AerisThemePresetName } | { readonly seeds: AerisPaletteConfig };
@@ -47,7 +55,8 @@ const CORNERS = ['soft', 'rounded', 'pill'] as const;
 const SCHEMES = ['both', 'light', 'dark'] as const;
 const MODES = ['system', 'light', 'dark'] as const;
 const STRATEGIES = ['runtime', 'build-time'] as const;
-const DIRECTIONS = ['ltr', 'rtl'] as const;
+const DIRECTIONS = ['inherit', 'ltr', 'rtl'] as const;
+const CONTRASTS = ['system', 'standard', 'enhanced'] as const;
 const SETUP_KEYS = [
   '$schema',
   'project',
@@ -59,6 +68,8 @@ const SETUP_KEYS = [
   'strategy',
   'persistMode',
   'direction',
+  'brand',
+  'controlContrast',
 ] as const;
 const SEED_NAMES = ['surface', 'primary', 'secondary', 'accent', 'contrast'] as const;
 
@@ -139,7 +150,7 @@ export async function resolveAerisSetup(
       'runtime',
     );
     const persistMode =
-      strategy === 'runtime'
+      strategy === 'runtime' && schemes === 'both'
         ? (input.persistMode ??
           file.persistMode ??
           (prompt ? await prompt.confirm("Remember the user's selected color mode?", true) : true))
@@ -150,10 +161,23 @@ export async function resolveAerisSetup(
       prompt,
       'Choose the initial text direction',
       [
+        ['inherit', 'Keep the application direction'],
         ['ltr', 'Left to right'],
         ['rtl', 'Right to left'],
       ],
-      'ltr',
+      'inherit',
+    );
+    const controlContrast = await resolveChoice(
+      input.controlContrast ?? file.controlContrast,
+      CONTRASTS,
+      prompt,
+      'Control borders',
+      [
+        ['system', 'Respect system contrast preferences'],
+        ['standard', 'Standard contrast'],
+        ['enhanced', 'More distinct boundaries'],
+      ],
+      'system',
     );
 
     const resolved = {
@@ -166,14 +190,16 @@ export async function resolveAerisSetup(
       strategy,
       persistMode,
       direction,
+      controlContrast,
+      overrides: file.overrides,
       force: input.force ?? false,
     } satisfies AerisResolvedSetup;
 
-    validateResolvedTheme(resolved);
+    const validateContrast = validateResolvedTheme(resolved, context);
     context.logger.info(
       `Aeris setup: ${palette.preset ?? 'custom palette'}, ${density}, ${corners}, ${schemes}, ${strategy}.`,
     );
-    return resolved;
+    return { ...resolved, validateContrast };
   } finally {
     prompt?.close();
   }
@@ -181,10 +207,15 @@ export async function resolveAerisSetup(
 
 export function createThemeOverride(setup: AerisResolvedSetup): AerisThemeOverride {
   return {
-    ...(setup.preset ? AERIS_THEME_PRESETS[setup.preset] : { palette: setup.seeds }),
+    ...(setup.preset
+      ? AERIS_THEME_PRESETS[setup.preset]
+      : setup.seeds
+        ? { palette: setup.seeds }
+        : {}),
+    ...setup.overrides,
     density: setup.density,
     radius: setup.corners,
-    direction: setup.direction,
+    ...(setup.direction === 'inherit' ? {} : { direction: setup.direction }),
   };
 }
 
@@ -223,6 +254,19 @@ async function resolvePalette(
   file: AerisSetupFile,
   prompt: AerisPrompter | undefined,
 ): Promise<Pick<AerisResolvedSetup, 'preset' | 'seeds'>> {
+  if (file.overrides) {
+    if (input.brand || input.preset || SEED_NAMES.some((key) => input[key] !== undefined)) {
+      throw new SchematicsException('Choose either a Design Lab export or starter palette flags.');
+    }
+    return {};
+  }
+  const brand = input.brand ?? file.brand;
+  if (brand !== undefined) {
+    if (input.primary !== undefined)
+      throw new SchematicsException('Choose --brand or --primary, not both.');
+    assertColor(brand, 'brand');
+    input = { ...input, primary: brand };
+  }
   const inputSeeds = Object.fromEntries(
     SEED_NAMES.flatMap((name) => (input[name] ? [[name, input[name]]] : [])),
   ) as Partial<AerisPaletteConfig>;
@@ -232,7 +276,7 @@ async function resolvePalette(
   }
   const filePreset = file.theme && 'preset' in file.theme ? file.theme.preset : undefined;
   const fileSeeds = file.theme && 'seeds' in file.theme ? file.theme.seeds : undefined;
-  let preset = input.preset ?? filePreset;
+  let preset = input.preset ?? filePreset ?? (brand ? 'monochrome' : undefined);
   let seeds: Partial<AerisPaletteConfig> | undefined = fileSeeds;
 
   if (!preset && !seeds && !hasInputSeeds && prompt) {
@@ -326,6 +370,7 @@ function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
   if (!source)
     throw new SchematicsException(`Setup configuration "${requestedPath}" was not found.`);
 
+  if (source.length > 65536) throw new SchematicsException('Setup JSON exceeds 64 KiB.');
   let value: unknown;
   try {
     value = JSON.parse(source.toString('utf8'));
@@ -335,11 +380,14 @@ function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
     );
   }
   assertRecord(value, 'The setup configuration must contain a JSON object.');
+  if (Object.hasOwn(value, 'version')) return readLabDocument(value);
   assertAllowedKeys(value, SETUP_KEYS, 'setup configuration');
   const file = value as Record<string, unknown>;
 
   optionalString(file, '$schema');
   optionalString(file, 'project');
+  optionalString(file, 'brand');
+  optionalChoice(file, 'controlContrast', CONTRASTS);
   optionalChoice(file, 'density', DENSITIES);
   optionalChoice(file, 'corners', CORNERS);
   optionalChoice(file, 'schemes', SCHEMES);
@@ -350,6 +398,136 @@ function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
   if (file['theme'] !== undefined) validateFileTheme(file['theme']);
 
   return file as AerisSetupFile;
+}
+
+function readLabDocument(document: Record<string, unknown>): AerisSetupFile {
+  assertAllowedKeys(document, ['version', 'mode', 'controlContrast', 'theme'], 'Design Lab export');
+  if (document['version'] !== 1) throw new SchematicsException('Unsupported Design Lab version.');
+  optionalChoice(document, 'mode', MODES);
+  optionalChoice(document, 'controlContrast', CONTRASTS);
+  const theme = document['theme'];
+  assertRecord(theme, 'Design Lab theme must be an object.');
+  assertAllowedKeys(
+    theme,
+    ['preset', 'palette', 'density', 'radius', 'direction', 'light', 'dark', 'densities', 'radii'],
+    'theme',
+  );
+  optionalChoice(theme, 'preset', PRESET_NAMES);
+  optionalChoice(theme, 'direction', ['ltr', 'rtl']);
+  optionalChoice(theme, 'density', DENSITIES);
+  optionalChoice(theme, 'radius', CORNERS);
+  if (theme['palette'] !== undefined) checkValues(theme['palette'], 'palette', SEED_NAMES);
+  for (const mode of ['light', 'dark']) {
+    const scheme = theme[mode];
+    if (scheme === undefined) continue;
+    assertRecord(scheme, 'Expected a scheme object.');
+    const { tones, ...foundations } = scheme;
+    checkValues(foundations, mode, [
+      'accent',
+      'page',
+      'surface',
+      'surface2',
+      'surface3',
+      'interactiveHover',
+      'text',
+      'text2',
+      'text3',
+      'border',
+      'borderStrong',
+      'controlBorder',
+      'controlBorderEnhanced',
+      'focus',
+      'shadowXs',
+      'shadowSm',
+      'shadowMd',
+      'shadowLg',
+    ]);
+    if (tones === undefined) continue;
+    assertRecord(tones, 'Expected a tones object.');
+    assertAllowedKeys(tones, AERIS_SEMANTIC_TONE_NAMES, 'tones');
+    for (const [name, tone] of Object.entries(tones)) {
+      if (tone !== null)
+        checkValues(
+          tone,
+          name,
+          [
+            'base',
+            'boundary',
+            'hover',
+            'active',
+            'onBase',
+            'onHover',
+            'onActive',
+            'text',
+            'soft',
+            'onSoft',
+          ],
+          true,
+        );
+    }
+  }
+  for (const key of ['densities', 'radii']) {
+    const scales = theme[key];
+    if (scales === undefined) continue;
+    assertRecord(scales, 'Expected a scales object.');
+    for (const [name, scale] of Object.entries(scales)) {
+      if (
+        !/^[a-zA-Z][\w-]{0,79}$/.test(name) ||
+        Object.hasOwn(Object.prototype, name) ||
+        name === 'prototype'
+      )
+        throw new SchematicsException('Invalid scale name.');
+      checkValues(
+        scale,
+        name,
+        key === 'densities'
+          ? [
+              'controlHeight',
+              'controlPaddingX',
+              'itemHeight',
+              'itemPaddingY',
+              'itemPaddingX',
+              'gap',
+              'iconSize',
+            ]
+          : ['sm', 'md', 'lg', 'xl', 'control', 'pill'],
+      );
+    }
+  }
+  const { density, radius, direction, ...overrides } = theme;
+  const invalid = validateAerisTheme(theme as AerisThemeOverride).errors.find(
+    (issue) => issue.code !== 'contrast-failed',
+  );
+  if (invalid) throw new SchematicsException(invalid.message);
+  return {
+    overrides,
+    density: (density as AerisSetupFile['density']) ?? 'medium',
+    corners: (radius as AerisSetupFile['corners']) ?? 'rounded',
+    direction: (direction as AerisSetupFile['direction']) ?? 'inherit',
+    defaultMode: document['mode'] as AerisGeneratedThemeMode,
+    controlContrast: document['controlContrast'] as AerisSetupFile['controlContrast'],
+  };
+}
+
+function checkValues(
+  value: unknown,
+  name: string,
+  keys: readonly string[],
+  nullable = false,
+): void {
+  assertRecord(value, name + ' must be an object.');
+  assertAllowedKeys(value, keys, name);
+  for (const [key, item] of Object.entries(value)) {
+    if (nullable && item === null) continue;
+    if (
+      typeof item !== 'string' ||
+      !item.trim() ||
+      item.length > 512 ||
+      /[;{}\\\u0000-\u001f]|\/\*|\*\/|(?:url|image(?:-set)?|cross-fade|expression)\s*\(/i.test(item)
+    ) {
+      throw new SchematicsException('Invalid CSS value for ' + name + '.' + key);
+    }
+  }
 }
 
 function validateFileTheme(value: unknown): void {
@@ -374,14 +552,27 @@ function validateFileTheme(value: unknown): void {
   }
 }
 
-function validateResolvedTheme(setup: AerisResolvedSetup): void {
+function validateResolvedTheme(setup: AerisResolvedSetup, context: SchematicContext): boolean {
   try {
     compileAerisTheme(createThemeOverride(setup), {
       schemes: setup.schemes,
       defaultMode: setup.defaultMode,
     });
+    return true;
   } catch (error) {
     if (!(error instanceof AerisThemeGenerationError)) throw error;
+    if (
+      error.issues.every(({ code }) => code === 'contrast-failed' || code === 'contrast-unresolved')
+    ) {
+      context.logger.warn(
+        'Check the selected colors in Design Lab before shipping:\n' +
+          error.issues
+            .slice(0, 4)
+            .map((issue) => '  ' + issue.mode + ': ' + issue.message)
+            .join('\n'),
+      );
+      return false;
+    }
     const detail = error.issues
       .slice(0, 8)
       .map((issue) => `- ${issue.mode ? `${issue.mode}: ` : ''}${issue.message}`)
@@ -391,7 +582,7 @@ function validateResolvedTheme(setup: AerisResolvedSetup): void {
 }
 
 function assertColor(value: string, name: string): void {
-  if (!parseAerisColor(value)) {
+  if (typeof value !== 'string' || !parseAerisColor(value)) {
     throw new SchematicsException(
       `${name} must be an opaque HEX, RGB, or HSL color that Aeris can validate.`,
     );

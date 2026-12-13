@@ -21,7 +21,9 @@ export interface AerisNgAddSchema {
   readonly defaultMode?: AerisGeneratedThemeMode;
   readonly strategy?: AerisInstallStrategy;
   readonly persistMode?: boolean;
-  readonly direction?: 'ltr' | 'rtl';
+  readonly direction?: 'inherit' | 'ltr' | 'rtl';
+  readonly controlContrast?: 'system' | 'standard' | 'enhanced';
+  readonly brand?: string;
   readonly skipPrompts?: boolean;
   readonly force?: boolean;
 }

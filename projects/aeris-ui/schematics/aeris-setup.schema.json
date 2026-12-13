@@ -5,8 +5,13 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "project": { "type": "string", "minLength": 1 },
+    "$schema": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
     "theme": {
       "oneOf": [
         {
@@ -14,7 +19,9 @@
           "additionalProperties": false,
           "required": ["preset"],
           "properties": {
-            "preset": { "enum": ["earth", "coastal", "orchid", "monochrome"] }
+            "preset": {
+              "enum": ["earth", "coastal", "orchid", "monochrome"]
+            }
           }
         },
         {
@@ -22,18 +29,42 @@
           "additionalProperties": false,
           "required": ["seeds"],
           "properties": {
-            "seeds": { "$ref": "#/$defs/seeds" }
+            "seeds": {
+              "$ref": "#/$defs/seeds"
+            }
           }
         }
       ]
     },
-    "density": { "enum": ["compact", "medium", "comfortable"] },
-    "corners": { "enum": ["soft", "rounded", "pill"] },
-    "schemes": { "enum": ["both", "light", "dark"] },
-    "defaultMode": { "enum": ["system", "light", "dark"] },
-    "strategy": { "enum": ["runtime", "build-time"] },
-    "persistMode": { "type": "boolean" },
-    "direction": { "enum": ["ltr", "rtl"] }
+    "density": {
+      "enum": ["compact", "medium", "comfortable"]
+    },
+    "corners": {
+      "enum": ["soft", "rounded", "pill"]
+    },
+    "schemes": {
+      "enum": ["both", "light", "dark"]
+    },
+    "defaultMode": {
+      "enum": ["system", "light", "dark"]
+    },
+    "strategy": {
+      "enum": ["runtime", "build-time"]
+    },
+    "persistMode": {
+      "type": "boolean"
+    },
+    "direction": {
+      "enum": ["inherit", "ltr", "rtl"]
+    },
+    "controlContrast": {
+      "enum": ["system", "standard", "enhanced"],
+      "description": "Control boundary contrast. Defaults to system."
+    },
+    "brand": {
+      "type": "string",
+      "description": "Primary color for the starter palette."
+    }
   },
   "$defs": {
     "seeds": {
@@ -41,11 +72,26 @@
       "additionalProperties": false,
       "required": ["surface", "primary", "secondary", "accent", "contrast"],
       "properties": {
-        "surface": { "type": "string", "minLength": 1 },
-        "primary": { "type": "string", "minLength": 1 },
-        "secondary": { "type": "string", "minLength": 1 },
-        "accent": { "type": "string", "minLength": 1 },
-        "contrast": { "type": "string", "minLength": 1 }
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secondary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contrast": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }
