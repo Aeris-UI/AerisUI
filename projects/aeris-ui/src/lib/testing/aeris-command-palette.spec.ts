@@ -109,9 +109,9 @@ describe('AerisCommandPalette', () => {
       root.querySelector(`#${input.getAttribute('aria-controls')}`)?.getAttribute('role'),
     ).toBe('listbox');
     const option = root.querySelector(`#${input.getAttribute('aria-activedescendant')}`);
-    expect(option?.getAttribute('aria-label')).toBe('Alpha');
+    expect(option?.querySelector('.aeris-command-palette__copy > span')?.textContent).toBe('Alpha');
     expect(root.querySelector(`#${option?.getAttribute('aria-describedby')}`)?.textContent).toBe(
-      'Find documents',
+      'Find documents G + A',
     );
     expect(root.querySelector('[role="group"]')?.getAttribute('aria-labelledby')).toBeTruthy();
     expect(root.textContent).toContain('G + A');
@@ -143,7 +143,7 @@ describe('AerisCommandPalette', () => {
     try {
       const { fixture, root, key } = await setup();
       const results = root.querySelector<HTMLElement>('[role="listbox"]');
-      const option = root.querySelector<HTMLElement>('[aria-label="Charlie"]');
+      const option = root.querySelectorAll<HTMLElement>('[role="option"]').item(2);
       if (!results || !option) throw new Error('Missing results');
       Object.defineProperty(results, 'clientHeight', { value: 100, configurable: true });
       Object.defineProperty(option, 'offsetTop', { value: 300 });
@@ -164,12 +164,14 @@ describe('AerisCommandPalette', () => {
     input.focus();
     await key('ArrowDown');
     expect(root.ownerDocument.activeElement).toBe(input);
-    expect(root.querySelector('[aria-selected="true"]')?.getAttribute('aria-label')).toBe(
-      'Charlie',
-    );
+    expect(
+      root.querySelector('[aria-selected="true"] .aeris-command-palette__copy > span')?.textContent,
+    ).toBe('Charlie');
     expect(host.events).toHaveLength(0);
     await key('ArrowDown');
-    expect(root.querySelector('[aria-selected="true"]')?.getAttribute('aria-label')).toBe('Alpha');
+    expect(
+      root.querySelector('[aria-selected="true"] .aeris-command-palette__copy > span')?.textContent,
+    ).toBe('Alpha');
     await key('End');
     await key('Enter');
     expect(host.events[0]?.command.id).toBe('c');
@@ -186,7 +188,9 @@ describe('AerisCommandPalette', () => {
     await query('documents');
     expect(root.querySelectorAll('[role="option"]')).toHaveLength(1);
     await query('Second');
-    expect(root.querySelector('[role="option"]')?.getAttribute('aria-label')).toBe('Charlie');
+    expect(
+      root.querySelector('[role="option"] .aeris-command-palette__copy > span')?.textContent,
+    ).toBe('Charlie');
     await query('absent');
     expect(root.querySelector('[role="status"]')?.textContent).toBe('No commands found');
     expect(input.hasAttribute('aria-activedescendant')).toBe(false);
@@ -211,7 +215,9 @@ describe('AerisCommandPalette', () => {
     host.commands.set([{ id: 'new', label: 'New command' }]);
     await fixture.whenStable();
     const active = root.querySelector<HTMLElement>('[role="option"][aria-selected="true"]');
-    expect(active?.getAttribute('aria-label')).toBe('New command');
+    expect(active?.querySelector('.aeris-command-palette__copy > span')?.textContent).toBe(
+      'New command',
+    );
     expect(input.getAttribute('aria-activedescendant')).toBe(active?.id);
     expect(host.events).toHaveLength(0);
 
@@ -242,7 +248,7 @@ describe('AerisCommandPalette', () => {
   });
   it('uses current command data on execution, ignores disabled clicks and guards loading', async () => {
     const { root, host, fixture, key } = await setup();
-    root.querySelector<HTMLElement>('[aria-label="Beta"]')?.click();
+    root.querySelector<HTMLElement>('[role="option"][aria-disabled="true"]')?.click();
     expect(host.events).toHaveLength(0);
     host.commands.set([{ id: 'a', label: 'Updated Alpha' }]);
     await fixture.whenStable();

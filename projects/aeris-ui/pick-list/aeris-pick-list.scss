@@ -300,7 +300,7 @@
   stroke-linejoin: round;
 }
 
-.aeris-pick-list[data-disabled='true'] {
+.aeris-pick-list[data-disabled='true'] .aeris-pick-list__item {
   opacity: var(--aeris-disabled-opacity, 0.52);
 }
 

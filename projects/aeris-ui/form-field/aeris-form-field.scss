@@ -83,6 +83,6 @@
   display: none;
 }
 
-.aeris-form-field[data-disabled] :is(.aeris-form-field__label, .aeris-form-field__hint) {
+.aeris-form-field[data-disabled] .aeris-form-field__label {
   opacity: var(--aeris-form-field-disabled-opacity, 0.52);
 }

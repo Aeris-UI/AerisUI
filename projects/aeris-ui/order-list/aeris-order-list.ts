@@ -11,6 +11,7 @@ import {
   input,
   model,
   output,
+  signal,
 } from '@angular/core';
 import { orderListMessages } from './aeris-order-list.messages';
 
@@ -161,7 +162,8 @@ export class AerisOrderListEmptyTemplate {
           role="listbox"
           [attr.aria-label]="ariaLabel()"
           [attr.aria-multiselectable]="multiple() || null"
-          [attr.tabindex]="disabled() ? null : 0"
+          [attr.tabindex]="disabled() || items().length ? null : 0"
+          [attr.aria-disabled]="disabled() || null"
           (keydown)="handleListKeydown($event)"
         >
           @if (items().length) {
@@ -170,6 +172,8 @@ export class AerisOrderListEmptyTemplate {
                 class="aeris-order-list__item"
                 type="button"
                 role="option"
+                [tabIndex]="activeIndex() === index ? 0 : -1"
+                (focus)="activeKey.set(itemKey(item, index))"
                 [attr.aria-selected]="isSelected(itemKey(item, index))"
                 [attr.data-selected]="isSelected(itemKey(item, index)) || null"
                 [disabled]="disabled()"
@@ -191,7 +195,12 @@ export class AerisOrderListEmptyTemplate {
               </button>
             }
           } @else {
-            <div class="aeris-order-list__empty" role="status">
+            <div
+              class="aeris-order-list__empty"
+              role="option"
+              aria-disabled="true"
+              aria-live="polite"
+            >
               @if (emptyTemplate(); as customEmpty) {
                 <ng-container [ngTemplateOutlet]="customEmpty.template" />
               } @else {
@@ -290,8 +299,41 @@ export class AerisOrderList<TItem extends AerisOrderListItem = AerisOrderListIte
     this.emitSelection(originalEvent);
   }
 
+  protected readonly activeKey = signal<string | null>(null);
+  protected readonly activeIndex = computed(() => {
+    const key = this.activeKey();
+    const index = this.items().findIndex((item, i) => this.itemKey(item, i) === key);
+    return index < 0 ? (this.selectedIndexes()[0] ?? 0) : index;
+  });
+
   protected handleListKeydown(event: KeyboardEvent): void {
     if (this.disabled()) return;
+    if (!event.altKey && event.currentTarget instanceof HTMLElement) {
+      const last = this.items().length - 1;
+      const index = this.activeIndex();
+      let next: number;
+      switch (event.key) {
+        case 'ArrowUp':
+          next = Math.max(index - 1, 0);
+          break;
+        case 'ArrowDown':
+          next = Math.min(index + 1, last);
+          break;
+        case 'Home':
+          next = 0;
+          break;
+        case 'End':
+          next = last;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      event.currentTarget
+        .querySelectorAll<HTMLButtonElement>('.aeris-order-list__item')
+        [next]?.focus();
+      return;
+    }
     if (event.altKey && event.key === 'ArrowUp') {
       event.preventDefault();
       this.moveSelectedUp();

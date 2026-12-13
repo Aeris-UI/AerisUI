@@ -87,8 +87,7 @@
     var(--aeris-control-invalid-focus-ring-color, transparent);
 }
 
-.aeris-input-mask[data-disabled],
-.aeris-input-mask[data-readonly] {
+.aeris-input-mask[data-disabled] {
   opacity: 0.54;
 }
 

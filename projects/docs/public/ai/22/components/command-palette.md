@@ -475,7 +475,7 @@ export class CommandPaletteTemplatesDemo {
         <svg [lucideIcon]="searchIcon" aria-hidden="true"></svg>
         <span>{{ command.label }}</span>
         @if (active) {
-          <small>Enter</small>
+          <small aria-hidden="true">Enter</small>
         }
       </span>
     </ng-template>

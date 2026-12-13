@@ -89,7 +89,7 @@ export class AerisOrganizationChartEmptyTemplate {
               class="aeris-organization-chart__branch"
               role="treeitem"
               [tabIndex]="activeKey() === key ? 0 : -1"
-              [attr.aria-label]="nodeAriaLabel(node)"
+              [attr.aria-label]="hasChildren(node) || !node.label ? nodeAriaLabel(node) : null"
               [attr.aria-selected]="selectionMode() ? isSelected(key) : null"
               [attr.aria-expanded]="hasChildren(node) ? !isCollapsed(key) : null"
               [attr.data-aeris-key]="key"

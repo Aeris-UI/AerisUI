@@ -70,7 +70,6 @@ let inputOtpId = 0;
       [attr.aria-labelledby]="ariaLabelledBy() || null"
       [attr.aria-describedby]="ariaDescribedBy() || null"
       [attr.aria-invalid]="displayInvalid() || null"
-      [attr.aria-required]="required() || null"
       (focusout)="handleFocusOut($event)"
     >
       @if (name()) {
@@ -95,6 +94,7 @@ let inputOtpId = 0;
           [disabled]="effectiveDisabled()"
           [readOnly]="readonly()"
           [attr.aria-label]="slot.ariaLabel"
+          [attr.aria-required]="required() || null"
           [attr.aria-invalid]="displayInvalid() || null"
           (beforeinput)="handleBeforeInput($event, slot.index)"
           (input)="handleInput($event, slot.index)"

@@ -96,13 +96,13 @@
 
 :host(.aeris-badge[data-severity='success']) {
   --_aeris-badge-accent: var(--aeris-success, #6f8a68);
-  --_aeris-badge-on-accent: #fff;
+  --_aeris-badge-on-accent: var(--aeris-on-success, #fff);
   --_aeris-badge-soft-text: var(--aeris-success-text, #37602c);
 }
 
 :host(.aeris-badge[data-severity='info']) {
   --_aeris-badge-accent: var(--aeris-info, #6b8793);
-  --_aeris-badge-on-accent: #fff;
+  --_aeris-badge-on-accent: var(--aeris-on-info, #fff);
   --_aeris-badge-soft-text: var(--aeris-info-text, #326174);
 }
 
@@ -114,7 +114,7 @@
 
 :host(.aeris-badge[data-severity='danger']) {
   --_aeris-badge-accent: var(--aeris-danger, #c81e2a);
-  --_aeris-badge-on-accent: #fff;
+  --_aeris-badge-on-accent: var(--aeris-on-danger, #fff);
   --_aeris-badge-soft-text: var(--aeris-danger-text, #a81721);
 }
 

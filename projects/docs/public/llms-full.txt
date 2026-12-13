@@ -5017,25 +5017,8 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 @Component({
   selector: 'app-cascade-sizes-demo',
   imports: [AerisCascadeSelect],
-  template: `
-    <div class="field-stack cascade-field">
-      <aeris-cascade-select size="xs" placeholder="Extra small" [options]="locations" />
-      <aeris-cascade-select size="sm" placeholder="Small" [options]="locations" />
-      <aeris-cascade-select size="md" placeholder="Medium" [options]="locations" />
-      <aeris-cascade-select size="lg" placeholder="Large" [options]="locations" />
-    </div>
-  `,
-  styles: `
-    .field-stack {
-      width: 100%;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .cascade-field {
-      max-inline-size: 18rem;
-    }
-  `
+  templateUrl: './cascade-sizes.demo.html',
+  styleUrl: './cascade-sizes.demo.scss'
 })
 export class CascadeSizesDemo {
   protected readonly locations: readonly AerisCascadeSelectOption[] = [
@@ -5084,6 +5067,51 @@ export class CascadeSizesDemo {
         ],
       },
     ];
+}
+```
+
+###### HTML
+
+```html
+<div class="field-stack cascade-field">
+  <aeris-cascade-select
+    size="xs"
+    placeholder="Extra small"
+    ariaLabel="Extra small location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="sm"
+    placeholder="Small"
+    ariaLabel="Small location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="md"
+    placeholder="Medium"
+    ariaLabel="Medium location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="lg"
+    placeholder="Large"
+    ariaLabel="Large location"
+    [options]="locations"
+  />
+</div>
+```
+
+###### CSS
+
+```css
+.field-stack {
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+}
+
+.cascade-field {
+  max-inline-size: 18rem;
 }
 ```
 
@@ -8964,6 +8992,7 @@ import { AerisDatePicker, type AerisDatePickerValue } from '@aeris-ui/core/date-
   template: `
     <div class="wide-calendar-demo">
       <aeris-date-picker
+        ariaLabel="Date range"
         [value]="range()"
         selectionMode="range"
         [numberOfMonths]="2"
@@ -9223,10 +9252,10 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-row">
-      <aeris-date-picker size="xs" placeholder="Extra small" />
-      <aeris-date-picker size="sm" placeholder="Small" />
-      <aeris-date-picker size="md" placeholder="Medium" />
-      <aeris-date-picker size="lg" placeholder="Large" />
+      <aeris-date-picker size="xs" placeholder="Extra small" ariaLabel="Extra small date" />
+      <aeris-date-picker size="sm" placeholder="Small" ariaLabel="Small date" />
+      <aeris-date-picker size="md" placeholder="Medium" ariaLabel="Medium date" />
+      <aeris-date-picker size="lg" placeholder="Large" ariaLabel="Large date" />
     </div>
   `,
   styles: `
@@ -9274,7 +9303,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-grid">
-      <aeris-date-picker appearance="filled" placeholder="Filled" />
+      <aeris-date-picker appearance="filled" placeholder="Filled" ariaLabel="Filled date" />
       <aeris-date-picker invalid placeholder="Invalid" ariaLabel="Invalid date" />
       <aeris-date-picker disabled placeholder="Disabled" ariaLabel="Disabled date" />
       <aeris-date-picker
@@ -18181,7 +18210,7 @@ export class ListboxTemplatesDemo {
         <svg [lucideIcon]="paletteIcon" aria-hidden="true"></svg>
         <span>{{ option.label }}</span>
         @if (selected) {
-          <small>Selected</small>
+          <small aria-hidden="true">Selected</small>
         }
       </span>
     </ng-template>
@@ -33732,7 +33761,8 @@ export class OrderListEventsDemo {
 
 | Key | Function |
 | --- | --- |
-| `Tab` | Moves focus through reorder controls and list items. |
+| `Tab` | Moves through reorder controls and enters the list at its current option. |
+| `Up / Down / Home / End` | Moves to the previous, next, first or last option without changing selection. |
 | `Enter / Space` | Selects or clears an item button. |
 | `Alt + ArrowUp` | Moves selected items up when the listbox has focus. |
 | `Alt + ArrowDown` | Moves selected items down when the listbox has focus. |
@@ -50882,7 +50912,7 @@ export class CommandPaletteTemplatesDemo {
         <svg [lucideIcon]="searchIcon" aria-hidden="true"></svg>
         <span>{{ command.label }}</span>
         @if (active) {
-          <small>Enter</small>
+          <small aria-hidden="true">Enter</small>
         }
       </span>
     </ng-template>
@@ -63613,7 +63643,7 @@ export class SidebarBasicDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>{{ active() }}</strong>
       <p>The active item and content are controlled by this example.</p>
     </div>
@@ -63692,7 +63722,9 @@ export class SidebarCollapsedDemo {
 ```html
 <div>
   <div class="sidebar-tools">
-    <button aerisButton [aerisSidebarToggle]="compactSidebar">Toggle navigation</button>
+    <button aerisButton [aerisSidebarToggle]="compactSidebar">
+      {{ collapsed() ? 'Expand navigation' : 'Collapse navigation' }}
+    </button>
     <span>Collapsed: {{ collapsed() }}</span>
   </div>
   <div class="sidebar-frame">
@@ -63716,7 +63748,7 @@ export class SidebarCollapsedDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>Controlled collapse</strong>
       <p>The same model drives both the external toggle and built-in collapse button.</p>
     </div>
@@ -63833,7 +63865,7 @@ export class SidebarGroupsDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>Groups</strong>
       <p>Workspace expanded: {{ groupExpanded() }}</p>
     </div>
@@ -63959,7 +63991,7 @@ export class SidebarResponsiveDemo {
         {{ responsiveSidebar.mobile() ? 'Drawer navigation' : 'Persistent navigation' }}
       </span>
     </header>
-    <main class="sidebar-main">
+    <main class="sidebar-main" tabindex="0">
       <h4>{{ responsiveActive() }}</h4>
       @if (responsiveSidebar.mobile()) {
         <p>
@@ -64071,7 +64103,7 @@ export class SidebarMobileDemo {
 <div>
   <button aerisButton [aerisSidebarToggle]="mobileSidebar">
     <svg [lucideIcon]="menuIcon" aria-hidden="true"></svg>
-    Open navigation
+    Expand navigation
   </button>
   <aeris-sidebar
     #mobileSidebar
@@ -72843,6 +72875,7 @@ import { AerisCodeBlockModule, type AerisCodeCopyEvent } from '@aeris-ui/core/co
         language="typescript"
         label="greeting.ts"
         copyLabel="Copy source"
+        copyAriaLabel="Copy source code"
         copiedLabel="Source copied"
         (copied)="onCopied($event)"
         (copyError)="onCopyError()"
@@ -73640,7 +73673,7 @@ export class InplaceInputDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="Edit profile name">
+  <aeris-inplace>
     <ng-template aerisInplaceDisplay>
       <span>
         Name:
@@ -73733,7 +73766,7 @@ export class InplaceMediaDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="View Milo's profile" closable>
+  <aeris-inplace closable>
     <ng-template aerisInplaceDisplay>
       <span class="inplace-photo-trigger">
         <img ngSrc="/puppies/puppy1.jpg" width="120" height="80" alt="" />
@@ -74757,7 +74790,8 @@ interface AerisProgressBarStepContext {
 | `--aeris-progress-bar-track` | `CSS custom property` | `accent surface mix` | Track background. |
 | `--aeris-progress-bar-fill` | `CSS custom property` | `severity accent` | Filled progress color. |
 | `--aeris-progress-bar-radius` | `CSS custom property` | `999px` | Rounded track radius. |
-| `--aeris-progress-bar-value-text` | `CSS custom property` | `severity contrast` | Visible value text color. |
+| `--aeris-progress-bar-value-text` | `CSS custom property` | `--aeris-text` | Visible value text color. |
+| `--aeris-progress-bar-value-background` | `CSS custom property` | `--aeris-surface` | Background behind the value across the fill and track. |
 | `--aeris-progress-bar-value-font-size` | `CSS custom property` | `0.75rem` | Visible value text size. |
 | `--aeris-progress-bar-step-marker-size` | `CSS custom property` | `0.75rem` | Step marker size. |
 | `--aeris-progress-bar-step-text` | `CSS custom property` | `var(--aeris-text-3)` | Incomplete step text. |

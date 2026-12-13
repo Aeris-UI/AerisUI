@@ -146,7 +146,7 @@
               [cssCode]="inputCssCode"
             >
               <div preview>
-                <aeris-inplace ariaLabel="Edit profile name">
+                <aeris-inplace>
                   <ng-template aerisInplaceDisplay>
                     <span
                       >Name: <strong>{{ savedName() }}</strong></span
@@ -179,7 +179,7 @@
                 <p class="inplace-status" aria-live="polite">{{ editStatus() }}</p>
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
-  &lt;aeris-inplace ariaLabel="Edit profile name"&gt;
+  &lt;aeris-inplace&gt;
     &lt;ng-template aerisInplaceDisplay&gt;
       &lt;span&gt;
         Name:
@@ -221,7 +221,7 @@
               [cssCode]="mediaCssCode"
             >
               <div preview>
-                <aeris-inplace ariaLabel="View Milo's profile" closable>
+                <aeris-inplace closable>
                   <ng-template aerisInplaceDisplay>
                     <span class="inplace-photo-trigger">
                       <img ngSrc="/puppies/puppy1.jpg" width="120" height="80" alt="" />
@@ -248,7 +248,7 @@
                 </aeris-inplace>
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
-  &lt;aeris-inplace ariaLabel="View Milo's profile" closable&gt;
+  &lt;aeris-inplace closable&gt;
     &lt;ng-template aerisInplaceDisplay&gt;
       &lt;span class="inplace-photo-trigger"&gt;
         &lt;img ngSrc="/puppies/puppy1.jpg" width="120" height="80" alt="" /&gt;

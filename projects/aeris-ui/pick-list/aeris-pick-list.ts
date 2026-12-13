@@ -260,6 +260,7 @@ let nextPickListId = 0;
               role="listbox"
               aria-multiselectable="true"
               [attr.aria-label]="paneAriaLabel(side)"
+              [attr.aria-disabled]="disabled() || null"
               [attr.aria-activedescendant]="activeDescendant(side)"
               [attr.tabindex]="disabled() ? null : 0"
               (keydown)="handleListKeydown(side, $event)"
@@ -300,7 +301,7 @@ let nextPickListId = 0;
                   }
                 </div>
               } @empty {
-                <div class="aeris-pick-list__empty" role="status">
+                <div class="aeris-pick-list__empty" role="option" aria-disabled="true" aria-live="polite">
                   @if (emptyTemplate(); as customEmpty) {
                     <ng-container
                       [ngTemplateOutlet]="customEmpty.template"

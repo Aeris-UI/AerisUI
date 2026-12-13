@@ -866,7 +866,7 @@ Share a short update with your team.</textarea>
           <ng-template aerisListboxOption let-option>
             @if (mailById()[option.value]; as mail) {
               <span class="mail-preview__option-content" [attr.data-unread]="mail.unread || null">
-                <aeris-avatar [label]="mail.initials" [ariaLabel]="mail.sender" size="sm" />
+                <aeris-avatar [label]="mail.initials" aria-hidden="true" size="sm" />
                 <span
                   ><strong>{{ mail.sender }}</strong
                   ><b>{{ mail.subject }}</b

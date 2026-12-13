@@ -70,6 +70,27 @@ describe('AerisOrderList', () => {
     ]);
   });
 
+  it('keeps one tab stop while navigating options without changing selection', () => {
+    const fixture = setup();
+    const list: HTMLElement = fixture.nativeElement.querySelector('[role="listbox"]');
+    const options = Array.from(list.querySelectorAll<HTMLButtonElement>('button'));
+    expect(list.tabIndex).toBe(-1);
+    expect(options.map((item) => item.tabIndex)).toEqual([-1, 0, -1]);
+    options[1]?.focus();
+    for (const [key, index] of [
+      ['End', 2],
+      ['Home', 0],
+      ['ArrowDown', 1],
+      ['ArrowUp', 0],
+    ] as const) {
+      document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+      expect(document.activeElement).toBe(options[index]);
+      expect(options.filter((item) => item.tabIndex === 0)).toEqual([options[index]]);
+    }
+    expect(fixture.componentInstance.selectedKeys).toEqual(['b']);
+  });
+
   it('moves selected items up', () => {
     const fixture = setup();
     const host = fixture.componentInstance;

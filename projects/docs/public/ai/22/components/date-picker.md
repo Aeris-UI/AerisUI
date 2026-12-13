@@ -795,6 +795,7 @@ import { AerisDatePicker, type AerisDatePickerValue } from '@aeris-ui/core/date-
   template: `
     <div class="wide-calendar-demo">
       <aeris-date-picker
+        ariaLabel="Date range"
         [value]="range()"
         selectionMode="range"
         [numberOfMonths]="2"
@@ -1054,10 +1055,10 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-row">
-      <aeris-date-picker size="xs" placeholder="Extra small" />
-      <aeris-date-picker size="sm" placeholder="Small" />
-      <aeris-date-picker size="md" placeholder="Medium" />
-      <aeris-date-picker size="lg" placeholder="Large" />
+      <aeris-date-picker size="xs" placeholder="Extra small" ariaLabel="Extra small date" />
+      <aeris-date-picker size="sm" placeholder="Small" ariaLabel="Small date" />
+      <aeris-date-picker size="md" placeholder="Medium" ariaLabel="Medium date" />
+      <aeris-date-picker size="lg" placeholder="Large" ariaLabel="Large date" />
     </div>
   `,
   styles: `
@@ -1105,7 +1106,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-grid">
-      <aeris-date-picker appearance="filled" placeholder="Filled" />
+      <aeris-date-picker appearance="filled" placeholder="Filled" ariaLabel="Filled date" />
       <aeris-date-picker invalid placeholder="Invalid" ariaLabel="Invalid date" />
       <aeris-date-picker disabled placeholder="Disabled" ariaLabel="Disabled date" />
       <aeris-date-picker

@@ -280,6 +280,7 @@ import { AerisCodeBlockModule, type AerisCodeCopyEvent } from '@aeris-ui/core/co
         language="typescript"
         label="greeting.ts"
         copyLabel="Copy source"
+        copyAriaLabel="Copy source code"
         copiedLabel="Source copied"
         (copied)="onCopied($event)"
         (copyError)="onCopyError()"

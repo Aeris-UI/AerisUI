@@ -318,7 +318,7 @@ export class ListboxTemplatesDemo {
         <svg [lucideIcon]="paletteIcon" aria-hidden="true"></svg>
         <span>{{ option.label }}</span>
         @if (selected) {
-          <small>Selected</small>
+          <small aria-hidden="true">Selected</small>
         }
       </span>
     </ng-template>

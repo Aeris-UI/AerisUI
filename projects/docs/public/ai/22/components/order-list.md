@@ -544,7 +544,8 @@ export class OrderListEventsDemo {
 
 | Key | Function |
 | --- | --- |
-| `Tab` | Moves focus through reorder controls and list items. |
+| `Tab` | Moves through reorder controls and enters the list at its current option. |
+| `Up / Down / Home / End` | Moves to the previous, next, first or last option without changing selection. |
 | `Enter / Space` | Selects or clears an item button. |
 | `Alt + ArrowUp` | Moves selected items up when the listbox has focus. |
 | `Alt + ArrowDown` | Moves selected items down when the listbox has focus. |

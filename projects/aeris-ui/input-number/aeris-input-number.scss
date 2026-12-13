@@ -90,8 +90,7 @@
     var(--aeris-control-invalid-focus-ring-color, transparent);
 }
 
-.aeris-input-number[data-disabled],
-.aeris-input-number[data-readonly] {
+.aeris-input-number[data-disabled] {
   opacity: 0.54;
 }
 

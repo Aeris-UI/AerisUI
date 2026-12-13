@@ -832,25 +832,8 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 @Component({
   selector: 'app-cascade-sizes-demo',
   imports: [AerisCascadeSelect],
-  template: `
-    <div class="field-stack cascade-field">
-      <aeris-cascade-select size="xs" placeholder="Extra small" [options]="locations" />
-      <aeris-cascade-select size="sm" placeholder="Small" [options]="locations" />
-      <aeris-cascade-select size="md" placeholder="Medium" [options]="locations" />
-      <aeris-cascade-select size="lg" placeholder="Large" [options]="locations" />
-    </div>
-  `,
-  styles: `
-    .field-stack {
-      width: 100%;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .cascade-field {
-      max-inline-size: 18rem;
-    }
-  `
+  templateUrl: './cascade-sizes.demo.html',
+  styleUrl: './cascade-sizes.demo.scss'
 })
 export class CascadeSizesDemo {
   protected readonly locations: readonly AerisCascadeSelectOption[] = [
@@ -899,6 +882,51 @@ export class CascadeSizesDemo {
         ],
       },
     ];
+}
+```
+
+#### HTML
+
+```html
+<div class="field-stack cascade-field">
+  <aeris-cascade-select
+    size="xs"
+    placeholder="Extra small"
+    ariaLabel="Extra small location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="sm"
+    placeholder="Small"
+    ariaLabel="Small location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="md"
+    placeholder="Medium"
+    ariaLabel="Medium location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="lg"
+    placeholder="Large"
+    ariaLabel="Large location"
+    [options]="locations"
+  />
+</div>
+```
+
+#### CSS
+
+```css
+.field-stack {
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+}
+
+.cascade-field {
+  max-inline-size: 18rem;
 }
 ```
 

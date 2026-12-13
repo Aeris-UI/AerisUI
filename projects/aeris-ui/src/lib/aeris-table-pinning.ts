@@ -73,7 +73,10 @@ export function aerisInternalOrderPinnedRows<T>(
 /** Measured sticky geometry shared by Table and TreeTable; no per-cell listeners. */
 @Directive({
   selector: '[aerisInternalTablePinning]',
-  host: { '[attr.data-sticky-header]': 'aerisInternalTablePinning()' },
+  host: {
+    '[attr.data-sticky-header]': 'aerisInternalTablePinning()',
+    '(focusin)': 'revealCell($event)',
+  },
 })
 export class ɵAerisTablePinning {
   readonly aerisInternalTablePinning = input(true);
@@ -108,6 +111,21 @@ export class ɵAerisTablePinning {
       this.observed.clear();
       this.scheduler.cancel();
     });
+  }
+
+  // Native Tab navigation can leave a partly visible cell clipped. Respect the
+  // measured sticky offsets without shifting the viewport on pointer activation.
+  protected revealCell(event: FocusEvent): void {
+    const cell = event.target;
+    if (
+      cell instanceof HTMLElement &&
+      cell.matches('td[data-editable]:focus-visible') &&
+      cell.closest('[data-sticky-header]') === this.viewport &&
+      (this.viewport.scrollWidth > this.viewport.clientWidth ||
+        this.viewport.scrollHeight > this.viewport.clientHeight)
+    ) {
+      cell.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   private measure(): void {

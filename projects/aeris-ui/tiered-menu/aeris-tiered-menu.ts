@@ -181,7 +181,7 @@ let nextTieredMenuId = 0;
                     entry.item.rel ||
                     (entry.item.target === '_blank' ? 'noopener noreferrer' : null)
                   "
-                  [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
+                  [attr.aria-label]="entry.item.ariaLabel ?? null"
                   [attr.aria-disabled]="entry.disabled || null"
                   [attr.aria-haspopup]="entry.children.length ? 'menu' : null"
                   [attr.aria-expanded]="entry.children.length ? entry.open : null"
@@ -209,7 +209,7 @@ let nextTieredMenuId = 0;
                   role="menuitem"
                   [id]="entry.id"
                   [disabled]="entry.disabled"
-                  [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
+                  [attr.aria-label]="entry.item.ariaLabel ?? null"
                   [attr.aria-haspopup]="entry.children.length ? 'menu' : null"
                   [attr.aria-expanded]="entry.children.length ? entry.open : null"
                   [attr.aria-controls]="

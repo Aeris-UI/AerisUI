@@ -75,10 +75,13 @@
               class="aeris-command-palette__option"
               role="option"
               [id]="item.id"
-              [attr.aria-label]="item.command.label"
               [attr.aria-selected]="item.active"
               [attr.aria-disabled]="item.command.disabled || loading() || null"
-              [attr.aria-describedby]="item.command.description ? item.id + '-description' : null"
+              [attr.aria-describedby]="
+                item.command.description || (item.command.shortcut && !itemTemplate())
+                  ? item.id + '-description'
+                  : null
+              "
               [attr.data-active]="item.active || null"
               [attr.data-disabled]="item.command.disabled || loading() || null"
               (pointerdown)="keepSearchFocus($event)"
@@ -90,21 +93,27 @@
                   [ngTemplateOutlet]="custom.template"
                   [ngTemplateOutletContext]="item.context"
                 />
-                @if (item.command.description) {
-                  <span class="aeris-command-palette__sr-only" [id]="item.id + '-description'">{{
-                    item.command.description
-                  }}</span>
-                }
               } @else {
                 <span class="aeris-command-palette__copy"
                   ><span>{{ item.command.label }}</span>
                   @if (item.command.description) {
-                    <small [id]="item.id + '-description'">{{ item.command.description }}</small>
+                    <small aria-hidden="true">{{ item.command.description }}</small>
                   }
                 </span>
                 @if (item.command.shortcut) {
-                  <kbd class="aeris-command-palette__shortcut">{{ item.command.shortcut }}</kbd>
+                  <kbd class="aeris-command-palette__shortcut" aria-hidden="true">{{
+                    item.command.shortcut
+                  }}</kbd>
                 }
+              }
+              @if (item.command.description || (item.command.shortcut && !itemTemplate())) {
+                <span
+                  class="aeris-command-palette__sr-only"
+                  aria-hidden="true"
+                  [id]="item.id + '-description'"
+                  >{{ item.command.description }}
+                  {{ itemTemplate() ? '' : item.command.shortcut }}</span
+                >
               }
             </div>
           }

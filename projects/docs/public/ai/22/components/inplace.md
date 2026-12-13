@@ -347,7 +347,7 @@ export class InplaceInputDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="Edit profile name">
+  <aeris-inplace>
     <ng-template aerisInplaceDisplay>
       <span>
         Name:
@@ -440,7 +440,7 @@ export class InplaceMediaDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="View Milo's profile" closable>
+  <aeris-inplace closable>
     <ng-template aerisInplaceDisplay>
       <span class="inplace-photo-trigger">
         <img ngSrc="/puppies/puppy1.jpg" width="120" height="80" alt="" />

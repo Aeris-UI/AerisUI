@@ -69,6 +69,7 @@ describe('AerisInputOtp', () => {
       '.aeris-input-otp__slot',
     ) as NodeListOf<HTMLInputElement>;
     expect(group.getAttribute('aria-labelledby')).toBe('otp-label');
+    expect(group.hasAttribute('aria-required')).toBe(false);
     expect(inputs.length).toBe(4);
     expect(inputs[0]?.id).toBe('verification-code');
     expect(inputs[0]?.getAttribute('aria-label')).toBe('Character 1 of 4');

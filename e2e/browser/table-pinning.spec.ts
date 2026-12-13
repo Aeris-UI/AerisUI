@@ -309,3 +309,21 @@ for (const component of ['table', 'tree-table']) {
     );
   });
 }
+
+for (const component of ['table', 'tree-table']) {
+  test(`${component} reveals partially clipped editable cells on Tab`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 840 });
+    await page.goto('/components/' + component);
+    const example = page.locator('#' + component + '-combined-pinning');
+    const viewport = example.locator('[data-sticky-header]');
+    const fields = viewport.locator('td[data-editable]');
+    await fields.first().focus();
+    await page.keyboard.press('Tab');
+    await expect(fields.nth(1)).toBeFocused();
+    await expect.poll(() => fields.nth(1).evaluate(cell => {
+      const rect = cell.getBoundingClientRect();
+      const middle = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return cell.contains(middle);
+    })).toBe(true);
+  });
+}

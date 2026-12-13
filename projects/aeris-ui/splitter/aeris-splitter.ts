@@ -135,7 +135,7 @@ export class AerisSplitterPanel {
           [style.min-block-size.%]="orientation() === 'vertical' ? state.minSize : null"
           [style.max-block-size.%]="orientation() === 'vertical' ? state.maxSize : null"
         >
-          <div class="aeris-splitter__panel-content">
+          <div class="aeris-splitter__panel-content" [attr.tabindex]="state.size > 0 ? 0 : null" [inert]="state.size === 0">
             <ng-container [ngTemplateOutlet]="state.content" />
           </div>
         </section>
