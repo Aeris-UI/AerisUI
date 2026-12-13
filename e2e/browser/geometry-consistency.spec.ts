@@ -286,3 +286,39 @@ test('long labels, errors and add-ons stay inside narrow forms', async ({ page }
     ).toEqual([]);
   }
 });
+
+for (const route of [
+  'button-group',
+  'cascade-select',
+  'color-picker',
+  'input-group',
+  'split-button',
+  'toolbar',
+]) {
+  test(`${route} reflows at narrow widths and with enlarged text`, async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 420 });
+    await page.goto(`/components/${route}`);
+    const previews = page.locator('main [preview]');
+    await expect(previews.first()).toBeVisible();
+    for (const [width, fontSize] of [
+      [640, 16],
+      [320, 20],
+      [320, 32],
+    ]) {
+      await page.setViewportSize({ width, height: 720 });
+      await page.locator('html').evaluate((root, size) => {
+        root.style.fontSize = `${size}px`;
+      }, fontSize);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width + 1,
+      );
+      expect(
+        await previews.evaluateAll((nodes) =>
+          nodes
+            .filter((node) => node.scrollWidth > node.clientWidth + 1)
+            .map((node) => node.closest('[id]')?.id),
+        ),
+      ).toEqual([]);
+    }
+  });
+}

@@ -4447,6 +4447,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -4525,6 +4526,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -4635,6 +4637,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -4778,6 +4781,7 @@ export class CascadeTemplatesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cascade-option {
@@ -4869,6 +4873,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -5080,6 +5085,7 @@ export class CascadeStatesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -5191,6 +5197,7 @@ export class CascadeSizesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -5338,6 +5345,7 @@ export class CascadeFormsDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -5396,6 +5404,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectChangeEvent, type AerisCasca
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -6492,6 +6501,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -6571,6 +6581,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -6677,6 +6688,7 @@ export class ColorPickerChannelsDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -6775,6 +6787,7 @@ export class ColorPickerRgbDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -6849,6 +6862,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -6973,6 +6987,7 @@ export class ColorPickerSliderStatesDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -6983,7 +6998,7 @@ export class ColorPickerSliderStatesDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -7048,6 +7063,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7128,6 +7144,7 @@ import { AerisColorPicker, type AerisColorFormat } from '@aeris-ui/core/color-pi
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7209,6 +7226,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7289,6 +7307,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7365,6 +7384,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7452,6 +7472,7 @@ import { AerisColorPicker, type AerisColorPickerPreset } from '@aeris-ui/core/co
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7561,6 +7582,7 @@ export class ColorPickerPaletteOpacityDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -7670,6 +7692,7 @@ export class ColorPickerSwatchOnlyDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -7680,7 +7703,7 @@ export class ColorPickerSwatchOnlyDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -7739,7 +7762,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -7800,7 +7823,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -7868,6 +7891,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7933,7 +7957,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -8035,6 +8059,7 @@ export class ColorPickerValidationDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -8150,6 +8175,7 @@ export class ColorPickerFormsDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -8160,7 +8186,7 @@ export class ColorPickerFormsDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -8229,6 +8255,7 @@ import { AerisColorPicker, type AerisColorPickerChangeEvent } from '@aeris-ui/co
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -29180,7 +29207,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Document actions">
+      <aeris-button-group ariaLabel="Document actions" responsive>
         <button aerisButton variant="solid" severity="primary">Save</button>
         <button aerisButton variant="solid" severity="primary">Preview</button>
         <button aerisButton variant="solid" severity="primary">Publish</button>
@@ -29625,7 +29652,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Record actions">
+      <aeris-button-group ariaLabel="Record actions" responsive>
         <aeris-button label="Create" />
         <aeris-button label="Duplicate" variant="solid" severity="primary" />
         <aeris-button label="Archive" variant="solid" severity="primary" />
@@ -29669,7 +29696,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Approval actions">
+      <aeris-button-group ariaLabel="Approval actions" responsive>
         <button aerisButton severity="success">Approve</button>
         <button aerisButton variant="solid" severity="primary">Review</button>
         <button aerisButton severity="danger">Reject</button>
@@ -29846,7 +29873,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="stack aeris-example-row">
-      <aeris-button-group ariaLabel="Editor mode" fluid>
+      <aeris-button-group ariaLabel="Editor mode" fluid responsive>
         <button aerisButton variant="solid" severity="primary">Write</button>
         <button aerisButton variant="solid" severity="primary">Preview</button>
         <button aerisButton variant="solid" severity="primary">Compare</button>
@@ -29946,7 +29973,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Synchronization actions">
+      <aeris-button-group ariaLabel="Synchronization actions" responsive>
         <button aerisButton variant="solid" severity="primary" loading disabled>Sync</button>
         <button aerisButton variant="solid" severity="primary">Retry</button>
         <button aerisButton variant="solid" severity="primary" disabled>Cancel</button>
@@ -31886,6 +31913,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32059,6 +32087,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32224,6 +32253,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32389,6 +32419,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32555,6 +32586,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32709,6 +32741,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32861,6 +32894,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -33001,6 +33035,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -33144,6 +33179,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -33285,6 +33321,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -49483,6 +49520,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -49606,6 +49644,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -49706,6 +49745,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -49796,6 +49836,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-vertical-demo {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 1.25rem;
   inline-size: 100%;
@@ -49803,6 +49844,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;

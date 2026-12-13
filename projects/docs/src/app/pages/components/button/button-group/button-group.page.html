@@ -27,14 +27,14 @@
               description="Connect related native buttons into one visual control."
             >
               <div preview>
-                <aeris-button-group ariaLabel="Document actions">
+                <aeris-button-group ariaLabel="Document actions" responsive>
                   <button aerisButton variant="solid" severity="primary">Save</button>
                   <button aerisButton variant="solid" severity="primary">Preview</button>
                   <button aerisButton variant="solid" severity="primary">Publish</button>
                 </aeris-button-group>
               </div>
               <pre code><code ngNonBindable>&lt;div class="aeris-example-row"&gt;
-  &lt;aeris-button-group ariaLabel="Document actions"&gt;
+  &lt;aeris-button-group ariaLabel="Document actions" responsive&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Save&lt;/button&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Preview&lt;/button&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Publish&lt;/button&gt;
@@ -314,14 +314,14 @@
               description="The declarative wrapper composes with Button Group without a separate integration API."
             >
               <div preview>
-                <aeris-button-group ariaLabel="Record actions">
+                <aeris-button-group ariaLabel="Record actions" responsive>
                   <aeris-button label="Create" />
                   <aeris-button label="Duplicate" variant="solid" severity="primary" />
                   <aeris-button label="Archive" variant="solid" severity="primary" />
                 </aeris-button-group>
               </div>
               <pre code><code ngNonBindable>&lt;div class="aeris-example-row"&gt;
-  &lt;aeris-button-group ariaLabel="Record actions"&gt;
+  &lt;aeris-button-group ariaLabel="Record actions" responsive&gt;
     &lt;aeris-button label="Create" /&gt;
     &lt;aeris-button label="Duplicate" variant="solid" severity="primary" /&gt;
     &lt;aeris-button label="Archive" variant="solid" severity="primary" /&gt;
@@ -335,14 +335,14 @@
               description="Each child controls its own variant and severity."
             >
               <div preview>
-                <aeris-button-group ariaLabel="Approval actions">
+                <aeris-button-group ariaLabel="Approval actions" responsive>
                   <button aerisButton severity="success">Approve</button>
                   <button aerisButton variant="solid" severity="primary">Review</button>
                   <button aerisButton severity="danger">Reject</button>
                 </aeris-button-group>
               </div>
               <pre code><code ngNonBindable>&lt;div class="aeris-example-row"&gt;
-  &lt;aeris-button-group ariaLabel="Approval actions"&gt;
+  &lt;aeris-button-group ariaLabel="Approval actions" responsive&gt;
     &lt;button aerisButton severity="success"&gt;Approve&lt;/button&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Review&lt;/button&gt;
     &lt;button aerisButton severity="danger"&gt;Reject&lt;/button&gt;
@@ -446,14 +446,14 @@
               description="Fluid groups fill their container and distribute children evenly."
             >
               <div preview class="stack">
-                <aeris-button-group ariaLabel="Editor mode" fluid>
+                <aeris-button-group ariaLabel="Editor mode" fluid responsive>
                   <button aerisButton variant="solid" severity="primary">Write</button>
                   <button aerisButton variant="solid" severity="primary">Preview</button>
                   <button aerisButton variant="solid" severity="primary">Compare</button>
                 </aeris-button-group>
               </div>
               <pre code><code ngNonBindable>&lt;div class="stack aeris-example-row"&gt;
-  &lt;aeris-button-group ariaLabel="Editor mode" fluid&gt;
+  &lt;aeris-button-group ariaLabel="Editor mode" fluid responsive&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Write&lt;/button&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Preview&lt;/button&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Compare&lt;/button&gt;
@@ -488,7 +488,7 @@
               description="State remains owned by each child, allowing partial availability."
             >
               <div preview>
-                <aeris-button-group ariaLabel="Synchronization actions">
+                <aeris-button-group ariaLabel="Synchronization actions" responsive>
                   <button aerisButton variant="solid" severity="primary" loading disabled>
                     Sync
                   </button>
@@ -497,7 +497,7 @@
                 </aeris-button-group>
               </div>
               <pre code><code ngNonBindable>&lt;div class="aeris-example-row"&gt;
-  &lt;aeris-button-group ariaLabel="Synchronization actions"&gt;
+  &lt;aeris-button-group ariaLabel="Synchronization actions" responsive&gt;
     &lt;button aerisButton variant="solid" severity="primary" loading disabled&gt;Sync&lt;/button&gt;
     &lt;button aerisButton variant="solid" severity="primary"&gt;Retry&lt;/button&gt;
     &lt;button aerisButton variant="solid" severity="primary" disabled&gt;Cancel&lt;/button&gt;

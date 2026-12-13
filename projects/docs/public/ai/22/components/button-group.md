@@ -111,7 +111,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Document actions">
+      <aeris-button-group ariaLabel="Document actions" responsive>
         <button aerisButton variant="solid" severity="primary">Save</button>
         <button aerisButton variant="solid" severity="primary">Preview</button>
         <button aerisButton variant="solid" severity="primary">Publish</button>
@@ -556,7 +556,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Record actions">
+      <aeris-button-group ariaLabel="Record actions" responsive>
         <aeris-button label="Create" />
         <aeris-button label="Duplicate" variant="solid" severity="primary" />
         <aeris-button label="Archive" variant="solid" severity="primary" />
@@ -600,7 +600,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Approval actions">
+      <aeris-button-group ariaLabel="Approval actions" responsive>
         <button aerisButton severity="success">Approve</button>
         <button aerisButton variant="solid" severity="primary">Review</button>
         <button aerisButton severity="danger">Reject</button>
@@ -777,7 +777,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="stack aeris-example-row">
-      <aeris-button-group ariaLabel="Editor mode" fluid>
+      <aeris-button-group ariaLabel="Editor mode" fluid responsive>
         <button aerisButton variant="solid" severity="primary">Write</button>
         <button aerisButton variant="solid" severity="primary">Preview</button>
         <button aerisButton variant="solid" severity="primary">Compare</button>
@@ -877,7 +877,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Synchronization actions">
+      <aeris-button-group ariaLabel="Synchronization actions" responsive>
         <button aerisButton variant="solid" severity="primary" loading disabled>Sync</button>
         <button aerisButton variant="solid" severity="primary">Retry</button>
         <button aerisButton variant="solid" severity="primary" disabled>Cancel</button>

@@ -274,6 +274,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -447,6 +448,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -612,6 +614,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -777,6 +780,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -943,6 +947,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1097,6 +1102,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1249,6 +1255,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1389,6 +1396,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1532,6 +1540,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1673,6 +1682,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }

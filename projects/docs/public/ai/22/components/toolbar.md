@@ -343,6 +343,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -466,6 +467,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -566,6 +568,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -656,6 +659,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-vertical-demo {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 1.25rem;
   inline-size: 100%;
@@ -663,6 +667,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
