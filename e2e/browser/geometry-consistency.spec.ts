@@ -189,6 +189,24 @@ for (const [route, selector] of [
   });
 }
 
+test('stacked add-ons leave room for editing in narrow containers', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/components/input-group');
+  const field = page.locator('#stacked-addons');
+  await field.fill('aeris-ui');
+  for (const density of ['medium', 'comfortable']) {
+    await page.locator('main').evaluate((main, value) => {
+      main.setAttribute('data-aeris-density', value);
+    }, density);
+    const bounds = await field.evaluate((input: HTMLInputElement) => {
+      const group = input.closest('aeris-input-group');
+      if (!group) throw new Error('Expected a stacked input group');
+      return [input.scrollWidth - input.clientWidth, group.scrollWidth - group.clientWidth];
+    });
+    expect(bounds, density).toEqual([0, 0]);
+  }
+});
+
 test('comparison states fit a narrow example without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('/components/compare');
