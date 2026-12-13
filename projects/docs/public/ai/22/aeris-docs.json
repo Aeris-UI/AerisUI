@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "library": {
     "name": "@aeris-ui/core",
-    "version": "22.0.0-beta.0",
+    "version": "22.0.0-beta.1",
     "status": "beta",
     "angularPeerRange": ">=22.0.6 <23.0.0",
     "documentationUrl": "https://aeris-ui.dev",
@@ -351,7 +351,7 @@
           "id": "release-status",
           "title": "Beta status",
           "paragraphs": [
-            "Aeris 22.0.0-beta.0 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version."
+            "Aeris 22.0.0-beta.1 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version."
           ],
           "bullets": [
             "Pin the exact version and keep the lockfile in version control.",
@@ -383,7 +383,7 @@
             {
               "label": "Pinned beta (recommended)",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.0"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.1"
             },
             {
               "label": "Newest prerelease",
@@ -537,7 +537,7 @@
             {
               "label": "Terminal",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.1 --config=aeris.setup.json"
             }
           ]
         },
@@ -552,12 +552,12 @@
             {
               "label": "One brand color",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.0 --brand=\"#2d63a8\" --skip-prompts"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.1 --brand=\"#2d63a8\" --skip-prompts"
             },
             {
               "label": "All five seeds",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.0 --project=web --surface=\"#f1f4f8\" --primary=\"#2d63a8\" --secondary=\"#546b89\" --accent=\"#368678\" --contrast=\"#39404a\" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.1 --project=web --surface=\"#f1f4f8\" --primary=\"#2d63a8\" --secondary=\"#546b89\" --accent=\"#368678\" --contrast=\"#39404a\" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts"
             },
             {
               "label": "aeris.setup.json",
@@ -578,7 +578,7 @@
             {
               "label": "Terminal",
               "language": "Shell",
-              "code": "npm install @aeris-ui/core@22.0.0-beta.0"
+              "code": "npm install @aeris-ui/core@22.0.0-beta.1"
             }
           ]
         },
@@ -3038,7 +3038,7 @@
           "bullets": [
             "Node.js 20 or newer for the local MCP process.",
             "An AI editor, CLI, or desktop application that supports local stdio MCP servers.",
-            "Use @aeris-ui/mcp 22.0.0-beta.0 with @aeris-ui/core 22.0.0-beta.0.",
+            "Use @aeris-ui/mcp 22.0.0-beta.1 with @aeris-ui/core 22.0.0-beta.1.",
             "Restart or reload the AI client after changing its MCP configuration."
           ],
           "note": "Pin the MCP and core packages to the same exact version."
@@ -3055,7 +3055,7 @@
             {
               "label": "Generic MCP client configuration",
               "language": "JSON",
-              "code": "{\n  \"mcpServers\": {\n    \"aeris\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aeris-ui/mcp@22.0.0-beta.0\"]\n    }\n  }\n}"
+              "code": "{\n  \"mcpServers\": {\n    \"aeris\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aeris-ui/mcp@22.0.0-beta.1\"]\n    }\n  }\n}"
             }
           ],
           "note": "Do not add @aeris-ui/mcp to the Angular application dependencies. It belongs in the AI client configuration, not application source or runtime code.",
@@ -3077,7 +3077,7 @@
             {
               "label": "Install the MCP executable",
               "language": "Shell",
-              "code": "npm install --global @aeris-ui/mcp@22.0.0-beta.0"
+              "code": "npm install --global @aeris-ui/mcp@22.0.0-beta.1"
             },
             {
               "label": "Global installation configuration",
@@ -3566,7 +3566,7 @@
       "group": "Releases and updates",
       "title": "Version compatibility",
       "description": "Choose an Aeris release line that is verified for the Angular version used by your application.",
-      "summary": "The current package is Aeris 22.0.0-beta.0, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.",
+      "summary": "The current package is Aeris 22.0.0-beta.1, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.",
       "sections": [
         {
           "id": "matrix",
@@ -3604,7 +3604,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "npm view @aeris-ui/core@22.0.0-beta.0 peerDependencies"
+              "code": "npm view @aeris-ui/core@22.0.0-beta.1 peerDependencies"
             }
           ]
         },
@@ -3689,7 +3689,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "npm install @aeris-ui/core@22.0.0-beta.0"
+              "code": "npm install @aeris-ui/core@22.0.0-beta.1"
             }
           ]
         },
@@ -3703,7 +3703,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "ng update @angular/core@22 @angular/cli@22\nnpm install @aeris-ui/core@22.0.0-beta.0"
+              "code": "ng update @angular/core@22 @angular/cli@22\nnpm install @aeris-ui/core@22.0.0-beta.1"
             }
           ],
           "note": "The commands show the currently supported Angular major. Replace the major only after it appears in the compatibility matrix."
@@ -3741,6 +3741,25 @@
           }
         },
         {
+          "id": "beta-1",
+          "title": "From beta.0 to beta.1",
+          "paragraphs": [
+            "Keep your Angular version, templates and TypeScript. If you use the default theme without custom CSS, updating the package is enough.",
+            "Custom action heights still work. If your own CSS reads --aeris-action-height, use var(--aeris-action-height, var(--aeris-control-height)) so actions inherit the nearest control height when no override is set.",
+            "Pill tabs now use the primary fill and its matching text color. If you override the fill, set --aeris-tabs-active-text alongside --aeris-tabs-active-background and check both color modes."
+          ],
+          "links": [
+            {
+              "label": "Theming",
+              "href": "/guides/theming"
+            },
+            {
+              "label": "Tabs",
+              "href": "/components/tabs"
+            }
+          ]
+        },
+        {
           "id": "beta-0",
           "title": "From alpha.15 to beta.0",
           "paragraphs": [
@@ -3764,7 +3783,7 @@
           "id": "release-specific",
           "title": "Deferred Tabs after alpha.4",
           "paragraphs": [
-            "Aeris 22.0.0-beta.0 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.",
+            "Aeris 22.0.0-beta.1 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.",
             "Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes."
           ],
           "code": [
@@ -3838,6 +3857,22 @@
               "href": "https://github.com/Aeris-UI/AerisUI/releases",
               "external": true
             }
+          ]
+        },
+        {
+          "id": "version-22.0.0-beta.1",
+          "title": "Aeris 22.0.0-beta.1",
+          "paragraphs": [
+            "Beta · 13 December 2026"
+          ],
+          "bullets": [
+            "Selected pill tabs use a solid theme color. Selected actions and options keep readable text on hover across all four palettes.",
+            "Buttons and fields align across control sizes and densities. Local height and touch target settings now apply inside nested layouts.",
+            "Nested tabs and tables keep their own layout and selection styles.",
+            "Long labels and add-ons fit narrow forms. Stacked InputGroup add-ons leave more room to type, and disabled fields no longer dim twice inside wrappers.",
+            "ColorPicker, floating toolbars and documentation examples adapt to enlarged text.",
+            "Explore the project roadmap and the new scoped sizing examples in the theming guide.",
+            "Angular support is unchanged. See Updating if your CSS reads --aeris-action-height or customizes pill tab colors."
           ]
         },
         {

@@ -3342,6 +3342,19 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
         },
       },
       {
+        id: 'beta-1',
+        title: 'From beta.0 to beta.1',
+        paragraphs: [
+          'Keep your Angular version, templates and TypeScript. If you use the default theme without custom CSS, updating the package is enough.',
+          'Custom action heights still work. If your own CSS reads --aeris-action-height, use var(--aeris-action-height, var(--aeris-control-height)) so actions inherit the nearest control height when no override is set.',
+          'Pill tabs now use the primary fill and its matching text color. If you override the fill, set --aeris-tabs-active-text alongside --aeris-tabs-active-background and check both color modes.',
+        ],
+        links: [
+          { label: 'Theming', href: '/guides/theming' },
+          { label: 'Tabs', href: '/components/tabs' },
+        ],
+      },
+      {
         id: 'beta-0',
         title: 'From alpha.15 to beta.0',
         paragraphs: [

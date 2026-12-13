@@ -1,4 +1,4 @@
-export const AERIS_UI_VERSION = '22.0.0-beta.0';
+export const AERIS_UI_VERSION = '22.0.0-beta.1';
 
 export {
   AerisI18nService,

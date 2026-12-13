@@ -1,13 +1,13 @@
 # Aeris UI full documentation
 
-> Complete machine-readable context for Aeris UI 22.0.0-beta.0, an Angular >=22.0.6 <23.0.0 component library. Aeris is currently beta software and is not production ready.
+> Complete machine-readable context for Aeris UI 22.0.0-beta.1, an Angular >=22.0.6 <23.0.0 component library. Aeris is currently beta software and is not production ready.
 
 This generated document combines the canonical developer guides and every component reference. The source documentation, generated component Markdown, and canonical JSON are validated together during documentation builds.
 
 ## Library contract
 
 - Package: `@aeris-ui/core`
-- Version: `22.0.0-beta.0`
+- Version: `22.0.0-beta.1`
 - Angular peer range: `>=22.0.6 <23.0.0`
 - License: MIT
 - Aeris is beta software and is not production ready.
@@ -239,7 +239,7 @@ Human-readable documentation: [https://aeris-ui.dev/guides/installation](https:/
 
 #### Beta status
 
-Aeris 22.0.0-beta.0 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version.
+Aeris 22.0.0-beta.1 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version.
 
 - Pin the exact version and keep the lockfile in version control.
 - Review the changelog and updating guide before each upgrade.
@@ -279,7 +279,7 @@ Schemes decide which light and dark token sets are available. Mode decides which
 ##### Pinned beta (recommended)
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0
+ng add @aeris-ui/core@22.0.0-beta.1
 ```
 
 ##### Newest prerelease
@@ -382,7 +382,7 @@ Alternatively, write a setup file like this one. Replace web with your applicati
 ##### Terminal
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json
+ng add @aeris-ui/core@22.0.0-beta.1 --config=aeris.setup.json
 ```
 
 #### Use your brand colors
@@ -394,13 +394,13 @@ Choose Brand to replace just the primary seed. Choose Custom to enter all five c
 ##### One brand color
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0 --brand="#2d63a8" --skip-prompts
+ng add @aeris-ui/core@22.0.0-beta.1 --brand="#2d63a8" --skip-prompts
 ```
 
 ##### All five seeds
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0 --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts
+ng add @aeris-ui/core@22.0.0-beta.1 --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts
 ```
 
 ##### aeris.setup.json
@@ -427,7 +427,7 @@ Install the package directly when a workspace should not be modified by the init
 ##### Terminal
 
 ```bash
-npm install @aeris-ui/core@22.0.0-beta.0
+npm install @aeris-ui/core@22.0.0-beta.1
 ```
 
 #### Load the global styles
@@ -2366,7 +2366,7 @@ The server bundles the canonical documentation generated for its exact Aeris ver
 
 - Node.js 20 or newer for the local MCP process.
 - An AI editor, CLI, or desktop application that supports local stdio MCP servers.
-- Use @aeris-ui/mcp 22.0.0-beta.0 with @aeris-ui/core 22.0.0-beta.0.
+- Use @aeris-ui/mcp 22.0.0-beta.1 with @aeris-ui/core 22.0.0-beta.1.
 - Restart or reload the AI client after changing its MCP configuration.
 
 > Note: Pin the MCP and core packages to the same exact version.
@@ -2388,7 +2388,7 @@ Pin the exact version during beta so the MCP documentation cannot move independe
   "mcpServers": {
     "aeris": {
       "command": "npx",
-      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.0"]
+      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.1"]
     }
   }
 }
@@ -2405,7 +2405,7 @@ If the MCP client cannot use npx, or a persistent local installation is preferre
 ##### Install the MCP executable
 
 ```bash
-npm install --global @aeris-ui/mcp@22.0.0-beta.0
+npm install --global @aeris-ui/mcp@22.0.0-beta.1
 ```
 
 ##### Global installation configuration
@@ -2698,7 +2698,7 @@ Keep application browser-only code behind platform guards and open overlays only
 
 > Choose an Aeris release line that is verified for the Angular version used by your application.
 
-The current package is Aeris 22.0.0-beta.0, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.
+The current package is Aeris 22.0.0-beta.1, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.
 
 Human-readable documentation: [https://aeris-ui.dev/guides/version-compatibility](https://aeris-ui.dev/guides/version-compatibility)
 
@@ -2721,7 +2721,7 @@ Check the peer dependency range for the version you plan to install before updat
 ##### Shell
 
 ```bash
-npm view @aeris-ui/core@22.0.0-beta.0 peerDependencies
+npm view @aeris-ui/core@22.0.0-beta.1 peerDependencies
 ```
 
 #### How Aeris versions are managed
@@ -2785,7 +2785,7 @@ When the compatibility matrix already covers the installed Angular major, update
 ##### Shell
 
 ```bash
-npm install @aeris-ui/core@22.0.0-beta.0
+npm install @aeris-ui/core@22.0.0-beta.1
 ```
 
 #### Update Angular and Aeris together
@@ -2798,7 +2798,7 @@ For an Angular major update, use Angular CLI migrations first, then install an A
 
 ```bash
 ng update @angular/core@22 @angular/cli@22
-npm install @aeris-ui/core@22.0.0-beta.0
+npm install @aeris-ui/core@22.0.0-beta.1
 ```
 
 #### Keep optional feature peers aligned
@@ -2810,6 +2810,17 @@ Chart, CodeBlock and Editor entry points rely on optional peer packages. Update 
 | CodeBlock | shiki | Highlighting, language loading, and copy actions |
 | Chart | chart.js | Rendering, dynamic updates, themes, plugins, and exports |
 | Editor | lexical and @lexical/* | Loading, formatting, sanitization, forms, and persisted content |
+
+#### From beta.0 to beta.1
+
+Keep your Angular version, templates and TypeScript. If you use the default theme without custom CSS, updating the package is enough.
+
+Custom action heights still work. If your own CSS reads --aeris-action-height, use var(--aeris-action-height, var(--aeris-control-height)) so actions inherit the nearest control height when no override is set.
+
+Pill tabs now use the primary fill and its matching text color. If you override the fill, set --aeris-tabs-active-text alongside --aeris-tabs-active-background and check both color modes.
+
+- [Theming](https://aeris-ui.dev/guides/theming)
+- [Tabs](https://aeris-ui.dev/components/tabs)
 
 #### From alpha.15 to beta.0
 
@@ -2826,7 +2837,7 @@ Verify small table layouts: pagination now adapts to the space available. Use pa
 
 #### Deferred Tabs after alpha.4
 
-Aeris 22.0.0-beta.0 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.
+Aeris 22.0.0-beta.1 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.
 
 Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes.
 
@@ -2893,6 +2904,18 @@ Human-readable documentation: [https://aeris-ui.dev/guides/changelog](https://ae
 
 - [Repository changelog](https://github.com/Aeris-UI/AerisUI/blob/main/CHANGELOG.md)
 - [GitHub releases](https://github.com/Aeris-UI/AerisUI/releases)
+
+#### Aeris 22.0.0-beta.1
+
+Beta · 13 December 2026
+
+- Selected pill tabs use a solid theme color. Selected actions and options keep readable text on hover across all four palettes.
+- Buttons and fields align across control sizes and densities. Local height and touch target settings now apply inside nested layouts.
+- Nested tabs and tables keep their own layout and selection styles.
+- Long labels and add-ons fit narrow forms. Stacked InputGroup add-ons leave more room to type, and disabled fields no longer dim twice inside wrappers.
+- ColorPicker, floating toolbars and documentation examples adapt to enlarged text.
+- Explore the project roadmap and the new scoped sizing examples in the theming guide.
+- Angular support is unchanged. See Updating if your CSS reads --aeris-action-height or customizes pill tab colors.
 
 #### Aeris 22.0.0-beta.0
 
