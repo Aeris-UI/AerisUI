@@ -80,7 +80,7 @@ for (const width of [320, 390]) {
           }),
         )
         .toBe(true);
-      await panel.getByRole('treeitem', { name: 'Lisbon', exact: true }).tap();
+      await panel.getByRole('treeitem', { name: 'Lisbon Capital city', exact: true }).tap();
       await expect(trigger).toContainText('Europe / Portugal / Lisbon');
       await expect(panel).toHaveCount(0);
       await expect(trigger).toBeFocused();
@@ -148,7 +148,7 @@ for (const direction of ['ltr', 'rtl']) {
       .wcag()
       .analyze();
     expect(accessibility.violations).toEqual([]);
-    await page.getByRole('treeitem', { name: 'Lisbon', exact: true }).click();
+    await page.getByRole('treeitem', { name: 'Lisbon Capital city', exact: true }).click();
     await expect(trigger).toContainText('Lisbon');
     await expect(
       page.locator('.aeris-cascade-select__panel,.aeris-cascade-select__submenu'),
