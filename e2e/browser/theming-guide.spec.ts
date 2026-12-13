@@ -1,6 +1,22 @@
 import { expect, test } from './fixtures';
 import { readFile } from 'node:fs/promises';
 
+test('control contrast stays synchronized between Appearance, the preview and reload', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/design-lab');
+  const preview = page.getByRole('group', { name: 'Preview control contrast' });
+  await preview.getByRole('button', { name: 'Enhanced' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-aeris-control-contrast', 'enhanced');
+  await page.reload();
+  await expect(preview.getByRole('button', { name: 'Enhanced' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: /^Customize appearance/ }).click();
+  const settings = page.locator('.docs-contrast-options');
+  await expect(settings.getByRole('button', { name: 'Enhanced' })).toHaveAttribute('aria-pressed', 'true');
+  await settings.getByRole('button', { name: 'Standard' }).click();
+  await page.keyboard.press('Escape');
+  await expect(preview.getByRole('button', { name: 'Standard' })).toHaveAttribute('aria-pressed', 'true');
+});
+
 for (const width of [320, 1280]) {
   test(`Design Lab accordion spacing stays balanced across densities at ${width}px`, async ({
     page,
@@ -262,7 +278,7 @@ test('Design Lab keeps its main workflow short without removing advanced control
   await expect(report).toHaveAttribute('aria-expanded', 'false');
   for (const seed of ['Surface', 'Primary', 'Secondary', 'Accent', 'Contrast']) {
     await expect(
-      lab.getByRole('button', { name: `Choose ${seed} seed`, exact: true }),
+      lab.getByRole('button', { name: new RegExp(`^Choose ${seed} seed #[a-f0-9]{6}$`, 'i') }),
     ).toBeVisible();
   }
   await expect(lab.locator('.design-lab__palette-card details')).toHaveCount(0);
@@ -270,7 +286,7 @@ test('Design Lab keeps its main workflow short without removing advanced control
   await expect(lab.getByRole('button', { name: 'Use automatic tones', exact: true })).toBeVisible();
   await report.click();
   await expect(
-    lab.getByRole('heading', { name: 'Contrast across the complete theme.' }),
+    lab.getByRole('heading', { name: 'Contrast across theme surfaces.' }),
   ).toBeVisible();
   await lab
     .getByRole('navigation', { name: 'Theme workflow' })

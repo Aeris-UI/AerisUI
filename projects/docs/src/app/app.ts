@@ -87,6 +87,8 @@ export class App {
   protected readonly searchOpen = signal(false);
   protected readonly appearanceOpen = signal(false);
   protected readonly palettes = this.docsAppearance.palettes;
+  protected readonly contrastOptions = this.docsAppearance.contrastOptions;
+  protected readonly controlContrast = this.docsAppearance.controlContrast;
   protected readonly densities = this.docsAppearance.densities;
   protected readonly radii = this.docsAppearance.radii;
   protected readonly directions = this.docsAppearance.directions;

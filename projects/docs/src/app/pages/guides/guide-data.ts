@@ -478,6 +478,12 @@ export const appConfig: ApplicationConfig = {
           rows: [
             ['mode', "'light' | 'dark' | 'system'", "'system'", 'Initial color-mode preference'],
             [
+              'controlContrast',
+              "'system' | 'standard' | 'enhanced'",
+              "'system'",
+              'Control boundaries, independent of palette and light or dark mode. System follows prefers-contrast: more.',
+            ],
+            [
               'theme',
               'AerisThemeOverride',
               'AERIS_DEFAULT_THEME',
@@ -554,6 +560,7 @@ export const appConfig: ApplicationConfig = {
         title: 'Runtime configuration',
         paragraphs: [
           'Inject AerisThemeService when a user can change appearance or reading direction. Its public state is signal-based, so templates and computed values update without subscriptions.',
+          "Set provideAeris({ controlContrast: 'enhanced' }) for stronger controls, or call themeService.controlContrast.set('enhanced') at runtime. Save the preference in your app if it should survive a reload.",
           'Aeris persists only the requested color mode when themeModeStorageKey is enabled. Persist a selected theme, density, corner style, or direction in application storage and reapply it during startup when those choices must survive a reload.',
         ],
         code: [
@@ -1388,6 +1395,7 @@ aeris-card.billing-summary {
         id: 'contrast-audit',
         title: 'Audit theme contrast',
         paragraphs: [
+          'In Design Lab, switch Control contrast to compare Standard and Enhanced field edges. Override controlBorder and controlBorderEnhanced in the light or dark scheme to change these colors independently of decorative borders. The active CSS token is --aeris-control-border. The static audit accepts a third argument, standard or enhanced, to include field edges.',
           'The Design Lab recalculates a WCAG 2.2 AA contrast report as the palette or semantic tones change. Review light and dark independently and filter to issues. Expand Trace colors on any check to see its exact configuration paths, CSS tokens, and whether each color is overridden, inherited from the starter, derived, or explicitly automatic. Edit foreground or Edit background opens the matching scheme and focuses its color picker. No colors are changed until you edit them; Inherit restores the starter behavior.',
           'The same deterministic audit is public for build scripts, tests, and custom theme tooling. It checks foundation text, every semantic interaction state, focus indicators, borders, and solid control boundaries without reading the document or depending on the active color mode.',
         ],
@@ -1737,6 +1745,7 @@ export const appConfig: ApplicationConfig = {
         title: 'Generate theme CSS at build time',
         paragraphs: [
           'For applications with a fixed theme, the Aeris theme compiler can resolve the complete light and dark token set during the build instead of calculating and applying variables at runtime. The generated stylesheet uses the same color, foundation, semantic tone, density, radius, and contrast logic as AerisThemeService.',
+          'For CSS-only theming, set data-aeris-control-contrast="enhanced" or "standard" on the theme root, or leave it unset for the system preference. On a scoped theme container, set the attribute to "system" to resolve its local colors.',
           'Create one JSON configuration, generate the CSS before the application build, and load it after the Aeris base styles. The default output follows the operating-system preference, supports explicit light and dark data attributes, and fails generation when a contrast check is unresolved or below its WCAG target.',
         ],
         code: [
@@ -2953,6 +2962,7 @@ export class ProjectDetails {
         id: 'component-guidance',
         title: 'Use component accessibility tables',
         paragraphs: [
+          'When a boundary is the only way to recognize an empty field, it needs 3:1 contrast against adjacent colors. Standard uses subtle borders that may fall below this target. Enhanced increases field contrast without changing decorative borders. System follows the device preference and otherwise uses Standard. Check custom surfaces in their final context.',
           'Every component page includes an Accessibility tab with semantics, naming requirements, keyboard support, and implementation notes. Treat those requirements as part of the public API.',
         ],
         links: [

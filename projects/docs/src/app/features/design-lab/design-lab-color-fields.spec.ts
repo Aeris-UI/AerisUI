@@ -20,7 +20,7 @@ describe('Design Lab color fields', () => {
     const host: HTMLElement = fixture.nativeElement;
     expect(host.querySelector('label')?.htmlFor).toBe('lab-light-page');
     expect(host.querySelector('#lab-light-page')?.getAttribute('aria-label')).toBe(
-      'Choose page color',
+      'Choose page color #ffffff',
     );
     const picker = fixture.debugElement.query(By.directive(AerisColorPicker))
       .componentInstance as AerisColorPicker;

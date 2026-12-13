@@ -20,8 +20,9 @@ describe('Design Lab theme documents', () => {
       radius: 'product',
       radii: { product: { control: '0.4rem' } },
     });
-    const result = parseLabThemeDocument(JSON.stringify(labThemeDocument(theme, 'dark')));
+    const result = parseLabThemeDocument(JSON.stringify(labThemeDocument(theme, 'dark', 'enhanced')));
     expect(result.mode).toBe('dark');
+    expect(result.controlContrast).toBe('enhanced');
     expect(resolveAerisTheme(result.theme)).toEqual(theme);
     expect(result.theme.palette).toEqual({ primary: '#123456' });
     expect(result.theme.densities).toEqual({ product: { controlHeight: '2.75rem' } });
@@ -33,6 +34,7 @@ describe('Design Lab theme documents', () => {
       JSON.stringify({ light: { page: '#ffffff', text: '#ffffff' } }),
     );
     expect(document.mode).toBe('system');
+    expect(document.controlContrast).toBe('system');
     expect(document.theme.light?.text).toBe('#ffffff');
   });
 

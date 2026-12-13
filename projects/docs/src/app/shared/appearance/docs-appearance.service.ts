@@ -1,6 +1,7 @@
 import { Service, computed, effect, inject } from '@angular/core';
 import {
   AerisThemeService,
+  type AerisControlContrast,
   type AerisDensityName,
   type AerisDirection,
   type AerisPaletteConfig,
@@ -69,6 +70,7 @@ export const DOCS_DIRECTIONS: readonly DocsThemeOption<DocsDirectionId>[] = [
 ];
 
 const PALETTE_STORAGE_KEY = 'aeris-docs-palette';
+const CONTRAST_STORAGE_KEY = 'aeris-docs-control-contrast';
 const DENSITY_STORAGE_KEY = 'aeris-docs-density';
 const RADIUS_STORAGE_KEY = 'aeris-docs-radius';
 const DIRECTION_STORAGE_KEY = 'aeris-docs-direction';
@@ -97,6 +99,12 @@ export class DocsAppearanceService {
   private readonly themeService = inject(AerisThemeService);
 
   readonly palettes = DOCS_PALETTES;
+  readonly controlContrast = this.themeService.controlContrast;
+  readonly contrastOptions = [
+    { id: 'system', name: 'System' },
+    { id: 'standard', name: 'Standard' },
+    { id: 'enhanced', name: 'Enhanced' },
+  ] as const satisfies readonly { id: AerisControlContrast; name: string }[];
   readonly densities = DOCS_DENSITIES;
   readonly radii = DOCS_RADII;
   readonly directions = DOCS_DIRECTIONS;
@@ -137,6 +145,13 @@ export class DocsAppearanceService {
   );
 
   constructor() {
+    try {
+      const saved = globalThis.localStorage?.getItem(CONTRAST_STORAGE_KEY);
+      const option = this.contrastOptions.find(({ id }) => id === saved);
+      if (option) this.controlContrast.set(option.id);
+    } catch {
+      // Keep the configured preference when storage is blocked.
+    }
     const palette =
       this.palettes.find((preset) => preset.id === this.readStoredPalette()) ??
       this.palettes.find((preset) => preset.id === DEFAULT_PALETTE_ID) ??
@@ -153,8 +168,10 @@ export class DocsAppearanceService {
       const density = this.activeDensityId();
       const radius = this.activeRadiusId();
       const direction = this.activeDirectionId();
+      const contrast = this.controlContrast();
 
       try {
+        globalThis.localStorage?.setItem(CONTRAST_STORAGE_KEY, contrast);
         if (paletteId) globalThis.localStorage?.setItem(PALETTE_STORAGE_KEY, paletteId);
         globalThis.localStorage?.setItem(DENSITY_STORAGE_KEY, density);
         globalThis.localStorage?.setItem(RADIUS_STORAGE_KEY, radius);

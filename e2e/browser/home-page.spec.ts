@@ -70,18 +70,18 @@ test('Design Lab seed edits, explicit tones, automatic resets, and exports share
   const token = (name: string) =>
     root.evaluate((element, property) => element.style.getPropertyValue(property), name);
 
-  await page.getByRole('button', { name: 'Choose Primary seed', exact: true }).click();
+  await page.getByRole('button', { name: /^Choose Primary seed #[a-f0-9]{6}$/i }).click();
   await page.getByRole('textbox', { name: 'HEX value', exact: true }).fill('#2563eb');
   await page.getByRole('button', { name: 'Close color picker', exact: true }).click();
   await expect.poll(() => token('--aeris-primary')).toBe('#2563eb');
 
   await page.getByText('Advanced interaction colors', { exact: true }).click();
-  await primaryRow.getByRole('button', { name: 'Choose Primary Hover color', exact: true }).click();
+  await primaryRow.getByRole('button', { name: /^Choose Primary Hover color #[\da-f]{6}$/i }).click();
   await page.getByRole('textbox', { name: 'HEX value', exact: true }).fill('#1d4ed8');
   await page.getByRole('button', { name: 'Close color picker', exact: true }).click();
   await expect.poll(() => token('--aeris-primary-hover')).toBe('#1d4ed8');
 
-  await page.getByRole('button', { name: 'Choose Primary seed', exact: true }).click();
+  await page.getByRole('button', { name: /^Choose Primary seed #[a-f0-9]{6}$/i }).click();
   await page.getByRole('textbox', { name: 'HEX value', exact: true }).fill('#345678');
   await page.getByRole('button', { name: 'Close color picker', exact: true }).click();
   await expect.poll(() => token('--aeris-primary')).toBe('#345678');

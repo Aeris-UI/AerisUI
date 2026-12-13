@@ -220,6 +220,16 @@
   height: 15px;
   color: var(--primary-text);
 }
+.docs-contrast-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.docs-contrast-options > button {
+  flex: 1 1 6rem;
+}
+
 .docs-choice-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

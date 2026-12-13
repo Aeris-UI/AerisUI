@@ -73,7 +73,7 @@
             ', direction: ' +
             activeDirection().name
           "
-          aria-controls="docs-appearance-menu"
+          [attr.aria-controls]="appearanceOpen() ? 'docs-appearance-menu' : null"
           [attr.aria-expanded]="appearanceOpen()"
           (click)="toggleAppearanceMenu()"
         >
@@ -130,6 +130,27 @@
                           <svg [lucideIcon]="icons.Check"></svg>
                         }
                       </span>
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="docs-appearance-section">
+                <div class="docs-appearance-section__header">
+                  <span>Control contrast</span>
+                </div>
+                <div class="docs-contrast-options" role="group" aria-label="Control contrast">
+                  @for (option of contrastOptions; track option.id) {
+                    <button
+                      aerisButton
+                      size="sm"
+                      fluid
+                      type="button"
+                      [variant]="controlContrast() === option.id ? 'solid' : 'ghost'"
+                      [attr.aria-pressed]="controlContrast() === option.id"
+                      (click)="controlContrast.set(option.id)"
+                    >
+                      {{ option.name }}
                     </button>
                   }
                 </div>

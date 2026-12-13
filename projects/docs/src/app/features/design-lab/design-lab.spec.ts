@@ -19,6 +19,21 @@ describe('DesignLab workflow', () => {
     expect(lab['expandedToneProperties']()).toEqual({ primary: '' });
     expect(lab['themeCode']()).toBe(before);
   });
+  it('audits the active field edge and exports the preference without changing the palette', () => {
+    const lab = TestBed.createComponent(DesignLab).componentInstance;
+    const field = () => lab['contrastReports']().light.checks.find(c => c.id === 'control-border-surface');
+    const appearance = TestBed.inject(DocsAppearanceService);
+    appearance.controlContrast.set('standard');
+    expect(field()?.colors[0].token).toBe('--aeris-control-border-standard');
+    expect(field()?.status).toBe('fail');
+    appearance.controlContrast.set('enhanced');
+    expect(field()?.colors[0].token).toBe('--aeris-control-border-enhanced');
+    expect(field()?.status).toBe('pass');
+    expect(lab['providerCode']()).toContain("controlContrast: 'enhanced'");
+    expect(parseLabThemeDocument(lab['exportJson']()).controlContrast).toBe('enhanced');
+    appearance.controlContrast.set('system');
+  });
+
   it('updates contrast traces after overrides and inheritance without changing the other scheme', () => {
     const lab = TestBed.createComponent(DesignLab).componentInstance;
     const foreground = () =>
