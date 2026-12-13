@@ -24,6 +24,7 @@ import {
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   ɵaerisOptionPointerMoved,
+  ɵaerisFitOptionPanel,
   ɵaerisRevealOption,
 } from '@aeris-ui/core';
 import {
@@ -234,6 +235,7 @@ let multiSelectId = 0;
           (click)="endPanelPointerInteraction()"
           (keydown.escape)="handlePanelEscape($event)"
           [aerisInternalAppendTo]="appendTo()"
+          [aerisInternalAppendToFit]="fitOptionPanel"
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [aerisInternalAppendToAnchor]="this.control()?.nativeElement ?? null"
           [aerisInternalAppendToMatchWidth]="true"
@@ -459,6 +461,7 @@ export class AerisMultiSelectComponent implements ControlValueAccessor {
   readonly loadingIconTemplate = input<TemplateRef<void>>();
 
   private panelPointerInteraction = false;
+  protected readonly fitOptionPanel = ɵaerisFitOptionPanel;
   protected readonly dismissOverlay = (): boolean => {
     this.closePanel(true);
     return true;

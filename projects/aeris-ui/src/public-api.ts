@@ -38,6 +38,7 @@ export {
 } from './lib/aeris-select-model';
 
 export {
+  aerisInternalFitOptionPanel as ɵaerisFitOptionPanel,
   aerisInternalOptionPointerMoved as ɵaerisOptionPointerMoved,
   aerisInternalRevealOption as ɵaerisRevealOption,
 } from './lib/aeris-option-visibility';

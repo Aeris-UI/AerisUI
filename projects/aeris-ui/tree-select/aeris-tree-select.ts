@@ -24,6 +24,7 @@ import {
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   ɵaerisOptionPointerMoved,
+  ɵaerisFitOptionPanel,
   ɵaerisRevealOption,
 } from '@aeris-ui/core';
 import {
@@ -214,6 +215,7 @@ let treeSelectId = 0;
           class="aeris-tree-select__panel"
           data-aeris-option-panel
           [aerisInternalAppendTo]="appendTo()"
+          [aerisInternalAppendToFit]="fitOptionPanel"
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [aerisInternalAppendToAnchor]="this.control()?.nativeElement ?? null"
           [aerisInternalAppendToMatchWidth]="true"
@@ -414,6 +416,7 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
   readonly toggleIconTemplate = input<TemplateRef<void>>();
 
   private panelPointerInteraction = false;
+  protected readonly fitOptionPanel = ɵaerisFitOptionPanel;
   protected readonly dismissOverlay = (): boolean => {
     this.closePanel(true);
     return true;

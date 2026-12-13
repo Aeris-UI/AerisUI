@@ -25,6 +25,7 @@ import {
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   ɵaerisOptionPointerMoved,
+  ɵaerisFitOptionPanel,
   ɵaerisRevealOption,
 } from '@aeris-ui/core';
 import {
@@ -283,6 +284,7 @@ let nextSelectId = 0;
           class="aeris-select__panel"
           data-aeris-option-panel
           [aerisInternalAppendTo]="appendTo()"
+          [aerisInternalAppendToFit]="fitOptionPanel"
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [aerisInternalAppendToAnchor]="this.control()?.nativeElement ?? null"
           [aerisInternalAppendToMatchWidth]="true"
@@ -482,6 +484,7 @@ export class AerisSelectComponent implements ControlValueAccessor {
   readonly checkIconTemplate = input<TemplateRef<void>>();
   readonly filterClearIconTemplate = input<TemplateRef<void>>();
 
+  protected readonly fitOptionPanel = ɵaerisFitOptionPanel;
   protected readonly dismissOverlay = (): boolean => {
     this.closePanel(true);
     return true;
