@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test';
+import { aerisContrastRatio } from '../../projects/aeris-ui/theme-builder/aeris-color';
 import { expect, test } from './fixtures';
 
 const densities = [
@@ -48,13 +50,13 @@ for (const [route, selector, paddingRole] of [
     if (route === 'toolbar') {
       await target.evaluate((element) =>
         element
-          .closest('aeris-toolbar')
+          .closest<HTMLElement>('aeris-toolbar')
           ?.style.setProperty('--aeris-toolbar-padding-inline', '23px'),
       );
       await expect(target).toHaveCSS('padding-left', '23px');
       await expect(target).toHaveCSS('padding-right', '23px');
     }
-    await page.locator('html').evaluate((element) => (element.dir = 'rtl'));
+    await page.locator('html').evaluate((element) => element.setAttribute('dir', 'rtl'));
     const box = await target.boundingBox();
     expect(box?.width).toBeGreaterThan(0);
     await page.setViewportSize({ width: 320, height: 800 });
@@ -215,9 +217,11 @@ for (const [route, selector] of sizedControls) {
       scope.style.setProperty('--aeris-control-height', '48px');
       scope.style.setProperty('--aeris-control-height-sm', '43px');
     });
-    expect(await controls.evaluateAll((nodes) => nodes.map((node) => node.offsetHeight))).toEqual([
-      34, 43, 48, 56,
-    ]);
+    expect(
+      await controls.evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().height),
+      ),
+    ).toEqual([34, 43, 48, 56]);
   });
 
   test(`${control} respects local touch minimums without shrinking larger sizes`, async ({
@@ -236,7 +240,8 @@ for (const [route, selector] of sizedControls) {
     await page
       .locator('main')
       .evaluate((main) => main.setAttribute('data-aeris-density', 'comfortable'));
-    const heights = () => controls.evaluateAll((nodes) => nodes.map((node) => node.offsetHeight));
+    const heights = () =>
+      controls.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
     expect(await heights()).toEqual([44, 44, 50, 58]);
     await page.locator('main').evaluate((main) => {
       main.removeAttribute('data-aeris-density');
@@ -256,9 +261,9 @@ for (const [route, selector] of [
     await page.goto(`/components/${route}`);
     const rows = page.locator(selector);
     await expect(rows).toHaveCount(4);
-    expect(await rows.evaluateAll((nodes) => nodes.map((node) => node.offsetHeight))).toEqual([
-      24, 28, 32, 36,
-    ]);
+    expect(
+      await rows.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height)),
+    ).toEqual([24, 28, 32, 36]);
   });
 }
 
@@ -292,21 +297,28 @@ test('comparison states fit a narrow example without horizontal overflow', async
   expect(await preview.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
 });
 
-for (const [route, selector] of [
+const selectedControls = [
   ['toolbar', '.aeris-toolbar__item[data-pressed]'],
   ['paginator', 'button[aria-current="page"]'],
   ['chip', '.aeris-chip-group__chip[data-selected]'],
   ['code-block', 'aeris-code-block button[aria-selected="true"]'],
   ['color-picker', '.aeris-color-picker__formats button[aria-pressed="true"]'],
-]) {
+] as const;
+
+async function selectedControl(page: Page, route: string, selector: string) {
+  if (route === 'color-picker') {
+    await page.locator('main [preview] .aeris-color-picker__trigger').first().click();
+  }
+  const selected = page.locator(`${selector}:visible`).first();
+  await expect(selected).toBeVisible();
+  return selected;
+}
+
+for (const [route, selector] of selectedControls) {
   test(`${route} keeps the selected foreground and fill together on hover`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/components/${route}`);
-    if (route === 'color-picker') {
-      await page.locator('main [preview] .aeris-color-picker__trigger').first().click();
-    }
-    const selected = page.locator(`${selector}:visible`).first();
-    await expect(selected).toBeVisible();
+    const selected = await selectedControl(page, route, selector);
     // Contrasting local tokens catch both hard-coded colors and reversed foregrounds.
     await selected.evaluate((item) => {
       item.style.setProperty('--aeris-primary', 'rgb(12, 42, 63)');
@@ -317,6 +329,47 @@ for (const [route, selector] of [
     await selected.hover();
     await expect(selected).toHaveCSS('background-color', 'rgb(12, 42, 63)');
     await expect(selected).toHaveCSS('color', 'rgb(252, 249, 247)');
+  });
+}
+
+for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
+  test(`${palette} dark selected controls keep readable text on hover`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName !== 'chromium' && palette !== 'monochrome',
+      'Run the full palette matrix once.',
+    );
+    await page.addInitScript((palette) => {
+      localStorage.setItem('aeris-docs-palette', palette);
+      localStorage.setItem('aeris-ui-theme-mode', 'dark');
+    }, palette);
+    for (const [route, selector] of [
+      ...selectedControls,
+      ['tabs', 'aeris-tabs[data-variant="pill"] button[aria-selected="true"]'],
+    ]) {
+      await test.step(route, async () => {
+        await page.goto(`/components/${route}`);
+        await expect(page.locator('html')).toHaveAttribute('data-aeris-theme', 'dark');
+        const selected = await selectedControl(page, route, selector);
+        const colors = () =>
+          selected.evaluate((element) => {
+            // Pill tabs draw the fill on the moving indicator behind the label.
+            const indicator = element
+              .closest('aeris-tabs[data-variant="pill"]')
+              ?.querySelector('.aeris-tabs__indicator');
+            return {
+              text: getComputedStyle(element).color,
+              fill: getComputedStyle(indicator ?? element).backgroundColor,
+            };
+          });
+        const normal = await colors();
+        expect(aerisContrastRatio(normal.text, normal.fill)).toBeGreaterThanOrEqual(4.5);
+        await selected.hover();
+        expect(await colors()).toEqual(normal);
+      });
+    }
   });
 }
 
