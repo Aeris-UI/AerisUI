@@ -165,7 +165,12 @@ let nextMegaMenuId = 0;
       let-prefix="prefix"
       let-level="level"
     >
-      <ul class="aeris-mega-menu__panel-list" role="group">
+      <ul
+        class="aeris-mega-menu__panel-list"
+        role="group"
+        [attr.aria-label]="level === 1 ? group.label : null"
+        [attr.aria-description]="level === 1 ? group.description : null"
+      >
         @for (item of visibleItems(items); track item.id ?? item.label ?? $index) {
           @if (item.separator) {
             <li class="aeris-mega-menu__separator" role="separator"></li>
@@ -182,7 +187,7 @@ let nextMegaMenuId = 0;
                   [attr.href]="childEntry.disabled ? null : childEntry.href"
                   [attr.target]="item.target || null"
                   [attr.rel]="item.rel || (item.target === '_blank' ? 'noopener noreferrer' : null)"
-                  [attr.aria-label]="item.ariaLabel ?? item.label"
+                  [attr.aria-label]="item.ariaLabel ?? null"
                   [attr.aria-disabled]="childEntry.disabled || null"
                   [attr.tabindex]="childEntry.active && !childEntry.disabled ? 0 : -1"
                   [attr.data-aeris-mega-menu-path]="childEntry.pathKey"
@@ -207,7 +212,7 @@ let nextMegaMenuId = 0;
                   role="menuitem"
                   [id]="childEntry.id"
                   [disabled]="childEntry.disabled"
-                  [attr.aria-label]="item.ariaLabel ?? item.label"
+                  [attr.aria-label]="item.ariaLabel ?? null"
                   [attr.tabindex]="childEntry.active && !childEntry.disabled ? 0 : -1"
                   [attr.data-aeris-mega-menu-path]="childEntry.pathKey"
                   (click)="activateItem($event, childEntry, root.item, group)"
@@ -264,7 +269,7 @@ let nextMegaMenuId = 0;
                 [attr.rel]="
                   entry.item.rel || (entry.item.target === '_blank' ? 'noopener noreferrer' : null)
                 "
-                [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
+                [attr.aria-label]="entry.item.ariaLabel ?? null"
                 [attr.aria-disabled]="entry.disabled || null"
                 [attr.aria-haspopup]="entry.panelGroups.length ? 'menu' : null"
                 [attr.aria-expanded]="entry.panelGroups.length ? entry.open : null"
@@ -295,7 +300,7 @@ let nextMegaMenuId = 0;
                 role="menuitem"
                 [id]="entry.id"
                 [disabled]="entry.disabled"
-                [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
+                [attr.aria-label]="entry.item.ariaLabel ?? null"
                 [attr.aria-haspopup]="entry.panelGroups.length ? 'menu' : null"
                 [attr.aria-expanded]="entry.panelGroups.length ? entry.open : null"
                 [attr.aria-controls]="
@@ -334,7 +339,7 @@ let nextMegaMenuId = 0;
                   @for (group of entry.panelGroups; track group.id ?? group.label ?? $index) {
                     <section class="aeris-mega-menu__group">
                       @if (group.label || group.description) {
-                        <header class="aeris-mega-menu__group-header">
+                        <header class="aeris-mega-menu__group-header" aria-hidden="true">
                           @if (group.label) {
                             <h3>{{ group.label }}</h3>
                           }

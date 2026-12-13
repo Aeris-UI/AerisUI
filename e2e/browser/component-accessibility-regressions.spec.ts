@@ -1,3 +1,4 @@
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -91,4 +92,57 @@ test('the required ColorPicker trigger preserves help text without unsupported A
   await expect(trigger).toHaveAccessibleDescription(/Required field\./);
   await expect(trigger).toHaveAttribute('aria-describedby', /^color-validation-message /);
   await expect(example.getByRole('textbox', { name: 'Color value' })).toHaveAttribute('required');
+});
+
+test('SpeedDial moves focus into the rendered menu and returns it on Escape', async ({ page }) => {
+  await page.goto('/components/speed-dial');
+  const dial = page.locator('#speed-dial-linear aeris-speed-dial').first();
+  const trigger = dial.getByRole('button');
+  const actions = dial.getByRole('menuitem');
+  for (const key of ['ArrowUp', 'ArrowDown', 'Enter', 'Space']) {
+    await trigger.press(key);
+    await expect(key === 'ArrowUp' ? actions.last() : actions.first()).toBeFocused();
+    if (key === 'ArrowUp') {
+      const scan = await new AccessibilityScan({ page })
+        .include('#speed-dial-linear .preview')
+        .wcag()
+        .analyze();
+      expect(scan.violations).toEqual([]);
+    }
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  }
+  await trigger.press('Enter');
+  await expect(actions.first()).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('open menu names include visible badges and descriptions', async ({ page }) => {
+  await page.goto('/components/context-menu');
+  await page.locator('#context-menu-basic .context-menu-target').click({ button: 'right' });
+  const archive = page.getByRole('menuitem', { name: /Archive.*3/ });
+  await expect(archive).toBeVisible();
+  const context = await new AccessibilityScan({ page })
+    .include('.aeris-context-menu__panel')
+    .wcag()
+    .analyze();
+  expect(context.violations).toEqual([]);
+  await page.keyboard.press('Escape');
+
+  await page.goto('/components/mega-menu');
+  const example = page.locator('#mega-menu-basic');
+  await example.getByRole('menuitem', { name: 'Products' }).press('ArrowDown');
+  await expect(example.getByRole('group', { name: 'Build' })).toHaveAccessibleDescription(
+    'Component foundations',
+  );
+  await expect(
+    example.getByRole('menuitem', { name: /Migration plans.*Adoption checklists.*New/ }),
+  ).toBeVisible();
+  const mega = await new AccessibilityScan({ page })
+    .include('#mega-menu-basic .preview')
+    .wcag()
+    .analyze();
+  expect(mega.violations).toEqual([]);
 });

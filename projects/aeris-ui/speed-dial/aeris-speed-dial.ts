@@ -2,7 +2,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ElementRef,
+  Injector,
   TemplateRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -120,6 +122,7 @@ let speedDialId = 0;
         @for (positioned of positionedItems(); track positioned.id) {
           <li
             class="aeris-speed-dial__item"
+            role="none"
             [attr.data-visible]="visible() || null"
             [style.--aeris-speed-dial-delay]="positioned.delay"
             [style.--aeris-speed-dial-index]="positioned.index"
@@ -273,6 +276,7 @@ export class AerisSpeedDial<T = unknown> {
     });
   }
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
   private readonly generatedId = `aeris-speed-dial-${++speedDialId}`;
   private readonly actions = viewChildren<ElementRef<HTMLElement>>('action');
   private readonly trigger = viewChildren<ElementRef<HTMLButtonElement>>('trigger');
@@ -375,7 +379,12 @@ export class AerisSpeedDial<T = unknown> {
 
   protected toggle(event: MouseEvent): void {
     this.clicked.emit(event);
-    this.visible() ? this.hide(event) : this.show(event);
+    if (this.visible()) {
+      this.hide(event);
+      return;
+    }
+    this.show(event);
+    if (event.detail === 0) this.focusAfterOpen();
   }
 
   protected show(event: Event): void {
@@ -415,6 +424,13 @@ export class AerisSpeedDial<T = unknown> {
   }
 
   protected onTriggerKeydown(event: KeyboardEvent): void {
+    if (this.visible() && event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.hide(event, true);
+      return;
+    }
+    if (event.key === 'Tab' && this.visible()) this.hide(event);
     if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       return;
     }
@@ -422,11 +438,27 @@ export class AerisSpeedDial<T = unknown> {
     this.show(event);
     const useLast = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
     this.focusedIndex.set(useLast ? this.lastEnabledIndex() : this.firstEnabledIndex());
-    this.focusActiveItem();
+    this.focusAfterOpen();
+  }
+
+  // Angular removes inert from the menu during render, after the keyboard event.
+  private focusAfterOpen(): void {
+    afterNextRender(() => {
+      if (this.visible()) this.focusActiveItem();
+    }, { injector: this.injector });
   }
 
   protected onMenuKeydown(event: KeyboardEvent): void {
     switch (event.key) {
+      case 'Tab':
+        this.hide(event);
+        break;
+      case ' ':
+        if (event.target instanceof HTMLAnchorElement) {
+          event.preventDefault();
+          event.target.click();
+        }
+        break;
       case 'ArrowDown':
       case 'ArrowRight':
         event.preventDefault();
@@ -449,6 +481,7 @@ export class AerisSpeedDial<T = unknown> {
         break;
       case 'Escape':
         event.preventDefault();
+        event.stopPropagation();
         this.hide(event, true);
         break;
     }
