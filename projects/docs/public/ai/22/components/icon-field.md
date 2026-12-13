@@ -498,6 +498,7 @@ svg:where([lucideIcon]) {
 .size-grid label {
   min-width: 0;
   display: grid;
+  align-content: start;
   gap: 0.4rem;
 }
 
@@ -508,7 +509,7 @@ svg:where([lucideIcon]) {
 
 @media (max-width: 42rem) {
   .size-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 }
 ```

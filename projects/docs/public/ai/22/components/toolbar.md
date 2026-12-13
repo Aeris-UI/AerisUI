@@ -134,8 +134,8 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';
 | `--aeris-toolbar-item-radius` | `CSS value` | `--aeris-radius-control` | Item corner radius. |
 | `--aeris-toolbar-icon-size` | `CSS value` | `--aeris-icon-size` | Projected SVG icon dimensions. |
 | `--aeris-toolbar-item-hover-background` | `CSS value` | `7% text mix` | Fine-pointer hover background. |
-| `--aeris-toolbar-item-pressed-background` | `CSS value` | `--aeris-surface-3` | Pressed, selected and expanded item background. |
-| `--aeris-toolbar-item-pressed-color` | `CSS value` | `--aeris-text` | Pressed, selected and expanded item foreground. |
+| `--aeris-toolbar-item-pressed-background` | `CSS value` | `--aeris-primary` | Selected item background. Pressed and expanded items use --aeris-surface-3 unless overridden. |
+| `--aeris-toolbar-item-pressed-color` | `CSS value` | `--aeris-on-primary` | Selected item foreground. Pressed and expanded items use --aeris-text unless overridden. |
 | `--aeris-toolbar-separator-color` | `CSS value` | `--aeris-border` | Separator color. |
 | `--aeris-toolbar-min-height` | `CSS value` | `auto` | Minimum content-row height. |
 | `--aeris-toolbar-max-height` | `CSS value` | `none` | Maximum viewport height, useful for scrollable vertical palettes. |
@@ -1399,8 +1399,6 @@ import { LucideAlignCenter, LucideAlignLeft, LucideAlignRight, LucideArchive, Lu
 
     .brand-toolbar {
       --aeris-toolbar-background: var(--aeris-primary-soft);
-      --aeris-toolbar-item-pressed-background: var(--aeris-primary);
-      --aeris-toolbar-item-pressed-color: var(--aeris-primary-contrast);
       --aeris-toolbar-padding-block: 0.625rem;
       --aeris-toolbar-padding-inline: 0.625rem;
     }

@@ -8909,7 +8909,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.size-grid {\n  width: 100%;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.size-grid label {\n  min-width: 0;\n  display: grid;\n  gap: 0.4rem;\n}\n\n.size-grid label > span {\n  color: var(--aeris-text-2);\n  font-size: 0.75rem;\n}\n\n@media (max-width: 42rem) {\n  .size-grid {\n      grid-template-columns: 1fr;\n    }\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.size-grid {\n  width: 100%;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.size-grid label {\n  min-width: 0;\n  display: grid;\n  align-content: start;\n  gap: 0.4rem;\n}\n\n.size-grid label > span {\n  color: var(--aeris-text-2);\n  font-size: 0.75rem;\n}\n\n@media (max-width: 42rem) {\n  .size-grid {\n      grid-template-columns: minmax(0, 1fr);\n    }\n}"
             }
           ]
         },
@@ -9292,7 +9292,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".size-grid {\n  width: 100%;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.size-grid label {\n  min-width: 0;\n  display: grid;\n  gap: 0.4rem;\n}\n\n.size-grid label > span {\n  color: var(--aeris-text-2);\n  font-size: 0.75rem;\n}\n\n@media (max-width: 42rem) {\n  .size-grid {\n      grid-template-columns: 1fr;\n    }\n}"
+              "code": ".size-grid {\n  width: 100%;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.size-grid label {\n  min-width: 0;\n  display: grid;\n  align-content: start;\n  gap: 0.4rem;\n}\n\n.size-grid label > span {\n  color: var(--aeris-text-2);\n  font-size: 0.75rem;\n}\n\n@media (max-width: 42rem) {\n  .size-grid {\n      grid-template-columns: minmax(0, 1fr);\n    }\n}"
             }
           ]
         },
@@ -28739,14 +28739,14 @@
         {
           "name": "--aeris-toolbar-item-pressed-background",
           "type": "CSS value",
-          "defaultValue": "--aeris-surface-3",
-          "description": "Pressed, selected and expanded item background."
+          "defaultValue": "--aeris-primary",
+          "description": "Selected item background. Pressed and expanded items use --aeris-surface-3 unless overridden."
         },
         {
           "name": "--aeris-toolbar-item-pressed-color",
           "type": "CSS value",
-          "defaultValue": "--aeris-text",
-          "description": "Pressed, selected and expanded item foreground."
+          "defaultValue": "--aeris-on-primary",
+          "description": "Selected item foreground. Pressed and expanded items use --aeris-text unless overridden."
         },
         {
           "name": "--aeris-toolbar-separator-color",
@@ -29100,7 +29100,7 @@
             {
               "language": "TypeScript",
               "label": "TS",
-              "code": "import { Component, signal } from '@angular/core';\nimport { AerisToolbarModule } from '@aeris-ui/core/toolbar';\nimport { LucideAlignCenter, LucideAlignLeft, LucideAlignRight, LucideArchive, LucideBold, LucideChevronDown, LucideDownload, LucideDynamicIcon, LucideEraser, LucideItalic, LucideMinus, LucideMousePointer, LucidePencil, LucidePlus, LucideRotateCcw, LucideShare2, LucideUnderline, LucideX } from '@lucide/angular';\n\n@Component({\n  selector: 'app-toolbar-custom-demo',\n  imports: [AerisToolbarModule, LucideDynamicIcon],\n  template: `\n    <div>\n      <aeris-toolbar class=\"brand-toolbar\" attached ariaLabel=\"Customized tools\">\n        <button aerisToolbarItem iconOnly aria-label=\"Bold\" [(pressed)]=\"bold\">\n          <svg [lucideIcon]=\"boldIcon\" aria-hidden=\"true\"></svg>\n        </button>\n        <button aerisToolbarItem iconOnly aria-label=\"Italic\" [(pressed)]=\"italic\">\n          <svg [lucideIcon]=\"italicIcon\" aria-hidden=\"true\"></svg>\n        </button>\n        <button aerisToolbarItem iconOnly aria-label=\"Underline\" [(pressed)]=\"underline\">\n          <svg [lucideIcon]=\"underlineIcon\" aria-hidden=\"true\"></svg>\n        </button>\n      </aeris-toolbar>\n    </div>\n  `,\n  styles: `\n    svg:where([lucideIcon]) {\n      width: var(--aeris-icon-size, 1rem);\n      height: var(--aeris-icon-size, 1rem);\n      flex-shrink: 0;\n      stroke-width: 2;\n    }\n    \n    .brand-toolbar {\n      --aeris-toolbar-background: var(--aeris-primary-soft);\n      --aeris-toolbar-item-pressed-background: var(--aeris-primary);\n      --aeris-toolbar-item-pressed-color: var(--aeris-primary-contrast);\n      --aeris-toolbar-padding-block: 0.625rem;\n      --aeris-toolbar-padding-inline: 0.625rem;\n    }\n  `\n})\nexport class ToolbarCustomDemo {\n  protected readonly boldIcon = LucideBold;\n\n  protected readonly italicIcon = LucideItalic;\n\n  protected readonly underlineIcon = LucideUnderline;\n\n  protected readonly bold = signal(false);\n\n  protected readonly italic = signal(false);\n\n  protected readonly underline = signal(false);\n}\n"
+              "code": "import { Component, signal } from '@angular/core';\nimport { AerisToolbarModule } from '@aeris-ui/core/toolbar';\nimport { LucideAlignCenter, LucideAlignLeft, LucideAlignRight, LucideArchive, LucideBold, LucideChevronDown, LucideDownload, LucideDynamicIcon, LucideEraser, LucideItalic, LucideMinus, LucideMousePointer, LucidePencil, LucidePlus, LucideRotateCcw, LucideShare2, LucideUnderline, LucideX } from '@lucide/angular';\n\n@Component({\n  selector: 'app-toolbar-custom-demo',\n  imports: [AerisToolbarModule, LucideDynamicIcon],\n  template: `\n    <div>\n      <aeris-toolbar class=\"brand-toolbar\" attached ariaLabel=\"Customized tools\">\n        <button aerisToolbarItem iconOnly aria-label=\"Bold\" [(pressed)]=\"bold\">\n          <svg [lucideIcon]=\"boldIcon\" aria-hidden=\"true\"></svg>\n        </button>\n        <button aerisToolbarItem iconOnly aria-label=\"Italic\" [(pressed)]=\"italic\">\n          <svg [lucideIcon]=\"italicIcon\" aria-hidden=\"true\"></svg>\n        </button>\n        <button aerisToolbarItem iconOnly aria-label=\"Underline\" [(pressed)]=\"underline\">\n          <svg [lucideIcon]=\"underlineIcon\" aria-hidden=\"true\"></svg>\n        </button>\n      </aeris-toolbar>\n    </div>\n  `,\n  styles: `\n    svg:where([lucideIcon]) {\n      width: var(--aeris-icon-size, 1rem);\n      height: var(--aeris-icon-size, 1rem);\n      flex-shrink: 0;\n      stroke-width: 2;\n    }\n    \n    .brand-toolbar {\n      --aeris-toolbar-background: var(--aeris-primary-soft);\n      --aeris-toolbar-padding-block: 0.625rem;\n      --aeris-toolbar-padding-inline: 0.625rem;\n    }\n  `\n})\nexport class ToolbarCustomDemo {\n  protected readonly boldIcon = LucideBold;\n\n  protected readonly italicIcon = LucideItalic;\n\n  protected readonly underlineIcon = LucideUnderline;\n\n  protected readonly bold = signal(false);\n\n  protected readonly italic = signal(false);\n\n  protected readonly underline = signal(false);\n}\n"
             }
           ]
         }
@@ -40979,7 +40979,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".compare-state-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.compare-state-grid h4 {\n  margin: 0 0 0.625rem;\n}\n\n@media (max-width: 40rem) {\n  .compare-state-grid {\n      grid-template-columns: 1fr;\n    }\n}"
+              "code": ".compare-state-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n.compare-state-grid h4 {\n  margin: 0 0 0.625rem;\n}\n\n@media (max-width: 40rem) {\n  .compare-state-grid {\n      grid-template-columns: minmax(0, 1fr);\n    }\n}"
             }
           ]
         },
@@ -43422,8 +43422,14 @@
         {
           "name": "--aeris-chip-group-selected-background",
           "type": "CSS custom property",
-          "defaultValue": "--aeris-primary-soft",
+          "defaultValue": "--aeris-primary",
           "description": "Selected group-chip background."
+        },
+        {
+          "name": "--aeris-chip-group-selected-color",
+          "type": "CSS custom property",
+          "defaultValue": "--aeris-on-primary",
+          "description": "Selected group-chip foreground."
         },
         {
           "name": "--aeris-chip-height",

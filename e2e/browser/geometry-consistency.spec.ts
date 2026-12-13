@@ -101,3 +101,126 @@ for (const [route, selector] of [
     }
   });
 }
+
+const fieldHeights = {
+  compact: [24, 28, 34, 42],
+  medium: [28, 34, 42, 50],
+  comfortable: [36, 42, 50, 58],
+};
+
+for (const [route, selector] of [
+  ['button', '#feature-sizes [preview] .aeris-button'],
+  ['split-button', '#split-sizes [preview] .aeris-split-button__control'],
+  ['input-text', '#input-sizes [preview] .aeris-input-text'],
+  ['input-mask', '#mask-sizes [preview] .aeris-input-mask__input'],
+  ['input-number', '#number-sizes [preview] .aeris-input-number__field'],
+  ['input-otp', '#otp-sizes [preview] .aeris-input-otp__slot:first-child'],
+  ['input-group', '#input-group-sizes [preview] .aeris-input-group'],
+  ['icon-field', '#icon-field-sizes [preview] .aeris-icon-field'],
+  ['multi-select', '#multi-select-sizes [preview] .aeris-multi-select__trigger'],
+  ['password', '#password-sizes [preview] input[type=password]'],
+  ['color-picker', '#color-picker-sizes [preview] .aeris-color-picker__trigger'],
+  [
+    'select',
+    '#select-native-sizes [preview] select:is(#native-xs, #native-sm, #native-md, #native-lg)',
+  ],
+]) {
+  test(`${route} renders the four single-line control heights`, async ({ page }) => {
+    await page.goto(`/components/${route}`);
+    const controls = page.locator(selector);
+    await expect(controls).toHaveCount(4);
+    for (const [density, heights] of Object.entries(fieldHeights)) {
+      await page.locator('main').evaluate((main, value) => {
+        main.setAttribute('data-aeris-density', value);
+      }, density);
+      expect(
+        await controls.evaluateAll((nodes) =>
+          nodes.map((node) => node.getBoundingClientRect().height),
+        ),
+        density,
+      ).toEqual(heights);
+    }
+  });
+}
+
+test('touch sizing is a floor and never reduces larger fields or buttons', async ({
+  createContext,
+  baseURL,
+}) => {
+  const context = await createContext({
+    baseURL,
+    hasTouch: true,
+    viewport: { width: 375, height: 812 },
+  });
+  const page = await context.newPage();
+  for (const [route, selector] of [
+    ['button', '#feature-sizes [preview] .aeris-button'],
+    ['input-text', '#input-sizes [preview] .aeris-input-text'],
+    ['date-picker', '#date-picker-sizes [preview] .aeris-date-picker__trigger'],
+    ['input-group', '#input-group-sizes [preview] .aeris-input-group'],
+  ]) {
+    await page.goto(`/components/${route}`);
+    const controls = page.locator(selector);
+    await expect(controls).toHaveCount(4);
+    await page
+      .locator('main')
+      .evaluate((main) => main.setAttribute('data-aeris-density', 'comfortable'));
+    expect(
+      await controls.evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().height),
+      ),
+      route,
+    ).toEqual([44, 44, 50, 58]);
+  }
+});
+
+for (const [route, selector] of [
+  ['checkbox', '#checkbox-sizes [preview] .aeris-checkbox'],
+  ['radio-button', '#radio-sizes [preview] .aeris-radio'],
+  ['toggle-switch', '#toggle-switch-sizes [preview] .aeris-toggle-switch'],
+]) {
+  test(`${route} aligns with the choice row scale`, async ({ page }) => {
+    await page.goto(`/components/${route}`);
+    const rows = page.locator(selector);
+    await expect(rows).toHaveCount(4);
+    expect(await rows.evaluateAll((nodes) => nodes.map((node) => node.offsetHeight))).toEqual([
+      24, 28, 32, 36,
+    ]);
+  });
+}
+
+test('comparison states fit a narrow example without horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/components/compare');
+  const preview = page.locator('#compare-states [preview]');
+  await expect(preview).toBeVisible();
+  expect(await preview.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
+});
+
+for (const [route, selector] of [
+  ['toolbar', '.aeris-toolbar__item[data-pressed]'],
+  ['paginator', 'button[aria-current="page"]'],
+  ['chip', '.aeris-chip-group__chip[data-selected]'],
+  ['code-block', 'aeris-code-block button[aria-selected="true"]'],
+  ['color-picker', '.aeris-color-picker__formats button[aria-pressed="true"]'],
+]) {
+  test(`${route} keeps the selected foreground and fill together on hover`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/components/${route}`);
+    if (route === 'color-picker') {
+      await page.locator('main [preview] .aeris-color-picker__trigger').first().click();
+    }
+    const selected = page.locator(`${selector}:visible`).first();
+    await expect(selected).toBeVisible();
+    // Contrasting local tokens catch both hard-coded colors and reversed foregrounds.
+    await selected.evaluate((item) => {
+      item.style.setProperty('--aeris-primary', 'rgb(12, 42, 63)');
+      item.style.setProperty('--aeris-on-primary', 'rgb(252, 249, 247)');
+    });
+    await expect(selected).toHaveCSS('background-color', 'rgb(12, 42, 63)');
+    await expect(selected).toHaveCSS('color', 'rgb(252, 249, 247)');
+    await selected.hover();
+    await expect(selected).toHaveCSS('background-color', 'rgb(12, 42, 63)');
+    await expect(selected).toHaveCSS('color', 'rgb(252, 249, 247)');
+  });
+}

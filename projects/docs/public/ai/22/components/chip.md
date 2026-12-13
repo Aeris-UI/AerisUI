@@ -168,7 +168,8 @@ interface AerisChipRemoveIconContext {
 | --- | --- | --- | --- |
 | `--aeris-chip-group-gap` | `CSS custom property` | `--aeris-density-gap` | Space between grouped chips. |
 | `--aeris-chip-group-selected-border` | `CSS custom property` | `--aeris-primary` | Selected group-chip border. |
-| `--aeris-chip-group-selected-background` | `CSS custom property` | `--aeris-primary-soft` | Selected group-chip background. |
+| `--aeris-chip-group-selected-background` | `CSS custom property` | `--aeris-primary` | Selected group-chip background. |
+| `--aeris-chip-group-selected-color` | `CSS custom property` | `--aeris-on-primary` | Selected group-chip foreground. |
 | `--aeris-chip-height` | `CSS custom property` | `control height − 0.5rem` | Default chip height. |
 | `--aeris-chip-sm-height` | `CSS custom property` | `control height − 0.875rem` | Small chip height. |
 | `--aeris-chip-lg-height` | `CSS custom property` | `control height + 0.125rem` | Large chip height. |

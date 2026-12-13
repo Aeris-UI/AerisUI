@@ -677,13 +677,13 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';`;
       name: '--aeris-toolbar-item-pressed-background',
       type: 'CSS value',
       defaultValue: '--aeris-primary',
-      description: 'Pressed, selected and expanded item background.',
+      description: 'Selected item background. Pressed and expanded items use --aeris-surface-3 unless overridden.',
     },
     {
       name: '--aeris-toolbar-item-pressed-color',
       type: 'CSS value',
       defaultValue: '--aeris-on-primary',
-      description: 'Pressed, selected and expanded item foreground.',
+      description: 'Selected item foreground. Pressed and expanded items use --aeris-text unless overridden.',
     },
     {
       name: '--aeris-toolbar-separator-color',

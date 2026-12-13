@@ -247,7 +247,10 @@ test('AI tokens retain the defaults and descriptions shown by all supported tabl
     ['sidebar', '--aeris-sidebar-width', '16rem'],
     ['navbar', '--aeris-navbar-background', '--aeris-surface'],
     ['kbd', '--aeris-kbd-symbol-font-family', 'system-ui, sans-serif'],
-    ['chip', '--aeris-chip-group-selected-background', '--aeris-primary-soft'],
+    ['chip', '--aeris-chip-group-selected-background', '--aeris-primary'],
+    ['chip', '--aeris-chip-group-selected-color', '--aeris-on-primary'],
+    ['toolbar', '--aeris-toolbar-item-pressed-background', '--aeris-primary'],
+    ['toolbar', '--aeris-toolbar-item-pressed-color', '--aeris-on-primary'],
     ['code-block', '--aeris-code-block-background', '--aeris-surface-2'],
   ];
   for (const [slug, name, fallback] of expected) {
