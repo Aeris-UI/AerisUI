@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -93,16 +93,22 @@ assert(
   'Published CSS must be marked as side-effectful so bundlers do not remove explicit style imports.',
 );
 
+// Check the source entry points too: a missing export cannot be found by walking exports alone.
+for (const manifest of globSync('**/ng-package.json', { cwd: sourceDirectory })) {
+  const directory = dirname(manifest).replaceAll('\\', '/');
+  const name = directory === '.' ? '.' : `./${directory}`;
+  const entry = packageManifest.exports?.[name];
+  assert(typeof entry?.types === 'string', `Missing declaration export for ${name}.`);
+  assert(typeof entry?.default === 'string', `Missing runtime export for ${name}.`);
+}
+
 for (const requiredExport of [
-  '.',
   './package.json',
   './styles/aeris.css',
   './styles/controls.css',
   './theming.scss',
   './theme-config.schema.json',
   './setup-config.schema.json',
-  './theming',
-  './theme-builder',
 ]) {
   assert(packageManifest.exports?.[requiredExport], `Package export ${requiredExport} is missing.`);
 }
@@ -167,6 +173,11 @@ if (pack.status !== 0) {
     assert(result?.entryCount > 0, 'Packed artifact is empty.');
 
     const paths = (result?.files ?? []).map((file) => file.path);
+    const packed = new Set(paths);
+    for (const target of exportTargets(packageManifest.exports)) {
+      assert(packed.has(target.slice(2)), `Published archive is missing export target ${target}.`);
+    }
+
     const forbiddenFiles = paths.filter(
       (path) =>
         (path.endsWith('.ts') && !path.endsWith('.d.ts')) ||
