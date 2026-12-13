@@ -19,6 +19,10 @@ for (const mode of ['light', 'dark']) {
       await contrast('enhanced');
       await expect.poll(border).not.toBe(standard);
       const enhanced = await border();
+      const form = page.locator('[data-fixture="forms"]');
+      for (const selector of ['.aeris-select__trigger', '.aeris-date-picker__trigger', 'textarea', '.aeris-checkbox__control']) {
+        await expect(form.locator(selector)).toHaveCSS('border-top-color', enhanced);
+      }
       const surfaces = await root.evaluate((el) =>
         ['page', 'surface', 'surface-2', 'surface-3'].map((name) =>
           getComputedStyle(el).getPropertyValue('--aeris-' + name).trim(),

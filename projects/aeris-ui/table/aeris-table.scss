@@ -50,7 +50,7 @@
 .aeris-table__filter input {
   min-height: var(--aeris-table-filter-height);
   padding: 0 var(--aeris-table-filter-padding-x);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);
@@ -299,7 +299,7 @@ th:has(> .aeris-table__resize:focus-visible) {
   width: 100%;
   min-height: var(--aeris-table-editor-height);
   padding: 0 calc(var(--aeris-table-filter-padding-x) * 0.75);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);
@@ -509,7 +509,7 @@ td[data-editable]:focus-within .aeris-table__edit-icon {
   width: 1.125rem;
   height: 1.125rem;
   margin: 0;
-  border: 1.5px solid var(--aeris-border, #efefef);
+  border: 1.5px solid var(--aeris-choice-border, #efefef);
   background: var(--aeris-surface, #fff);
   cursor: pointer;
   vertical-align: middle;

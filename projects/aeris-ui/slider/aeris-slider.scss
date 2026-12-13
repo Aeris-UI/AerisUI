@@ -73,6 +73,7 @@
 }
 
 .aeris-slider__rail {
+  box-shadow: inset 0 0 0 1px var(--aeris-filled-border, transparent);
   background: var(--aeris-slider-rail-background, var(--aeris-surface-3, #e5e5df));
 }
 

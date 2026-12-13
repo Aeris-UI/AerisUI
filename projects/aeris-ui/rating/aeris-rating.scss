@@ -73,7 +73,7 @@
   --_fitted-star-size: calc(
     (100cqi - (var(--aeris-rating-max) - 1) * var(--_fitted-gap)) / var(--aeris-rating-max)
   );
-  color: var(--aeris-rating-empty, var(--aeris-surface-3, #e5e5df));
+  color: var(--aeris-rating-empty, var(--aeris-choice-border, #999));
   transition: filter var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease);
 }
 

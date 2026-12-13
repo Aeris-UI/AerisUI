@@ -39,7 +39,7 @@
   flex: 1 1 auto;
   gap: 0.375rem;
   padding-inline: var(--_padding, var(--aeris-control-padding-x, 0.75rem));
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   transition:
@@ -65,7 +65,7 @@
 }
 
 .aeris-input-number[data-appearance='filled'] .aeris-input-number__field {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f3f3f3);
 }
 
@@ -184,7 +184,7 @@
   place-items: center;
   flex: 0 0 auto;
   padding: 0;
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   background: var(--aeris-surface-2, #f3f3f3);
   color: var(--aeris-text, #111111);
   cursor: pointer;

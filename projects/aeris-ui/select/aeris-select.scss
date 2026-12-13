@@ -276,7 +276,7 @@
   gap: var(--aeris-select-density-gap);
   margin-bottom: calc(var(--aeris-select-density-gap) * 0.5);
   padding: 0 var(--aeris-select-option-padding-x);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: calc(
     var(
         --aeris-select-panel-radius,

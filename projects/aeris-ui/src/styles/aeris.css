@@ -732,12 +732,14 @@
   --aeris-control-border: var(--aeris-control-border-standard);
   --aeris-choice-border: color-mix(in oklch, var(--aeris-control-border) 70%, var(--aeris-text));
   --aeris-filled-border: transparent;
+  --aeris-track-border: initial;
 }
 
 [data-aeris-control-contrast='enhanced'] {
   --aeris-control-border: var(--aeris-control-border-enhanced);
   --aeris-choice-border: var(--aeris-control-border);
   --aeris-filled-border: var(--aeris-control-border);
+  --aeris-track-border: var(--aeris-control-border);
 }
 
 @media (prefers-contrast: more) {
@@ -746,6 +748,7 @@
     --aeris-control-border: var(--aeris-control-border-enhanced);
     --aeris-choice-border: var(--aeris-control-border);
     --aeris-filled-border: var(--aeris-control-border);
+    --aeris-track-border: var(--aeris-control-border);
   }
 }
 

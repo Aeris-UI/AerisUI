@@ -55,7 +55,7 @@
   width: 100%;
   min-height: var(--aeris-tree-table-filter-height);
   padding: 0 var(--aeris-tree-table-filter-padding-x);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);
@@ -67,7 +67,7 @@
   width: 100%;
   min-height: var(--aeris-tree-table-editor-height);
   padding: 0 calc(var(--aeris-tree-table-filter-padding-x) * 0.75);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);
