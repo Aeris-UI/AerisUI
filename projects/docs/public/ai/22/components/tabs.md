@@ -103,9 +103,9 @@ interface AerisTabChangeEvent {
 | --- | --- | --- | --- |
 | `--aeris-tabs-border` | `CSS custom property` | — | Line and scroll-control borders. |
 | `--aeris-tabs-text` | `CSS custom property` | — | Inactive tab text. |
-| `--aeris-tabs-active-text` | `CSS custom property` | — | Selected line-tab text. |
+| `--aeris-tabs-active-text` | `CSS custom property` | — | Selected tab text and inherited icon color. |
 | `--aeris-tabs-indicator` | `CSS custom property` | — | Selected line indicator. |
-| `--aeris-tabs-hover` | `CSS custom property` | — | Hover surface. |
+| `--aeris-tabs-hover` | `CSS custom property` | — | Unselected pill hover surface. |
 | `--aeris-tabs-list-background` | `CSS custom property` | — | Pill-list surface. |
 | `--aeris-tabs-active-background` | `CSS custom property` | — | Selected pill surface. |
 | `--aeris-tabs-radius` | `CSS custom property` | — | Tab and list corner radius. |

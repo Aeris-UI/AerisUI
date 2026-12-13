@@ -27995,7 +27995,7 @@
           "name": "--aeris-tabs-active-text",
           "type": "CSS custom property",
           "defaultValue": "",
-          "description": "Selected line-tab text."
+          "description": "Selected tab text and inherited icon color."
         },
         {
           "name": "--aeris-tabs-indicator",
@@ -28007,7 +28007,7 @@
           "name": "--aeris-tabs-hover",
           "type": "CSS custom property",
           "defaultValue": "",
-          "description": "Hover surface."
+          "description": "Unselected pill hover surface."
         },
         {
           "name": "--aeris-tabs-list-background",
