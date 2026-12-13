@@ -89,7 +89,11 @@ export class AerisOrganizationChartEmptyTemplate {
               class="aeris-organization-chart__branch"
               role="treeitem"
               [tabIndex]="activeKey() === key ? 0 : -1"
-              [attr.aria-label]="hasChildren(node) || !node.label ? nodeAriaLabel(node) : null"
+              [attr.aria-label]="
+                !node.label || (hasChildren(node) && !nodeTemplateDirective())
+                  ? nodeAriaLabel(node)
+                  : null
+              "
               [attr.aria-selected]="selectionMode() ? isSelected(key) : null"
               [attr.aria-expanded]="hasChildren(node) ? !isCollapsed(key) : null"
               [attr.data-aeris-key]="key"
@@ -289,7 +293,7 @@ export class AerisOrganizationChart<TData = unknown> {
   }
 
   protected nodeAriaLabel(node: AerisOrganizationChartNode<TData>): string {
-    // A branch owns its child group. Name the visible card, not the subtree or toggle.
+    // Default branches use their own label and type. Projected cards supply their own text.
     if (node.label && node.type && !this.nodeTemplateDirective()) {
       return node.label + ' ' + node.type;
     }

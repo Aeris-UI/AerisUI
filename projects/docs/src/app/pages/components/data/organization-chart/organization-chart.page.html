@@ -129,7 +129,7 @@
                         class="person-card__avatar"
                         size="sm"
                         [label]="initials($any(node).data?.name)"
-                        [ariaLabel]="$any(node).data?.name ?? 'Team member'"
+                        decorative
                       />
                       <span>
                         <strong>{{ $any(node).data?.name }}</strong>
@@ -153,7 +153,7 @@
           class="person-card__avatar"
           size="sm"
           [label]="initials($any(node).data?.name)"
-          [ariaLabel]="$any(node).data?.name ?? 'Team member'"
+          decorative
         /&gt;
         &lt;span&gt;
           &lt;strong&gt;&#123;&#123; $any(node).data?.name &#125;&#125;&lt;/strong&gt;

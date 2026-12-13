@@ -20,6 +20,11 @@ test('composed card, avatar and table examples use Aeris components and contain 
     const example = page.locator(`#${id} .preview`);
     await example.scrollIntoViewIfNeeded();
     await expect(example.locator(selector).first()).toBeVisible();
+    if (route === 'organization-chart') {
+      const root = example.getByRole('treeitem').first();
+      await expect(root).toHaveAccessibleName(/^Maya Chen Chief Executive Officer( Collapse node)?$/);
+      await expect(root.getByRole('button').first()).toHaveAccessibleName('Collapse node');
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       391,
     );
