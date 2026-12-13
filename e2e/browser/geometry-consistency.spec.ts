@@ -87,7 +87,7 @@ for (const [route, selector] of [
     const input = page.locator(`main ${selector}`).first();
     await expect(input).toBeVisible();
     for (const [density, padding, height] of [
-      ['compact', 8.5, 26],
+      ['compact', 8.5, 28],
       ['medium', 10.2, 34],
       ['comfortable', 11.9, 42],
     ] as const) {

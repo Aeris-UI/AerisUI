@@ -70,7 +70,7 @@ kbd.aeris-kbd[data-variant='ghost'] {
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #222222);
   font: inherit;
-  font-size: var(--aeris-font-size-lg, 0.875rem);
+  font-size: var(--aeris-control-font-size, 0.875rem);
   box-shadow: none;
   transition:
     border-color var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease),
@@ -101,19 +101,19 @@ kbd.aeris-kbd[data-variant='ghost'] {
   background-position: left var(--_aeris-native-padding-x) center;
 }
 .aeris-native-select[data-control-size='xs'] {
-  min-block-size: calc(var(--aeris-control-height, 2.625rem) - 0.875rem);
-  --_aeris-native-padding-x: calc(var(--aeris-control-padding-x, 0.75rem) * 0.75);
-  font-size: var(--aeris-font-size-sm, 0.75rem);
+  min-block-size: var(--aeris-control-height-xs, 1.75rem);
+  --_aeris-native-padding-x: var(--aeris-control-padding-x-xs, 0.5625rem);
+  font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 .aeris-native-select[data-control-size='sm'] {
-  min-block-size: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
-  --_aeris-native-padding-x: calc(var(--aeris-control-padding-x, 0.75rem) * 0.85);
-  font-size: var(--aeris-font-size-md, 0.8125rem);
+  min-block-size: var(--aeris-control-height-sm, 2.125rem);
+  --_aeris-native-padding-x: var(--aeris-control-padding-x-sm, 0.6375rem);
+  font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 .aeris-native-select[data-control-size='lg'] {
-  min-block-size: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
-  --_aeris-native-padding-x: calc(var(--aeris-control-padding-x, 0.75rem) * 1.15);
-  font-size: var(--aeris-font-size-xl, 0.9375rem);
+  min-block-size: var(--aeris-control-height-lg, 3.125rem);
+  --_aeris-native-padding-x: var(--aeris-control-padding-x-lg, 0.8625rem);
+  font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 .aeris-native-select--fluid {
   inline-size: 100%;
@@ -142,21 +142,21 @@ kbd.aeris-kbd[data-variant='ghost'] {
 }
 
 .aeris-input-text--xs {
-  min-height: calc(var(--aeris-control-height, 2.625rem) - 0.875rem);
-  padding-inline: calc(var(--aeris-control-padding-x, 0.75rem) * 0.75);
-  font-size: var(--aeris-font-size-sm, 0.75rem);
+  min-height: var(--aeris-control-height-xs, 1.75rem);
+  padding-inline: var(--aeris-control-padding-x-xs, 0.5625rem);
+  font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 
 .aeris-input-text--sm {
-  min-height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
-  padding-inline: calc(var(--aeris-control-padding-x, 0.75rem) * 0.85);
-  font-size: var(--aeris-font-size-md, 0.8125rem);
+  min-height: var(--aeris-control-height-sm, 2.125rem);
+  padding-inline: var(--aeris-control-padding-x-sm, 0.6375rem);
+  font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 .aeris-input-text--lg {
-  min-height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
-  padding-inline: calc(var(--aeris-control-padding-x, 0.75rem) * 1.15);
-  font-size: var(--aeris-font-size-xl, 0.9375rem);
+  min-height: var(--aeris-control-height-lg, 3.125rem);
+  padding-inline: var(--aeris-control-padding-x-lg, 0.8625rem);
+  font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 
 .aeris-input-text--fluid {
@@ -267,8 +267,8 @@ kbd.aeris-kbd[data-variant='ghost'] {
   --aeris-textarea-vertical-padding: 16px;
 
   min-height: 4rem;
-  padding: var(--aeris-item-padding-y, 0.5rem) calc(var(--aeris-control-padding-x, 0.75rem) * 0.75);
-  font-size: var(--aeris-font-size-sm, 0.75rem);
+  padding: var(--aeris-item-padding-y, 0.5rem) var(--aeris-control-padding-x-xs, 0.5625rem);
+  font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 
 .aeris-textarea--sm {
@@ -277,8 +277,8 @@ kbd.aeris-kbd[data-variant='ghost'] {
 
   min-height: 4.75rem;
   padding: calc(var(--aeris-item-padding-y, 0.5rem) + 0.0625rem)
-    calc(var(--aeris-control-padding-x, 0.75rem) * 0.85);
-  font-size: var(--aeris-font-size-md, 0.8125rem);
+    var(--aeris-control-padding-x-sm, 0.6375rem);
+  font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 .aeris-textarea--lg {
@@ -287,8 +287,8 @@ kbd.aeris-kbd[data-variant='ghost'] {
 
   min-height: 6.5rem;
   padding: calc(var(--aeris-item-padding-y, 0.5rem) + 0.25rem)
-    calc(var(--aeris-control-padding-x, 0.75rem) * 1.15);
-  font-size: var(--aeris-font-size-xl, 0.9375rem);
+    var(--aeris-control-padding-x-lg, 0.8625rem);
+  font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 
 .aeris-textarea[rows='1'] {
