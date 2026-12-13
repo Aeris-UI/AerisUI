@@ -281,6 +281,7 @@ let nextSelectId = 0;
         <div
           #optionsPanel
           class="aeris-select__panel"
+          data-aeris-option-panel
           [aerisInternalAppendTo]="appendTo()"
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [aerisInternalAppendToAnchor]="this.control()?.nativeElement ?? null"

@@ -212,6 +212,7 @@ let treeSelectId = 0;
           (pointercancel)="endPanelPointerInteraction()"
           (click)="endPanelPointerInteraction()"
           class="aeris-tree-select__panel"
+          data-aeris-option-panel
           [aerisInternalAppendTo]="appendTo()"
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [aerisInternalAppendToAnchor]="this.control()?.nativeElement ?? null"

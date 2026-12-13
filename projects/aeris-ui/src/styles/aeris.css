@@ -604,6 +604,20 @@
   }
 }
 
+/* Keep filters and actions stationary. Only the options should scroll. */
+[data-aeris-option-panel][data-viewport-constrained] {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-aeris-option-panel][data-viewport-constrained] > :is([role='listbox'], [role='tree']) {
+  min-block-size: max(3rem, var(--aeris-item-height, 2.5rem));
+}
+
+[data-aeris-option-panel][data-viewport-constrained] > :not([role='listbox'], [role='tree']) {
+  flex-shrink: 0;
+}
+
 @keyframes aeris-backdrop-enter {
   from {
     opacity: 0;

@@ -20,6 +20,7 @@ import {
   aerisInternalPositionAnchoredOverlay,
 } from './aeris-overlay-position';
 
+import { aerisInternalRevealOption } from './aeris-option-visibility';
 import { aerisInternalObserveViewport, aerisInternalViewportBounds } from './aeris-viewport';
 import {
   ɵisTopmostAerisOverlay,
@@ -322,11 +323,22 @@ export class ɵAerisAppendTo {
           ? anchorRect.top - viewportBounds.top - this.aerisInternalAppendToOffset()
           : availableHeight;
     const constrainedHeight = Math.max(0, Math.min(availableHeight, placementHeight));
+    const optionPanel = this.element.hasAttribute('data-aeris-option-panel');
+    const previousHeight = panelRect.height;
     if (naturalHeight > constrainedHeight && constrainedHeight > 0) {
       this.element.style.maxHeight = `${Math.floor(constrainedHeight)}px`;
       this.element.style.overflowY = 'auto';
       this.element.style.overscrollBehavior = 'contain';
       this.element.setAttribute('data-viewport-constrained', 'true');
+      // At high zoom even the filter and one row may not fit beside the anchor.
+      // Borrow only the missing space, without introducing a second scrollport.
+      if (optionPanel && constrainedHeight < availableHeight) {
+        const overflow = this.element.scrollHeight - this.element.clientHeight;
+        if (overflow > 0) {
+          this.element.style.maxHeight =
+            Math.floor(Math.min(availableHeight, constrainedHeight + overflow + 1)) + 'px';
+        }
+      }
       panelRect = this.element.getBoundingClientRect();
     } else if (wasHeightConstrained) {
       this.element.style.removeProperty('max-height');
@@ -334,7 +346,25 @@ export class ɵAerisAppendTo {
       this.element.removeAttribute('data-viewport-constrained');
       panelRect = this.element.getBoundingClientRect();
     }
+    // The virtual keyboard can shrink the list after focus has already moved.
+    if (optionPanel && panelRect.height < previousHeight) {
+      const id = this.document.activeElement?.getAttribute('aria-activedescendant');
+      const active = id && this.document.getElementById(id);
+      if (active && this.element.contains(active)) {
+        const list = active.closest<HTMLElement>('[role="listbox"], [role="tree"]');
+        if (list) aerisInternalRevealOption(list, active);
+      }
+    }
     point = position();
+    if (optionPanel && anchorIntersectsViewport && panelRect.height > constrainedHeight) {
+      point = {
+        ...point,
+        y: Math.max(
+          viewportBounds.top,
+          Math.min(point.y, viewportBounds.bottom - panelRect.height),
+        ),
+      };
+    }
     if (
       !this.element.hasAttribute('data-viewport-constrained') &&
       !this.element.hasAttribute('data-viewport-constrained-width')

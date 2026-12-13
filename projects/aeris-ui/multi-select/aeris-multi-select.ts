@@ -228,6 +228,7 @@ let multiSelectId = 0;
         <div
           #optionsPanel
           class="aeris-multi-select__panel"
+          data-aeris-option-panel
           (pointerdown)="handlePanelPointerDown($event)"
           (pointercancel)="endPanelPointerInteraction()"
           (click)="endPanelPointerInteraction()"
