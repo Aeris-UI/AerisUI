@@ -752,6 +752,14 @@
   backdrop-filter: saturate(var(--aeris-glass-saturation)) blur(var(--aeris-glass-blur));
 }
 
+/* Touch targets are a minimum, never a replacement for a larger control size. */
+@media (pointer: coarse) {
+  :root,
+  [data-aeris-density] {
+    --_aeris-touch-min: var(--aeris-touch-target-size, 2.75rem);
+  }
+}
+
 /* System colors, not palette colors, identify controls when shadows and fills are removed. */
 @media (forced-colors: active) {
   :is([class^='aeris-'], [class*=' aeris-']):focus-visible,

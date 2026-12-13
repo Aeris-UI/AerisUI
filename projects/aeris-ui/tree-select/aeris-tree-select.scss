@@ -10,13 +10,14 @@
   );
 
   display: inline-block;
-  min-width: 14rem;
+  min-width: min(100%, 14rem);
   max-width: 100%;
   color: var(--aeris-tree-select-text, var(--aeris-text, #111111));
   font: inherit;
 }
 
 :host([data-fluid]) {
+  min-width: 0;
   width: 100%;
 }
 
@@ -58,7 +59,7 @@
 
 .aeris-tree-select__trigger {
   width: 100%;
-  min-height: var(--aeris-tree-select-height);
+  min-height: max(var(--aeris-tree-select-height), var(--_aeris-touch-min, 0px));
   display: flex;
   align-items: center;
   padding: 0 2.75rem 0 var(--aeris-tree-select-padding);

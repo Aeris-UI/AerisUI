@@ -9,7 +9,7 @@
   );
 
   display: inline-block;
-  min-width: 13rem;
+  min-width: min(100%, 13rem);
   max-width: 100%;
   color: var(--aeris-date-picker-text, var(--aeris-text, #111111));
   font: inherit;
@@ -133,7 +133,7 @@
 
 .aeris-date-picker__trigger {
   width: 100%;
-  min-height: var(--aeris-date-picker-height);
+  min-height: max(var(--aeris-date-picker-height), var(--_aeris-touch-min, 0px));
   display: flex;
   align-items: center;
   padding: 0 3rem 0 var(--aeris-date-picker-padding);
@@ -741,7 +741,7 @@
 }
 
 @include aeris-mobile.input-font('input');
-@include aeris-mobile.targets('button:not(.aeris-date-picker__day)');
+@include aeris-mobile.targets('button:not(.aeris-date-picker__day, .aeris-date-picker__trigger)');
 
 @include aeris-icons.custom-icon;
 @include aeris-icons.rotate('.aeris-date-picker__nav span', 90deg);

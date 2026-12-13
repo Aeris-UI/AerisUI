@@ -53,7 +53,7 @@
 
 .aeris-cascade-select__trigger {
   width: 100%;
-  min-height: var(--aeris-cascade-select-height);
+  min-height: max(var(--aeris-cascade-select-height), var(--_aeris-touch-min, 0px));
   display: flex;
   align-items: center;
   gap: calc(var(--aeris-cascade-select-density-gap) + 0.25rem);

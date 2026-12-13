@@ -33,7 +33,7 @@
 
 .aeris-input-number__field {
   min-width: 0;
-  min-height: var(--_height);
+  min-height: max(var(--_height), var(--_aeris-touch-min, 0px));
   display: flex;
   align-items: center;
   flex: 1 1 auto;
@@ -367,7 +367,7 @@
   }
 }
 
-@include aeris-mobile.input-font('input');
+@include aeris-mobile.input-font('.aeris-input-number[data-size] .aeris-input-number__input');
 
 @media (pointer: coarse) {
   .aeris-input-number__stack {

@@ -22,7 +22,7 @@
 .aeris-input-mask__input {
   width: auto;
   max-width: 100%;
-  min-height: var(--_height);
+  min-height: max(var(--_height), var(--_aeris-touch-min, 0px));
   padding: 0 var(--aeris-control-padding-x, 0.75rem);
   border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
@@ -173,6 +173,6 @@
   }
 }
 
-@include aeris-mobile.input-font('input');
+@include aeris-mobile.input-font('.aeris-input-mask[data-size] .aeris-input-mask__input');
 
 @include aeris-icons.custom-icon;

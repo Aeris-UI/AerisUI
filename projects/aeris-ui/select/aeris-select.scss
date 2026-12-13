@@ -67,7 +67,7 @@
 .aeris-select__trigger {
   position: relative;
   width: 100%;
-  min-height: var(--aeris-select-height);
+  min-height: max(var(--aeris-select-height), var(--_aeris-touch-min, 0px));
   display: flex;
   align-items: center;
   justify-content: space-between;

@@ -1,5 +1,4 @@
 @use '../src/styles/icon-artwork' as artwork;
-@use '../src/styles/mobile' as aeris-mobile;
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 // Selection is opt-in; ordinary action buttons do not receive these attributes.
@@ -355,4 +354,9 @@
   }
 }
 
-@include aeris-mobile.targets(':host');
+@media (pointer: coarse) {
+  :host {
+    min-inline-size: var(--aeris-touch-target-size, 2.75rem);
+    min-block-size: max(var(--_height), var(--aeris-touch-target-size, 2.75rem));
+  }
+}

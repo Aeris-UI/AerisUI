@@ -99,7 +99,7 @@
 
 .aeris-icon-field input:not([type='checkbox']):not([type='radio']):not(.aeris-input-text),
 .aeris-icon-field select {
-  min-height: var(--aeris-control-height, 2.625rem);
+  min-height: max(var(--aeris-control-height, 2.625rem), var(--_aeris-touch-min, 0px));
   padding-block: 0;
   padding-inline: 0.75rem;
 }
@@ -169,19 +169,19 @@
 
 .aeris-icon-field--xs input:not([type='checkbox']):not([type='radio']):not(.aeris-input-text),
 .aeris-icon-field--xs select {
-  min-height: var(--aeris-control-height-xs, 1.75rem);
+  min-height: max(var(--aeris-control-height-xs, 1.75rem), var(--_aeris-touch-min, 0px));
   font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 
 .aeris-icon-field--sm input:not([type='checkbox']):not([type='radio']):not(.aeris-input-text),
 .aeris-icon-field--sm select {
-  min-height: var(--aeris-control-height-sm, 2.125rem);
+  min-height: max(var(--aeris-control-height-sm, 2.125rem), var(--_aeris-touch-min, 0px));
   font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 .aeris-icon-field--lg input:not([type='checkbox']):not([type='radio']):not(.aeris-input-text),
 .aeris-icon-field--lg select {
-  min-height: var(--aeris-control-height-lg, 3.125rem);
+  min-height: max(var(--aeris-control-height-lg, 3.125rem), var(--_aeris-touch-min, 0px));
   font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 

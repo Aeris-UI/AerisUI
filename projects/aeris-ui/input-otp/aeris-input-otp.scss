@@ -25,8 +25,8 @@
 }
 
 .aeris-input-otp__slot {
-  width: var(--_slot-size);
-  height: var(--_slot-size);
+  width: max(var(--_slot-size), var(--_aeris-touch-min, 0px));
+  height: max(var(--_slot-size), var(--_aeris-touch-min, 0px));
   min-width: 0;
   padding: 0;
   border: 1px solid var(--aeris-control-border, #efefef);
@@ -136,4 +136,4 @@
   }
 }
 
-@include aeris-mobile.input-font('input');
+@include aeris-mobile.input-font('.aeris-input-otp:not([data-size="lg"]) .aeris-input-otp__slot');
