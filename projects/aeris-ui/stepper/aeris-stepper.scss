@@ -12,13 +12,13 @@
 }
 
 :host([data-size='sm']) {
-  --_aeris-stepper-trigger-size: calc(var(--aeris-control-height-sm, 2.125rem) - 0.25rem);
+  --_aeris-stepper-trigger-size: calc(var(--_aeris-height-sm, 2.125rem) - 0.25rem);
   --_aeris-stepper-gap: 0.5rem;
   --_aeris-stepper-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 :host([data-size='lg']) {
-  --_aeris-stepper-trigger-size: calc(var(--aeris-control-height-lg, 3.125rem) - 0.375rem);
+  --_aeris-stepper-trigger-size: calc(var(--_aeris-height-lg, 3.125rem) - 0.375rem);
   --_aeris-stepper-gap: 1rem;
   --_aeris-stepper-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }

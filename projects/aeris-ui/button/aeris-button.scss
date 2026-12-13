@@ -156,19 +156,19 @@
 }
 
 :host(.aeris-button--xs) {
-  --_height: var(--aeris-control-height-xs, 1.75rem);
+  --_height: var(--_aeris-height-xs, 1.75rem);
   padding-inline: calc(var(--aeris-action-padding-inline, 1.0625rem) - 0.4375rem);
   font-size: var(--aeris-font-size-xs, 0.6875rem);
 }
 
 :host(.aeris-button--sm) {
-  --_height: var(--aeris-control-height-sm, 2.125rem);
+  --_height: var(--_aeris-height-sm, 2.125rem);
   padding-inline: calc(var(--aeris-action-padding-inline, 1.0625rem) - 0.25rem);
   font-size: var(--aeris-font-size-sm, 0.75rem);
 }
 
 :host(.aeris-button--lg) {
-  --_height: var(--aeris-control-height-lg, 3.125rem);
+  --_height: var(--_aeris-height-lg, 3.125rem);
   padding-inline: calc(var(--aeris-action-padding-inline, 1.0625rem) + 0.25rem);
   font-size: var(--aeris-font-size-lg, 0.875rem);
 }

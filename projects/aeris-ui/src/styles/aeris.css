@@ -485,10 +485,6 @@
   --aeris-surface-padding: calc(var(--aeris-item-padding-x) + var(--aeris-density-gap));
   --aeris-surface-padding-lg: calc(var(--aeris-item-padding-x) + var(--aeris-density-gap) * 2);
   --aeris-content-gap: calc(var(--aeris-density-gap) * 2);
-  /* Keep compact controls tall enough for their text, icons and borders. */
-  --aeris-control-height-xs: max(1.5rem, calc(var(--aeris-control-height) - 0.875rem));
-  --aeris-control-height-sm: max(1.75rem, calc(var(--aeris-control-height) - 0.5rem));
-  --aeris-control-height-lg: calc(var(--aeris-control-height) + 0.5rem);
   --aeris-control-padding-x-xs: calc(var(--aeris-control-padding-x) * 0.75);
   --aeris-control-padding-x-sm: calc(var(--aeris-control-padding-x) * 0.85);
   --aeris-control-padding-x-lg: calc(var(--aeris-control-padding-x) * 1.15);
@@ -501,11 +497,52 @@
   --aeris-choice-height-sm: max(1.75rem, var(--_aeris-touch-min, 0px));
   --aeris-choice-height: max(2rem, var(--_aeris-touch-min, 0px));
   --aeris-choice-height-lg: max(2.25rem, var(--_aeris-touch-min, 0px));
-  --aeris-compact-action-size: max(2rem, var(--aeris-control-height-sm), var(--_aeris-touch-min, 0px));
-  --aeris-action-height: var(--aeris-control-height);
   --aeris-action-padding-inline: calc(var(--aeris-control-padding-x) + 0.3125rem);
   --aeris-action-gap: var(--aeris-density-gap);
   --aeris-action-icon-size: var(--aeris-icon-size);
+}
+
+/* Resolve size defaults where controls consume them, not on a distant theme
+   root. Local base heights and explicit overrides can then coexist. */
+:where(
+  .aeris-button,
+  .aeris-input-text,
+  .aeris-native-select,
+  aeris-accordion,
+  aeris-auto-complete,
+  aeris-cascade-select,
+  aeris-checkbox,
+  aeris-chip,
+  aeris-code-block,
+  aeris-color-picker,
+  aeris-date-picker,
+  aeris-galleria,
+  aeris-icon-field,
+  aeris-input-group,
+  aeris-input-mask,
+  aeris-input-number,
+  aeris-input-otp,
+  aeris-menubar,
+  aeris-multi-select,
+  aeris-order-list,
+  aeris-paginator,
+  aeris-password,
+  aeris-pick-list,
+  aeris-radio-button,
+  aeris-select,
+  aeris-stepper,
+  aeris-tabs,
+  aeris-toggle-switch,
+  aeris-toolbar,
+  aeris-tree-select
+) {
+  --_aeris-height-xs: var(--aeris-control-height-xs, max(1.5rem, var(--aeris-control-height) - 0.875rem));
+  --_aeris-height-sm: var(--aeris-control-height-sm, max(1.75rem, var(--aeris-control-height) - 0.5rem));
+  --_aeris-height-lg: var(--aeris-control-height-lg, calc(var(--aeris-control-height) + 0.5rem));
+  --_aeris-compact-action: var(
+    --aeris-compact-action-size,
+    max(2rem, var(--_aeris-height-sm), var(--_aeris-touch-min, 0px))
+  );
 }
 
 [data-aeris-density='compact'] {

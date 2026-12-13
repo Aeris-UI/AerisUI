@@ -10,7 +10,7 @@
 
 .aeris-paginator {
   --_gap: min(0.25rem, calc(var(--aeris-density-gap, 0.5rem) / 2));
-  --_size: var(--aeris-compact-action-size, 2.125rem);
+  --_size: var(--_aeris-compact-action, 2.125rem);
   // Preserve room for the current page and its neighbors beside the page-size trigger.
   --_button-width: min(2.5rem, var(--_size));
   position: relative;

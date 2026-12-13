@@ -34,19 +34,19 @@
 }
 
 .aeris-date-picker[data-size='xs'] {
-  --aeris-date-picker-height: var(--aeris-control-height-xs, 1.75rem);
+  --aeris-date-picker-height: var(--_aeris-height-xs, 1.75rem);
   --aeris-date-picker-font-size: var(--aeris-control-font-size-xs, 0.75rem);
   --aeris-date-picker-padding: var(--aeris-control-padding-x-xs, 0.5625rem);
 }
 
 .aeris-date-picker[data-size='sm'] {
-  --aeris-date-picker-height: var(--aeris-control-height-sm, 2.125rem);
+  --aeris-date-picker-height: var(--_aeris-height-sm, 2.125rem);
   --aeris-date-picker-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
   --aeris-date-picker-padding: var(--aeris-control-padding-x-sm, 0.6375rem);
 }
 
 .aeris-date-picker[data-size='lg'] {
-  --aeris-date-picker-height: var(--aeris-control-height-lg, 3.125rem);
+  --aeris-date-picker-height: var(--_aeris-height-lg, 3.125rem);
   --aeris-date-picker-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
   --aeris-date-picker-padding: var(--aeris-control-padding-x-lg, 0.8625rem);
 }

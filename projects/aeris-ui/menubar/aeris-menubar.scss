@@ -549,7 +549,7 @@
 }
 
 :host([data-size='sm']) {
-  --aeris-menubar-item-height: var(--aeris-control-height-sm, 2.125rem);
+  --aeris-menubar-item-height: var(--_aeris-height-sm, 2.125rem);
   --aeris-menubar-item-padding: 0 calc(var(--aeris-action-padding-inline, 1.0625rem) - 0.25rem);
   --aeris-menubar-font-size: var(--aeris-font-size-sm, 0.75rem);
   --aeris-menubar-submenu-font-size: var(--aeris-font-size-sm, 0.75rem);
@@ -557,7 +557,7 @@
 }
 
 :host([data-size='lg']) {
-  --aeris-menubar-item-height: var(--aeris-control-height-lg, 3.125rem);
+  --aeris-menubar-item-height: var(--_aeris-height-lg, 3.125rem);
   --aeris-menubar-item-padding: 0 calc(var(--aeris-action-padding-inline, 1.0625rem) + 0.25rem);
   --aeris-menubar-font-size: var(--aeris-font-size-lg, 0.875rem);
   --aeris-menubar-submenu-font-size: var(--aeris-font-size-lg, 0.875rem);

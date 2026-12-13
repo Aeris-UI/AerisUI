@@ -51,8 +51,8 @@
 }
 
 .aeris-order-list__controls button {
-  width: var(--aeris-compact-action-size, 2.125rem);
-  height: var(--aeris-compact-action-size, 2.125rem);
+  width: var(--_aeris-compact-action, 2.125rem);
+  height: var(--_aeris-compact-action, 2.125rem);
   display: grid;
   place-items: center;
   padding: 0;

@@ -512,7 +512,7 @@
   --aeris-sidebar-border: transparent;
   --aeris-sidebar-padding: 0;
   --aeris-sidebar-gap: 0;
-  --aeris-sidebar-item-height: var(--aeris-control-height-sm);
+  --aeris-sidebar-item-height: var(--aeris-control-height-sm, max(1.75rem, var(--aeris-control-height) - 0.5rem));
   min-width: 0;
 }
 

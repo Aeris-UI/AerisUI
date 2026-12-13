@@ -13,7 +13,7 @@
 }
 
 :host([data-size='sm']) {
-  --_trigger-min-height: var(--aeris-control-height-sm, 2.125rem);
+  --_trigger-min-height: var(--_aeris-height-sm, 2.125rem);
   --_trigger-padding-block: var(--aeris-item-padding-y, 0.5rem);
   --_trigger-padding-inline: var(--aeris-surface-padding-sm, 0.875rem);
   --_panel-padding-block: 0 var(--aeris-surface-padding-sm, 0.875rem);
@@ -22,7 +22,7 @@
 }
 
 :host([data-size='lg']) {
-  --_trigger-min-height: var(--aeris-control-height-lg, 3.125rem);
+  --_trigger-min-height: var(--_aeris-height-lg, 3.125rem);
   --_trigger-padding-block: var(--aeris-surface-padding, 1.25rem);
   --_trigger-padding-inline: var(--aeris-surface-padding-lg, 1.75rem);
   --_panel-padding-block: 0 var(--aeris-surface-padding-lg, 1.75rem);

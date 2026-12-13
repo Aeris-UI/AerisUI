@@ -12,15 +12,15 @@
   color: inherit;
 }
 :host([data-size='xs']) {
-  --aeris-date-picker-input-height: var(--aeris-control-height-xs, 1.75rem);
+  --aeris-date-picker-input-height: var(--_aeris-height-xs, 1.75rem);
   --aeris-date-picker-input-font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 :host([data-size='sm']) {
-  --aeris-date-picker-input-height: var(--aeris-control-height-sm, 2.125rem);
+  --aeris-date-picker-input-height: var(--_aeris-height-sm, 2.125rem);
   --aeris-date-picker-input-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 :host([data-size='lg']) {
-  --aeris-date-picker-input-height: var(--aeris-control-height-lg, 3.125rem);
+  --aeris-date-picker-input-height: var(--_aeris-height-lg, 3.125rem);
   --aeris-date-picker-input-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 .aeris-date-picker-input {
