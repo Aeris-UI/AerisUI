@@ -8,7 +8,7 @@ for every Aeris release.
 - The Aeris major version matches the Angular major version it supports.
 - Minor releases add backward-compatible Aeris features within an Angular release line.
 - Patch releases contain backward-compatible fixes and documentation corrections.
-- Prereleases use standard identifiers such as `22.0.0-alpha.0` and `22.0.0-rc.0`.
+- Prereleases use standard identifiers such as `22.0.0-alpha.0`, `22.0.0-beta.0` and `22.0.0-rc.0`.
 - Alpha and beta releases may simplify or replace public APIs without a compatibility layer when
   consumer testing reveals a cleaner design. Every such change requires exact migration notes.
 - Beginning with the first stable release, public APIs are not intentionally broken within an Aeris
@@ -26,12 +26,15 @@ for every Aeris release.
    `projects/aeris-ui/src/public-api.ts`.
 3. Update `AERIS_CURRENT_VERSION` and `AERIS_ANGULAR_PEER_RANGE` in
    `projects/docs/src/app/data/aeris-version.ts`, then update the compatibility matrix and release
-   notes in `projects/docs/src/app/pages/guides/release-data.ts`.
+   notes in `projects/docs/src/app/pages/guides/release-data.ts`. Update pinned versions in the
+   repository and package READMEs.
 4. Move completed entries from `Unreleased` into a dated version in `CHANGELOG.md`.
 5. Add release-specific migration steps and an `ng update` migration when an API, token, markup
    contract, behavior, or dependency requirement changes.
-6. Run `npm run check:versions`, `npm run check:package`, `npm run check:mcp-package`, the complete
-   library and MCP tests, and both production builds. Use `npm run pack:lib` to create the exact
+6. Regenerate the search metadata and versioned guides with `npm run generate:seo` and
+   `npm run generate:ai-docs`. Include the generated files in the release commit. Run
+   `npm run build`, `npm test`, and `npm run check:minimum-angular` to verify production builds,
+   packages, and consumers. Use `npm run pack:lib` to create the exact
    library tarball and `npm run pack:mcp` to create the exact MCP tarball from fresh production
    builds; never publish the output of `npm start` or `watch:lib`.
 7. Merge the verified release pull request, then create a GitHub Release whose tag is exactly
