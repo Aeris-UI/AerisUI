@@ -29,6 +29,7 @@
     "test:e2e": "npm run build:lib && npm run test:e2e:run",
     "test:e2e:run": "playwright test",
     "test:e2e:critical": "playwright test --project=chromium --project=firefox --project=webkit --project=component-smoke --project=docs-layout-chromium --project=docs-quality-firefox --project=docs-layout-webkit --project=mobile-chromium --project=mobile-webkit --project=accessibility",
+    "test:e2e:catalog-a11y": "playwright test --project=catalog-accessibility",
     "test:e2e:visual": "playwright test --project=visual-baselines",
     "test:release": "node --test tools/release-metadata.spec.mjs tools/release-publish-verification.spec.mjs tools/release-workflow.spec.mjs",
     "test:theme-cli": "node tools/check-theme-cli.mjs",

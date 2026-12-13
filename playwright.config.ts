@@ -234,6 +234,11 @@ export default defineConfig({
       ],
     },
     {
+      name: 'catalog-accessibility',
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:4301' },
+      testMatch: '**/catalog-accessibility.audit.ts',
+    },
+    {
       name: 'accessibility',
       use: { ...devices['Desktop Chrome'] },
       testMatch: ['**/accessibility.spec.ts', '**/visual-consistency.spec.ts'],

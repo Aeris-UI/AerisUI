@@ -1,0 +1,35 @@
+name: Accessibility matrix
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AERIS_E2E_BUILT_APPS: 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.15.0
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:lib
+      - run: npm run build:browser-apps
+      - run: npm run test:e2e:catalog-a11y
+      - name: Retain axe findings, including checks needing manual review
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: catalog-accessibility
+          path: playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore

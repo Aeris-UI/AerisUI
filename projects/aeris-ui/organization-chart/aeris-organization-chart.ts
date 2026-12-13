@@ -289,6 +289,10 @@ export class AerisOrganizationChart<TData = unknown> {
   }
 
   protected nodeAriaLabel(node: AerisOrganizationChartNode<TData>): string {
+    // A branch owns its child group. Name the visible card, not the subtree or toggle.
+    if (node.label && node.type && !this.nodeTemplateDirective()) {
+      return node.label + ' ' + node.type;
+    }
     return this.nodeLabel(node) || node.type || this.i18n.get('node');
   }
 

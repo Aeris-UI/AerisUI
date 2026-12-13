@@ -326,12 +326,13 @@
   --aeris-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --aeris-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --aeris-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --aeris-focus-ring-width: 3px;
+  --aeris-focus-ring-width: 2px;
   --aeris-focus-ring-offset: 2px;
-  --aeris-focus-ring-color: color-mix(in srgb, var(--aeris-focus) 48%, transparent);
+  --aeris-focus-ring-color: var(--aeris-focus);
   --aeris-control-hover-border: var(--aeris-primary);
   --aeris-control-focus-border: var(--aeris-focus);
-  --aeris-control-focus-ring-color: var(--aeris-focus-ring-color);
+  /* Fields already have a solid focus border; keep the additional halo subtle. */
+  --aeris-control-focus-ring-color: color-mix(in srgb, var(--aeris-focus) 48%, transparent);
   --aeris-control-invalid-border: var(--aeris-danger);
   --aeris-control-invalid-focus-ring-color: color-mix(
     in srgb,
