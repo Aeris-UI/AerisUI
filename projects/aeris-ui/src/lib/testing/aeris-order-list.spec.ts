@@ -41,6 +41,9 @@ describe('AerisOrderList', () => {
   it('renders listbox options from items', () => {
     const fixture = setup();
     const options = fixture.nativeElement.querySelectorAll('[role="option"]');
+    const controls = fixture.nativeElement.querySelector('.aeris-order-list__controls') as HTMLElement;
+    expect(controls.getAttribute('role')).toBe('group');
+    expect(controls.getAttribute('aria-label')).toBe('Reorder controls');
     const controlIcons = Array.from(
       fixture.nativeElement.querySelectorAll(
         '.aeris-order-list__controls [data-icon]',

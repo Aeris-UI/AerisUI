@@ -67,7 +67,11 @@ export class AerisOrderListEmptyTemplate {
 
       <div class="aeris-order-list__body">
         @if (showControls()) {
-          <div class="aeris-order-list__controls" [attr.aria-label]="i18n.get('reorderControls')">
+          <div
+            class="aeris-order-list__controls"
+            role="group"
+            [attr.aria-label]="i18n.get('reorderControls')"
+          >
             <button
               type="button"
               [disabled]="!canMoveUp()"

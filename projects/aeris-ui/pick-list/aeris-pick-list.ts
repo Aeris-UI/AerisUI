@@ -128,6 +128,7 @@ let nextPickListId = 0;
       <ng-template #reorderControls let-controlSide>
         <div
           class="aeris-pick-list__reorder-controls"
+          role="group"
           [attr.aria-label]="i18n.format('reorderControls', { list: paneHeader(controlSide) })"
         >
           <button
@@ -329,6 +330,7 @@ let nextPickListId = 0;
       @if (showTransferControls()) {
         <div
           class="aeris-pick-list__transfer-controls"
+          role="group"
           [attr.aria-label]="i18n.get('transferControls')"
         >
           <button
