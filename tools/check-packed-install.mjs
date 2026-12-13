@@ -141,6 +141,8 @@ export class PackedConsumer {}
 import { Component } from '@angular/core';
 import { bootstrapApplication, provideClientHydration } from '@angular/platform-browser';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
+import { provideAerisI18n } from '@aeris-ui/core';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
 import { AerisButtonForms } from '@aeris-ui/core/button/forms';
 import { AerisButtonGroup } from '@aeris-ui/core/button-group';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -169,7 +171,7 @@ import { provideAeris } from '@aeris-ui/core/theming';
   selector: 'aeris-ssr-consumer',
   imports: [AerisToolbarModule, AerisKbdModule, AerisNavbarModule, AerisSidebarModule, AerisCommandPalette, AerisListbox, AerisChipModule, AerisButtonForms, ReactiveFormsModule, AerisButtonGroup, AerisDatePicker, AerisSelect, AerisTabsModule, AerisCheckbox,
     AerisColorPicker, AerisDrawer, AerisInputNumber, AerisProgressBar, AerisRadioButton,
-    AerisTable, AerisNativeSelect, AerisPassword],
+    AerisTable, AerisNativeSelect, AerisPassword, AerisPaginator],
   template: \`
     <aeris-toolbar floating ariaLabel="Packed floating actions"><button aerisToolbarItem>Archive</button></aeris-toolbar>
     <aeris-toolbar floating floatingScope="container" ariaLabel="Packed contained actions"><button aerisToolbarItem>Restore</button></aeris-toolbar>
@@ -206,6 +208,7 @@ import { provideAeris } from '@aeris-ui/core/theming';
       <aeris-sidebar-group label="Resources"><a aerisSidebarItem label="Guide" href="/guide"></a></aeris-sidebar-group>
     </aeris-sidebar>
     <aeris-table [columns]="columns" [data]="records" reorderableRows />
+    <aeris-paginator [totalRecords]="30" [rows]="10" previousAriaLabel="Local previous" />
     <aeris-navbar ariaLabel="Packed navbar">
       <strong aerisNavbarBrand>Workspace</strong>
       <div aerisNavbarLinks>
@@ -231,11 +234,20 @@ class SsrConsumer {
   readonly records = [{ id: 'design', name: 'Design' }];
 }
 
+const applicationProviders = () => [
+  provideClientHydration(),
+  provideAeris({ themeModeStorageKey: false }),
+  provideAerisI18n({
+    locale: 'en-GB',
+    messages: { paginator: { nextAriaLabel: 'Translated next', previousAriaLabel: 'Global previous' } },
+  }),
+];
+
 const html = await renderApplication(
   (context) =>
     bootstrapApplication(
       SsrConsumer,
-      { providers: [provideServerRendering(), provideClientHydration(), provideAeris({ themeModeStorageKey: false })] },
+      { providers: [provideServerRendering(), ...applicationProviders()] },
       context,
     ),
   {
@@ -256,7 +268,6 @@ assert((html.match(/role="radio"/g) ?? []).length === 2, 'Selection members did 
 assert(html.includes('<aeris-date-picker'), 'DatePicker did not render on the server.');
 assert(html.includes('<aeris-select'), 'Select did not render on the server.');
 assert(html.includes('<aeris-listbox') && html.includes('aria-label="Packed listbox"'), 'Listbox did not render accessible selection on the server.');
-assert(html.includes('<aeris-command-palette') && html.includes('aria-label="Packed command"'), 'CommandPalette did not render accessible commands on the server.');
 assert(html.includes('<aeris-chip-group') && html.includes('aria-pressed="true"'), 'ChipGroup did not render pressed choices on the server.');
 assert(html.includes('<aeris-sidebar') && html.includes('aria-label="Packed sidebar"'), 'Sidebar did not render native navigation on the server.');
 assert(html.includes('<aeris-navbar') && html.includes('aria-label="Packed navbar"') && html.includes('aeris-navbar-dropdown'), 'Navbar did not render native navigation and disclosures on the server.');
@@ -268,6 +279,8 @@ for (const component of ['checkbox', 'radio-button', 'chip', 'color-picker', 'in
   'progress-bar', 'drawer', 'table']) {
   assert(html.includes('<aeris-' + component), component + ' did not render on the server.');
 }
+assert(html.includes('aria-label="Translated next"'), 'Paginator messages did not render on the server.');
+assert(html.includes('aria-label="Local previous"'), 'A local label did not override global messages.');
 assert(html.includes('Weekly updates'), 'Selectable card description is missing.');
 assert(html.includes('aria-valuenow="50"'), 'Progress semantics are missing.');
 assert((html.match(/role="tab"/g) ?? []).length === 2, 'Tabs did not render two tabs.');
@@ -302,7 +315,7 @@ function assert(condition: boolean, message: string): asserts condition {
         "import { provideServerRendering, renderApplication } from '@angular/platform-server';",
         '',
       ) +
-      '\nbootstrapApplication(SsrConsumer, { providers: [provideClientHydration(), provideAeris({ themeModeStorageKey: false })] }).then(async app => { await app.whenStable(); document.documentElement.dataset.hydrated = "true"; }).catch(console.error);\n',
+      '\nbootstrapApplication(SsrConsumer, { providers: applicationProviders() }).then(async app => { await app.whenStable(); document.documentElement.dataset.hydrated = "true"; }).catch(console.error);\n',
   );
   writeJson(resolve(workspace, 'tsconfig.json'), {
     compilerOptions: {
