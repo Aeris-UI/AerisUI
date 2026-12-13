@@ -35,7 +35,9 @@
 
 .aeris-rating__control {
   position: relative;
-  display: block;
+  display: grid;
+  align-items: center;
+  min-block-size: 24px;
   width: calc(
     var(--aeris-rating-max) * var(--_star-size) + (var(--aeris-rating-max) - 1) * var(--_gap)
   );

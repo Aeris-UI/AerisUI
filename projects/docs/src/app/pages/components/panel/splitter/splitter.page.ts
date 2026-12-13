@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisSplitterModule, type AerisSplitterResizeEvent } from '@aeris-ui/core/splitter';
 import { AerisTabsModule } from '@aeris-ui/core/tabs';
@@ -38,7 +38,11 @@ interface ApiRow {
 })
 export class SplitterPage {
   protected controlledSizes = signal<readonly number[]>([30, 45, 25]);
-  protected lastResize = '30 / 45 / 25';
+  protected readonly lastResize = computed(() =>
+    this.controlledSizes()
+      .map((size) => Math.round(size))
+      .join(' / '),
+  );
 
   protected readonly featureLinks: readonly PageTocLink[] = [
     { id: 'splitter-import', label: 'Import' },
@@ -156,11 +160,13 @@ export class SplitterPage {
   --aeris-splitter-panel-padding: 1.25rem;
 }`;
 
-  protected readonly controlledTsCode = `import { signal } from '@angular/core';
+  protected readonly controlledTsCode = `import { computed, signal } from '@angular/core';
 import { type AerisSplitterResizeEvent } from '@aeris-ui/core/splitter';
 
 protected controlledSizes = signal<readonly number[]>([30, 45, 25]);
-protected lastResize = '30 / 45 / 25';
+protected readonly lastResize = computed(() =>
+  this.controlledSizes().map(size => Math.round(size)).join(' / '),
+);
 
 protected setBalancedLayout(): void {
   this.controlledSizes.set([33.333, 33.333, 33.334]);
@@ -170,9 +176,16 @@ protected setFocusLayout(): void {
   this.controlledSizes.set([20, 60, 20]);
 }
 
+protected adjustPanel(index: 0 | 2, change: number): void {
+  const sizes = [...this.controlledSizes()];
+  const amount = Math.min(sizes[1] ?? 0, Math.max(-(sizes[index] ?? 0), change));
+  sizes[index] = (sizes[index] ?? 0) + amount;
+  sizes[1] = (sizes[1] ?? 0) - amount;
+  this.controlledSizes.set(sizes);
+}
+
 protected recordResize(event: AerisSplitterResizeEvent): void {
   this.controlledSizes.set(event.sizes);
-  this.lastResize = event.sizes.map((size) => Math.round(size)).join(' / ');
 }`;
 
   protected readonly interfacesCode = `type AerisSplitterOrientation = 'horizontal' | 'vertical';
@@ -401,8 +414,15 @@ interface AerisSplitterResizeEvent {
     this.controlledSizes.set([20, 60, 20]);
   }
 
+  protected adjustPanel(index: 0 | 2, change: number): void {
+    const sizes = [...this.controlledSizes()];
+    const amount = Math.min(sizes[1] ?? 0, Math.max(-(sizes[index] ?? 0), change));
+    sizes[index] = (sizes[index] ?? 0) + amount;
+    sizes[1] = (sizes[1] ?? 0) - amount;
+    this.controlledSizes.set(sizes);
+  }
+
   protected recordResize(event: AerisSplitterResizeEvent): void {
     this.controlledSizes.set(event.sizes);
-    this.lastResize = event.sizes.map((size) => Math.round(size)).join(' / ');
   }
 }

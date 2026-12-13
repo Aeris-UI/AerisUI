@@ -440,6 +440,7 @@ td[data-editable]:focus-within .aeris-table__edit-icon {
 }
 
 .aeris-table__sort {
+  min-block-size: 24px;
   width: 100%;
   min-width: 0;
   display: inline-flex;

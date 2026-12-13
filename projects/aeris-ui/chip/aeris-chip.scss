@@ -140,6 +140,8 @@
 }
 
 .aeris-chip__remove {
+  min-inline-size: 24px;
+  min-block-size: 24px;
   flex: 0 0 auto;
   inline-size: var(--aeris-chip-remove-size, 1.25rem);
   block-size: var(--aeris-chip-remove-size, 1.25rem);

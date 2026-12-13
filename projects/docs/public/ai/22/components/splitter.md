@@ -118,7 +118,7 @@ interface AerisSplitterResizeEvent {
 | `--aeris-splitter-panel-background` | `CSS custom property` | `transparent` | Panel surface. |
 | `--aeris-splitter-panel-color` | `CSS custom property` | `--aeris-text-2` | Panel text color. |
 | `--aeris-splitter-panel-padding` | `CSS custom property` | `1rem` | Panel padding. |
-| `--aeris-splitter-gutter-size` | `CSS custom property` | `0.75rem` | Default gutter thickness. |
+| `--aeris-splitter-gutter-size` | `CSS custom property` | `0.75rem` | Hit area thickness, with a 24px minimum. |
 | `--aeris-splitter-gutter-background` | `CSS custom property` | `transparent` | Idle gutter surface. |
 | `--aeris-splitter-gutter-hover-background` | `CSS custom property` | `primary mix` | Hover, focus, and drag gutter surface. |
 | `--aeris-splitter-divider-color` | `CSS custom property` | `border mix` | Full divider line color. |
@@ -349,12 +349,12 @@ export class SplitterDividerDemo {
 
 ### Controlled
 
-Bind the sizes model and update it from application controls or resize events.
+Adjust either divider in five percentage point steps without dragging. Changes share the sizes model with pointer and keyboard resizing.
 
 #### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisSplitterModule, type AerisSplitterResizeEvent } from '@aeris-ui/core/splitter';
 
@@ -366,7 +366,9 @@ import { AerisSplitterModule, type AerisSplitterResizeEvent } from '@aeris-ui/co
 })
 export class SplitterControlledDemo {
   protected controlledSizes = signal<readonly number[]>([30, 45, 25]);
-  protected lastResize = '30 / 45 / 25';
+  protected readonly lastResize = computed(() =>
+    this.controlledSizes().map(size => Math.round(size)).join(' / '),
+  );
 
   protected setBalancedLayout(): void {
     this.controlledSizes.set([33.333, 33.333, 33.334]);
@@ -376,9 +378,16 @@ export class SplitterControlledDemo {
     this.controlledSizes.set([20, 60, 20]);
   }
 
+  protected adjustPanel(index: 0 | 2, change: number): void {
+    const sizes = [...this.controlledSizes()];
+    const amount = Math.min(sizes[1] ?? 0, Math.max(-(sizes[index] ?? 0), change));
+    sizes[index] = (sizes[index] ?? 0) + amount;
+    sizes[1] = (sizes[1] ?? 0) - amount;
+    this.controlledSizes.set(sizes);
+  }
+
   protected recordResize(event: AerisSplitterResizeEvent): void {
     this.controlledSizes.set(event.sizes);
-    this.lastResize = event.sizes.map((size) => Math.round(size)).join(' / ');
   }
 }
 ```
@@ -400,6 +409,42 @@ export class SplitterControlledDemo {
       (click)="setFocusLayout()"
     >
       Focus content
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(0, -5)"
+    >
+      Narrow first
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(0, 5)"
+    >
+      Widen first
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(2, -5)"
+    >
+      Narrow last
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(2, 5)"
+    >
+      Widen last
     </button>
   </div>
   <aeris-splitter
@@ -427,7 +472,9 @@ export class SplitterControlledDemo {
       </div>
     </aeris-splitter-panel>
   </aeris-splitter>
-  <p class="splitter-status" role="status" aria-live="polite">Sizes: {{ lastResize }}</p>
+  <p class="splitter-status" role="status" aria-live="polite">
+    Sizes: {{ lastResize() }}
+  </p>
 </div>
 ```
 
@@ -865,7 +912,7 @@ export class SplitterTokensDemo {
 
 - Splitter renders each handle with role="separator", aria-orientation, aria-valuemin, aria-valuemax, and aria-valuenow.
 - Handles reference the adjacent panels with aria-controls.
-- Pointer resizing and keyboard resizing update the same controlled sizes model and emit the same resize event payload.
+- Provide step buttons like the Controlled example for people who cannot drag. Pointer and keyboard resizing update the same controlled sizes model and emit the same resize event payload.
 - Keyboard resizing uses a predictable percentage step instead of animation so each key press has a clear, announced value change. Adjust step for finer or larger increments.
 - Disabled splitters and non-resizable adjacent panels expose disabled separators and do not resize.
 - Use ariaLabel or ariaLabelledBy when the splitter is a meaningful region or group.
@@ -875,7 +922,7 @@ export class SplitterTokensDemo {
 
 | Key | Function |
 | --- | --- |
-| `Tab` | Moves focus to resize separators and projected interactive content. |
+| `Tab` | Moves through panel scroll areas, projected controls and resize separators. |
 | `Arrow Left` | Shrinks the panel before a horizontal separator by step. |
 | `Arrow Right` | Expands the panel before a horizontal separator by step. |
 | `Arrow Up` | Shrinks the panel before a vertical separator by step. |

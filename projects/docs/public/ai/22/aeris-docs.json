@@ -26851,7 +26851,7 @@
           "name": "--aeris-splitter-gutter-size",
           "type": "CSS custom property",
           "defaultValue": "0.75rem",
-          "description": "Default gutter thickness."
+          "description": "Hit area thickness, with a 24px minimum."
         },
         {
           "name": "--aeris-splitter-gutter-background",
@@ -26978,17 +26978,17 @@
         {
           "id": "splitter-controlled",
           "title": "Controlled",
-          "description": "Bind the sizes model and update it from application controls or resize events.",
+          "description": "Adjust either divider in five percentage point steps without dragging. Changes share the sizes model with pointer and keyboard resizing.",
           "sources": [
             {
               "language": "TypeScript",
               "label": "TS",
-              "code": "import { Component, signal } from '@angular/core';\nimport { AerisButton } from '@aeris-ui/core/button';\nimport { AerisSplitterModule, type AerisSplitterResizeEvent } from '@aeris-ui/core/splitter';\n\n@Component({\n  selector: 'app-splitter-controlled-demo',\n  imports: [AerisButton, AerisSplitterModule],\n  templateUrl: './splitter-controlled.demo.html',\n  styleUrl: './splitter-controlled.demo.scss'\n})\nexport class SplitterControlledDemo {\n  protected controlledSizes = signal<readonly number[]>([30, 45, 25]);\n  protected lastResize = '30 / 45 / 25';\n\n  protected setBalancedLayout(): void {\n    this.controlledSizes.set([33.333, 33.333, 33.334]);\n  }\n\n  protected setFocusLayout(): void {\n    this.controlledSizes.set([20, 60, 20]);\n  }\n\n  protected recordResize(event: AerisSplitterResizeEvent): void {\n    this.controlledSizes.set(event.sizes);\n    this.lastResize = event.sizes.map((size) => Math.round(size)).join(' / ');\n  }\n}\n"
+              "code": "import { Component, computed, signal } from '@angular/core';\nimport { AerisButton } from '@aeris-ui/core/button';\nimport { AerisSplitterModule, type AerisSplitterResizeEvent } from '@aeris-ui/core/splitter';\n\n@Component({\n  selector: 'app-splitter-controlled-demo',\n  imports: [AerisButton, AerisSplitterModule],\n  templateUrl: './splitter-controlled.demo.html',\n  styleUrl: './splitter-controlled.demo.scss'\n})\nexport class SplitterControlledDemo {\n  protected controlledSizes = signal<readonly number[]>([30, 45, 25]);\n  protected readonly lastResize = computed(() =>\n    this.controlledSizes().map(size => Math.round(size)).join(' / '),\n  );\n\n  protected setBalancedLayout(): void {\n    this.controlledSizes.set([33.333, 33.333, 33.334]);\n  }\n\n  protected setFocusLayout(): void {\n    this.controlledSizes.set([20, 60, 20]);\n  }\n\n  protected adjustPanel(index: 0 | 2, change: number): void {\n    const sizes = [...this.controlledSizes()];\n    const amount = Math.min(sizes[1] ?? 0, Math.max(-(sizes[index] ?? 0), change));\n    sizes[index] = (sizes[index] ?? 0) + amount;\n    sizes[1] = (sizes[1] ?? 0) - amount;\n    this.controlledSizes.set(sizes);\n  }\n\n  protected recordResize(event: AerisSplitterResizeEvent): void {\n    this.controlledSizes.set(event.sizes);\n  }\n}\n"
             },
             {
               "language": "HTML",
               "label": "HTML",
-              "code": "<div>\n  <div class=\"splitter-actions\">\n    <button aerisButton type=\"button\" size=\"sm\" (click)=\"setBalancedLayout()\">\n      Balance\n    </button>\n    <button\n      aerisButton\n      type=\"button\"\n      size=\"sm\"\n      variant=\"solid\"\n      severity=\"secondary\"\n      (click)=\"setFocusLayout()\"\n    >\n      Focus content\n    </button>\n  </div>\n  <aeris-splitter\n    height=\"15rem\"\n    [sizes]=\"controlledSizes()\"\n    (resized)=\"recordResize($event)\"\n    ariaLabel=\"Controlled workspace\"\n  >\n    <aeris-splitter-panel ariaLabel=\"Folders\">\n      <div class=\"splitter-pane\">\n        <strong>Folders</strong>\n        <span>Inbox, review, archive.</span>\n      </div>\n    </aeris-splitter-panel>\n    <aeris-splitter-panel ariaLabel=\"Message\">\n      <div class=\"splitter-pane\">\n        <strong>Message</strong>\n        <span>Resize events update the signal.</span>\n      </div>\n    </aeris-splitter-panel>\n    <aeris-splitter-panel ariaLabel=\"Inspector\">\n      <div class=\"splitter-pane\">\n        <strong>Inspector</strong>\n        <span>Metadata and actions.</span>\n      </div>\n    </aeris-splitter-panel>\n  </aeris-splitter>\n  <p class=\"splitter-status\" role=\"status\" aria-live=\"polite\">Sizes: {{ lastResize }}</p>\n</div>"
+              "code": "<div>\n  <div class=\"splitter-actions\">\n    <button aerisButton type=\"button\" size=\"sm\" (click)=\"setBalancedLayout()\">\n      Balance\n    </button>\n    <button\n      aerisButton\n      type=\"button\"\n      size=\"sm\"\n      variant=\"solid\"\n      severity=\"secondary\"\n      (click)=\"setFocusLayout()\"\n    >\n      Focus content\n    </button>\n    <button\n      aerisButton\n      size=\"sm\"\n      variant=\"outline\"\n      type=\"button\"\n      (click)=\"adjustPanel(0, -5)\"\n    >\n      Narrow first\n    </button>\n    <button\n      aerisButton\n      size=\"sm\"\n      variant=\"outline\"\n      type=\"button\"\n      (click)=\"adjustPanel(0, 5)\"\n    >\n      Widen first\n    </button>\n    <button\n      aerisButton\n      size=\"sm\"\n      variant=\"outline\"\n      type=\"button\"\n      (click)=\"adjustPanel(2, -5)\"\n    >\n      Narrow last\n    </button>\n    <button\n      aerisButton\n      size=\"sm\"\n      variant=\"outline\"\n      type=\"button\"\n      (click)=\"adjustPanel(2, 5)\"\n    >\n      Widen last\n    </button>\n  </div>\n  <aeris-splitter\n    height=\"15rem\"\n    [sizes]=\"controlledSizes()\"\n    (resized)=\"recordResize($event)\"\n    ariaLabel=\"Controlled workspace\"\n  >\n    <aeris-splitter-panel ariaLabel=\"Folders\">\n      <div class=\"splitter-pane\">\n        <strong>Folders</strong>\n        <span>Inbox, review, archive.</span>\n      </div>\n    </aeris-splitter-panel>\n    <aeris-splitter-panel ariaLabel=\"Message\">\n      <div class=\"splitter-pane\">\n        <strong>Message</strong>\n        <span>Resize events update the signal.</span>\n      </div>\n    </aeris-splitter-panel>\n    <aeris-splitter-panel ariaLabel=\"Inspector\">\n      <div class=\"splitter-pane\">\n        <strong>Inspector</strong>\n        <span>Metadata and actions.</span>\n      </div>\n    </aeris-splitter-panel>\n  </aeris-splitter>\n  <p class=\"splitter-status\" role=\"status\" aria-live=\"polite\">\n    Sizes: {{ lastResize() }}\n  </p>\n</div>"
             },
             {
               "language": "CSS",
@@ -27112,7 +27112,7 @@
         "guidance": [
           "Splitter renders each handle with role=\"separator\", aria-orientation, aria-valuemin, aria-valuemax, and aria-valuenow.",
           "Handles reference the adjacent panels with aria-controls.",
-          "Pointer resizing and keyboard resizing update the same controlled sizes model and emit the same resize event payload.",
+          "Provide step buttons like the Controlled example for people who cannot drag. Pointer and keyboard resizing update the same controlled sizes model and emit the same resize event payload.",
           "Keyboard resizing uses a predictable percentage step instead of animation so each key press has a clear, announced value change. Adjust step for finer or larger increments.",
           "Disabled splitters and non-resizable adjacent panels expose disabled separators and do not resize.",
           "Use ariaLabel or ariaLabelledBy when the splitter is a meaningful region or group.",
@@ -27121,7 +27121,7 @@
         "keyboard": [
           {
             "keys": "Tab",
-            "behavior": "Moves focus to resize separators and projected interactive content."
+            "behavior": "Moves through panel scroll areas, projected controls and resize separators."
           },
           {
             "keys": "Arrow Left",

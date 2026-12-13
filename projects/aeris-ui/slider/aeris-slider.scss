@@ -50,13 +50,13 @@
 .aeris-slider__track {
   position: relative;
   min-width: 0;
-  min-height: calc(var(--_thumb-size) + 0.5rem);
+  min-height: max(24px, var(--_thumb-size) + 0.5rem);
   cursor: pointer;
   touch-action: none;
 }
 
 .aeris-slider[data-orientation='vertical'] .aeris-slider__track {
-  width: calc(var(--_thumb-size) + 0.5rem);
+  width: max(24px, var(--_thumb-size) + 0.5rem);
   min-height: 0;
   height: 100%;
 }

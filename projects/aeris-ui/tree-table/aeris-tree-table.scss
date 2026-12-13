@@ -335,6 +335,7 @@ td[data-align='end'] {
 }
 
 .aeris-tree-table__sort {
+  min-block-size: 24px;
   width: 100%;
   min-width: 0;
   display: inline-flex;

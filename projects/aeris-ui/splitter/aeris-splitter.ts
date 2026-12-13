@@ -60,6 +60,7 @@ interface ResizeSession {
   readonly index: number;
   readonly pointerId: number;
   readonly startCoordinate: number;
+  readonly direction: number;
   readonly containerSize: number;
   readonly startSizes: readonly number[];
   readonly previousSizes: readonly number[];
@@ -135,7 +136,11 @@ export class AerisSplitterPanel {
           [style.min-block-size.%]="orientation() === 'vertical' ? state.minSize : null"
           [style.max-block-size.%]="orientation() === 'vertical' ? state.maxSize : null"
         >
-          <div class="aeris-splitter__panel-content" [attr.tabindex]="state.size > 0 ? 0 : null" [inert]="state.size === 0">
+          <div
+            class="aeris-splitter__panel-content"
+            [attr.tabindex]="state.size > 0 ? 0 : null"
+            [inert]="state.size === 0"
+          >
             <ng-container [ngTemplateOutlet]="state.content" />
           </div>
         </section>
@@ -300,6 +305,7 @@ export class AerisSplitter {
       index,
       pointerId: event.pointerId,
       startCoordinate: this.pointerCoordinate(event),
+      direction: this.resizeDirection(),
       containerSize,
       startSizes,
       previousSizes: startSizes,
@@ -336,7 +342,9 @@ export class AerisSplitter {
     if (!session || event.pointerId !== session.pointerId) return;
     event.preventDefault();
     const delta =
-      ((this.pointerCoordinate(event) - session.startCoordinate) / session.containerSize) * 100;
+      ((this.pointerCoordinate(event) - session.startCoordinate) / session.containerSize) *
+      100 *
+      session.direction;
     const nextSizes = this.resizePair(session.startSizes, session.index, delta);
     this.commitSizes(nextSizes, session.previousSizes, session.index, event, this.resized);
   }
@@ -468,13 +476,20 @@ export class AerisSplitter {
     if (event.key === 'Home') return 'min';
     if (event.key === 'End') return 'max';
     if (this.orientation() === 'horizontal') {
-      if (event.key === 'ArrowLeft') return -step;
-      if (event.key === 'ArrowRight') return step;
+      if (event.key === 'ArrowLeft') return -step * this.resizeDirection();
+      if (event.key === 'ArrowRight') return step * this.resizeDirection();
     } else {
       if (event.key === 'ArrowUp') return -step;
       if (event.key === 'ArrowDown') return step;
     }
     return null;
+  }
+
+  private resizeDirection(): number {
+    return this.orientation() === 'horizontal' &&
+      this.document.defaultView?.getComputedStyle(this.hostElement).direction === 'rtl'
+      ? -1
+      : 1;
   }
 
   private pointerCoordinate(event: PointerEvent): number {
