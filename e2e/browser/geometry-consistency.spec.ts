@@ -108,7 +108,7 @@ const fieldHeights = {
   comfortable: [36, 42, 50, 58],
 };
 
-for (const [route, selector] of [
+const sizedControls = [
   ['button', '#feature-sizes [preview] .aeris-button'],
   ['split-button', '#split-sizes [preview] .aeris-split-button__control'],
   ['input-text', '#input-sizes [preview] .aeris-input-text'],
@@ -124,8 +124,16 @@ for (const [route, selector] of [
     'select',
     '#select-native-sizes [preview] select:is(#native-xs, #native-sm, #native-md, #native-lg)',
   ],
-]) {
-  test(`${route} renders the four single-line control heights`, async ({ page }) => {
+  ['select', '#select-sizes [preview] .aeris-select__trigger'],
+  ['tree-select', '#tree-select-sizes [preview] .aeris-tree-select__trigger'],
+  ['auto-complete', '#autocomplete-sizes [preview] .aeris-auto-complete__control'],
+  ['cascade-select', '#cascade-sizes [preview] .aeris-cascade-select__trigger'],
+  ['date-picker', '#date-picker-sizes [preview] .aeris-date-picker__trigger'],
+] as const;
+
+for (const [route, selector] of sizedControls) {
+  const control = selector.startsWith('#select-native') ? 'native select' : route;
+  test(`${control} renders the four single-line control heights`, async ({ page }) => {
     await page.goto(`/components/${route}`);
     const controls = page.locator(selector);
     await expect(controls).toHaveCount(4);
@@ -140,39 +148,45 @@ for (const [route, selector] of [
         density,
       ).toEqual(heights);
     }
-  });
-}
 
-test('touch sizing is a floor and never reduces larger fields or buttons', async ({
-  createContext,
-  baseURL,
-}) => {
-  const context = await createContext({
-    baseURL,
-    hasTouch: true,
-    viewport: { width: 375, height: 812 },
+    // A scope inside the density boundary must resolve both the base and the override.
+    await controls.first().evaluate((el) => {
+      const scope = el.closest<HTMLElement>('[preview]');
+      if (!scope) throw new Error('Missing control preview');
+      scope.style.setProperty('--aeris-control-height', '48px');
+      scope.style.setProperty('--aeris-control-height-sm', '43px');
+    });
+    expect(await controls.evaluateAll((nodes) => nodes.map((node) => node.offsetHeight))).toEqual([
+      34, 43, 48, 56,
+    ]);
   });
-  const page = await context.newPage();
-  for (const [route, selector] of [
-    ['button', '#feature-sizes [preview] .aeris-button'],
-    ['input-text', '#input-sizes [preview] .aeris-input-text'],
-    ['date-picker', '#date-picker-sizes [preview] .aeris-date-picker__trigger'],
-    ['input-group', '#input-group-sizes [preview] .aeris-input-group'],
-  ]) {
+
+  test(`${control} respects local touch minimums without shrinking larger sizes`, async ({
+    createContext,
+    baseURL,
+  }) => {
+    const context = await createContext({
+      baseURL,
+      hasTouch: true,
+      viewport: { width: 375, height: 812 },
+    });
+    const page = await context.newPage();
     await page.goto(`/components/${route}`);
     const controls = page.locator(selector);
     await expect(controls).toHaveCount(4);
     await page
       .locator('main')
       .evaluate((main) => main.setAttribute('data-aeris-density', 'comfortable'));
-    expect(
-      await controls.evaluateAll((nodes) =>
-        nodes.map((node) => node.getBoundingClientRect().height),
-      ),
-      route,
-    ).toEqual([44, 44, 50, 58]);
-  }
-});
+    const heights = () => controls.evaluateAll((nodes) => nodes.map((node) => node.offsetHeight));
+    expect(await heights()).toEqual([44, 44, 50, 58]);
+    await page.locator('main').evaluate((main) => {
+      main.removeAttribute('data-aeris-density');
+      main.style.setProperty('--aeris-control-height', '50px');
+      main.style.setProperty('--aeris-touch-target-size', '52px');
+    });
+    expect(await heights()).toEqual([52, 52, 52, 58]);
+  });
+}
 
 for (const [route, selector] of [
   ['checkbox', '#checkbox-sizes [preview] .aeris-checkbox'],

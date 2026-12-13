@@ -53,6 +53,7 @@
 }
 
 .aeris-auto-complete__input {
+  display: block;
   width: 100%;
   min-height: max(var(--aeris-auto-complete-height), var(--_aeris-touch-min, 0px));
   padding: 0 var(--aeris-auto-complete-padding);
