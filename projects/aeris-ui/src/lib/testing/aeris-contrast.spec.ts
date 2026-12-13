@@ -11,6 +11,17 @@ import { aerisContrastRatio } from '../../../theme-builder/aeris-color';
 import { resolveAerisFoundation } from '../../../theme-builder/aeris-foundation';
 
 describe('Aeris theme contrast audit', () => {
+  it('keeps enhanced field boundaries identifiable across preset surfaces', () => {
+    for (const preset of Object.values(AERIS_THEME_PRESETS)) {
+      for (const mode of ['light', 'dark'] as const) {
+        const foundation = resolveAerisFoundation(resolvePresetTheme(preset), mode);
+        for (const adjacent of [foundation.page, foundation.surface, foundation.surface2, foundation.surface3]) {
+          expect(aerisContrastRatio(foundation.controlBorderEnhanced, adjacent)).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
   it('exposes configuration paths for every measured foreground and background', () => {
     const theme = resolveAerisTheme({ light: { tones: { primary: { hover: '#123456' } } } });
     const report = auditAerisThemeContrast(theme, 'light');

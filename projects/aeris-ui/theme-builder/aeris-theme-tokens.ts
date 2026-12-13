@@ -22,6 +22,8 @@ const FOUNDATION_TOKENS = [
   ['text3', '--aeris-text-3'],
   ['border', '--aeris-border'],
   ['borderStrong', '--aeris-border-strong'],
+  ['controlBorder', '--aeris-control-border-standard'],
+  ['controlBorderEnhanced', '--aeris-control-border-enhanced'],
   ['focus', '--aeris-focus'],
 ] as const;
 

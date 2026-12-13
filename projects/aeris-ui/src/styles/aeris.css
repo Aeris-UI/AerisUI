@@ -725,6 +725,30 @@
   backdrop-filter: saturate(var(--aeris-glass-saturation)) blur(var(--aeris-glass-blur));
 }
 
+/* Keep decorative surfaces independent of interactive boundaries. */
+:where(:root, [data-aeris-control-contrast]) {
+  --aeris-control-border-standard: color-mix(in oklch, var(--aeris-border) 92%, var(--aeris-text));
+  --aeris-control-border-enhanced: color-mix(in oklch, var(--aeris-surface) 46%, var(--aeris-text));
+  --aeris-control-border: var(--aeris-control-border-standard);
+  --aeris-choice-border: color-mix(in oklch, var(--aeris-control-border) 70%, var(--aeris-text));
+  --aeris-filled-border: transparent;
+}
+
+[data-aeris-control-contrast='enhanced'] {
+  --aeris-control-border: var(--aeris-control-border-enhanced);
+  --aeris-choice-border: var(--aeris-control-border);
+  --aeris-filled-border: var(--aeris-control-border);
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-aeris-control-contrast='standard']),
+  [data-aeris-control-contrast='system'] {
+    --aeris-control-border: var(--aeris-control-border-enhanced);
+    --aeris-choice-border: var(--aeris-control-border);
+    --aeris-filled-border: var(--aeris-control-border);
+  }
+}
+
 aeris-card.aeris-glass[data-enabled] {
   --aeris-card-background: var(--aeris-glass-background);
   --aeris-card-filled-background: var(--aeris-glass-background);

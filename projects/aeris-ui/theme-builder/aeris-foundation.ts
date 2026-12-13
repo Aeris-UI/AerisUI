@@ -12,6 +12,8 @@ export interface AerisResolvedFoundation {
   readonly text3: string;
   readonly border: string;
   readonly borderStrong: string;
+  readonly controlBorder: string;
+  readonly controlBorderEnhanced: string;
   readonly focus: string;
 }
 
@@ -47,6 +49,9 @@ export function resolveAerisFoundation(
       text2: scheme.text2 ?? LIGHT_TEXT_SECONDARY,
       text3: scheme.text3 ?? LIGHT_TEXT_TERTIARY,
       border,
+      controlBorder: scheme.controlBorder ?? mixAerisColor(border, scheme.text ?? LIGHT_TEXT, 0.08),
+      controlBorderEnhanced:
+        scheme.controlBorderEnhanced ?? mixAerisColor(surface, scheme.text ?? LIGHT_TEXT, 0.54),
       borderStrong: scheme.borderStrong ?? mixAerisColor('#444842', borderSeed, 0.3),
       focus: scheme.focus ?? mixAerisColor('#1d2119', theme.palette.primary, 0.5),
     };
@@ -67,6 +72,9 @@ export function resolveAerisFoundation(
     text2: scheme.text2 ?? DARK_TEXT_SECONDARY,
     text3: scheme.text3 ?? DARK_TEXT_TERTIARY,
     border,
+    controlBorder: scheme.controlBorder ?? mixAerisColor(border, scheme.text ?? DARK_TEXT, 0.08),
+    controlBorderEnhanced:
+      scheme.controlBorderEnhanced ?? mixAerisColor(surface, scheme.text ?? DARK_TEXT, 0.54),
     borderStrong: scheme.borderStrong ?? mixAerisColor('#8d9289', borderSeed, 0.3),
     focus: scheme.focus ?? mixAerisColor('#ffffff', theme.palette.primary, 0.56),
   };

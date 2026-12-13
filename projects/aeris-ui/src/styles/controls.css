@@ -66,7 +66,7 @@ kbd.aeris-kbd[data-variant='ghost'] {
 .aeris-input-text,
 .aeris-textarea,
 .aeris-native-select {
-  border: 1px solid var(--aeris-border, #deddd7);
+  border: 1px solid var(--aeris-control-border, #deddd7);
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #222222);
   font: inherit;
@@ -119,7 +119,7 @@ kbd.aeris-kbd[data-variant='ghost'] {
   inline-size: 100%;
 }
 .aeris-native-select[data-appearance='filled'] {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background-color: var(--aeris-surface-2, #f2f0ec);
 }
 .aeris-native-select:is([multiple], [size]:not([size='0']):not([size='1'])) {
@@ -165,7 +165,7 @@ kbd.aeris-kbd[data-variant='ghost'] {
 
 .aeris-input-text--filled,
 .aeris-textarea--filled {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f2f0ec);
 }
 

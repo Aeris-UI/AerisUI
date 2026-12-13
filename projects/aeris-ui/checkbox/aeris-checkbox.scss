@@ -51,7 +51,7 @@
   place-items: center;
   flex: 0 0 auto;
   margin: 0;
-  border: 1.5px solid var(--aeris-border, #efefef);
+  border: 1.5px solid var(--aeris-choice-border, #999);
   border-radius: var(--aeris-checkbox-radius, 0.3125rem);
   background: var(--aeris-surface, #fff);
   color: var(--aeris-on-primary, #{aeris-fallbacks.$on-primary});

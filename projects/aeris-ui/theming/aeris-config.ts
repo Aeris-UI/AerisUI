@@ -2,7 +2,11 @@ import { InjectionToken } from '@angular/core';
 import { AERIS_DEFAULT_THEME, type AerisThemeOverride } from '@aeris-ui/core/theme-builder';
 import type { AerisAppendTo } from '@aeris-ui/core';
 
+export type AerisControlContrast = 'standard' | 'enhanced' | 'system';
+
 export interface AerisConfig {
+  /** Boundary contrast for interactive controls, independent of light/dark mode. */
+  readonly controlContrast?: AerisControlContrast;
   readonly theme?: AerisThemeOverride;
   readonly mode?: 'light' | 'dark' | 'system';
   readonly themeModeStorageKey?: string | false;
@@ -14,6 +18,7 @@ export interface AerisConfig {
 
 export const AERIS_DEFAULT_CONFIG: AerisConfig = {
   mode: 'system',
+  controlContrast: 'system',
   theme: AERIS_DEFAULT_THEME,
   themeModeStorageKey: 'aeris-theme-mode',
   themeValidation: true,

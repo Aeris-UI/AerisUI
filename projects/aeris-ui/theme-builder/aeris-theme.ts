@@ -70,6 +70,8 @@ export interface AerisThemeScheme {
   /** Low-emphasis neutral boundary used throughout Aeris components. */
   readonly border?: string;
   readonly borderStrong?: string;
+  readonly controlBorder?: string;
+  readonly controlBorderEnhanced?: string;
   readonly focus?: string;
   readonly shadowXs?: string;
   readonly shadowSm?: string;

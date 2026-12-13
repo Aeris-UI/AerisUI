@@ -58,6 +58,8 @@ const SCHEME_COLOR_PROPERTIES = [
   'text3',
   'border',
   'borderStrong',
+  'controlBorder',
+  'controlBorderEnhanced',
   'focus',
 ] as const satisfies readonly (keyof AerisThemeScheme)[];
 

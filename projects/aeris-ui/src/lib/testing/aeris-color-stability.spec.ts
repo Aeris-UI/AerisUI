@@ -17,27 +17,27 @@ interface ColorStabilityFixture {
 const COLOR_STABILITY_FIXTURES: Readonly<Record<string, ColorStabilityFixture>> = {
   earth: {
     input: AERIS_THEME_PRESETS.earth,
-    light: '1cc8093ca6bd6b85',
-    dark: '63f95a7d553341cc',
-    tokenCount: 94,
+    light: '9cd0a70009566fe4',
+    dark: 'fa804971e59c889b',
+    tokenCount: 96,
   },
   coastal: {
     input: AERIS_THEME_PRESETS.coastal,
-    light: 'f614c21dc3fdbd8b',
-    dark: 'f8bac1248c8f3496',
-    tokenCount: 94,
+    light: '3a6c07f2cb95a8a6',
+    dark: 'f187cdfac8186e89',
+    tokenCount: 96,
   },
   orchid: {
     input: AERIS_THEME_PRESETS.orchid,
-    light: 'efbe963fd9a76485',
-    dark: 'e58ea0f913df64e4',
-    tokenCount: 94,
+    light: '08f1f68d6c45a258',
+    dark: '6327045de9c0536f',
+    tokenCount: 96,
   },
   monochrome: {
     input: AERIS_THEME_PRESETS.monochrome,
-    light: '0adf43a3541a7370',
-    dark: '1c50d6bd0819725d',
-    tokenCount: 94,
+    light: '71aae53ab61d6d13',
+    dark: '529172e98e6158f3',
+    tokenCount: 96,
   },
   customOcean: {
     input: {
@@ -49,9 +49,9 @@ const COLOR_STABILITY_FIXTURES: Readonly<Record<string, ColorStabilityFixture>> 
         contrast: '#173a4a',
       },
     },
-    light: '7b7dc663aa5c0fb0',
-    dark: 'bf948d062d3661f3',
-    tokenCount: 94,
+    light: '40505b08ba91d814',
+    dark: 'b9b695994ee6b889',
+    tokenCount: 96,
   },
   customWarm: {
     input: {
@@ -63,9 +63,9 @@ const COLOR_STABILITY_FIXTURES: Readonly<Record<string, ColorStabilityFixture>> 
         contrast: '#34221d',
       },
     },
-    light: '8ae265aa6d2c12aa',
-    dark: '9e658310c70c8e85',
-    tokenCount: 94,
+    light: '1c1663799784fef3',
+    dark: '0ec15235fea8c62e',
+    tokenCount: 96,
   },
 };
 
@@ -80,9 +80,13 @@ describe(`Aeris color derivation v${AERIS_COLOR_DERIVATION_VERSION}`, () => {
     for (const name of Object.keys(previous) as (keyof typeof previous)[]) {
       const theme = resolveAerisTheme(AERIS_THEME_PRESETS[name]);
       for (const [index, mode] of (['light', 'dark'] as const).entries()) {
-        // Reconstruct only the five removed aliases to compare the original v1 checksum.
+        // Compare only v1 colors, including the five original palette aliases.
+        const { '--aeris-control-border-standard': standard, '--aeris-control-border-enhanced': enhanced, ...v1 } =
+          resolveAerisThemeTokens(theme, mode);
+        expect(standard).toBeTruthy();
+        expect(enhanced).toBeTruthy();
         const tokens = {
-          ...resolveAerisThemeTokens(theme, mode),
+          ...v1,
           '--aeris-palette-mist': theme.palette.surface,
           '--aeris-palette-sage': theme.palette.primary,
           '--aeris-palette-cloud': theme.palette.secondary,

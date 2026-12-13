@@ -1,0 +1,42 @@
+import { expect, test } from './fixtures';
+import { aerisContrastRatio } from '../../projects/aeris-ui/theme-builder/aeris-color';
+
+for (const mode of ['light', 'dark']) {
+  test(`control contrast respects system and explicit settings in ${mode}`, async ({ page, browserName }) => {
+    await page.emulateMedia({ contrast: 'no-preference' });
+    await page.goto('/?mode=' + mode);
+    const root = page.locator('html');
+    const field = page.getByRole('textbox', { name: 'Required name' });
+    const contrast = (value: string) =>
+      root.evaluate((el, preference) => el.dataset.aerisControlContrast = preference, value);
+    for (const palette of ['monochrome', 'coastal', 'earth', 'orchid']) {
+      const url = `/?mode=${mode}&palette=${palette}`;
+      await page.goto(url);
+      await expect(field).toBeVisible();
+      const border = () => field.evaluate((el) => getComputedStyle(el).borderTopColor);
+      const standard = await border();
+      const size = await field.boundingBox();
+      await contrast('enhanced');
+      await expect.poll(border).not.toBe(standard);
+      const enhanced = await border();
+      const surfaces = await root.evaluate((el) =>
+        ['page', 'surface', 'surface-2', 'surface-3'].map((name) =>
+          getComputedStyle(el).getPropertyValue('--aeris-' + name).trim(),
+        ),
+      );
+      for (const surface of surfaces) {
+        expect(aerisContrastRatio(enhanced, surface), palette + ' ' + surface).toBeGreaterThanOrEqual(3);
+      }
+      expect(await field.boundingBox()).toEqual(size);
+      await contrast('system');
+      await expect.poll(border).toBe(standard);
+      await page.emulateMedia({ contrast: 'more' });
+      // Firefox's emulation updates matchMedia immediately but applies CSS on navigation.
+      if (browserName === 'firefox') await page.goto(url);
+      await expect.poll(border).toBe(enhanced);
+      await contrast('standard');
+      await expect.poll(border).toBe(standard);
+      await page.emulateMedia({ contrast: 'no-preference' });
+    }
+  });
+}

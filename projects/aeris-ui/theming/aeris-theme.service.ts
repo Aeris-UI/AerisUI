@@ -13,7 +13,7 @@ import {
   type AerisThemeTokenName,
 } from '@aeris-ui/core/theme-builder';
 
-import { AERIS_CONFIG } from './aeris-config';
+import { AERIS_CONFIG, type AerisControlContrast } from './aeris-config';
 
 export type AerisThemeMode = 'light' | 'dark' | 'system';
 
@@ -29,6 +29,7 @@ export class AerisThemeService {
   private readonly systemDark = signal(this.mediaQuery?.matches ?? false);
   private appliedThemeTokens = new Set<AerisThemeTokenName>();
 
+  readonly controlContrast = signal<AerisControlContrast>(this.config.controlContrast ?? 'system');
   readonly mode = signal<AerisThemeMode>(this.readStoredMode());
   readonly theme = signal<AerisTheme>(resolveAerisTheme(this.config.theme));
 
@@ -64,6 +65,11 @@ export class AerisThemeService {
           );
         })
       : null;
+
+  // CSS resolves the system preference, including changes after initial render.
+  private readonly syncControlContrast = effect(() => {
+    this.document.documentElement.setAttribute('data-aeris-control-contrast', this.controlContrast());
+  });
 
   private readonly syncDocument = effect(() => {
     const root = this.document.documentElement;
