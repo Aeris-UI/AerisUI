@@ -39,7 +39,35 @@ class SpeedDialTestHost {
   ];
 }
 
+@Component({
+  imports: [AerisSpeedDial],
+  template: `
+    <aeris-speed-dial [model]="[{ label: 'Edit' }]">
+      <ng-template #button let-toggle="toggle" let-open="open">
+        <button type="button" [attr.aria-expanded]="open" (click)="toggle($event)">Actions</button>
+      </ng-template>
+    </aeris-speed-dial>
+  `,
+})
+class CustomTriggerHost {}
+
 describe('AerisSpeedDial', () => {
+  it('returns focus to the projected trigger after keyboard dismissal', async () => {
+    const fixture = TestBed.createComponent(CustomTriggerHost);
+    await fixture.whenStable();
+    const host: HTMLElement = fixture.nativeElement;
+    const trigger = host.querySelector<HTMLButtonElement>('button[aria-expanded]');
+    const action = host.querySelector<HTMLElement>('[role="menuitem"]');
+    trigger?.focus();
+    trigger?.click();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(action);
+    action?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+    expect(trigger?.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it('uses a centered vector plus for the rotating default icon and preserves custom icons', async () => {
     const fixture = TestBed.createComponent(AerisSpeedDial);
     await fixture.whenStable();

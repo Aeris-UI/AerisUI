@@ -280,6 +280,7 @@ export class AerisSpeedDial<T = unknown> {
   private readonly generatedId = `aeris-speed-dial-${++speedDialId}`;
   private readonly actions = viewChildren<ElementRef<HTMLElement>>('action');
   private readonly trigger = viewChildren<ElementRef<HTMLButtonElement>>('trigger');
+  private customTrigger?: HTMLElement;
 
   readonly id = input(this.generatedId);
   readonly model = input<readonly AerisSpeedDialItem<T>[]>([]);
@@ -383,6 +384,9 @@ export class AerisSpeedDial<T = unknown> {
       this.hide(event);
       return;
     }
+    if (this.buttonContentTemplate() && event.currentTarget instanceof HTMLElement) {
+      this.customTrigger = event.currentTarget;
+    }
     this.show(event);
     if (event.detail === 0) this.focusAfterOpen();
   }
@@ -399,9 +403,13 @@ export class AerisSpeedDial<T = unknown> {
     if (!this.visible()) return;
     this.visible.set(false);
     this.focusedIndex.set(-1);
+    const trigger = this.trigger().at(0)?.nativeElement ?? this.customTrigger;
+    this.customTrigger = undefined;
     this.closed.emit(event);
     if (restoreFocus) {
-      queueMicrotask(() => this.trigger().at(0)?.nativeElement.focus());
+      queueMicrotask(() => {
+        if (!this.visible()) trigger?.focus();
+      });
     }
   }
 
@@ -516,7 +524,10 @@ export class AerisSpeedDial<T = unknown> {
   }
 
   private focusActiveItem(): void {
-    queueMicrotask(() => this.actions().at(this.focusedIndex())?.nativeElement.focus());
+    queueMicrotask(() => {
+      const index = this.focusedIndex();
+      if (this.visible() && index >= 0) this.actions().at(index)?.nativeElement.focus();
+    });
   }
 
   private enabledIndexes(): number[] {
