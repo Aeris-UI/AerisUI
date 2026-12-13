@@ -14,9 +14,9 @@
   --_padding-inline: var(--aeris-toolbar-padding-inline, var(--aeris-overlay-padding, 0.375rem));
   --_gap: var(--aeris-toolbar-gap, 0.625rem);
   --_section-gap: var(--aeris-toolbar-section-gap, 0.25rem);
-  --_item-size: var(--aeris-toolbar-item-size, var(--aeris-control-height-sm, 2.25rem));
+  --_item-size: var(--aeris-toolbar-item-size, var(--aeris-control-height-sm, 2.125rem));
   // Include the item line box, block padding and border when compact controls grow naturally.
-  --_item-min-size: max(var(--_item-size), var(--_touch-target, 0px), calc(1.25em + 0.75rem + 2px));
+  --_item-min-size: max(var(--_item-size), var(--_aeris-touch-min, 0px), calc(1.25em + 0.75rem + 2px));
   --_surface: var(--aeris-toolbar-background, var(--aeris-surface, #fff));
   --_shape-radius: var(--aeris-radius-control, 0.5rem);
   --_radius: var(--aeris-toolbar-radius, var(--_shape-radius));
@@ -163,7 +163,7 @@
 .aeris-toolbar[data-size='sm'] {
   --_item-size: var(
     --aeris-toolbar-item-size,
-    calc(var(--aeris-control-height-sm, 2.25rem) - 0.25rem)
+    calc(var(--aeris-control-height-sm, 2.125rem) - 0.25rem)
   );
   --_padding-block: var(--aeris-toolbar-padding-block-sm, 0.25rem);
   --_padding-inline: var(--aeris-toolbar-padding-inline-sm, 0.25rem);
@@ -395,11 +395,6 @@
 }
 .aeris-toolbar[data-orientation='vertical'] > .aeris-toolbar__fade--end {
   --_fade-direction: to top;
-}
-@media (pointer: coarse) {
-  .aeris-toolbar {
-    --_touch-target: 2.75rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .aeris-toolbar__item,

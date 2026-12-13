@@ -11,13 +11,14 @@
 
 .aeris-checkbox {
   --_control-size: 1.125rem;
+  min-height: var(--aeris-choice-height, 2rem);
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
   max-width: 100%;
   color: var(--aeris-text-2, #454545);
   font: inherit;
-  font-size: var(--aeris-font-size-lg, 0.875rem);
+  font-size: var(--aeris-control-font-size, 0.875rem);
   line-height: 1.45;
   cursor: pointer;
 }
@@ -139,20 +140,23 @@
 
 .aeris-checkbox[data-size='xs'] {
   --_control-size: 0.875rem;
-  gap: 0.45rem;
-  font-size: var(--aeris-font-size-sm, 0.75rem);
+  min-height: var(--aeris-choice-height-xs, 1.5rem);
+  gap: 0.4375rem;
+  font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 
 .aeris-checkbox[data-size='sm'] {
   --_control-size: 1rem;
+  min-height: var(--aeris-choice-height-sm, 1.75rem);
   gap: 0.5rem;
-  font-size: var(--aeris-font-size-md, 0.8125rem);
+  font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 .aeris-checkbox[data-size='lg'] {
-  --_control-size: 1.375rem;
-  gap: 0.7rem;
-  font-size: var(--aeris-font-size-xl, 0.9375rem);
+  --_control-size: 1.25rem;
+  min-height: var(--aeris-choice-height-lg, 2.25rem);
+  gap: 0.6875rem;
+  font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

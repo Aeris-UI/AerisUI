@@ -497,6 +497,11 @@
   --aeris-control-font-size: var(--aeris-font-size-lg);
   --aeris-control-font-size-lg: var(--aeris-font-size-xl);
   --aeris-control-icon-size: var(--aeris-icon-size);
+  --aeris-choice-height-xs: max(1.5rem, var(--_aeris-touch-min, 0px));
+  --aeris-choice-height-sm: max(1.75rem, var(--_aeris-touch-min, 0px));
+  --aeris-choice-height: max(2rem, var(--_aeris-touch-min, 0px));
+  --aeris-choice-height-lg: max(2.25rem, var(--_aeris-touch-min, 0px));
+  --aeris-compact-action-size: max(2rem, var(--aeris-control-height-sm), var(--_aeris-touch-min, 0px));
   --aeris-action-height: var(--aeris-control-height);
   --aeris-action-padding-inline: calc(var(--aeris-control-padding-x) + 0.3125rem);
   --aeris-action-gap: var(--aeris-density-gap);

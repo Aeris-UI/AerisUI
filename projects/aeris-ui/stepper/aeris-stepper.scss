@@ -1,9 +1,9 @@
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 :host {
-  --_aeris-stepper-trigger-size: 2.25rem;
+  --_aeris-stepper-trigger-size: calc(var(--aeris-control-height, 2.625rem) - 0.375rem);
   --_aeris-stepper-gap: 0.75rem;
-  --_aeris-stepper-font-size: var(--aeris-font-size-lg, 0.875rem);
+  --_aeris-stepper-font-size: var(--aeris-control-font-size, 0.875rem);
 
   display: block;
   min-width: 0;
@@ -12,15 +12,15 @@
 }
 
 :host([data-size='sm']) {
-  --_aeris-stepper-trigger-size: 1.875rem;
+  --_aeris-stepper-trigger-size: calc(var(--aeris-control-height-sm, 2.125rem) - 0.25rem);
   --_aeris-stepper-gap: 0.5rem;
-  --_aeris-stepper-font-size: var(--aeris-font-size-md, 0.8125rem);
+  --_aeris-stepper-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 :host([data-size='lg']) {
-  --_aeris-stepper-trigger-size: 2.75rem;
+  --_aeris-stepper-trigger-size: calc(var(--aeris-control-height-lg, 3.125rem) - 0.375rem);
   --_aeris-stepper-gap: 1rem;
-  --_aeris-stepper-font-size: var(--aeris-font-size-xl, 0.9375rem);
+  --_aeris-stepper-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 
 .aeris-stepper__step-source {
@@ -44,6 +44,7 @@
 
 .aeris-stepper__trigger {
   min-width: 0;
+  min-height: var(--_aeris-touch-min, 0px);
   flex: 0 1 auto;
   display: inline-grid;
   grid-template-columns: var(--_aeris-stepper-trigger-size) minmax(0, 1fr);

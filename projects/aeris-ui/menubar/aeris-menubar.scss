@@ -104,9 +104,9 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto auto;
   align-items: center;
   gap: var(--aeris-menubar-item-gap, var(--aeris-action-gap, var(--aeris-density-gap, 0.5rem)));
-  min-block-size: var(
-    --aeris-menubar-item-height,
-    var(--aeris-action-height, var(--aeris-control-height, 2.625rem))
+  min-block-size: max(
+    var(--aeris-menubar-item-height, var(--aeris-action-height, var(--aeris-control-height, 2.625rem))),
+    var(--_aeris-touch-min, 0px)
   );
   padding: var(--aeris-menubar-item-padding, 0 var(--aeris-action-padding-inline, 1.0625rem));
   border: 1px solid transparent;
@@ -549,7 +549,7 @@
 }
 
 :host([data-size='sm']) {
-  --aeris-menubar-item-height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
+  --aeris-menubar-item-height: var(--aeris-control-height-sm, 2.125rem);
   --aeris-menubar-item-padding: 0 calc(var(--aeris-action-padding-inline, 1.0625rem) - 0.25rem);
   --aeris-menubar-font-size: var(--aeris-font-size-sm, 0.75rem);
   --aeris-menubar-submenu-font-size: var(--aeris-font-size-sm, 0.75rem);
@@ -557,7 +557,7 @@
 }
 
 :host([data-size='lg']) {
-  --aeris-menubar-item-height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
+  --aeris-menubar-item-height: var(--aeris-control-height-lg, 3.125rem);
   --aeris-menubar-item-padding: 0 calc(var(--aeris-action-padding-inline, 1.0625rem) + 0.25rem);
   --aeris-menubar-font-size: var(--aeris-font-size-lg, 0.875rem);
   --aeris-menubar-submenu-font-size: var(--aeris-font-size-lg, 0.875rem);

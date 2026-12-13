@@ -1,11 +1,6 @@
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 :host {
-  --_aeris-chevron-mask: var(
-    --aeris-icon-chevron,
-    url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E')
-  );
-
   --_trigger-min-height: var(--aeris-control-height, 2.625rem);
   --_trigger-padding-block: var(--aeris-surface-padding-sm, 0.875rem);
   --_trigger-padding-inline: var(--aeris-surface-padding, 1.25rem);
@@ -18,7 +13,7 @@
 }
 
 :host([data-size='sm']) {
-  --_trigger-min-height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
+  --_trigger-min-height: var(--aeris-control-height-sm, 2.125rem);
   --_trigger-padding-block: var(--aeris-item-padding-y, 0.5rem);
   --_trigger-padding-inline: var(--aeris-surface-padding-sm, 0.875rem);
   --_panel-padding-block: 0 var(--aeris-surface-padding-sm, 0.875rem);
@@ -27,7 +22,7 @@
 }
 
 :host([data-size='lg']) {
-  --_trigger-min-height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
+  --_trigger-min-height: var(--aeris-control-height-lg, 3.125rem);
   --_trigger-padding-block: var(--aeris-surface-padding, 1.25rem);
   --_trigger-padding-inline: var(--aeris-surface-padding-lg, 1.75rem);
   --_panel-padding-block: 0 var(--aeris-surface-padding-lg, 1.75rem);
@@ -62,7 +57,7 @@
 
 .aeris-accordion__trigger {
   width: 100%;
-  min-height: var(--_trigger-min-height);
+  min-height: max(var(--_trigger-min-height), var(--_aeris-touch-min, 0px));
   display: flex;
   align-items: center;
   gap: var(--aeris-accordion-trigger-gap, var(--aeris-density-gap, 0.5rem));
@@ -133,8 +128,8 @@
   content: '';
   transform: translate(-50%, -50%);
   transition: transform var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease);
-  -webkit-mask: var(--_aeris-chevron-mask) center / 100% 100% no-repeat;
-  mask: var(--_aeris-chevron-mask) center / 100% 100% no-repeat;
+  -webkit-mask: var(--aeris-icon-chevron) center / 100% 100% no-repeat;
+  mask: var(--aeris-icon-chevron) center / 100% 100% no-repeat;
 }
 
 .aeris-accordion__trigger[aria-expanded='true'] .aeris-accordion__icon {
