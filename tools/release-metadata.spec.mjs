@@ -3,18 +3,20 @@ import test from 'node:test';
 
 import { resolveReleaseMetadata } from './release-metadata.mjs';
 
-test('routes prereleases to the next npm tag', () => {
-  const release = resolveReleaseMetadata({
-    coreVersion: '22.0.0-alpha.2',
-    mcpVersion: '22.0.0-alpha.2',
-    releaseTag: 'v22.0.0-alpha.2',
-    releasePrerelease: true,
-  });
+for (const version of ['22.0.0-alpha.2', '22.0.0-beta.0']) {
+  test(`routes ${version} to the next npm tag`, () => {
+    const release = resolveReleaseMetadata({
+      coreVersion: version,
+      mcpVersion: version,
+      releaseTag: `v${version}`,
+      releasePrerelease: true,
+    });
 
-  assert.equal(release.npmTag, 'next');
-  assert.equal(release.major, '22');
-  assert.equal(release.prerelease, true);
-});
+    assert.equal(release.npmTag, 'next');
+    assert.equal(release.major, '22');
+    assert.equal(release.prerelease, true);
+  });
+}
 
 test('routes stable releases to the latest npm tag', () => {
   const release = resolveReleaseMetadata({
