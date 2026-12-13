@@ -280,6 +280,23 @@ async function interact(tree, keys) {
 }
 
 async function verifyConfigure() {
+  const single = await runner.runSchematic('ng-add', { schemes: 'dark' }, createWorkspace());
+  const resized = await runner.runSchematic('configure', { corners: 'soft' }, single);
+  assert(
+    resized.readContent('/src/app/aeris.config.ts').includes('Single scheme: dark'),
+    'Lost scheme selection.',
+  );
+  const legacy = await runner.runSchematic('ng-add', { direction: 'ltr' }, createWorkspace());
+  const config = '/src/app/aeris.config.ts';
+  legacy.overwrite(
+    config,
+    legacy.readContent(config).replace("  controlContrast: 'system',\n", ''),
+  );
+  const migrated = await runner.runSchematic('configure', { controlContrast: 'enhanced' }, legacy);
+  assert(
+    migrated.readContent(config).includes("controlContrast: 'enhanced'"),
+    'Legacy installer setup no longer recognized.',
+  );
   for (const strategy of ['runtime', 'build-time']) {
     const initial = await runner.runSchematic(
       'ng-add',
@@ -310,6 +327,7 @@ async function verifyFeaturesAndDoctor() {
     '@aeris-ui/core': packageManifest.version,
   };
   tree.overwrite('/package.json', JSON.stringify(pkg));
+  tree.create('/src/sample.ts', "const example = 'provideAeris({})';");
   const plain = await runner.runSchematic('ng-add', {}, tree);
   assert(!runner.tasks.length, 'Default setup queued an installation.');
   plain.create('/src/chart.ts', "import { AerisEditor } from '@aeris-ui/core/editor';");

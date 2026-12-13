@@ -90,6 +90,11 @@ function runtimeSettings(source: string): AerisSetupFile {
         ? { overrides: undefined, theme: { seeds: theme } }
         : {}),
     strategy: 'runtime',
+    schemes: content.includes('// Single scheme: dark')
+      ? 'dark'
+      : content.includes('// Single scheme: light')
+        ? 'light'
+        : 'both',
     persistMode: content.includes("themeModeStorageKey: 'aeris-theme-mode'"),
   };
 }

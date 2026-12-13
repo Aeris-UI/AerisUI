@@ -89,7 +89,9 @@ function install(options: AerisNgAddSchema, update: boolean): Rule {
           'Apply this setup?',
           [
             ['apply', 'Apply changes'],
-            ...(!input.config || !options.config ? [['edit', 'Edit choices'] as const] : []),
+            ...(!options.config && (!update || !hasSettings(options))
+              ? [['edit', 'Edit choices'] as const]
+              : []),
             ['cancel', 'Cancel'],
           ],
           'apply',
@@ -132,6 +134,12 @@ function install(options: AerisNgAddSchema, update: boolean): Rule {
   };
 }
 
+function hasSettings(input: AerisNgAddSchema): boolean {
+  return Object.entries(input).some(
+    ([key, value]) => !['force', 'skipPrompts', 'project'].includes(key) && value !== undefined,
+  );
+}
+
 async function updateSettings(
   previous: AerisResolvedSetup,
   input: AerisNgAddSchema,
@@ -144,10 +152,7 @@ async function updateSettings(
       ? { seeds: previous.seeds }
       : undefined;
   const current = { ...previous, theme };
-  const changing = Object.entries(input).some(
-    ([key, value]) => !['force', 'skipPrompts', 'project'].includes(key) && value !== undefined,
-  );
-  if (prompt && !changing) {
+  if (prompt && !hasSettings(input)) {
     const section = await prompt.select(
       'Change a setting',
       [

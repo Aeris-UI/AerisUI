@@ -25,7 +25,14 @@ export function doctor(options: { project?: string }): Rule {
         problems.push('Use Angular ' + core.peerDependencies['@angular/core'] + '.');
 
       const styles = project.targets.get('build')?.options?.['styles'];
-      const paths = Array.isArray(styles) ? styles.map(stylePath) : [];
+      const paths = Array.isArray(styles)
+        ? styles.flatMap((entry) => {
+            const path = stylePath(entry);
+            if (!path || !tree.exists(path) || path.startsWith('node_modules/')) return [path];
+            const imports = tree.readText(path).matchAll(/@(?:import|use)\s+['"]([^'"]+)['"]/g);
+            return [path, ...Array.from(imports, (match) => stylePath(match[1]))];
+          })
+        : [];
       const css = root.slice(1) + '/styles/aeris-theme.css';
       const generated = paths.includes(css);
       const expected = [BASE_STYLE, CONTROL_STYLE, ...(generated ? [css] : [])];
@@ -68,6 +75,15 @@ export function doctor(options: { project?: string }): Rule {
       else if (providers.length > 1)
         problems.push('Check for duplicate providers in ' + providers.join(', '));
 
+      for (const file of providers) {
+        const source = tree.readText(file);
+        if (
+          /provideAeris\(\s*aerisConfig\s*\)/.test(source) &&
+          source.includes('./aeris.config') &&
+          !tree.exists(posix.join(posix.dirname(file), 'aeris.config.ts'))
+        )
+          problems.push('Missing aeris.config.ts referenced from ' + file);
+      }
       const features = new Set<Feature>();
       tree.getDir(root).visit((path) => {
         if (!path.endsWith('.ts') || path.endsWith('.spec.ts')) return;

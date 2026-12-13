@@ -262,7 +262,7 @@ async function resolvePalette(
     input = { ...input, primary: brand };
   }
   const inputSeeds = Object.fromEntries(
-    SEED_NAMES.flatMap((name) => (input[name] ? [[name, input[name]]] : [])),
+    SEED_NAMES.flatMap((name) => (input[name] !== undefined ? [[name, input[name]]] : [])),
   ) as Partial<AerisPaletteConfig>;
   const hasInputSeeds = Object.keys(inputSeeds).length > 0;
   for (const [name, value] of Object.entries(inputSeeds)) {
@@ -271,7 +271,7 @@ async function resolvePalette(
   const filePreset = file.theme && 'preset' in file.theme ? file.theme.preset : undefined;
   const fileSeeds = file.theme && 'seeds' in file.theme ? file.theme.seeds : undefined;
   let preset = input.preset ?? filePreset ?? (brand ? 'monochrome' : undefined);
-  let seeds: Partial<AerisPaletteConfig> | undefined = fileSeeds;
+  let seeds: Partial<AerisPaletteConfig> | undefined = input.preset ? undefined : fileSeeds;
 
   if (!preset && !seeds && !hasInputSeeds && prompt) {
     const sample = (key: AerisThemePresetName) => {

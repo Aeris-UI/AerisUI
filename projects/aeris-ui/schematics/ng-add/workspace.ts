@@ -49,9 +49,17 @@ export async function applyAerisSetup(
       `Runtime Aeris configuration already exists in ${providerFiles.join(', ')}. Remove it before switching to build-time theming.`,
     );
   }
+  if (setup.strategy === 'build-time' && tree.exists(themeConfigPath)) {
+    const output = JSON.parse(tree.readText(themeConfigPath)).output;
+    if (output !== generatedCssPath.slice(1)) {
+      throw new SchematicsException(
+        'The workspace theme file targets another stylesheet. Use runtime theming or configure the second build manually.',
+      );
+    }
+  }
   if (
     setup.strategy === 'runtime' &&
-    (tree.exists(themeConfigPath) || projectUsesStyle(project, generatedCssPath.slice(1)))
+    (tree.exists(generatedCssPath) || projectUsesStyle(project, generatedCssPath.slice(1)))
   ) {
     throw new SchematicsException(
       'Build-time Aeris configuration already exists. Remove aeris.theme.json and its generated stylesheet before switching to runtime theming.',
@@ -150,7 +158,7 @@ function prepareRuntimeFiles(
   }`;
   const mode = setup.schemes === 'both' ? setup.defaultMode : setup.schemes;
   const storage = setup.persistMode ? "'aeris-theme-mode'" : 'false';
-  const content = `${MANAGED_TS_MARKER}
+  const content = `${MANAGED_TS_MARKER}${setup.schemes === 'both' ? '' : '\n// Single scheme: ' + setup.schemes}
 import { ${presetImport}type AerisConfig } from '@aeris-ui/core/theming';
 
 export const aerisConfig: AerisConfig = {
@@ -207,7 +215,14 @@ function preflightManagedFiles(
   for (const [path, content] of files) {
     if (!tree.exists(path)) continue;
     const existing = tree.readText(path).replaceAll('\r\n', '\n');
-    if (existing === content || original?.get(path) === existing || force) continue;
+    const previous = original?.get(path);
+    if (existing === content || previous === existing || force) continue;
+    // Pre-beta installers did not emit the default control contrast.
+    if (
+      path.endsWith('.ts') &&
+      previous?.replace("  controlContrast: 'system',\n", '') === existing
+    )
+      continue;
     throw new SchematicsException(
       `${path.slice(1)} differs from the requested setup. Use ng generate @aeris-ui/core:configure for generated files. Review local changes before replacing them with --force.`,
     );
@@ -221,13 +236,16 @@ function writeFile(tree: Tree, path: string, content: string): void {
 }
 
 export function findProviderFiles(tree: Tree, sourceRoot: string): readonly string[] {
-  return listFiles(tree, sourceRoot).filter(
-    (path) =>
-      path.startsWith(`${sourceRoot}/`) &&
-      path.endsWith('.ts') &&
-      !path.endsWith('.spec.ts') &&
-      /\bprovideAeris\s*\(/.test(tree.readText(path)),
-  );
+  return listFiles(tree, sourceRoot).filter((path) => {
+    if (!path.endsWith('.ts') || path.endsWith('.spec.ts')) return false;
+    const source = tree.readText(path);
+    return (
+      /\bprovideAeris\s*\(/.test(source) &&
+      (!/@(?:Component|Directive)\s*\(/.test(source) ||
+        /\b(?:bootstrapApplication|ApplicationConfig)\b/.test(source)) &&
+      /from\s*['"]@aeris-ui\/core\/theming['"]/.test(source)
+    );
+  });
 }
 
 export function findApplicationConfigDirectory(
@@ -335,7 +353,7 @@ export function detectFrameworks(tree: Tree, project: ProjectDefinition): string
     JSON.stringify(styles ?? []),
     ...(Array.isArray(styles)
       ? styles.flatMap((entry) => {
-          const path = typeof entry === 'string' ? normalize(entry) : undefined;
+          const path = stylePath(entry);
           return path && tree.exists(path) ? [tree.readText(path)] : [];
         })
       : []),
@@ -349,7 +367,9 @@ export function detectFrameworks(tree: Tree, project: ProjectDefinition): string
 
 export function stylePath(entry: unknown): string {
   const path = entry && typeof entry === 'object' && 'input' in entry ? entry.input : entry;
-  return typeof path === 'string' ? posix.normalize(normalize(path)).slice(1) : '';
+  if (typeof path !== 'string') return '';
+  const value = posix.normalize(normalize(path)).slice(1);
+  return value.startsWith('@aeris-ui/core/') ? 'node_modules/' + value : value;
 }
 
 function projectUsesStyle(project: ProjectDefinition, style: string): boolean {
