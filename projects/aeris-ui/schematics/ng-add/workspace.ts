@@ -126,16 +126,6 @@ export async function applyAerisSetup(
     }
   }
 
-  reportFrameworkDetection(tree, context, project);
-  context.logger.info(`Aeris UI configured for Angular project "${setup.project}".`);
-  if (setup.strategy === 'build-time') {
-    context.logger.info(
-      'Generated aeris.theme.json and theme CSS. The start and build scripts now regenerate it.',
-    );
-  }
-  context.logger.info(
-    'Aeris works with any icon library. The documentation uses Lucide for consumer-icon examples.',
-  );
   return tree;
 }
 
@@ -338,11 +328,7 @@ function prefixScript(script: string, command: string): string {
   return script.includes('aeris:theme') ? script : `${command} && ${script}`;
 }
 
-export function reportFrameworkDetection(
-  tree: Tree,
-  context: SchematicContext,
-  project: ProjectDefinition,
-): void {
+export function detectFrameworks(tree: Tree, project: ProjectDefinition): string[] {
   const packageSource = tree.exists('/package.json') ? tree.readText('/package.json') : '';
   const styles = project.targets.get('build')?.options?.['styles'];
   const styleSource = [
@@ -354,12 +340,11 @@ export function reportFrameworkDetection(
         })
       : []),
   ].join('\n');
-  if (/tailwindcss/i.test(packageSource + styleSource)) {
-    context.logger.info('Detected Tailwind CSS. Aeris styles were placed after framework styles.');
-  }
-  if (/bootstrap/i.test(packageSource + styleSource)) {
-    context.logger.info('Detected Bootstrap. Aeris styles were placed after framework styles.');
-  }
+  const sources = packageSource + styleSource;
+  return [
+    ...(/tailwindcss/i.test(sources) ? ['Tailwind CSS'] : []),
+    ...(/bootstrap/i.test(sources) ? ['Bootstrap'] : []),
+  ];
 }
 
 export function stylePath(entry: unknown): string {

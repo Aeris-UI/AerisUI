@@ -1,3 +1,4 @@
+import { PassThrough } from 'node:stream';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -13,6 +14,7 @@ assert(
   'Schematic is not published.',
 );
 assert(packageManifest.exports?.['./setup-config.schema.json'], 'Setup schema is not exported.');
+process.env.CI = 'true';
 const runner = new SchematicTestRunner('@aeris-ui/core', collectionPath);
 
 await verifyDefaultSetup();
@@ -23,6 +25,7 @@ await verifyValidation();
 await verifyThemeImports();
 await verifyFeaturesAndDoctor();
 await verifyConfigure();
+await verifyWizard();
 
 process.stdout.write('Aeris ng add schematic smoke tests passed.\n');
 
@@ -180,6 +183,100 @@ async function verifyValidation() {
     failed = String(error).includes('primary must be an opaque');
   }
   assert(failed, 'Invalid custom seeds did not fail transactionally.');
+}
+
+async function verifyWizard() {
+  const enter = '\r',
+    down = '\x1b[B',
+    up = '\x1b[A';
+  const quick = await interact(createWorkspace(), [enter]);
+  assert(
+    quick.readContent('/src/app/aeris.config.ts').includes('monochrome'),
+    'Quick setup default changed.',
+  );
+  const wizard = [
+    down + enter,
+    down + enter,
+    '\x1b',
+    down + down + enter,
+    enter,
+    enter,
+    down + enter,
+    down + enter,
+    enter,
+    enter,
+    ' ' + down + down + ' ' + enter,
+  ];
+  const result = await interact(createWorkspace(), [...wizard, enter]);
+  const pkg = JSON.parse(result.readContent('/package.json'));
+  const config = JSON.parse(result.readContent('/aeris.theme.json'));
+  assert(
+    config.preset === 'coastal' && config.css.schemes === 'light',
+    'Back did not replace the selected preset.',
+  );
+  assert(
+    pkg.dependencies['chart.js'] && pkg.dependencies.shiki && !pkg.dependencies.lexical,
+    'Wrong optional components installed.',
+  );
+  const cancelled = await interact(createWorkspace(), [...wizard, up + enter]);
+  assert(
+    !cancelled.exists('/aeris.theme.json') && !runner.tasks.length,
+    'Cancellation had side effects.',
+  );
+  const aborted = await interact(createWorkspace(), [down + enter, '\x03']);
+  assert(!aborted.exists('/src/app/aeris.config.ts'), 'Ctrl+C wrote a config.');
+  const imported = createWorkspace();
+  imported.create('/aeris.setup.json', JSON.stringify({ theme: { preset: 'earth' } }));
+  const themed = await interact(imported, [enter, enter]);
+  assert(
+    themed.readContent('/src/app/aeris.config.ts').includes('PRESETS.earth'),
+    'Auto-detected setup file ignored.',
+  );
+}
+
+// Drive the actual keypress handler without using the developer's terminal or touching disk.
+async function interact(tree, keys) {
+  const stdin = new PassThrough();
+  const stdout = new PassThrough();
+  stdin.isTTY = stdout.isTTY = true;
+  stdin.setRawMode = (value) => {
+    stdin.isRaw = value;
+  };
+  stdout.columns = 100;
+  stdout.rows = 32;
+  stdout.moveCursor = stdout.cursorTo = stdout.clearScreenDown = stdout.clearLine = () => {};
+  let ready = false;
+  stdout.on('data', (chunk) => {
+    const line = String(chunk);
+    if (!ready && line.includes('  > ')) {
+      ready = true;
+      setImmediate(() => {
+        stdin.write(keys.shift() ?? '\x03');
+        ready = false;
+      });
+    }
+  });
+  const input = Object.getOwnPropertyDescriptor(process, 'stdin');
+  const output = Object.getOwnPropertyDescriptor(process, 'stdout');
+  const term = process.env.TERM;
+  try {
+    process.env.CI = 'false';
+    process.env.TERM = 'xterm';
+    Object.defineProperty(process, 'stdin', { configurable: true, value: stdin });
+    Object.defineProperty(process, 'stdout', { configurable: true, value: stdout });
+    const result = await runner.runSchematic('ng-add', {}, tree);
+    assert(
+      !keys.length && !stdin.isRaw && !stdin.listenerCount('keypress'),
+      'Unexpected question flow or terminal not restored.',
+    );
+    return result;
+  } finally {
+    Object.defineProperty(process, 'stdin', input);
+    Object.defineProperty(process, 'stdout', output);
+    process.env.CI = 'true';
+    if (term === undefined) delete process.env.TERM;
+    else process.env.TERM = term;
+  }
 }
 
 async function verifyConfigure() {

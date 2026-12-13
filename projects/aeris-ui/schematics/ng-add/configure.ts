@@ -1,14 +1,7 @@
 import { SchematicsException, type SchematicContext, type Tree } from '@angular-devkit/schematics';
 import { readWorkspace } from '@schematics/angular/utility';
 import { posix } from 'node:path';
-import {
-  readLabDocument,
-  readSetupFile,
-  resolveAerisSetup,
-  resolveProject,
-  type AerisSetupFile,
-} from './options';
-import type { AerisNgAddSchema } from './schema';
+import { readLabDocument, resolveAerisSetup, type AerisSetupFile } from './options';
 import {
   documentPath,
   findApplicationConfigDirectory,
@@ -17,17 +10,7 @@ import {
   resolveMainPath,
 } from './workspace';
 
-export async function readPreviousSetup(
-  tree: Tree,
-  context: SchematicContext,
-  options: AerisNgAddSchema,
-  applications: readonly string[],
-) {
-  const name = await resolveProject(
-    options.project ?? (options.config ? readSetupFile(tree, options.config).project : undefined),
-    applications,
-    undefined,
-  );
+export async function readPreviousSetup(tree: Tree, context: SchematicContext, name: string) {
   const project = (await readWorkspace(tree)).projects.get(name);
   if (!project) throw new SchematicsException('Choose an Angular application with --project.');
   const root = normalize(project.sourceRoot ?? posix.join(project.root, 'src'));
@@ -70,7 +53,7 @@ export async function readPreviousSetup(
       'No generated Aeris setup found. Run ng add @aeris-ui/core first.',
     );
   }
-  return resolveAerisSetup(tree, context, { project: name }, applications, current);
+  return resolveAerisSetup(context, {}, name, current);
 }
 
 // Read only the literals that our template emits. Before replacing anything, workspace.ts
