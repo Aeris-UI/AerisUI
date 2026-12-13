@@ -225,7 +225,7 @@ export class AccordionControlledDemo {
 
 ```html
 <div>
-  <div class="accordion-controls" aria-label="Accordion controls">
+  <div class="accordion-controls" role="group" aria-label="Accordion controls">
     <button aerisButton type="button" (click)="expandAllSections()">Expand all</button>
     <button aerisButton type="button" (click)="closeAllSections()">Close all</button>
     <button aerisButton type="button" (click)="toggleControlledSection('profile')">

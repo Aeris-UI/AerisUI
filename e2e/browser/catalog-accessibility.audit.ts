@@ -48,6 +48,8 @@ for (const { slug } of COMPONENT_CATALOG) {
       );
 
       expect(await page.evaluate(checkReferences)).toEqual([]);
+      // axe can report a label on an unnamed generic container as "incomplete".
+      await expect(page.locator('.preview div[aria-label]:not([role])')).toHaveCount(0);
 
       const scan = await new AccessibilityScan({ page })
         .include('.preview, [preview], .docs-brand')

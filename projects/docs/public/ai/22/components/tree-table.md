@@ -460,7 +460,7 @@ type FileRecord = AerisTreeTableData & {
   imports: [AerisButton, AerisTreeModule, AerisTreeTableModule],
   template: `
     <div class="tree-table-demo tree-table-demo--stack">
-      <div class="tree-table-controls" aria-label="TreeTable expansion controls">
+      <div class="tree-table-controls" role="group" aria-label="TreeTable expansion controls">
         <button aerisButton type="button" (click)="expandAll()">Expand all</button>
         <button aerisButton type="button" (click)="collapseAll()">Collapse all</button>
       </div>

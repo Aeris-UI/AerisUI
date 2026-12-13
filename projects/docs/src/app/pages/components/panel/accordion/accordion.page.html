@@ -63,7 +63,7 @@
               [cssCode]="controlsCssCode"
             >
               <div preview>
-                <div class="accordion-controls" aria-label="Accordion controls">
+                <div class="accordion-controls" role="group" aria-label="Accordion controls">
                   <button aerisButton type="button" (click)="expandAllSections()">
                     Expand all
                   </button>
@@ -97,7 +97,7 @@
                 <p class="status-line" aria-live="polite">{{ lastChange() }}</p>
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
-  &lt;div class="accordion-controls" aria-label="Accordion controls"&gt;
+  &lt;div class="accordion-controls" role="group" aria-label="Accordion controls"&gt;
     &lt;button aerisButton type="button" (click)="expandAllSections()"&gt;Expand all&lt;/button&gt;
     &lt;button aerisButton type="button" (click)="closeAllSections()"&gt;Close all&lt;/button&gt;
     &lt;button aerisButton type="button" (click)="toggleControlledSection('profile')"&gt;

@@ -323,7 +323,7 @@ export class GalleriaPositionsDemo {
 
 ```html
 <div>
-  <div class="galleria-demo-controls" aria-label="Thumbnail position">
+  <div class="galleria-demo-controls" role="group" aria-label="Thumbnail position">
     <button
       aerisButton
       type="button"

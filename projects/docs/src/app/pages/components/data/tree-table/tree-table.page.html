@@ -51,7 +51,7 @@
               [cssCode]="controlsCssCode"
             >
               <div preview class="tree-table-demo tree-table-demo--stack">
-                <div class="tree-table-controls" aria-label="TreeTable expansion controls">
+                <div class="tree-table-controls" role="group" aria-label="TreeTable expansion controls">
                   <button aerisButton type="button" (click)="expandAll()">Expand all</button>
                   <button aerisButton type="button" (click)="collapseAll()">Collapse all</button>
                 </div>
@@ -65,7 +65,7 @@
               <pre
                 code
               ><code ngNonBindable>&lt;div class="tree-table-demo tree-table-demo--stack"&gt;
-  &lt;div class="tree-table-controls" aria-label="TreeTable expansion controls"&gt;
+  &lt;div class="tree-table-controls" role="group" aria-label="TreeTable expansion controls"&gt;
     &lt;button aerisButton type="button" (click)="expandAll()"&gt;Expand all&lt;/button&gt;
     &lt;button aerisButton type="button" (click)="collapseAll()"&gt;Collapse all&lt;/button&gt;
   &lt;/div&gt;

@@ -260,7 +260,7 @@ interface FileDetails {
   imports: [AerisButton, AerisTreeModule],
   template: `
     <div class="tree-demo tree-demo--stack">
-      <div class="tree-controls" aria-label="Tree expansion controls">
+      <div class="tree-controls" role="group" aria-label="Tree expansion controls">
         <button aerisButton type="button" (click)="expandControlled()">Expand all</button>
         <button aerisButton type="button" (click)="collapseControlled()">Collapse all</button>
       </div>

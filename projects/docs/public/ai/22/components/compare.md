@@ -200,7 +200,7 @@ import {
   selector: 'app-controlled-compare-demo',
   imports: [AerisButton, AerisCompareModule],
   template: `
-    <div class="compare-demo-controls" aria-label="Comparison presets">
+    <div class="compare-demo-controls" role="group" aria-label="Comparison presets">
       <button aerisButton type="button" (click)="setControlledValue(25)">25%</button>
       <button aerisButton type="button" (click)="setControlledValue(50)">50%</button>
       <button aerisButton type="button" (click)="setControlledValue(75)">75%</button>

@@ -100,7 +100,12 @@ export class AnimateOnScrollBasicDemo {
 
 ```html
 <div>
-  <div class="reveal-story" tabindex="0" aria-label="Scrollable animation showcase">
+  <div
+    class="reveal-story"
+    role="region"
+    tabindex="0"
+    aria-label="Scrollable animation showcase"
+  >
     <header class="story-hero">
       <span>Aeris motion</span>
       <h3>Interfaces with a sense of arrival.</h3>
@@ -380,7 +385,12 @@ export class AnimateOnScrollReplayDemo {
 ```html
 <div>
   <div class="replay-demo">
-    <div class="replay-viewport" tabindex="0" aria-label="Scrollable animation example">
+    <div
+      class="replay-viewport"
+      role="region"
+      tabindex="0"
+      aria-label="Scrollable animation example"
+    >
       <div class="replay-spacer">Scroll down</div>
       <article
         class="replay-card"

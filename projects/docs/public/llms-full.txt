@@ -39531,7 +39531,7 @@ interface FileDetails {
   imports: [AerisButton, AerisTreeModule],
   template: `
     <div class="tree-demo tree-demo--stack">
-      <div class="tree-controls" aria-label="Tree expansion controls">
+      <div class="tree-controls" role="group" aria-label="Tree expansion controls">
         <button aerisButton type="button" (click)="expandControlled()">Expand all</button>
         <button aerisButton type="button" (click)="collapseControlled()">Collapse all</button>
       </div>
@@ -41268,7 +41268,7 @@ type FileRecord = AerisTreeTableData & {
   imports: [AerisButton, AerisTreeModule, AerisTreeTableModule],
   template: `
     <div class="tree-table-demo tree-table-demo--stack">
-      <div class="tree-table-controls" aria-label="TreeTable expansion controls">
+      <div class="tree-table-controls" role="group" aria-label="TreeTable expansion controls">
         <button aerisButton type="button" (click)="expandAll()">Expand all</button>
         <button aerisButton type="button" (click)="collapseAll()">Collapse all</button>
       </div>
@@ -43969,7 +43969,7 @@ export class AccordionControlledDemo {
 
 ```html
 <div>
-  <div class="accordion-controls" aria-label="Accordion controls">
+  <div class="accordion-controls" role="group" aria-label="Accordion controls">
     <button aerisButton type="button" (click)="expandAllSections()">Expand all</button>
     <button aerisButton type="button" (click)="closeAllSections()">Close all</button>
     <button aerisButton type="button" (click)="toggleControlledSection('profile')">
@@ -69087,7 +69087,7 @@ import {
   selector: 'app-controlled-compare-demo',
   imports: [AerisButton, AerisCompareModule],
   template: `
-    <div class="compare-demo-controls" aria-label="Comparison presets">
+    <div class="compare-demo-controls" role="group" aria-label="Comparison presets">
       <button aerisButton type="button" (click)="setControlledValue(25)">25%</button>
       <button aerisButton type="button" (click)="setControlledValue(50)">50%</button>
       <button aerisButton type="button" (click)="setControlledValue(75)">75%</button>
@@ -69753,7 +69753,7 @@ export class GalleriaPositionsDemo {
 
 ```html
 <div>
-  <div class="galleria-demo-controls" aria-label="Thumbnail position">
+  <div class="galleria-demo-controls" role="group" aria-label="Thumbnail position">
     <button
       aerisButton
       type="button"
@@ -76543,7 +76543,12 @@ export class AnimateOnScrollBasicDemo {
 
 ```html
 <div>
-  <div class="reveal-story" tabindex="0" aria-label="Scrollable animation showcase">
+  <div
+    class="reveal-story"
+    role="region"
+    tabindex="0"
+    aria-label="Scrollable animation showcase"
+  >
     <header class="story-hero">
       <span>Aeris motion</span>
       <h3>Interfaces with a sense of arrival.</h3>
@@ -76823,7 +76828,12 @@ export class AnimateOnScrollReplayDemo {
 ```html
 <div>
   <div class="replay-demo">
-    <div class="replay-viewport" tabindex="0" aria-label="Scrollable animation example">
+    <div
+      class="replay-viewport"
+      role="region"
+      tabindex="0"
+      aria-label="Scrollable animation example"
+    >
       <div class="replay-spacer">Scroll down</div>
       <article
         class="replay-card"
