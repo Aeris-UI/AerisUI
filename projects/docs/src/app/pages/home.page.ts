@@ -4,7 +4,7 @@ import { AerisButton } from '@aeris-ui/core/button';
 import { AerisThemeService } from '@aeris-ui/core/theming';
 import { LucideDynamicIcon } from '@lucide/angular';
 
-import { AERIS_CURRENT_VERSION } from '../data/aeris-version';
+import { AERIS_CURRENT_VERSION, AERIS_RELEASE_LABEL } from '../data/aeris-version';
 import { COMPONENT_CATALOG } from '../data/component-catalog';
 import { DocsAppearanceService } from '../shared/appearance/docs-appearance.service';
 import { AerisLogoMarkComponent } from '../shared/branding/aeris-logo-mark.component';
@@ -30,6 +30,7 @@ import { HomeProfileDemoComponent, HOME_PROFILE_SOURCES } from './home-profile-d
 export class HomePage {
   protected readonly icons = DOC_ICONS;
   protected readonly version = AERIS_CURRENT_VERSION;
+  protected readonly releaseLabel = AERIS_RELEASE_LABEL;
   protected readonly componentCount = COMPONENT_CATALOG.length;
   protected readonly appearance = inject(DocsAppearanceService);
   protected readonly theme = inject(AerisThemeService);

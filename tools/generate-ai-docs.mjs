@@ -129,13 +129,14 @@ for (const catalogItem of COMPONENT_CATALOG) {
   });
 }
 
+const status = prereleaseStatus(packageJson.version);
 const document = {
   $schema: '../schema/aeris-docs.schema.v1.json',
   schemaVersion: SCHEMA_VERSION,
   library: {
     name: packageJson.name,
     version: packageJson.version,
-    status: prereleaseStatus(packageJson.version),
+    status,
     angularPeerRange: packageJson.peerDependencies['@angular/core'],
     documentationUrl: DOCS_ORIGIN,
     repositoryUrl: normalizeRepositoryUrl(packageJson.repository.url),
@@ -146,7 +147,7 @@ const document = {
     ],
     peerDependencies: packageJson.peerDependencies,
     principles: [
-      'Aeris is alpha software and is not production ready.',
+      `Aeris is ${status} software and is not production ready.`,
       'Use Angular standalone APIs and import each component from its secondary entry point.',
       'Aeris supports any icon library; documentation examples use Lucide only as a consumer-provided icon library.',
       'Aeris components are responsive, themeable, and designed and tested to support WCAG 2.2 Level AA; final conformance depends on the complete application.',
@@ -1020,7 +1021,7 @@ function renderLlms(documentation, major) {
   const lines = [
     '# Aeris UI',
     '',
-    `> Aeris UI ${library.version} is an accessible, responsive, themeable Angular ${major} component library using standalone and signal-based APIs. It is currently alpha software and is not production ready.`,
+    `> Aeris UI ${library.version} is an accessible, responsive, themeable Angular ${major} component library using standalone and signal-based APIs. It is currently ${library.status} software and is not production ready.`,
     '',
     'Use component secondary entry points and load both global Aeris styles once. Aeris has no required icon library; the documentation uses Lucide only to demonstrate consumer-provided icons. Components are designed and tested to support WCAG 2.2 Level AA, mobile layouts, light and dark themes, RTL, Tailwind CSS, and Bootstrap coexistence; final accessibility conformance depends on the complete application.',
     '',
@@ -1059,7 +1060,7 @@ function renderLlms(documentation, major) {
     '',
     `- [JSON Schema](${DOCS_ORIGIN}/ai/schema/aeris-docs.schema.v1.json): Schema version ${documentation.schemaVersion} for the canonical JSON corpus.`,
     `- [Repository](${library.repositoryUrl}): Aeris source, tests, documentation, and contribution guidance.`,
-    `- [Changelog](${DOCS_ORIGIN}/guides/changelog): Consumer-visible release history and current alpha work.`,
+    `- [Changelog](${DOCS_ORIGIN}/guides/changelog): Consumer-visible release history and upgrade notes.`,
     '',
   );
   return normalizeGeneratedText(lines.join('\n'));

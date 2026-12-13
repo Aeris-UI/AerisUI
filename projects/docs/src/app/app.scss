@@ -71,7 +71,7 @@
   font-size: 0.6875rem;
   font-weight: 700;
 }
-.docs-alpha-status {
+.docs-release-status {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -83,7 +83,7 @@
   font-size: 0.65rem;
   white-space: nowrap;
 }
-.docs-alpha-status strong {
+.docs-release-status strong {
   color: color-mix(in srgb, var(--aeris-warning, #c38600) 72%, var(--text));
   text-transform: uppercase;
 }
@@ -387,7 +387,7 @@ button[data-docs-menu] {
     --aeris-toolbar-gap-sm: 5px;
   }
   .docs-version,
-  .docs-alpha-status {
+  .docs-release-status {
     display: none;
   }
   .docs-appearance-menu {

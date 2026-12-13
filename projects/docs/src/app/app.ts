@@ -19,7 +19,7 @@ import {
 import { filter } from 'rxjs';
 
 import { COMPONENT_CATALOG } from './data/component-catalog';
-import { AERIS_CURRENT_VERSION } from './data/aeris-version';
+import { AERIS_CURRENT_VERSION, AERIS_RELEASE_LABEL } from './data/aeris-version';
 import type { DocsPaletteId } from './data/docs-palettes';
 import { GUIDE_SUMMARIES } from './pages/guides/guide-navigation';
 import {
@@ -103,6 +103,7 @@ export class App {
   protected readonly query = signal('');
   protected readonly theme = this.themeService.mode;
   protected readonly currentVersion = AERIS_CURRENT_VERSION;
+  protected readonly releaseLabel = AERIS_RELEASE_LABEL;
   private readonly navigationEnd = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),

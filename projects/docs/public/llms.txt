@@ -167,4 +167,4 @@ Prefer the component Markdown files for focused implementation context, `llms-fu
 
 - [JSON Schema](https://aeris-ui.dev/ai/schema/aeris-docs.schema.v1.json): Schema version 1 for the canonical JSON corpus.
 - [Repository](https://github.com/Aeris-UI/AerisUI): Aeris source, tests, documentation, and contribution guidance.
-- [Changelog](https://aeris-ui.dev/guides/changelog): Consumer-visible release history and current alpha work.
+- [Changelog](https://aeris-ui.dev/guides/changelog): Consumer-visible release history and upgrade notes.

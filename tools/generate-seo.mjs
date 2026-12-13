@@ -41,7 +41,10 @@ const sitemap = [
 
 const robots = ['User-agent: *', 'Allow: /', '', `Sitemap: ${siteUrl}/sitemap.xml`, ''].join('\n');
 
+const { version } = JSON.parse(readFileSync(resolve(root, 'projects/aeris-ui/package.json'), 'utf8'));
+const indexHtml = readFileSync(indexPath, 'utf8');
 const generatedFiles = new Map([
+  [indexPath, indexHtml.replace(/"softwareVersion": "[^"]+"/, `"softwareVersion": "${version}"`)],
   [resolve(publicDirectory, 'sitemap.xml'), sitemap],
   [resolve(publicDirectory, 'robots.txt'), robots],
 ]);
@@ -64,8 +67,8 @@ for (const [path, expected] of generatedFiles) {
   if (actual !== expected) errors.push(`${path} is stale. Run npm run generate:seo.`);
 }
 
-const indexHtml = readFileSync(indexPath, 'utf8');
 const requiredIndexMarkers = [
+  `"softwareVersion": "${version}"`,
   'name="description"',
   'name="robots"',
   'property="og:title"',

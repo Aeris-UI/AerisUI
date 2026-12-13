@@ -15,7 +15,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    title: 'Aeris UI Alpha - Angular component library',
+    title: 'Aeris UI - Angular component library',
     loadComponent: () => import('./pages/home.page').then((page) => page.HomePage),
   },
   {

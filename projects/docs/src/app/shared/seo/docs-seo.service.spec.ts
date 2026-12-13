@@ -16,7 +16,7 @@ describe('docs SEO metadata', () => {
     const seo = resolveDocsSeo('/');
 
     expect(seo.title).toContain('Angular 22 Component Library');
-    expect(seo.description).toContain('currently in alpha');
+    expect(seo.description).toContain('open-source Angular 22 component library');
     expect(seo.noIndex).toBeUndefined();
   });
 

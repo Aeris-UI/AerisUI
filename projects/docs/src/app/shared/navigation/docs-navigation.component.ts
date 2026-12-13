@@ -19,7 +19,7 @@ import {
   COMPONENT_GROUPS,
   type ComponentCategory,
 } from '../../data/component-catalog';
-import { AERIS_CURRENT_VERSION } from '../../data/aeris-version';
+import { AERIS_CURRENT_VERSION, AERIS_RELEASE_LABEL } from '../../data/aeris-version';
 import {
   GUIDE_GROUPS,
   GUIDE_SUMMARIES,
@@ -43,6 +43,7 @@ export class DocsNavigationComponent {
   readonly sidebar = viewChild<AerisSidebar>('sidebar');
   protected readonly icons = { ExternalLink: LucideExternalLink, Heart: LucideHeart };
   protected readonly currentVersion = AERIS_CURRENT_VERSION;
+  protected readonly releaseLabel = AERIS_RELEASE_LABEL;
   protected readonly componentCount = COMPONENT_CATALOG.length;
   protected readonly componentGroups = COMPONENT_GROUPS;
   protected readonly guideGroups = GUIDE_GROUPS;
