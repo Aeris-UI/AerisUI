@@ -24,7 +24,8 @@
 
 .aeris-color-picker {
   --aeris-color-picker-height: var(--aeris-control-height, 2.625rem);
-  --aeris-color-picker-font-size: var(--aeris-font-size-lg, 0.875rem);
+  --_padding: var(--aeris-control-padding-x, 0.75rem);
+  --aeris-color-picker-font-size: var(--aeris-control-font-size, 0.875rem);
   --aeris-color-picker-panel-width: 20rem;
   --aeris-color-picker-panel-background: var(--aeris-surface, #fff);
   --aeris-color-picker-panel-border: var(--aeris-border, var(--aeris-border, #efefef));
@@ -80,18 +81,21 @@
 }
 
 .aeris-color-picker[data-size='xs'] {
-  --aeris-color-picker-height: calc(var(--aeris-control-height, 2.625rem) - 0.875rem);
-  --aeris-color-picker-font-size: var(--aeris-font-size-sm, 0.75rem);
+  --aeris-color-picker-height: var(--aeris-control-height-xs, 1.75rem);
+  --_padding: var(--aeris-control-padding-x-xs, 0.5625rem);
+  --aeris-color-picker-font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 
 .aeris-color-picker[data-size='sm'] {
-  --aeris-color-picker-height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
-  --aeris-color-picker-font-size: var(--aeris-font-size-md, 0.8125rem);
+  --aeris-color-picker-height: var(--aeris-control-height-sm, 2.125rem);
+  --_padding: var(--aeris-control-padding-x-sm, 0.6375rem);
+  --aeris-color-picker-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 .aeris-color-picker[data-size='lg'] {
-  --aeris-color-picker-height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
-  --aeris-color-picker-font-size: var(--aeris-font-size-2xl, 1rem);
+  --aeris-color-picker-height: var(--aeris-control-height-lg, 3.125rem);
+  --_padding: var(--aeris-control-padding-x-lg, 0.8625rem);
+  --aeris-color-picker-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 
 .aeris-color-picker button,
@@ -119,7 +123,7 @@
   align-items: center;
   gap: 0.55rem;
   min-width: 8rem;
-  padding: 0 0.625rem;
+  padding: 0 var(--_padding);
   text-align: start;
   cursor: pointer;
 }
@@ -183,7 +187,7 @@
 .aeris-color-picker__text {
   width: 100%;
   min-width: 0;
-  padding: 0 0.75rem;
+  padding: 0 var(--_padding);
   box-shadow: none;
 }
 
@@ -224,16 +228,16 @@
 
 .aeris-color-picker__clear span,
 .aeris-color-picker__close span {
-  width: var(--aeris-icon-size, 1rem);
-  height: var(--aeris-icon-size, 1rem);
+  width: var(--aeris-control-icon-size, 1rem);
+  height: var(--aeris-control-icon-size, 1rem);
   background: currentColor;
   -webkit-mask: var(--aeris-icon-close) center / 100% 100% no-repeat;
   mask: var(--aeris-icon-close) center / 100% 100% no-repeat;
 }
 
 .aeris-color-picker__eyedropper span {
-  width: var(--aeris-icon-size, 1rem);
-  height: var(--aeris-icon-size, 1rem);
+  width: var(--aeris-control-icon-size, 1rem);
+  height: var(--aeris-control-icon-size, 1rem);
   background: currentColor;
   -webkit-mask: var(--_aeris-color-picker-eyedropper-mask) center / 100% 100% no-repeat;
   mask: var(--_aeris-color-picker-eyedropper-mask) center / 100% 100% no-repeat;
