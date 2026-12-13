@@ -2,7 +2,7 @@
 
 > Rich text editing with optional Lexical peers, accessible toolbar controls, and Forms support.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/editor`
 - Human-readable documentation: [https://aeris-ui.dev/components/editor](https://aeris-ui.dev/components/editor)
@@ -20,7 +20,7 @@ Load these styles once in the application global stylesheet:
 ## Import
 
 ```ts
-npm install lexical @lexical/history @lexical/html @lexical/list @lexical/rich-text @lexical/selection
+npm install lexical@0.49 @lexical/history@0.49 @lexical/html@0.49 @lexical/list@0.49 @lexical/rich-text@0.49 @lexical/selection@0.49
 
 import { AerisEditor } from '@aeris-ui/core/editor';
 ```

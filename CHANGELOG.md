@@ -7,8 +7,14 @@ release line.
 
 ## [Unreleased]
 
+## [22.0.0-beta.0] - 2026-12-13
+
 ### Added
 
+- Configure locale and built-in messages with `provideAerisI18n`. English is included.
+  Applications can switch translations at runtime and override labels on individual controls.
+- Choose system, standard or enhanced control boundaries with `controlContrast`. Design Lab
+  previews and checks the contrast of field edges against themed surfaces.
 - Paginator adapts page links and the rows selector to its container, including inside Table
   and TreeTable. Customize report text, navigation labels and control visibility, and use
   arrow keys, Home and End to choose a page size. Both tables accept these settings through
@@ -18,6 +24,23 @@ release line.
 
 - Table and TreeTable now show the last available local page when fewer records remain
   than the requested offset, keeping the rows and page report in sync.
+- Keep keyboard-active options visible in short viewports and forced colors. Improve
+  MultiSelect dismissal, SpeedDial focus restoration, menu semantics and control names.
+- Improve keyboard access to overflowing timelines, non-drag Splitter controls and compact
+  targets including InputNumber steppers and MultiSelect chip removal.
+- Include visible descriptions in CascadeSelect leaf names and expose the text of custom
+  OrganizationChart cards without repeating avatar labels.
+- Reduce Drawer handle spacing at small snap points. Keep fluid Password fields, long Badge
+  labels and large Rating scales within constrained containers.
+
+### Updating from alpha.15
+
+- Angular support stays at `>=22.0.6 <23.0.0`. Pin matching Core and MCP versions.
+- Existing template bindings remain valid. Localized label properties now expose the resolved
+  text as `Signal<string>`. Change explicit TypeScript references from `InputSignal<string>`
+  to `Signal<string>` for these properties. Calls such as `select.placeholder()` are unchanged.
+- Regenerate build-time theme CSS for the new control border tokens. The default system mode
+  follows the user's contrast preference.
 
 ## [22.0.0-alpha.15] - 2026-12-07
 
@@ -528,7 +551,8 @@ Aeris remains alpha software and is not yet recommended for production.
 - Align the published Lexical peer range with the version Aeris uses and declare the required
   Angular platform-browser and RxJS peers.
 
-[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.15...HEAD
+[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.0...HEAD
+[22.0.0-beta.0]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.15...v22.0.0-beta.0
 [22.0.0-alpha.15]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.14...v22.0.0-alpha.15
 [22.0.0-alpha.14]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.13...v22.0.0-alpha.14
 [22.0.0-alpha.13]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.12...v22.0.0-alpha.13

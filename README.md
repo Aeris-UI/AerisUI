@@ -6,11 +6,11 @@ Level AA, while final conformance depends on the complete application. The repos
 library, tests, documentation application, design lab, and release tooling so implementation and
 guidance evolve together.
 
-> **Alpha software:** Aeris UI is under active development and is not production ready. The
-> current `22.0.0-alpha.15` version may introduce breaking API, styling, and behavior changes before
+> **Beta software:** Aeris UI is under active development and is not production ready. The
+> current `22.0.0-beta.0` version may introduce breaking API, styling, and behavior changes before
 > the first stable release. Pin prerelease versions exactly and review the changelog when updating.
 
-Explore the components, guides, and Design Lab at [aeris-ui.dev](https://www.aeris-ui.dev/).
+Explore the components, guides, and Design Lab at [aeris-ui.dev](https://aeris-ui.dev/).
 
 ## Principles
 
@@ -40,7 +40,7 @@ current Angular peer range is `>=22.0.6 <23.0.0`.
 - [`@aeris-ui/mcp`](https://www.npmjs.com/package/@aeris-ui/mcp) — the local, read-only
   documentation server for MCP-compatible AI tools
 
-Both packages are currently published under the `next` prerelease tag. During alpha, pin matching
+Both packages are currently published under the `next` prerelease tag. During beta, pin matching
 exact versions when reproducibility matters.
 
 ## Workspace
@@ -120,7 +120,7 @@ access at runtime.
   "mcpServers": {
     "aeris": {
       "command": "npx",
-      "args": ["-y", "@aeris-ui/mcp@22.0.0-alpha.15"]
+      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.0"]
     }
   }
 }
@@ -134,11 +134,11 @@ behavior.
 
 ## Package usage
 
-Install the exact prerelease version during alpha. A consumer application imports only the entry
+Install the exact prerelease version during beta. A consumer application imports only the entry
 points it needs:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15
+ng add @aeris-ui/core@22.0.0-beta.0
 ```
 
 The Angular initializer supports interactive setup, a schema-backed `aeris.setup.json`, custom

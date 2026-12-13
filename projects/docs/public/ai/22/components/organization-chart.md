@@ -2,7 +2,7 @@
 
 > Hierarchical team chart with templates, selection, and collapsible branches.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/organization-chart`
 - Human-readable documentation: [https://aeris-ui.dev/components/organization-chart](https://aeris-ui.dev/components/organization-chart)
@@ -696,7 +696,7 @@ export class OrganizationChartTemplateDemo {
           class="person-card__avatar"
           size="sm"
           [label]="initials($any(node).data?.name)"
-          [ariaLabel]="$any(node).data?.name ?? 'Team member'"
+          decorative
         />
         <span>
           <strong>{{ $any(node).data?.name }}</strong>

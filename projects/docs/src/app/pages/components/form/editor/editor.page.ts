@@ -104,7 +104,7 @@ export class EditorPage {
     { id: 'editor-api-methods', label: 'Methods' },
   ];
 
-  protected readonly importCode = `npm install lexical @lexical/history @lexical/html @lexical/list @lexical/rich-text @lexical/selection
+  protected readonly importCode = `npm install lexical@0.49 @lexical/history@0.49 @lexical/html@0.49 @lexical/list@0.49 @lexical/rich-text@0.49 @lexical/selection@0.49
 
 import { AerisEditor } from '@aeris-ui/core/editor';`;
 

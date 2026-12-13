@@ -61,28 +61,24 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
     description:
       'Install Aeris, load its styles, configure the provider, and render your first component.',
     summary:
-      'Aeris is currently alpha software for evaluation in Angular 22 test projects. It is not production ready.',
+      'Aeris is in beta for Angular 22. Use it to evaluate real application workflows before adopting it in production.',
     sections: [
       {
-        id: 'alpha-status',
-        title: 'Alpha status',
+        id: 'release-status',
+        title: 'Beta status',
         paragraphs: [
-          `Aeris ${AERIS_CURRENT_VERSION} is an active-development alpha release. It is not production ready and should not be used for critical or production applications yet.`,
-          'Public APIs, styling contracts, component behavior, and migration requirements may change before the first stable release as consumer testing uncovers improvements.',
+          `Aeris ${AERIS_CURRENT_VERSION} is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version.`,
         ],
         bullets: [
-          'Evaluate Aeris in prototypes, internal test applications, and disposable branches.',
-          'Pin the exact alpha version instead of depending on an unrestricted prerelease range.',
-          'Read the changelog and updating guide before moving between alpha versions.',
-          'Do not treat alpha compatibility entries as a production support commitment.',
+          'Pin the exact version and keep the lockfile in version control.',
+          'Review the changelog and updating guide before each upgrade.',
         ],
-        note: 'The first stable release will be announced explicitly in the changelog and compatibility matrix. Until then, Aeris remains not production ready.',
       },
       {
         id: 'requirements',
         title: 'Requirements',
         paragraphs: [
-          'Aeris is built for Angular 22 applications using standalone APIs. The core package declares Angular Common, Core, and Forms as peer dependencies so your application keeps control of Angular versions.',
+          'Aeris is built for Angular 22 applications using standalone APIs. The core package declares Angular Common, Core, Forms, and Platform Browser as peer dependencies so your application keeps control of Angular versions.',
         ],
         bullets: [
           'Angular 22.0.6 or newer within the supported Angular 22 range',
@@ -96,16 +92,16 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         paragraphs: [
           'Use the Angular initializer for the recommended guided installation. It selects the target application in a multi-project workspace and configures the package, global styles, theme, density, corners, color schemes, persistence, and initial direction.',
           'The initializer detects Tailwind CSS and Bootstrap, keeps their styles before Aeris, and never installs an icon library. Ordinary package installation remains silent for teams that prefer the manual steps below.',
-          'Aeris is available from the public npm registry. Pin the exact alpha version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.',
+          'Aeris is available from the public npm registry. Pin the exact version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.',
           'Schemes decide which light and dark token sets are available. Mode decides which available scheme is active when the application starts.',
         ],
         code: [
           source(
-            'Pinned alpha (recommended)',
+            'Pinned beta (recommended)',
             'Shell',
             `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
           ),
-          source('Newest alpha', 'Shell', 'ng add @aeris-ui/core@next'),
+          source('Newest prerelease', 'Shell', 'ng add @aeris-ui/core@next'),
         ],
         table: {
           caption: 'Initializer decisions',
@@ -367,21 +363,21 @@ export const appConfig: ApplicationConfig = {
         title: 'Optional peer dependencies',
         advanced: true,
         paragraphs: [
-          'The core library has no required runtime package beyond Angular and tslib. Install feature-specific peers only when using the corresponding entry point.',
+          'Aeris uses Angular, RxJS and tslib. Install only the peers for features you import. Keep the Lexical packages on the same version.',
         ],
         table: {
           caption: 'Optional feature dependencies',
           columns: ['Feature', 'Install', 'Required when'],
           rows: [
-            ['Chart', 'npm install chart.js', 'Importing @aeris-ui/core/chart'],
+            ['Chart', 'npm install chart.js@4', 'Importing @aeris-ui/core/chart'],
             [
               'CodeBlock',
-              'npm install shiki',
+              'npm install shiki@4',
               'Importing @aeris-ui/core/code-block; highlighting loads lazily',
             ],
             [
               'Editor',
-              'npm install lexical @lexical/history @lexical/html @lexical/list @lexical/rich-text @lexical/selection',
+              'npm install lexical@0.49 @lexical/history@0.49 @lexical/html@0.49 @lexical/list@0.49 @lexical/rich-text@0.49 @lexical/selection@0.49',
               'Importing @aeris-ui/core/editor',
             ],
           ],
@@ -1882,7 +1878,7 @@ console.log(result.css);`,
             ],
           ],
         },
-        note: 'The contract covers derived color tokens. Density, radii, component layout, and newly introduced token names follow the normal Aeris release and changelog policy. During alpha, pin exact package versions as well as the derivation version.',
+        note: 'The contract covers derived color tokens. Density, radii, component layout, and newly introduced token names follow the normal Aeris release and changelog policy. During beta, pin exact package versions as well as the derivation version.',
       },
       {
         id: 'troubleshooting',
@@ -2687,14 +2683,14 @@ export class ProjectDetails {
       },
       {
         id: 'requirements',
-        title: 'Requirements and alpha status',
+        title: 'Requirements and versions',
         bullets: [
           'Node.js 20 or newer for the local MCP process.',
           'An AI editor, CLI, or desktop application that supports local stdio MCP servers.',
           `Use @aeris-ui/mcp ${AERIS_CURRENT_VERSION} with @aeris-ui/core ${AERIS_CURRENT_VERSION}.`,
           'Restart or reload the AI client after changing its MCP configuration.',
         ],
-        note: 'Pin the MCP and core packages to the same exact alpha version.',
+        note: 'Pin the MCP and core packages to the same exact version.',
       },
       {
         id: 'published-setup',
@@ -2702,7 +2698,7 @@ export class ProjectDetails {
         paragraphs: [
           'The published @aeris-ui/mcp package is available from the public npm registry. The recommended setup uses npx, which downloads and runs the pinned package for the MCP client, so there is no separate installation step and nothing is added to the Angular application.',
           'Add an Aeris server entry to the MCP configuration used by the chosen client. The configuration file location and outer property name differ between clients, but the command and arguments remain the same.',
-          'Pin the exact version during alpha so the MCP documentation cannot move independently from the Aeris package being evaluated.',
+          'Pin the exact version during beta so the MCP documentation cannot move independently from the Aeris package being evaluated.',
         ],
         code: [
           source(
@@ -2842,7 +2838,7 @@ export class ProjectDetails {
         title: 'Versioning and updates',
         paragraphs: [
           'The MCP major follows the Aeris and Angular major. Each published MCP package bundles the documentation corpus generated for that package version, so it remains usable offline and cannot silently change when the website is updated.',
-          'After updating Aeris, update the MCP version in the client configuration and restart the client. Read the compatibility and updating guides before moving between alpha releases.',
+          'After updating Aeris, update the MCP version in the client configuration and restart the client. Read the compatibility and updating guides before moving between prereleases.',
         ],
         links: [
           { label: 'Version compatibility', href: '/guides/version-compatibility' },
@@ -3088,7 +3084,7 @@ export class ProjectDetails {
         id: 'matrix',
         title: 'Supported browsers',
         paragraphs: [
-          'The table describes the Aeris browser support policy. During alpha, browser coverage is still limited; it is not a certification of every component and browser combination. Application CSS, content, and third-party integrations have their own compatibility requirements.',
+          'The table describes the Aeris browser support policy. During beta, browser coverage is still limited; it is not a certification of every component and browser combination. Application CSS, content, and third-party integrations have their own compatibility requirements.',
         ],
         table: {
           caption: 'Aeris browser policy',
@@ -3115,10 +3111,10 @@ export class ProjectDetails {
         id: 'ssr-hydration',
         title: 'Server rendering and hydration',
         paragraphs: [
-          'Aeris guards browser-dependent observers and animation work. Automated SSR coverage includes deferred Tabs and body-targeted overlay controls, but does not establish SSR and hydration support for every component during alpha.',
+          'Aeris guards browser-dependent observers and animation work. Automated SSR coverage includes deferred Tabs and body-targeted overlay controls, but does not establish SSR and hydration support for every component during beta.',
           'Keep application browser-only code behind platform guards and open overlays only after the browser is ready. A browser build does not validate server rendering; use your Angular SSR build and hydration diagnostics for the components rendered on the initial route.',
         ],
-        note: 'SSR and hydration support remain limited during alpha; do not assume every component is supported in server-rendered routes.',
+        note: 'SSR and hydration support remain limited during beta; do not assume every component is supported in server-rendered routes.',
       },
       {
         id: 'application-testing',
@@ -3145,13 +3141,13 @@ export class ProjectDetails {
     title: 'Version compatibility',
     description:
       'Choose an Aeris release line that is verified for the Angular version used by your application.',
-    summary: `The current package is Aeris ${AERIS_CURRENT_VERSION}, an alpha that is not production ready. Its Angular peer dependencies use ${AERIS_ANGULAR_PEER_RANGE}, keeping the evaluated range within Angular 22.`,
+    summary: `The current package is Aeris ${AERIS_CURRENT_VERSION}, a beta that is not production ready. Its Angular peer dependencies use ${AERIS_ANGULAR_PEER_RANGE}, keeping the evaluated range within Angular 22.`,
     sections: [
       {
         id: 'matrix',
         title: 'Angular compatibility matrix',
         paragraphs: [
-          'Use this matrix before installing or upgrading Aeris. During alpha, a listed combination records the versions currently exercised by the project; it is not a production support commitment. Angular majors that are not listed have not been verified.',
+          'Use this matrix before installing or upgrading Aeris. During beta, a listed combination records the versions currently exercised by the project; it is not a production support commitment. Angular majors that are not listed have not been verified.',
         ],
         table: {
           caption: 'Aeris and Angular version compatibility',
@@ -3185,8 +3181,8 @@ export class ProjectDetails {
         title: 'How Aeris versions are managed',
         bullets: [
           'The Aeris major version matches the Angular major version supported by that release line.',
-          'Before the first stable release, alpha versions may introduce breaking API, styling, token, markup, and behavior changes without a deprecation cycle.',
-          'Alpha consumers should pin exact versions and review every changelog entry before updating.',
+          'Before the first stable release, prereleases may introduce breaking API, styling, token, markup, and behavior changes without a deprecation cycle.',
+          'During beta, pin exact versions and review every changelog entry before updating.',
           'Patch releases contain compatible fixes and documentation improvements for the same release line.',
           'Minor releases may add components, inputs, outputs, tokens, and other backward-compatible capabilities.',
           'After the first stable release, public Aeris APIs will not be intentionally broken within an Angular-aligned major release line.',
@@ -3194,7 +3190,7 @@ export class ProjectDetails {
           'Angular support is expanded only after the complete library tests and documentation build pass against that Angular line.',
           'The package peer dependency and this matrix are updated together for every compatibility change.',
         ],
-        note: 'A compatible Angular range does not make an alpha Aeris release production ready. Do not suppress peer-dependency warnings or skip application-level verification.',
+        note: 'A compatible Angular range does not make an Aeris prerelease production ready. Do not suppress peer-dependency warnings or skip application-level verification.',
       },
       {
         id: 'choosing-a-version',
@@ -3240,7 +3236,7 @@ export class ProjectDetails {
           source(
             'Shell',
             'Shell',
-            'npm ls @aeris-ui/core @angular/core @angular/common @angular/forms chart.js lexical',
+            'npm ls @aeris-ui/core @angular/core @angular/common @angular/forms chart.js shiki lexical',
           ),
         ],
       },
@@ -3272,12 +3268,13 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
         id: 'optional-peers',
         title: 'Keep optional feature peers aligned',
         paragraphs: [
-          'Chart and Editor entry points rely on optional peer packages. Update them only when their Aeris entry point is used, and keep their versions within the ranges declared by the target package.',
+          'Chart, CodeBlock and Editor entry points rely on optional peer packages. Update them only when their Aeris entry point is used, and keep their versions within the ranges declared by the target package.',
         ],
         table: {
           caption: 'Feature-specific update checks',
           columns: ['Aeris feature', 'Peer packages', 'What to verify'],
           rows: [
+            ['CodeBlock', 'shiki', 'Highlighting, language loading, and copy actions'],
             ['Chart', 'chart.js', 'Rendering, dynamic updates, themes, plugins, and exports'],
             [
               'Editor',
@@ -3288,8 +3285,22 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
         },
       },
       {
+        id: 'beta-0',
+        title: 'From alpha.15 to beta.0',
+        paragraphs: [
+          'Keep existing template bindings. English remains the default. To translate built-in text, register provideAerisI18n; a label set on an individual control still wins.',
+          'If you typed a reference to a localized label as InputSignal<string>, use Signal<string> instead. Reads such as select.placeholder() still return the resolved text.',
+          'Regenerate build-time theme CSS for the new control border tokens. The default system setting follows the user’s contrast preference. Check custom field colors in Design Lab.',
+          'Verify small table layouts: pagination now adapts to the space available. Use paginatorOptions on Table or TreeTable to customize it.',
+        ],
+        links: [
+          { label: 'Internationalization', href: '/guides/i18n' },
+          { label: 'Changelog', href: '/guides/changelog' },
+        ],
+      },
+      {
         id: 'release-specific',
-        title: 'Release-specific migration notes',
+        title: 'Deferred Tabs after alpha.4',
         paragraphs: [
           `Aeris ${AERIS_CURRENT_VERSION} renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.`,
           'Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes.',

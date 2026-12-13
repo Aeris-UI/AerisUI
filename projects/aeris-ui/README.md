@@ -3,26 +3,17 @@
 Angular 22 UI components with accessible behavior, signal-based APIs, secondary entry points,
 and CSS custom property theming.
 
-> **Prerelease:** Aeris UI is alpha software and is not production ready. Pin the exact prerelease
+> **Prerelease:** Aeris UI is beta software and is not production ready. Pin the exact prerelease
 > version and review the changelog when updating.
 
 The package is available on npm as [`@aeris-ui/core`](https://www.npmjs.com/package/@aeris-ui/core).
 
 ## Setup
 
-CodeBlock has an optional [Shiki](https://shiki.style/) peer dependency:
-
-```bash
-npm install shiki
-```
-
-Install it only when importing `@aeris-ui/core/code-block`. Highlighting is lazy-loaded;
-other Aeris components do not require or load Shiki.
-
 Use the Angular initializer for guided or reproducible setup:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15
+ng add @aeris-ui/core@22.0.0-beta.0
 ```
 
 It configures an application project, theme or custom palette seeds, built-in density and corners,
@@ -30,7 +21,7 @@ light/dark support, runtime or build-time theming, mode persistence, initial dir
 and framework detection. Use a schema-backed setup file for repeatable installation:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15 --config=aeris.setup.json
+ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json
 ```
 
 ```json
@@ -70,6 +61,20 @@ theme, or provide a custom `AerisThemeOverride` when the application needs its o
 @import '@aeris-ui/core/styles/aeris.css';
 @import '@aeris-ui/core/styles/controls.css';
 ```
+
+## Optional features
+
+Install only the peers for the entry points you use. Keep all Lexical packages on the same version.
+
+| Entry point | Peer dependencies |
+| --- | --- |
+| `@aeris-ui/core/chart` | Chart.js `^4.5.1` |
+| `@aeris-ui/core/code-block` | Shiki `^4.6.0` (highlighting loads lazily) |
+| `@aeris-ui/core/editor` | Lexical and its companion packages `^0.49.0` |
+
+See the [installation guide](https://aeris-ui.dev/guides/installation) for the commands.
+For [localization](https://aeris-ui.dev/guides/i18n), English is built in. Register
+`provideAerisI18n` from `@aeris-ui/core` to supply translated messages and a locale.
 
 ## Tailwind CSS and Bootstrap
 
