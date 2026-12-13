@@ -51,9 +51,16 @@ Report defects with a minimal reproduction. Repeat the affected task after a fix
 | Windows, NVDA with Firefox and Chrome | Forms, navigation, tables, status updates | Not tested |
 | macOS, VoiceOver with Safari | Dialogs, trees, date entry, editor and charts | Not tested |
 | iOS, VoiceOver with Safari on a phone | Touch exploration, dismissal, zoom and virtual keyboard | Not tested |
-| Android, TalkBack with Chrome on a phone | Selection, drag alternatives, Back and virtual keyboard | Not tested |
+| Android 16, Chrome 158 on a phone (384 × 671 CSS pixels) | Virtual keyboard input, nested Dialog and Select, Drawer, virtualized MultiSelect | Passed targeted touch checks with TalkBack off |
+| Android, TalkBack with Chrome on a phone | Spoken feedback, touch exploration, drag alternatives and Back | Not tested |
 | Windows, native contrast themes | Check indicators, focus, selection, overlays and icons in light and dark system schemes | Not tested; Chromium emulation only |
-| Desktop browser zoom | 100%, 200% and 400% at a starting width of 1280 CSS pixels | Not tested; narrow viewport and text sizing covered separately |
+| Chromium browser zoom | 100%, 200% and 400% at a starting width of 1280 CSS pixels | Passed page-width checks on 88 component pages at all three zoom levels |
+
+The December 2026 beta.0 candidate was checked using browser zoom, not a CSS transform.
+At 400% (320 × 216 CSS pixels), the keyboard-active option stayed inside the visible list
+in Select, MultiSelect, TreeSelect and a Select inside Dialog. Page-width checks do not
+detect every instance of clipped content within a component. The Android touch checks on
+the pre-beta build and the automated browser checks do not verify screen-reader speech.
 
 ### Workflows and pass criteria
 
