@@ -90,6 +90,10 @@
     "brand": {
       "type": "string",
       "description": "Primary color for the starter palette."
+    },
+    "features": {
+      "type": "string",
+      "description": "Optional peers to install: chart,editor,code-block (comma-separated)."
     }
   }
 }

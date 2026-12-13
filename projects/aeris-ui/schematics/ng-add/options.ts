@@ -16,8 +16,11 @@ import {
 } from '../../theme-builder/public-api';
 import type { AerisInstallStrategy, AerisNgAddSchema } from './schema';
 
+import { parseFeatures, type Feature } from './features';
+
 export interface AerisResolvedSetup {
   readonly project: string;
+  readonly features: readonly Feature[];
   readonly preset?: AerisThemePresetName;
   readonly seeds?: AerisPaletteConfig;
   readonly density: 'compact' | 'medium' | 'comfortable';
@@ -34,6 +37,7 @@ export interface AerisResolvedSetup {
 }
 
 interface AerisSetupFile {
+  readonly features?: readonly Feature[];
   readonly brand?: string;
   readonly overrides?: AerisThemeOverride;
   readonly controlContrast?: AerisResolvedSetup['controlContrast'];
@@ -69,6 +73,7 @@ const SETUP_KEYS = [
   'persistMode',
   'direction',
   'brand',
+  'features',
   'controlContrast',
 ] as const;
 const SEED_NAMES = ['surface', 'primary', 'secondary', 'accent', 'contrast'] as const;
@@ -182,6 +187,10 @@ export async function resolveAerisSetup(
 
     const resolved = {
       project,
+      features:
+        input.features !== undefined
+          ? parseFeatures(input.features.split(',').map((name) => name.trim()))
+          : (file.features ?? []),
       ...palette,
       density,
       corners,
@@ -387,6 +396,7 @@ function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
   optionalString(file, '$schema');
   optionalString(file, 'project');
   optionalString(file, 'brand');
+  if (file['features'] !== undefined) parseFeatures(file['features']);
   optionalChoice(file, 'controlContrast', CONTRASTS);
   optionalChoice(file, 'density', DENSITIES);
   optionalChoice(file, 'corners', CORNERS);

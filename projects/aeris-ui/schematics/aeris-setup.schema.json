@@ -64,6 +64,13 @@
     "brand": {
       "type": "string",
       "description": "Primary color for the starter palette."
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "enum": ["chart", "editor", "code-block"]
+      },
+      "uniqueItems": true
     }
   },
   "$defs": {

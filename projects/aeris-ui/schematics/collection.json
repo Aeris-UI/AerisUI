@@ -5,6 +5,11 @@
       "description": "Install and configure Aeris UI in an Angular application.",
       "factory": "./runtime/schematics/ng-add/index#ngAdd",
       "schema": "./ng-add/schema.json"
+    },
+    "doctor": {
+      "description": "Check Aeris configuration without modifying the workspace.",
+      "factory": "./runtime/schematics/ng-add/doctor#doctor",
+      "schema": "./ng-add/doctor.json"
     }
   }
 }

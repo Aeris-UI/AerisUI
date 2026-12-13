@@ -21,6 +21,7 @@ await verifyBuildTimeSetup();
 await verifySetupFile();
 await verifyValidation();
 await verifyThemeImports();
+await verifyFeaturesAndDoctor();
 
 process.stdout.write('Aeris ng add schematic smoke tests passed.\n');
 
@@ -178,6 +179,49 @@ async function verifyValidation() {
     failed = String(error).includes('primary must be an opaque');
   }
   assert(failed, 'Invalid custom seeds did not fail transactionally.');
+}
+
+async function verifyFeaturesAndDoctor() {
+  const tree = createWorkspace();
+  const pkg = JSON.parse(tree.readText('/package.json'));
+  pkg.dependencies = {
+    'chart.js': '~4.5.1',
+    '@angular/core': '^22.3.0',
+    '@aeris-ui/core': packageManifest.version,
+  };
+  tree.overwrite('/package.json', JSON.stringify(pkg));
+  const plain = await runner.runSchematic('ng-add', {}, tree);
+  assert(!runner.tasks.length, 'Default setup queued an installation.');
+  plain.create('/src/chart.ts', "import { AerisEditor } from '@aeris-ui/core/editor';");
+  const logs = [];
+  const sub = runner.logger.subscribe((event) => logs.push(event.message));
+  const before = plain.files.map((path) => plain.readText(path));
+  const checked = await runner.runSchematic('doctor', {}, plain);
+  assert(
+    logs.some((text) => text.includes('Missing lexical') || text.includes('@lexical/history')),
+    'Missing editor peers not diagnosed.',
+  );
+  assert(
+    JSON.stringify(before) === JSON.stringify(checked.files.map((path) => checked.readText(path))),
+    'Doctor wrote files.',
+  );
+  const result = await runner.runSchematic(
+    'ng-add',
+    { features: 'chart,editor,code-block' },
+    plain,
+  );
+  assert(runner.tasks.length === 1, 'Expected one installation task.');
+  const deps = JSON.parse(result.readText('/package.json')).dependencies;
+  assert(deps['chart.js'] === '~4.5.1', 'Existing range replaced.');
+  for (const name of ['lexical', '@lexical/list', 'shiki'])
+    assert(deps[name] === packageManifest.peerDependencies[name], 'Wrong range: ' + name);
+  await runner.runSchematic('doctor', {}, result);
+  assert(logs.includes('No setup issues detected.'), 'Valid setup flagged.');
+  sub.unsubscribe();
+  await rejects(
+    () => runner.runSchematic('ng-add', { features: 'other' }, createWorkspace()),
+    /optional features/,
+  );
 }
 
 async function verifyThemeImports() {
