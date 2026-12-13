@@ -31,7 +31,21 @@ for (const direction of ['ltr', 'rtl']) {
     expect(await root.evaluate((element) => element.scrollWidth > element.clientWidth + 1)).toBe(
       false,
     );
-    if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+    const coarse = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
+    const stack = page.locator('#number-buttons [data-button-layout="stacked"] button');
+    await expect(stack).toHaveCount(2);
+    const [up, down] = await stack.evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const { top, bottom, width, height } = button.getBoundingClientRect();
+        return { top, bottom, width, height };
+      }),
+    );
+    for (const bounds of [up, down]) {
+      expect(bounds.width).toBeGreaterThanOrEqual(coarse ? 44 : 24);
+      expect(bounds.height).toBeGreaterThanOrEqual(24);
+    }
+    expect(down.top).toBeGreaterThanOrEqual(up.bottom);
+    if (coarse) {
       for (const layout of ['horizontal', 'vertical']) {
         const buttons = page.locator(`#number-buttons [data-button-layout="${layout}"] button`);
         expect(await buttons.count()).toBe(2);
