@@ -8,6 +8,7 @@ for (const kind of ['table', 'tree-table'] as const) {
     test(`${kind} supports complete selection and column workflows in ${direction}`, async ({
       page,
     }, testInfo) => {
+      await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
       await page.addInitScript(
         (dir) => localStorage.setItem('aeris-docs-direction', dir),
         direction,
@@ -36,6 +37,17 @@ for (const kind of ['table', 'tree-table'] as const) {
         if (testInfo.project.name.startsWith('mobile-')) await label.tap();
         else await label.click();
       };
+      const selectAcrossPages = async () => {
+        await selectRow();
+        await expect(count).toContainText('1 ');
+        await scope.getByRole('button', { name: 'Next page', exact: true }).click();
+        // Wait for page two's rows before targeting the first enabled checkbox again.
+        await expect(scope.locator('tbody td[data-field="name"]').first()).toHaveText(
+          kind === 'table' ? 'Sofia Rossi' : 'Engineering',
+        );
+        await selectRow();
+        await expect(count).toContainText('2 ');
+      };
       const columns = scope.getByRole('button', { name: 'Columns', exact: true });
       const clear = scope.getByRole('button', { name: 'Clear selection', exact: true });
       const remove = scope.getByRole('button', {
@@ -55,11 +67,7 @@ for (const kind of ['table', 'tree-table'] as const) {
         'text-align',
         'start',
       );
-      await selectRow();
-      await expect(count).toContainText('1 ');
-      await scope.getByRole('button', { name: 'Next page', exact: true }).click();
-      await selectRow();
-      await expect(count).toContainText('2 ');
+      await selectAcrossPages();
       await search.fill('No matching record');
       await expect(scope.locator('tbody input[type="checkbox"]')).toHaveCount(0);
       await expect(count).toContainText('2 ');
@@ -91,11 +99,13 @@ for (const kind of ['table', 'tree-table'] as const) {
         kind === 'table' ? ['team', 'name', 'status'] : ['type', 'name', 'owner'],
       );
 
-      await selectRow();
-      await scope.getByRole('button', { name: 'Next page', exact: true }).click();
-      await selectRow();
+      await selectAcrossPages();
+      // Observe the in-flight render before the example's 300 ms deletion can finish.
+      await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
       await remove.click();
+      await page.clock.runFor(32);
       await expect(remove).toHaveAttribute('aria-busy', 'true');
+      await page.clock.resume();
       await expect(scope.locator('.workflow-note[role="status"]')).toContainText('Removed 2');
       await expect(count).toContainText('0 ');
       await expect(columns).toBeFocused();
