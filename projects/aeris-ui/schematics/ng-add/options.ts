@@ -36,7 +36,7 @@ export interface AerisResolvedSetup {
   readonly validateContrast?: boolean;
 }
 
-interface AerisSetupFile {
+export interface AerisSetupFile {
   readonly features?: readonly Feature[];
   readonly brand?: string;
   readonly overrides?: AerisThemeOverride;
@@ -83,8 +83,10 @@ export async function resolveAerisSetup(
   context: SchematicContext,
   input: AerisNgAddSchema,
   applicationNames: readonly string[],
+  previous?: AerisSetupFile,
 ): Promise<AerisResolvedSetup> {
   const interactive =
+    !previous &&
     context.interactive &&
     input.skipPrompts !== true &&
     Boolean(process.stdin.isTTY && process.stdout.isTTY);
@@ -99,7 +101,15 @@ export async function resolveAerisSetup(
       }
     }
 
-    const file = configPath ? readSetupFile(tree, configPath) : {};
+    const imported = configPath ? readSetupFile(tree, configPath) : {};
+    const replacePalette =
+      imported.theme || imported.overrides || imported.brand || input.preset || input.brand;
+    const file: AerisSetupFile = {
+      ...previous,
+      ...(replacePalette ? { theme: undefined, overrides: undefined } : {}),
+      ...(input.schemes || imported.schemes ? { defaultMode: undefined } : {}),
+      ...imported,
+    };
     const project = await resolveProject(input.project ?? file.project, applicationNames, prompt);
     const palette = await resolvePalette(input, file, prompt);
     const density = await resolveChoice(
@@ -228,7 +238,7 @@ export function createThemeOverride(setup: AerisResolvedSetup): AerisThemeOverri
   };
 }
 
-async function resolveProject(
+export async function resolveProject(
   value: string | undefined,
   applicationNames: readonly string[],
   prompt: AerisPrompter | undefined,
@@ -373,7 +383,7 @@ async function resolveChoice<const T extends string>(
   return prompt ? prompt.select(message, labels, fallback) : fallback;
 }
 
-function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
+export function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
   const path = normalizePath(requestedPath);
   const source = tree.read(path);
   if (!source)
@@ -410,7 +420,7 @@ function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
   return file as AerisSetupFile;
 }
 
-function readLabDocument(document: Record<string, unknown>): AerisSetupFile {
+export function readLabDocument(document: Record<string, unknown>): AerisSetupFile {
   assertAllowedKeys(document, ['version', 'mode', 'controlContrast', 'theme'], 'Design Lab export');
   if (document['version'] !== 1) throw new SchematicsException('Unsupported Design Lab version.');
   optionalChoice(document, 'mode', MODES);

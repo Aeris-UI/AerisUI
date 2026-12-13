@@ -22,6 +22,7 @@ await verifySetupFile();
 await verifyValidation();
 await verifyThemeImports();
 await verifyFeaturesAndDoctor();
+await verifyConfigure();
 
 process.stdout.write('Aeris ng add schematic smoke tests passed.\n');
 
@@ -179,6 +180,28 @@ async function verifyValidation() {
     failed = String(error).includes('primary must be an opaque');
   }
   assert(failed, 'Invalid custom seeds did not fail transactionally.');
+}
+
+async function verifyConfigure() {
+  for (const strategy of ['runtime', 'build-time']) {
+    const initial = await runner.runSchematic(
+      'ng-add',
+      { strategy, preset: 'orchid', controlContrast: 'enhanced', corners: 'pill' },
+      createWorkspace(),
+    );
+    const path = strategy === 'runtime' ? '/src/app/aeris.config.ts' : '/aeris.theme.json';
+    const result = await runner.runSchematic('configure', { density: 'compact' }, initial);
+    const source = result.readContent(path);
+    for (const value of ['orchid', 'pill', 'compact'])
+      assert(source.includes(value), 'Configure lost ' + value);
+    const changed = strategy === 'runtime' ? path : '/src/styles/aeris-theme.css';
+    result.overwrite(changed, result.readContent(changed) + '/* User changes */');
+    await rejects(
+      () => runner.runSchematic('configure', { density: 'comfortable' }, result),
+      /differs/,
+    );
+    await rejects(() => runner.runSchematic('ng-add', { strategy }, result), /differs/);
+  }
 }
 
 async function verifyFeaturesAndDoctor() {
