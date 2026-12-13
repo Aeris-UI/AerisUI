@@ -55,6 +55,7 @@ import {
   parseLabThemeDocument,
 } from './design-lab-theme';
 
+import { AERIS_CURRENT_VERSION } from '../../data/aeris-version';
 import { DOCS_PALETTES, type DocsPalette } from '../../data/docs-palettes';
 import { DocsAppearanceService } from '../../shared/appearance/docs-appearance.service';
 import { CodeBlockComponent } from '../../shared/code-block.component';
@@ -234,6 +235,7 @@ function createContrastReport(
   styleUrl: './design-lab.scss',
 })
 export class DesignLab {
+  protected readonly setupCommand = `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION} --config=aeris.setup.json`;
   protected readonly foundationsExpanded = signal<AerisAccordionValue>('');
   protected readonly tonesExpanded = signal<AerisAccordionValue>('');
   protected readonly expandedContrastGroups = signal<AerisAccordionValue>([]);

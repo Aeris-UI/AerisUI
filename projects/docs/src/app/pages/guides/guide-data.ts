@@ -90,8 +90,8 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         id: 'install',
         title: 'Install and configure Aeris',
         paragraphs: [
-          'Use the Angular initializer for the recommended guided installation. It selects the target application in a multi-project workspace and configures the package, global styles, theme, density, corners, color schemes, persistence, and initial direction.',
-          'The initializer detects Tailwind CSS and Bootstrap, keeps their styles before Aeris, and never installs an icon library. Ordinary package installation remains silent for teams that prefer the manual steps below.',
+          'Run the command from your Angular workspace. After the Angular CLI installs the package, press Enter on Quick setup to use the defaults. In a workspace with multiple apps, choose the one to configure.',
+          'Choose Customize to change the defaults, or Import to load JSON. Use the arrow keys to move, Space to select optional components, Enter to confirm and Esc to go back. Review the files before applying. Cancelling stops configuration but does not uninstall the package.',
           'Aeris is available from the public npm registry. Pin the exact version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.',
           'Schemes decide which light and dark token sets are available. Mode decides which available scheme is active when the application starts.',
         ],
@@ -107,7 +107,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           caption: 'Initializer decisions',
           columns: ['Decision', 'Choices', 'Recommended starting point'],
           rows: [
-            ['Theme', 'Monochrome, Earth, Coastal, Orchid, or five custom seeds', 'Monochrome'],
+            ['Theme', 'Monochrome, Earth, Coastal, Orchid, a brand color or five seeds', 'Monochrome'],
             ['Density', 'Compact, Medium, Comfortable', 'Medium for most applications'],
             ['Corners', 'Soft, Rounded, Pill', 'Rounded'],
             ['Schemes', 'Light and dark, light only, dark only', 'Light and dark'],
@@ -117,7 +117,9 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
               'Runtime or generated build-time CSS',
               'Runtime unless the design is fixed and never changes in the browser',
             ],
-            ['Direction', 'LTR or RTL', 'LTR unless the primary language reads right to left'],
+            ['Direction', 'Inherit, LTR or RTL', 'Keep the direction set by your app'],
+            ['Control contrast', 'System, standard or enhanced', 'Follow system preferences'],
+            ['Optional components', 'Chart, Editor and CodeBlock', 'None unless your app needs them'],
           ],
         },
         note: 'Pill applies only where fully rounded geometry is appropriate. Structural surfaces such as tables, editors, textareas, and large panels retain suitable corners.',
@@ -139,8 +141,8 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           'Adds the two Aeris global styles after application frameworks and resets.',
           'Creates aeris.config.ts and registers provideAeris for runtime theming.',
           'Alternatively creates aeris.theme.json, generated CSS, and package scripts for build-time theming.',
-          'Sets the initial document direction without installing an icon package.',
-          'Leaves an existing unmanaged Aeris provider in place instead of silently replacing it.',
+          'Preserves the document direction unless you choose LTR or RTL. No icon library is installed.',
+          'Installs the peers for selected components only: Chart.js for Chart, Lexical for Editor and Shiki for CodeBlock. Existing dependency ranges are preserved.',
         ],
       },
       {
@@ -169,12 +171,25 @@ export class App {}`,
         links: [{ label: 'Explore all components', href: '/components' }],
       },
       {
+        id: 'check-setup',
+        title: 'Check or change an installation',
+        paragraphs: [
+          'Run doctor to check Angular compatibility, global style order, providers, generated CSS and missing optional dependencies. It reads the workspace without executing your application or changing any files.',
+          'Run configure without flags to choose a setting, or specify only what should change. Add --project=web to target one app. If you have edited the generated files, keep managing them directly instead of overwriting your changes.',
+        ],
+        code: [
+          source('Check setup', 'Shell', 'ng generate @aeris-ui/core:doctor'),
+          source('Change density', 'Shell', 'ng generate @aeris-ui/core:configure --density=compact'),
+          source('Add chart support', 'Shell', 'ng generate @aeris-ui/core:configure --features=chart'),
+        ],
+      },
+      {
         id: 'setup-file',
         title: 'Use a reproducible setup file',
         advanced: true,
         paragraphs: [
-          'Choose a setup file in the interactive wizard or pass it directly. CLI flags override values from the file, and missing values use the same guided prompts or safe defaults in non-interactive environments.',
-          'The setup file controls installation. Build-time projects also receive aeris.theme.json, which remains the source for subsequent CSS generation.',
+          'In Design Lab, choose Download setup file. Save aeris.setup.json beside angular.json and select Import, or use the command below. Existing aeris-theme.json exports also work. A Design Lab export includes advanced overrides, so use it instead of preset or seed flags.',
+          'Alternatively, write a setup file like this one. Replace web with your application name. In CI, pass --config explicitly; omitted settings use defaults. Build-time setup also creates aeris.theme.json for subsequent CSS generation.',
         ],
         code: [
           source(
@@ -192,7 +207,9 @@ export class App {}`,
   "defaultMode": "system",
   "strategy": "runtime",
   "persistMode": true,
-  "direction": "ltr"
+  "direction": "inherit",
+  "controlContrast": "system",
+  "features": ["chart"]
 }`,
           ),
           source(
@@ -204,14 +221,19 @@ export class App {}`,
       },
       {
         id: 'custom-seeds',
-        title: 'Provide palette seeds',
+        title: 'Use your brand colors',
         advanced: true,
         paragraphs: [
-          'Select Custom in the wizard to enter surface, primary, secondary, accent, and contrast colors. For automation, provide all five values as flags or place them under theme.seeds in the setup file. Aeris validates the colors and complete theme before changing the workspace.',
+          'Choose Brand to replace just the primary seed. Choose Custom to enter all five colors. Use opaque HEX, RGB or HSL. Invalid colors stop setup. Contrast warnings are advisory; review the results in Design Lab.',
         ],
         code: [
           source(
-            'Terminal',
+            'One brand color',
+            'Shell',
+            `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION} --brand="#2d63a8" --skip-prompts`,
+          ),
+          source(
+            'All five seeds',
             'Shell',
             `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION} --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts`,
           ),

@@ -28,6 +28,7 @@ export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
     date: '13 December 2026',
     status: 'Beta',
     changes: [
+      'Choose quick setup, customize a theme or import a Design Lab export with ng add. Use configure to update generated settings and doctor to check an installation.',
       'Configure built-in English messages and locale through provideAerisI18n. Local labels take precedence, and changing the language updates open controls.',
       'Use responsive pagination in Paginator, Table and TreeTable. Both tables accept paginatorOptions and clamp the local page when the data shrinks.',
       'Choose system, standard or enhanced control contrast and preview field boundaries in Design Lab.',

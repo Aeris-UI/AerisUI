@@ -484,7 +484,7 @@
 
           <aeris-message
             size="sm"
-            variant="outline"
+            variant="outlined"
             [severity]="contrastMessageSeverity()"
             [text]="contrastMessage()"
           />
@@ -631,7 +631,7 @@
     </header>
     <p class="design-lab__handoff-note">
       For a new app, download the setup file to your workspace root and run
-      <code>ng add &#64;aeris-ui/core --config=aeris.setup.json</code>. Already using Aeris?
+      <code>{{ setupCommand }}</code>. Already using Aeris?
       Keep your providers and stylesheet imports; update only the theme configuration.
     </p>
     <div class="design-lab__workflow">

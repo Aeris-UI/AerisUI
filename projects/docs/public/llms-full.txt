@@ -254,9 +254,9 @@ Aeris is built for Angular 22 applications using standalone APIs. The core packa
 
 #### Install and configure Aeris
 
-Use the Angular initializer for the recommended guided installation. It selects the target application in a multi-project workspace and configures the package, global styles, theme, density, corners, color schemes, persistence, and initial direction.
+Run the command from your Angular workspace. After the Angular CLI installs the package, press Enter on Quick setup to use the defaults. In a workspace with multiple apps, choose the one to configure.
 
-The initializer detects Tailwind CSS and Bootstrap, keeps their styles before Aeris, and never installs an icon library. Ordinary package installation remains silent for teams that prefer the manual steps below.
+Choose Customize to change the defaults, or Import to load JSON. Use the arrow keys to move, Space to select optional components, Enter to confirm and Esc to go back. Review the files before applying. Cancelling stops configuration but does not uninstall the package.
 
 Aeris is available from the public npm registry. Pin the exact version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.
 
@@ -266,13 +266,15 @@ Schemes decide which light and dark token sets are available. Mode decides which
 
 | Decision | Choices | Recommended starting point |
 | --- | --- | --- |
-| Theme | Monochrome, Earth, Coastal, Orchid, or five custom seeds | Monochrome |
+| Theme | Monochrome, Earth, Coastal, Orchid, a brand color or five seeds | Monochrome |
 | Density | Compact, Medium, Comfortable | Medium for most applications |
 | Corners | Soft, Rounded, Pill | Rounded |
 | Schemes | Light and dark, light only, dark only | Light and dark |
 | Initial mode | System, light, dark when both schemes are enabled | System |
 | Strategy | Runtime or generated build-time CSS | Runtime unless the design is fixed and never changes in the browser |
-| Direction | LTR or RTL | LTR unless the primary language reads right to left |
+| Direction | Inherit, LTR or RTL | Keep the direction set by your app |
+| Control contrast | System, standard or enhanced | Follow system preferences |
+| Optional components | Chart, Editor and CodeBlock | None unless your app needs them |
 
 ##### Pinned beta (recommended)
 
@@ -295,8 +297,8 @@ The initializer makes only the workspace changes needed by the selected strategy
 - Adds the two Aeris global styles after application frameworks and resets.
 - Creates aeris.config.ts and registers provideAeris for runtime theming.
 - Alternatively creates aeris.theme.json, generated CSS, and package scripts for build-time theming.
-- Sets the initial document direction without installing an icon package.
-- Leaves an existing unmanaged Aeris provider in place instead of silently replacing it.
+- Preserves the document direction unless you choose LTR or RTL. No icon library is installed.
+- Installs the peers for selected components only: Chart.js for Chart, Lexical for Editor and Shiki for CodeBlock. Existing dependency ranges are preserved.
 
 #### Render your first component
 
@@ -326,11 +328,35 @@ ng serve
 
 - [Explore all components](https://aeris-ui.dev/components)
 
+#### Check or change an installation
+
+Run doctor to check Angular compatibility, global style order, providers, generated CSS and missing optional dependencies. It reads the workspace without executing your application or changing any files.
+
+Run configure without flags to choose a setting, or specify only what should change. Add --project=web to target one app. If you have edited the generated files, keep managing them directly instead of overwriting your changes.
+
+##### Check setup
+
+```bash
+ng generate @aeris-ui/core:doctor
+```
+
+##### Change density
+
+```bash
+ng generate @aeris-ui/core:configure --density=compact
+```
+
+##### Add chart support
+
+```bash
+ng generate @aeris-ui/core:configure --features=chart
+```
+
 #### Use a reproducible setup file
 
-Choose a setup file in the interactive wizard or pass it directly. CLI flags override values from the file, and missing values use the same guided prompts or safe defaults in non-interactive environments.
+In Design Lab, choose Download setup file. Save aeris.setup.json beside angular.json and select Import, or use the command below. Existing aeris-theme.json exports also work. A Design Lab export includes advanced overrides, so use it instead of preset or seed flags.
 
-The setup file controls installation. Build-time projects also receive aeris.theme.json, which remains the source for subsequent CSS generation.
+Alternatively, write a setup file like this one. Replace web with your application name. In CI, pass --config explicitly; omitted settings use defaults. Build-time setup also creates aeris.theme.json for subsequent CSS generation.
 
 ##### aeris.setup.json
 
@@ -347,7 +373,9 @@ The setup file controls installation. Build-time projects also receive aeris.the
   "defaultMode": "system",
   "strategy": "runtime",
   "persistMode": true,
-  "direction": "ltr"
+  "direction": "inherit",
+  "controlContrast": "system",
+  "features": ["chart"]
 }
 ```
 
@@ -357,13 +385,19 @@ The setup file controls installation. Build-time projects also receive aeris.the
 ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json
 ```
 
-#### Provide palette seeds
+#### Use your brand colors
 
-Select Custom in the wizard to enter surface, primary, secondary, accent, and contrast colors. For automation, provide all five values as flags or place them under theme.seeds in the setup file. Aeris validates the colors and complete theme before changing the workspace.
+Choose Brand to replace just the primary seed. Choose Custom to enter all five colors. Use opaque HEX, RGB or HSL. Invalid colors stop setup. Contrast warnings are advisory; review the results in Design Lab.
 
 > Note: Density and corner choices intentionally stay limited to the built-in presets during installation. Add a custom named scale manually after setup when a product needs one.
 
-##### Terminal
+##### One brand color
+
+```bash
+ng add @aeris-ui/core@22.0.0-beta.0 --brand="#2d63a8" --skip-prompts
+```
+
+##### All five seeds
 
 ```bash
 ng add @aeris-ui/core@22.0.0-beta.0 --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts
@@ -2847,6 +2881,7 @@ Human-readable documentation: [https://aeris-ui.dev/guides/changelog](https://ae
 
 Beta · 13 December 2026
 
+- Choose quick setup, customize a theme or import a Design Lab export with ng add. Use configure to update generated settings and doctor to check an installation.
 - Configure built-in English messages and locale through provideAerisI18n. Local labels take precedence, and changing the language updates open controls.
 - Use responsive pagination in Paginator, Table and TreeTable. Both tables accept paginatorOptions and clamp the local page when the data shrinks.
 - Choose system, standard or enhanced control contrast and preview field boundaries in Design Lab.

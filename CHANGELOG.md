@@ -11,6 +11,9 @@ release line.
 
 ### Added
 
+- Set up an Angular app with a quick preset, guided customization or a Design Lab export.
+  Preview file changes, choose optional Chart, Editor and CodeBlock dependencies, and use
+  `ng generate @aeris-ui/core:configure` or `ng generate @aeris-ui/core:doctor` after installation.
 - Configure locale and built-in messages with `provideAerisI18n`. English is included.
   Applications can switch translations at runtime and override labels on individual controls.
 - Choose system, standard or enhanced control boundaries with `controlContrast`. Design Lab

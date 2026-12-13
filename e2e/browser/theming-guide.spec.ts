@@ -220,6 +220,13 @@ test('Design Lab edits both schemes, restores its draft, and exports the same th
   expect(document.theme.light.page).toBe('#fafafa');
   expect(document.theme.light.shadowSm).toBe('inset 0px 2px 18px 0px rgb(0 0 0 / 0.25)');
   expect(document.theme.dark.page).toBe('#101010');
+  const setupDownload = page.waitForEvent('download');
+  await lab.getByRole('button', { name: 'Download setup file', exact: true }).click();
+  const setup = await setupDownload;
+  expect(setup.suggestedFilename()).toBe('aeris.setup.json');
+  const setupPath = await setup.path();
+  if (!setupPath) throw new Error('Expected the installer download.');
+  expect(JSON.parse(await readFile(setupPath, 'utf8'))).toEqual(document);
   await lab.getByRole('button', { name: 'Clear saved draft', exact: true }).click();
   expect(await page.evaluate(() => localStorage.getItem('aeris-design-lab-draft-v1'))).toBeNull();
   await expect(code).toContainText("page: '#101010'");

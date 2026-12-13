@@ -141,10 +141,11 @@ points it needs:
 ng add @aeris-ui/core@22.0.0-beta.0
 ```
 
-The Angular initializer supports interactive setup, a schema-backed `aeris.setup.json`, custom
-palette seeds, runtime or build-time theming, single- or dual-scheme output, built-in density and
-corner choices, multi-project workspaces, LTR/RTL initialization, and Tailwind or Bootstrap
-detection. Direct npm installation remains available for manual configuration.
+Use **Quick setup** for the defaults, customize the theme and optional dependencies, or import
+a JSON file from [Design Lab](https://aeris-ui.dev/design-lab). After installation, run
+`ng generate @aeris-ui/core:doctor` for a read-only check or `ng generate @aeris-ui/core:configure`
+to change generated settings. See the [installation guide](https://aeris-ui.dev/guides/installation)
+for non-interactive and manual setup.
 
 ```ts
 import { AerisButton } from '@aeris-ui/core/button';
