@@ -741,6 +741,14 @@
     outline-offset: -3px;
   }
 
+  /* Focus stays on the combobox or list while the active descendant moves.
+     Its usual background disappears in forced colors. Keep selection distinct. */
+  .aeris-select__option--active,
+  :is([class^='aeris-'], [class*=' aeris-']):is([role='option'], [role='treeitem'])[data-active] {
+    outline: 2px dashed CanvasText;
+    outline-offset: -3px;
+  }
+
   :is([class^='aeris-'], [class*=' aeris-'])[aria-invalid='true'] {
     border-style: dashed;
   }
