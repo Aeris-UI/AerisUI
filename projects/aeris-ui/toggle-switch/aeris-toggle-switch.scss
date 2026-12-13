@@ -19,7 +19,7 @@
   align-items: center;
   gap: var(--_gap);
   max-width: 100%;
-  min-height: var(--aeris-choice-height, 2rem);
+  min-height: max(var(--aeris-choice-height, 2rem), var(--_aeris-touch-min, 0px));
   color: inherit;
   font: inherit;
   font-size: var(--aeris-control-font-size, 0.875rem);
@@ -135,7 +135,7 @@
   --_track-padding: 2px;
   --_gap: 0.4375rem;
 
-  min-height: var(--aeris-choice-height-xs, 1.5rem);
+  min-height: max(var(--aeris-choice-height-xs, 1.5rem), var(--_aeris-touch-min, 0px));
   font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 
@@ -146,7 +146,7 @@
   --_track-padding: 2px;
   --_gap: 0.5rem;
 
-  min-height: var(--aeris-choice-height-sm, 1.75rem);
+  min-height: max(var(--aeris-choice-height-sm, 1.75rem), var(--_aeris-touch-min, 0px));
   font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
@@ -157,7 +157,7 @@
   --_track-padding: 2px;
   --_gap: 0.6875rem;
 
-  min-height: var(--aeris-choice-height-lg, 2.25rem);
+  min-height: max(var(--aeris-choice-height-lg, 2.25rem), var(--_aeris-touch-min, 0px));
   font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 

@@ -493,10 +493,6 @@
   --aeris-control-font-size: var(--aeris-font-size-lg);
   --aeris-control-font-size-lg: var(--aeris-font-size-xl);
   --aeris-control-icon-size: var(--aeris-icon-size);
-  --aeris-choice-height-xs: max(1.5rem, var(--_aeris-touch-min, 0px));
-  --aeris-choice-height-sm: max(1.75rem, var(--_aeris-touch-min, 0px));
-  --aeris-choice-height: max(2rem, var(--_aeris-touch-min, 0px));
-  --aeris-choice-height-lg: max(2.25rem, var(--_aeris-touch-min, 0px));
   --aeris-action-padding-inline: calc(var(--aeris-control-padding-x) + 0.3125rem);
   --aeris-action-gap: var(--aeris-density-gap);
   --aeris-action-icon-size: var(--aeris-icon-size);
@@ -536,6 +532,7 @@
   aeris-toolbar,
   aeris-tree-select
 ) {
+  --_aeris-touch-min: calc(var(--_aeris-coarse, 0) * var(--aeris-touch-target-size, 2.75rem));
   --_aeris-height-xs: var(--aeris-control-height-xs, max(1.5rem, var(--aeris-control-height) - 0.875rem));
   --_aeris-height-sm: var(--aeris-control-height-sm, max(1.75rem, var(--aeris-control-height) - 0.5rem));
   --_aeris-height-lg: var(--aeris-control-height-lg, calc(var(--aeris-control-height) + 0.5rem));
@@ -796,9 +793,8 @@
 
 /* Touch targets are a minimum, never a replacement for a larger control size. */
 @media (pointer: coarse) {
-  :root,
-  [data-aeris-density] {
-    --_aeris-touch-min: var(--aeris-touch-target-size, 2.75rem);
+  :root {
+    --_aeris-coarse: 1;
   }
 }
 
