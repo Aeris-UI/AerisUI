@@ -725,6 +725,84 @@
   backdrop-filter: saturate(var(--aeris-glass-saturation)) blur(var(--aeris-glass-blur));
 }
 
+/* System colors, not palette colors, identify controls when shadows and fills are removed. */
+@media (forced-colors: active) {
+  :is([class^='aeris-'], [class*=' aeris-']):focus-visible,
+  :is(.aeris-checkbox, .aeris-radio, .aeris-toggle-switch):has(input:focus-visible) {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+
+  :is([class^='aeris-'], [class*=' aeris-']):is(
+    [aria-selected='true'], [aria-pressed='true'], [aria-current='page'], [aria-current='step']
+  ) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  :is([class^='aeris-'], [class*=' aeris-'])[aria-invalid='true'] {
+    border-style: dashed;
+  }
+
+  :is([class^='aeris-'], [class*=' aeris-']):is(:disabled, [aria-disabled='true']) {
+    color: GrayText;
+    opacity: 1;
+  }
+
+  .aeris-dialog__panel,
+  .aeris-drawer__panel,
+  .aeris-popover__panel,
+  .aeris-confirm-popup__panel,
+  .aeris-toast__item,
+  .aeris-slider__rail,
+  .aeris-progress-bar__track {
+    outline: 1px solid CanvasText;
+  }
+
+  /* A mask gets its ink from its background. Keep only the glyph, never its host,
+     out of background substitution and inherit the parent's system foreground. */
+  .aeris-internal-icon:not([data-aeris-custom-icon]) {
+    forced-color-adjust: preserve-parent-color;
+  }
+
+  .aeris-checkbox input:is(:checked, :indeterminate) + .aeris-checkbox__control,
+  .aeris-multi-select__checkbox:is([data-checked], [data-mixed]),
+  .aeris-tree-select__box:is([data-checked], [data-mixed]),
+  .aeris-tree__box:is([data-checked='true'], [data-mixed='true']),
+  .aeris-toggle-switch__input:checked + .aeris-toggle-switch__control,
+  .aeris-slider__thumb,
+  .aeris-slider__fill,
+  .aeris-progress-bar__fill,
+  .aeris-progress-bar__sweep {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    border-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  .aeris-checkbox__icon,
+  .aeris-checkbox__icon > span,
+  .aeris-multi-select__checkbox > span,
+  .aeris-tree-select__box > span,
+  .aeris-tree__box > span {
+    color: inherit !important;
+  }
+
+  .aeris-toggle-switch__thumb,
+  .aeris-splitter__handle,
+  .aeris-compare__handle:not([data-custom]),
+  .aeris-compare__divider {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+    border-color: Canvas !important;
+  }
+
+  .aeris-toggle-switch__input:checked + .aeris-toggle-switch__control .aeris-toggle-switch__thumb {
+    background: HighlightText !important;
+    border-color: Highlight !important;
+  }
+}
+
 /* Keep decorative surfaces independent of interactive boundaries. */
 :where(:root, [data-aeris-control-contrast]) {
   --aeris-control-border-standard: color-mix(in oklch, var(--aeris-border) 92%, var(--aeris-text));
