@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 const url = 'http://127.0.0.1:4301/components/drawer';
@@ -42,9 +42,9 @@ test('bottom snap points support controlled buttons, slider keys, semantics and 
   await expect(handle).toHaveAttribute('aria-valuetext', '35% of available height');
   await drawer.getByRole('button', { name: '60%', exact: true }).click();
   await expect(handle).toHaveAttribute('aria-valuetext', '60% of available height');
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include('.aeris-drawer__overlay[data-state="open"]')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(result.violations).toEqual([]);
   const field = drawer.getByRole('textbox', { name: 'Project name' });

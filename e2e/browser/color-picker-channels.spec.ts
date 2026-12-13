@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -139,7 +139,7 @@ for (const mode of ['light', 'dark']) {
     await page.goto('/components/color-picker');
     await page.locator('#color-picker-area [role="slider"]').waitFor();
     await page.evaluate(() => document.fonts.ready);
-    const result = await new AxeBuilder({ page })
+    const result = await new AccessibilityScan({ page })
       .include('#color-picker-area [preview]')
       .include('#color-picker-channels [preview]')
       .include('#color-picker-rgb [preview]')
@@ -173,7 +173,7 @@ for (const palette of ['earth', 'coastal', 'orchid']) {
       );
       await page.goto('/components/color-picker');
       await page.locator('#color-picker-area [role="slider"]').waitFor();
-      const result = await new AxeBuilder({ page })
+      const result = await new AccessibilityScan({ page })
         .include('#color-picker-area [preview]')
         .include('#color-picker-channels [preview]')
         .include('#color-picker-rgb [preview]')

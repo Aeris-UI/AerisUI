@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import type { Locator } from '@playwright/test';
 import { expect, test } from './fixtures';
 
@@ -45,7 +45,7 @@ test('a long portaled Select scrolls the active option without moving focus or t
   await expectActiveOptionInView(trigger, 'Section 40');
   expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
 
-  const results = await new AxeBuilder({ page })
+  const results = await new AccessibilityScan({ page })
     .include('.aeris-select__list')
     .withRules(['scrollable-region-focusable'])
     .analyze();

@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { type Locator } from '@playwright/test';
 import { expect, test } from './fixtures';
 
@@ -49,7 +49,7 @@ for (const component of ['table', 'tree-table']) {
       .poll(async () => Math.abs((await bounds(header)).top - (await bounds(viewport)).top))
       .toBeLessThan(2);
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-sticky-headers`).analyze()).violations,
+      (await new AccessibilityScan({ page }).include(`#${component}-sticky-headers`).analyze()).violations,
     ).toEqual([]);
     await viewport.evaluate((element) => {
       element.style.maxHeight = '100px';
@@ -138,7 +138,7 @@ for (const component of ['table', 'tree-table']) {
       .poll(async () => Math.abs((await bounds(name)).left - (await bounds(viewport)).left))
       .toBeLessThan(2);
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-combined-pinning`).analyze())
+      (await new AccessibilityScan({ page }).include(`#${component}-combined-pinning`).analyze())
         .violations,
     ).toEqual([]);
   });
@@ -233,7 +233,7 @@ for (const component of ['table', 'tree-table']) {
       )
       .toBeLessThan(2);
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-combined-pinning`).analyze())
+      (await new AccessibilityScan({ page }).include(`#${component}-combined-pinning`).analyze())
         .violations,
     ).toEqual([]);
   });
@@ -273,7 +273,7 @@ for (const component of ['table', 'tree-table']) {
     }
     await viewport.screenshot({ path: testInfo.outputPath('pinning-dark-rtl.png') });
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-combined-pinning`).analyze())
+      (await new AccessibilityScan({ page }).include(`#${component}-combined-pinning`).analyze())
         .violations,
     ).toEqual([]);
   });

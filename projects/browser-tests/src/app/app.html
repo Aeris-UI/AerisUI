@@ -21,7 +21,7 @@
           aerisInputText
           required
           [invalid]="invalid() && touched()"
-          aria-describedby="name-error"
+          [attr.aria-describedby]="invalid() && touched() ? 'name-error' : null"
           (blur)="markTouched()"
         />
         @if (invalid() && touched()) {

@@ -150,8 +150,8 @@ let colorPickerId = 0;
           type="button"
           [id]="resolvedInputId()"
           [disabled]="effectiveDisabled() || readonly()"
-          [attr.aria-label]="ariaLabel() || triggerAriaLabel()"
-          [attr.aria-labelledby]="ariaLabelledBy()"
+          [attr.aria-label]="triggerName()"
+          [attr.aria-labelledby]="triggerLabelledBy()"
           [attr.aria-describedby]="triggerDescribedBy()"
           [attr.aria-invalid]="displayInvalid() || null"
           [attr.aria-expanded]="isOpen()"
@@ -171,7 +171,7 @@ let colorPickerId = 0;
             aria-hidden="true"
           ></span>
           @if (showValue()) {
-            <span class="aeris-color-picker__value">{{ value() || emptyLabel() }}</span>
+            <span class="aeris-color-picker__value" [id]="valueId">{{ visibleValue() }}</span>
           }
           <span class="aeris-color-picker__indicator" aria-hidden="true"></span>
         </button>
@@ -597,6 +597,17 @@ export class AerisColorPicker implements ControlValueAccessor {
   protected readonly eyeDropperActive = signal(false);
   protected readonly resolvedInputId = computed(() => this.inputId() || this.generatedId);
   protected readonly requiredDescriptionId = `${this.generatedId}-required`;
+  protected readonly valueId = `${this.generatedId}-value`;
+  protected readonly visibleValue = computed(() => this.value() || this.emptyLabel());
+  protected readonly triggerName = computed(() => {
+    const name = this.ariaLabel() || this.triggerAriaLabel();
+    const value = this.visibleValue();
+    return this.showValue() && value && !name.includes(value) ? `${name} ${value}` : name;
+  });
+  protected readonly triggerLabelledBy = computed(() => {
+    const ids = this.ariaLabelledBy();
+    return ids && this.showValue() ? `${ids} ${this.valueId}` : ids;
+  });
   protected readonly triggerDescribedBy = computed(() => {
     const description = this.ariaDescribedBy();
     if (!this.required() || !this.requiredDescription()) return description;

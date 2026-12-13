@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -32,7 +32,7 @@ test('palette selection remains accessible across palettes and light/dark modes'
       }));
       expect(mark.mask).not.toBe('none');
       expect(mark.color).not.toBe('rgba(0, 0, 0, 0)');
-      const result = await new AxeBuilder({ page })
+      const result = await new AccessibilityScan({ page })
         .include('#color-picker-palette')
         .include('#color-picker-palette-opacity')
         .analyze();
@@ -74,7 +74,7 @@ test('inline color palettes select with keyboard, skip disabled choices and supp
   await page.keyboard.press('ArrowLeft');
   await expect(copper).toBeFocused();
   expect(
-    (await new AxeBuilder({ page }).include('#color-picker-palette').analyze()).violations,
+    (await new AccessibilityScan({ page }).include('#color-picker-palette').analyze()).violations,
   ).toEqual([]);
 });
 
@@ -107,6 +107,6 @@ test('palette swatches wrap, use coarse-pointer targets and retain alpha indepen
     expect(bounds?.height).toBeGreaterThanOrEqual(44);
   }
   expect(
-    (await new AxeBuilder({ page }).include('#color-picker-palette-opacity').analyze()).violations,
+    (await new AccessibilityScan({ page }).include('#color-picker-palette-opacity').analyze()).violations,
   ).toEqual([]);
 });

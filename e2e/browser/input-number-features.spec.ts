@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -43,7 +43,7 @@ for (const direction of ['ltr', 'rtl']) {
       }
     }
     expect(
-      (await new AxeBuilder({ page }).include('#number-signals').analyze()).violations,
+      (await new AccessibilityScan({ page }).include('#number-signals').analyze()).violations,
     ).toEqual([]);
   });
 }
@@ -62,7 +62,7 @@ for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
       await page.goto('/components/input-number');
       await expect(page.locator('#number-signal')).toHaveValue('3');
       expect(
-        (await new AxeBuilder({ page }).include('#number-signals').analyze()).violations,
+        (await new AccessibilityScan({ page }).include('#number-signals').analyze()).violations,
       ).toEqual([]);
     });
   }

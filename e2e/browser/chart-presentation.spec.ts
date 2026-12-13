@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 const chartPage = 'http://127.0.0.1:4301/components/chart';
@@ -76,9 +76,9 @@ test('chart recipes render real canvas data, compact geometry and associated tex
     if (id === 'chart-compact') expect(bounds.height).toBeLessThan(120);
   }
   await expect(page.locator('#chart-mixed [preview]')).toContainText('$16,300');
-  const results = await new AxeBuilder({ page })
+  const results = await new AccessibilityScan({ page })
     .include('#chart-mixed [preview]')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(results.violations).toEqual([]);
 });
@@ -161,9 +161,9 @@ test('area fills are optional and radial configurations render without overflow'
   await expect(radial.getByRole('region', { name: 'Concentric goal rings' })).toContainText(
     'Testing',
   );
-  const results = await new AxeBuilder({ page })
+  const results = await new AccessibilityScan({ page })
     .include('#chart-radial [preview]')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(results.violations).toEqual([]);
 });

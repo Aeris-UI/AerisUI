@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 test.use({ hasTouch: true });
 
 test('CascadeSelect examples stay compact and fit narrow screens', async ({ page }) => {
@@ -142,10 +142,10 @@ for (const direction of ['ltr', 'rtl']) {
         );
       })
       .toBeLessThan(1);
-    const accessibility = await new AxeBuilder({ page })
+    const accessibility = await new AccessibilityScan({ page })
       .include('.aeris-cascade-select__panel')
       .include('.aeris-cascade-select__submenu')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(accessibility.violations).toEqual([]);
     await page.getByRole('treeitem', { name: 'Lisbon', exact: true }).click();

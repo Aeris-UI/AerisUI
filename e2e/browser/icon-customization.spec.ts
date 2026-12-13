@@ -43,7 +43,7 @@ test('default SVG masks retain copied geometry and align with their controls', a
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
 });
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 
 test('custom artwork preserves control geometry, interaction and direction', async ({ page }) => {
   await page.goto('/');
@@ -71,7 +71,7 @@ test('custom artwork preserves control geometry, interaction and direction', asy
   await toggle.click();
   await expect(icon).toHaveCSS('transform', 'none');
   await expect(tree.getByText('Files', { exact: true })).toBeVisible();
-  const accessibility = await new AxeBuilder({ page })
+  const accessibility = await new AccessibilityScan({ page })
     .include('[data-fixture="custom-icons"]')
     .analyze();
   expect(accessibility.violations).toEqual([]);
@@ -137,7 +137,7 @@ test('global icon components retain geometry, scoped overlays and local preceden
   await expect(dialog.locator('[data-global-close]')).toBeVisible();
   await dialog.getByRole('button', { name: 'Close dialog' }).click();
   await expect(dialog).not.toBeVisible();
-  const accessibility = await new AxeBuilder({ page })
+  const accessibility = await new AccessibilityScan({ page })
     .include('[data-fixture="global-icons"]')
     .analyze();
   expect(accessibility.violations).toEqual([]);

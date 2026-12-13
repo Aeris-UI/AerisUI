@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -19,7 +19,7 @@ test('Kbd API lists all 24 key symbols with readable names', async ({ page }) =>
   await expect(help.locator('[aria-hidden="true"]')).toHaveText('?');
   await expect(help.locator('.aeris-kbd__readable')).toHaveText('Help ');
   expect(
-    (await new AxeBuilder({ page }).include('#kbd-key-reference').analyze()).violations,
+    (await new AccessibilityScan({ page }).include('#kbd-key-reference').analyze()).violations,
   ).toEqual([]);
 });
 
@@ -96,7 +96,7 @@ test('Kbd stays readable across palettes, modes and corner presets', async ({ pa
       );
       await page.reload();
       await expect(page.locator('html')).toHaveAttribute('data-aeris-theme', mode);
-      const report = await new AxeBuilder({ page }).include('app-kbd-page').analyze();
+      const report = await new AccessibilityScan({ page }).include('app-kbd-page').analyze();
       expect(report.violations).toEqual([]);
       await page
         .locator('#kbd-combinations')
@@ -153,7 +153,7 @@ test('Kbd retains native semantics, readable sizes and bounded long labels in LT
       true,
     );
   }
-  const result = await new AxeBuilder({ page }).include('app-kbd-page').analyze();
+  const result = await new AccessibilityScan({ page }).include('app-kbd-page').analyze();
   expect(result.violations).toEqual([]);
 });
 

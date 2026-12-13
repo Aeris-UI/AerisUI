@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test('native fieldsets disable both appearances without hover feedback, preserving legend exceptions', async ({
@@ -59,9 +59,9 @@ test('native radios share keyboard selection within form owners, not between for
   await expect(card.getByRole('radio', { name: 'First choice', exact: true })).toBeChecked();
   await expect(standard.getByRole('radio', { name: 'Last choice' })).toBeChecked();
   expect(await first.evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(false);
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include('[data-fixture="native-choice-groups"]')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(result.violations).toEqual([]);
 });
@@ -133,9 +133,9 @@ for (const direction of ['ltr', 'rtl'] as const) {
     await expect(area.getByRole('checkbox', { name: 'Weekly summary', exact: true })).toBeVisible();
     expect(await area.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
     await expect(area.locator('label :is(button, a, [tabindex]):not(input)')).toHaveCount(0);
-    const results = await new AxeBuilder({ page })
+    const results = await new AccessibilityScan({ page })
       .include('[data-fixture="choice-cards"]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(results.violations).toEqual([]);
   });

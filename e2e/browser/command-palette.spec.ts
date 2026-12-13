@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -177,20 +177,20 @@ for (const [index, palette] of ['earth', 'coastal', 'orchid', 'monochrome'].entr
       await page.goto('/components/command-palette');
       expect(
         (
-          await new AxeBuilder({ page })
+          await new AccessibilityScan({ page })
             .include('#command-palette-inline .preview')
             .include('#command-palette-templates .preview')
             .include('#command-palette-states .preview')
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+            .wcag()
             .analyze()
         ).violations,
       ).toEqual([]);
       await page.getByRole('button', { name: 'Open commands', exact: true }).click();
       expect(
         (
-          await new AxeBuilder({ page })
+          await new AccessibilityScan({ page })
             .include('[role="dialog"]')
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+            .wcag()
             .analyze()
         ).violations,
       ).toEqual([]);

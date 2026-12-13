@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 import type { Locator } from '@playwright/test';
 
@@ -158,9 +158,9 @@ test('keeps the local menu inside the viewport above reserved bottom space', asy
   expect(box.x).toBeGreaterThanOrEqual(7);
   expect(box.x + box.width).toBeLessThanOrEqual(383);
   expect(box.y + box.height).toBeLessThanOrEqual(496);
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include('aeris-paginator')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(result.violations).toEqual([]);
 });

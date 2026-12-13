@@ -235,6 +235,7 @@ let nextGalleriaId = 0;
             >
               <div
                 class="aeris-galleria__viewport"
+                role="group"
                 [attr.data-zoomed]="resolvedZoom() > 1 || null"
                 [id]="stageId"
                 tabindex="0"

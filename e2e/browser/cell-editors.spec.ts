@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -32,7 +32,7 @@ for (const component of ['table', 'tree-table']) {
     await editor.press('Enter');
     await expect(team).toHaveText('Quality');
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-editing-permissions`).analyze())
+      (await new AccessibilityScan({ page }).include(`#${component}-editing-permissions`).analyze())
         .violations,
     ).toEqual([]);
     await page.setViewportSize({ width: 320, height: 740 });
@@ -71,7 +71,7 @@ for (const component of ['table', 'tree-table']) {
     await number.fill('-2');
     await expect(example.getByRole('alert')).toHaveText('Enter a quantity of zero or greater.');
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-custom-editors`).analyze()).violations,
+      (await new AccessibilityScan({ page }).include(`#${component}-custom-editors`).analyze()).violations,
     ).toEqual([]);
     await name.dblclick();
     await expect(quantity).toHaveText(component === 'table' ? '3' : '2');

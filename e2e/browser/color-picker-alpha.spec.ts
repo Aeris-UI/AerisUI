@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 for (const mount of ['self', 'body']) {
@@ -6,7 +6,7 @@ for (const mount of ['self', 'body']) {
     await page.setViewportSize({ width: 900, height: 1400 });
     await page.goto('/');
     const container = page.locator(`[data-color-scroll="${mount}"]`);
-    const trigger = container.getByRole('button', { name: `${mount} scroll color`, exact: true });
+    const trigger = container.getByRole('button', { name: `${mount} scroll color #33669980`, exact: true });
     await trigger.click();
     const panel = page.getByRole('dialog', { name: 'Color picker', exact: true });
     const anchored = async () => {
@@ -39,7 +39,7 @@ for (const mode of ['light', 'dark']) {
   }) => {
     await page.goto(`/?mode=${mode}`);
     const fixture = page.locator('[data-fixture="color-picker-alpha"]');
-    await fixture.getByRole('button', { name: 'Overlay color', exact: true }).click();
+    await fixture.getByRole('button', { name: 'Overlay color rgba(51, 102, 153, 0.5)', exact: true }).click();
     const panel = page.getByRole('dialog', { name: 'Color picker', exact: true });
     const alpha = panel.getByRole('slider', { name: 'Opacity', exact: true });
     await expect(alpha).toHaveValue('50');
@@ -93,14 +93,15 @@ for (const mode of ['light', 'dark']) {
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
     expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
-    const axe = await new AxeBuilder({ page })
+    const axe = await new AccessibilityScan({ page })
       .include('[data-fixture="color-picker-alpha"]')
       .include('.aeris-color-picker__panel')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(axe.violations).toEqual([]);
     await alpha.press('Escape');
     await expect(panel).not.toBeVisible();
-    await expect(fixture.getByRole('button', { name: 'Overlay color', exact: true })).toBeFocused();
+    const value = await fixture.getByLabel('Overlay color value').innerText();
+    await expect(fixture.getByRole('button', { name: `Overlay color ${value}`, exact: true })).toBeFocused();
   });
 }

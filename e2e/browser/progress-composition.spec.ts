@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -156,9 +156,9 @@ for (const direction of ['ltr', 'rtl']) {
     expect(await demo.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(
       true,
     );
-    const results = await new AxeBuilder({ page })
+    const results = await new AccessibilityScan({ page })
       .include('#progress-bar-processing [preview]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(results.violations).toEqual([]);
     await testInfo.attach('file-processing', {
@@ -206,9 +206,9 @@ for (const direction of ['ltr', 'rtl']) {
     expect(await demo.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(
       true,
     );
-    const results = await new AxeBuilder({ page })
+    const results = await new AccessibilityScan({ page })
       .include('#meter-group-capacity [preview]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(results.violations).toEqual([]);
     await testInfo.attach('capacity', { body: await demo.screenshot(), contentType: 'image/png' });

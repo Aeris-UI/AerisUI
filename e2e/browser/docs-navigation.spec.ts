@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test('language example updates accessible names and preserves pagination', async ({ page }) => {
@@ -11,7 +11,7 @@ test('language example updates accessible names and preserves pagination', async
   await expect(nav).toContainText('Seite 2 von 8');
   await expect(nav.locator('[aria-current="page"]')).toHaveAccessibleName('Seite 2');
   await expect(nav.getByRole('button', { name: 'Nächste Seite' })).toBeVisible();
-  const audit = await new AxeBuilder({ page }).include('app-language-example').analyze();
+  const audit = await new AccessibilityScan({ page }).include('app-language-example').analyze();
   expect(audit.violations).toEqual([]);
   await example.getByRole('button', { name: 'Switch to English' }).click();
   await expect(example.locator('[aria-current="page"]')).toHaveAccessibleName('Page 2');
@@ -277,7 +277,7 @@ test('documentation uses one Sidebar and preserves native routes, categories and
   await form.click();
   await expect(input).toHaveAttribute('aria-current', 'page');
   await expect(navigation.getByRole('link', { name: /^All components/ })).toBeVisible();
-  const accessibility = await new AxeBuilder({ page }).include('app-docs-navigation').analyze();
+  const accessibility = await new AccessibilityScan({ page }).include('app-docs-navigation').analyze();
   expect(accessibility.violations).toEqual([]);
 });
 
@@ -310,7 +310,7 @@ test('documentation mobile navigation keeps disclosures open, closes on navigati
     'aria-current',
     'page',
   );
-  const accessibility = await new AxeBuilder({ page })
+  const accessibility = await new AccessibilityScan({ page })
     .include('.aeris-drawer__panel[aria-label="Documentation"]')
     .analyze();
   expect(accessibility.violations).toEqual([]);

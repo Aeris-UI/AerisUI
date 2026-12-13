@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -111,9 +111,9 @@ for (const kind of ['table', 'tree-table'] as const) {
       const overflow = await scope.evaluate((element) => element.scrollWidth - element.clientWidth);
       expect(overflow).toBeLessThanOrEqual(1);
       await expectPageFits();
-      const axe = await new AxeBuilder({ page })
+      const axe = await new AccessibilityScan({ page })
         .include(`#${kind}-selection-workflow .selection-workflow`)
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(axe.violations).toEqual([]);
     });

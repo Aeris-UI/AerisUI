@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import {
   aerisContrastRatio,
   parseAerisColor,
@@ -97,9 +97,9 @@ test('popup time controls use styled steppers and toggle AM/PM without closing',
     'false',
   );
   await expect(panel).toBeVisible();
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include(`#${await panel.getAttribute('id')}`)
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(result.violations).toEqual([]);
 });
@@ -196,9 +196,9 @@ for (const mode of ['light', 'dark']) {
     await expect(form.getByRole('status', { name: 'Clock submissions' })).toHaveText('1');
     await picker.locator('[data-segment="minute"]').fill('');
     await expect(page.locator('input[name="typedClock"]')).toHaveValue('');
-    const result = await new AxeBuilder({ page })
+    const result = await new AccessibilityScan({ page })
       .include('[data-fixture="date-entry"]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(result.violations).toEqual([]);
   });

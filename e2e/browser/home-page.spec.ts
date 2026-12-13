@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test('landing page form validates, saves, and supports keyboard selection', async ({ page }) => {
@@ -122,9 +122,9 @@ for (const width of [320, 390, 1280]) {
       expect(
         await viewport.evaluate((element) => element.scrollWidth - element.clientWidth),
       ).toBeLessThanOrEqual(1);
-      const accessibility = await new AxeBuilder({ page })
+      const accessibility = await new AccessibilityScan({ page })
         .include('app-aeris-showcase-gallery')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(accessibility.violations, JSON.stringify(accessibility.violations, null, 2)).toEqual(
         [],
@@ -172,9 +172,9 @@ for (const width of [390, 768, 1280]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       );
-      const results = await new AxeBuilder({ page })
+      const results = await new AccessibilityScan({ page })
         .include('.home-page')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
       await page

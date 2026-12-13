@@ -1,9 +1,8 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import type { Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
 
-const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] as const;
 const THEMES = [
   ['earth', 'light', 'comfortable', 'rounded', 'ltr'],
   ['earth', 'dark', 'compact', 'soft', 'rtl'],
@@ -16,7 +15,7 @@ const THEMES = [
 ] as const;
 
 async function expectNoAutomatedViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page }).withTags([...WCAG_TAGS]).analyze();
+  const results = await new AccessibilityScan({ page }).wcag().analyze();
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
 }
 
