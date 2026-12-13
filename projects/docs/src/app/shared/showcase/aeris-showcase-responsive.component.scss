@@ -107,16 +107,13 @@
     width: auto;
   }
 
-  .mail-preview__sidebar nav {
+  .mail-preview__sidebar aeris-sidebar {
     grid-column: 1 / -1;
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: thin;
   }
 
-  .mail-preview__sidebar nav button {
-    flex: 0 0 auto;
+  .mail-preview__sidebar .preview-navigation {
+    display: flex;
+    width: max-content;
   }
 
   .mail-preview__sidebar > aeris-divider,

@@ -153,6 +153,12 @@ for (const width of [320, 390, 1280]) {
     for (const name of ['Components', 'Dashboard', 'Chat', 'CRM', 'Mail', 'Finances']) {
       await gallery.getByRole('tab', { name, exact: true }).click();
       await expect(gallery.getByRole('tab', { name, exact: true })).toBeVisible();
+      if (width < 600 && (name === 'Dashboard' || name === 'Mail')) {
+        const navigation = viewport.getByRole('navigation', {
+          name: name === 'Dashboard' ? 'Dashboard sections' : 'Mail folders',
+        });
+        await expect(navigation.getByRole('button').nth(1)).toBeInViewport();
+      }
       expect(
         await viewport.evaluate((element) => element.scrollWidth - element.clientWidth),
       ).toBeLessThanOrEqual(1);

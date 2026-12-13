@@ -223,16 +223,6 @@
   font-size: 0.75rem;
 }
 
-.dashboard-preview__sidebar nav {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.dashboard-preview__sidebar nav button {
-  width: 100%;
-  justify-content: flex-start;
-}
-
 .dashboard-preview__profile {
   margin-top: auto;
   padding-top: 1rem;
@@ -335,13 +325,9 @@
     display: none;
   }
 
-  .dashboard-preview__sidebar nav {
-    width: max-content;
+  .dashboard-preview__sidebar .preview-navigation {
     display: flex;
-  }
-
-  .dashboard-preview__sidebar nav button {
-    width: auto;
+    width: max-content;
   }
 
   .dashboard-preview__activity article {
