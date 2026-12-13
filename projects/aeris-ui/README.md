@@ -210,6 +210,12 @@ states. Use contrast-aware tokens such as `--aeris-primary-text` or `--aeris-suc
 when colored text is intentional, and paired tokens such as `--aeris-on-primary` for content
 on filled semantic backgrounds.
 
+Control contrast is independent of palette and light/dark mode. The default, `system`, follows
+`prefers-contrast: more` and otherwise uses the subtle `standard` treatment. If a field needs
+a visible edge to be identifiable, use `provideAeris({ controlContrast: 'enhanced' })` or set
+`data-aeris-control-contrast="enhanced"` on a CSS theme root. Check custom surfaces and
+transparent backgrounds in context; these controls do not change decorative card borders.
+
 ```ts
 const theme = inject(AerisThemeService);
 theme.setMode('dark');

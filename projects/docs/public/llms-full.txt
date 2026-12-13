@@ -2501,7 +2501,7 @@ Human-readable documentation: [https://aeris-ui.dev/guides/accessibility](https:
 - Focus is managed for dialogs, drawers, menus, popovers, and other composite widgets.
 - Disabled, selected, expanded, invalid, and busy states are exposed programmatically.
 - Animations respect prefers-reduced-motion.
-- Theme defaults target AA contrast in both color modes.
+- Theme presets include contrast-aware text and an enhanced setting for identifying controls.
 
 #### Application responsibilities
 
@@ -2510,6 +2510,9 @@ A component cannot infer the meaning of application content. Consumers must prov
 - Give icon-only controls and unnamed regions an accessible name.
 - Associate form labels, descriptions, and error messages with their controls.
 - Preserve sufficient contrast when overriding palette or component tokens.
+- Give custom menu and list templates visible labels. Keep descriptions separate from the name, and avoid announcing decorative initials or icons twice.
+- Pair drag actions with an equivalent click or tap action. For example, the controlled Splitter uses buttons to adjust either divider.
+- For charts, provide meaningful labels, units and a text or table alternative. Include the values when a summary alone would lose information.
 - Write concise announcements and avoid duplicate live regions.
 - Return focus to a meaningful place after application-driven removal or navigation.
 - Keep pointer targets at least 24 by 24 CSS pixels or provide sufficient spacing around smaller targets.
@@ -2523,6 +2526,9 @@ Every component page includes an Accessibility tab with semantics, naming requir
 
 - [Browse component documentation](https://aeris-ui.dev/components)
 - [Build accessible forms](https://aeris-ui.dev/guides/forms)
+- [Control contrast](https://aeris-ui.dev/guides/configuration)
+- [Controlled resizing](https://aeris-ui.dev/components/splitter)
+- [Chart data tables](https://aeris-ui.dev/components/chart)
 
 #### Recommended test matrix
 
@@ -2537,7 +2543,9 @@ Every component page includes an Accessibility tab with semantics, naming requir
 
 #### What Aeris verifies
 
-Aeris runs automated WCAG A and AA scans against representative controls and open overlays across every shipped palette in light and dark mode. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.
+Aeris runs automated WCAG A and AA scans against representative controls across every shipped palette in light and dark mode. Separate scans cover open Select, Menu, Dialog and Toast states. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.
+
+The catalog checks rendered examples at narrow and desktop widths. Some combinations need manual review, including text over imagery, custom templates and the announcements made by assistive technology.
 
 Automated coverage does not replace testing the finished application. Aeris does not claim that every component and assistive-technology combination has been certified. Application teams should test their content and workflows with current browser and screen-reader combinations before release.
 
@@ -16200,7 +16208,7 @@ export class OtpFormsDemo {
 
 - The slots are native single-character inputs contained by one named group.
 - Use ariaLabelledBy to connect a visible label to the complete group. Each slot receives a localized position label.
-- Connect format help and errors through ariaDescribedBy. Required and invalid state are exposed on the group and slots.
+- Connect format help and errors through ariaDescribedBy. Each slot exposes its required state. Both the group and its slots expose the invalid state.
 - The first slot uses autocomplete="one-time-code" by default so supported browsers can offer received codes.
 - Numeric mode requests a numeric mobile keyboard without preventing paste or assistive input.
 - Masked mode hides visual characters but does not change storage or transport security.
@@ -18650,7 +18658,7 @@ export class ListboxReactiveDemo {
 #### Accessibility
 
 - Use ariaLabelledBy for a visible label or ariaLabel for an accessible name. The list is one focus stop using aria-activedescendant. Arrow movement changes the active option, not selection. Selected and active styling are distinct. Disabled options are skipped. Group labels and descriptions are associated automatically.
-- Option templates must not contain interactive children: Listbox is a selection control, not a menu of actions. Loading is announced and blocks selection; empty content has a status region. Supply translated messages and filter labels as needed. Associate help and visible validation errors with ariaDescribedBy. Native form submission does not serialize this custom control: use Angular forms or your controlled value.
+- Include the option label in each custom template and hide decorative icons from screen readers. Option templates must not contain interactive children: Listbox is a selection control, not a menu of actions. Loading is announced and blocks selection; empty content has a status region. Supply translated messages and filter labels as needed. Associate help and visible validation errors with ariaDescribedBy. Native form submission does not serialize this custom control: use Angular forms or your controlled value.
 - In multiple mode, Shift range selection replaces enabled visible selections within the range while retaining hidden or disabled selections. Ctrl or Command + A toggles enabled filtered options only. Removing an option does not mutate the value; the application owns reconciliation. RTL preserves vertical Up/Down behavior. Motion respects reduced-motion preferences.
 
 ##### Keyboard support
@@ -51268,7 +51276,7 @@ export class CommandPaletteShortcutDemo {
 
 #### Accessibility
 
-- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Groups, descriptions, busy state and result-count announcements are associated automatically.
+- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Give each custom item a visible command name. Hide decorative icons from screen readers. Groups, descriptions, busy state and result-count announcements are associated automatically.
 - Modal presentation delegates focus trapping, Escape, focus restoration, backdrop dismissal, reduced motion and safe-area/viewport handling to Dialog. Inline presentation does not trap or automatically move focus. Keep item and group templates non-interactive; additional actions belong in the footer. Translate labels, messages, result wording and helpText for your application.
 - Launchers require a modifier and ignore editable targets, IME composition, repeated keys and prevented events. The first eligible registered palette claims a matching event; destroying or reconfiguring it cleans up its listener. Command shortcut text does not enable that shortcut. Nested navigation and remote-search cancellation belong to the application; replace command arrays atomically and reject stale responses there. Result replacement always repairs the active target before execution.
 

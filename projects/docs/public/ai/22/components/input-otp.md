@@ -956,7 +956,7 @@ export class OtpFormsDemo {
 
 - The slots are native single-character inputs contained by one named group.
 - Use ariaLabelledBy to connect a visible label to the complete group. Each slot receives a localized position label.
-- Connect format help and errors through ariaDescribedBy. Required and invalid state are exposed on the group and slots.
+- Connect format help and errors through ariaDescribedBy. Each slot exposes its required state. Both the group and its slots expose the invalid state.
 - The first slot uses autocomplete="one-time-code" by default so supported browsers can offer received codes.
 - Numeric mode requests a numeric mobile keyboard without preventing paste or assistive input.
 - Masked mode hides visual characters but does not change storage or transport security.

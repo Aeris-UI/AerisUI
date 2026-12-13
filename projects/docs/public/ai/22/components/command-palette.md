@@ -784,7 +784,7 @@ export class CommandPaletteShortcutDemo {
 
 ## Accessibility
 
-- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Groups, descriptions, busy state and result-count announcements are associated automatically.
+- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Give each custom item a visible command name. Hide decorative icons from screen readers. Groups, descriptions, busy state and result-count announcements are associated automatically.
 - Modal presentation delegates focus trapping, Escape, focus restoration, backdrop dismissal, reduced motion and safe-area/viewport handling to Dialog. Inline presentation does not trap or automatically move focus. Keep item and group templates non-interactive; additional actions belong in the footer. Translate labels, messages, result wording and helpText for your application.
 - Launchers require a modifier and ignore editable targets, IME composition, repeated keys and prevented events. The first eligible registered palette claims a matching event; destroying or reconfiguring it cleans up its listener. Command shortcut text does not enable that shortcut. Nested navigation and remote-search cancellation belong to the application; replace command arrays atomically and reject stale responses there. Result replacement always repairs the active target before execution.
 

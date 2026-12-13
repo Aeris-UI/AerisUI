@@ -2939,7 +2939,7 @@ export class ProjectDetails {
           'Focus is managed for dialogs, drawers, menus, popovers, and other composite widgets.',
           'Disabled, selected, expanded, invalid, and busy states are exposed programmatically.',
           'Animations respect prefers-reduced-motion.',
-          'Theme defaults target AA contrast in both color modes.',
+          'Theme presets include contrast-aware text and an enhanced setting for identifying controls.',
         ],
       },
       {
@@ -2952,6 +2952,9 @@ export class ProjectDetails {
           'Give icon-only controls and unnamed regions an accessible name.',
           'Associate form labels, descriptions, and error messages with their controls.',
           'Preserve sufficient contrast when overriding palette or component tokens.',
+          'Give custom menu and list templates visible labels. Keep descriptions separate from the name, and avoid announcing decorative initials or icons twice.',
+          'Pair drag actions with an equivalent click or tap action. For example, the controlled Splitter uses buttons to adjust either divider.',
+          'For charts, provide meaningful labels, units and a text or table alternative. Include the values when a summary alone would lose information.',
           'Write concise announcements and avoid duplicate live regions.',
           'Return focus to a meaningful place after application-driven removal or navigation.',
           'Keep pointer targets at least 24 by 24 CSS pixels or provide sufficient spacing around smaller targets.',
@@ -2968,6 +2971,9 @@ export class ProjectDetails {
         links: [
           { label: 'Browse component documentation', href: '/components' },
           { label: 'Build accessible forms', href: '/guides/forms' },
+          { label: 'Control contrast', href: '/guides/configuration' },
+          { label: 'Controlled resizing', href: '/components/splitter' },
+          { label: 'Chart data tables', href: '/components/chart' },
         ],
       },
       {
@@ -2998,7 +3004,8 @@ export class ProjectDetails {
         id: 'verification-scope',
         title: 'What Aeris verifies',
         paragraphs: [
-          'Aeris runs automated WCAG A and AA scans against representative controls and open overlays across every shipped palette in light and dark mode. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.',
+          'Aeris runs automated WCAG A and AA scans against representative controls across every shipped palette in light and dark mode. Separate scans cover open Select, Menu, Dialog and Toast states. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.',
+          'The catalog checks rendered examples at narrow and desktop widths. Some combinations need manual review, including text over imagery, custom templates and the announcements made by assistive technology.',
           'Automated coverage does not replace testing the finished application. Aeris does not claim that every component and assistive-technology combination has been certified. Application teams should test their content and workflows with current browser and screen-reader combinations before release.',
         ],
       },
