@@ -156,40 +156,36 @@ export class MenubarPage {
 
   protected readonly nestedItems: readonly AerisMenubarItem[] = [
     {
-      id: 'workspace',
       label: 'Workspace',
       icon: 'Package',
       items: [
-        { id: 'home', label: 'Home', icon: 'Home' },
+        { label: 'Home', icon: 'Home' },
         {
-          id: 'recent',
           label: 'Open recent',
           icon: 'FolderOpen',
           items: [
-            { id: 'release-notes', label: 'release-notes.md', icon: 'FileText' },
-            { id: 'roadmap', label: 'roadmap.md', icon: 'FileText' },
+            { label: 'release-notes.md', icon: 'FileText' },
+            { label: 'roadmap.md', icon: 'FileText' },
             {
-              id: 'archive',
               label: 'Archive',
               icon: 'FolderOpen',
               items: [
-                { id: 'q1', label: 'Q1 plan.md', icon: 'FileText' },
-                { id: 'q2', label: 'Q2 plan.md', icon: 'FileText' },
+                { label: 'Q1 plan.md', icon: 'FileText' },
+                { label: 'Q2 plan.md', icon: 'FileText' },
               ],
             },
           ],
         },
         { separator: true },
-        { id: 'settings', label: 'Settings', icon: 'Settings' },
+        { label: 'Settings', icon: 'Settings' },
       ],
     },
     {
-      id: 'sync',
       label: 'Sync',
       icon: 'RefreshCw',
       items: [
-        { id: 'import', label: 'Import', icon: 'Download' },
-        { id: 'export', label: 'Export', icon: 'Upload' },
+        { label: 'Import', icon: 'Download' },
+        { label: 'Export', icon: 'Upload' },
       ],
     },
   ];
@@ -358,21 +354,19 @@ ${this.iconMapCode}
 
 protected readonly nestedItems: readonly AerisMenubarItem[] = [
   {
-    id: 'workspace',
     label: 'Workspace',
     icon: 'Package',
     items: [
-      { id: 'home', label: 'Home', icon: 'Home' },
+      { label: 'Home', icon: 'Home' },
       {
-        id: 'recent',
         label: 'Open recent',
         icon: 'FolderOpen',
         items: [
-          { id: 'release-notes', label: 'release-notes.md', icon: 'FileText' },
-          { id: 'roadmap', label: 'roadmap.md', icon: 'FileText' },
+          { label: 'release-notes.md', icon: 'FileText' },
+          { label: 'roadmap.md', icon: 'FileText' },
         ],
       },
-      { id: 'settings', label: 'Settings', icon: 'Settings' },
+      { label: 'Settings', icon: 'Settings' },
     ],
   },
 ];`;
@@ -386,12 +380,11 @@ protected readonly mobileOpen = signal(false);
 
 protected readonly nestedItems: readonly AerisMenubarItem[] = [
   {
-    id: 'workspace',
     label: 'Workspace',
     icon: 'Package',
     items: [
-      { id: 'home', label: 'Home', icon: 'Home' },
-      { id: 'settings', label: 'Settings', icon: 'Settings' },
+      { label: 'Home', icon: 'Home' },
+      { label: 'Settings', icon: 'Settings' },
     ],
   },
 ];

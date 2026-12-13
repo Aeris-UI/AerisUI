@@ -18,17 +18,18 @@
           sidebarOpen() ? 'Close documentation navigation' : 'Open documentation navigation'
         "
         [attr.aria-expanded]="sidebarOpen()"
-        [attr.aria-controls]="navigation()?.sidebar()?.navigationId || null"
+        [attr.aria-controls]="sidebarOpen() ? navigation()?.sidebar()?.navigationId : null"
         (click)="toggleNavigation($event)"
       >
         <svg [lucideIcon]="icons.Menu"></svg>
       </button>
-      <a class="docs-brand" routerLink="/" aria-label="Aeris UI documentation home">
+      <a class="docs-brand" routerLink="/">
         <span class="docs-brand__mark" aria-hidden="true">
           <aeris-logo-mark />
         </span>
         <span class="docs-brand__name">Aeris <strong>UI</strong></span>
         <span class="docs-version">v{{ currentVersion }}</span>
+        <span class="visually-hidden">documentation home</span>
       </a>
       <span class="docs-alpha-status" aria-label="Alpha software. Not production ready">
         <strong>Alpha</strong>

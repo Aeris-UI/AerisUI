@@ -404,9 +404,9 @@ import { AerisInputMask } from '@aeris-ui/core/input-mask';
   imports: [AerisInputMask],
   template: `
     <div class="field">
-      <label for="mask-complete-code">Access code</label>
+      <label for="mask-access-code">Access code</label>
       <aeris-input-mask
-        inputId="mask-complete-code"
+        inputId="mask-access-code"
         mask="999-999"
         (completed)="completedValue.set($event)"
         fluid

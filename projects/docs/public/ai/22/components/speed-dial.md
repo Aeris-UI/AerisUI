@@ -1574,7 +1574,8 @@ svg:where([lucideIcon]) {
 
 | Key | Function |
 | --- | --- |
-| `Enter / Space` | Opens or closes the focused trigger and activates a focused action. |
+| `Tab / Shift + Tab` | Closes the menu and continues tab navigation. |
+| `Enter / Space` | Opens at the first enabled action, closes an open trigger, or activates a focused action. |
 | `Arrow Down / Arrow Right` | Opens from the trigger at the first enabled action, or moves to the next enabled action. |
 | `Arrow Up / Arrow Left` | Opens from the trigger at the last enabled action, or moves to the previous enabled action. |
 | `Home` | Moves focus to the first enabled action. |

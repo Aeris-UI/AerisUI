@@ -539,6 +539,7 @@ export class MegaMenuCommandDemo {
 - Root items and panel items use role="menuitem".
 - Root triggers with panels expose aria-haspopup, aria-expanded, and aria-controls.
 - Panels use role="menu". Disabled items use native disabled buttons or aria-disabled links.
+- Menu items take their accessible name from their visible content. For an icon-only template, set the item's ariaLabel to describe the action.
 - Use ariaLabel or ariaLabelledBy to provide a clear navigation name.
 
 ### Keyboard support

@@ -358,7 +358,7 @@
                       aerisToolbarItem
                       menu
                       [expanded]="menuOpen()"
-                      [ariaControls]="actionMenu.id()"
+                      [ariaControls]="menuOpen() ? actionMenu.id() : ''"
                       (click)="actionMenu.toggle($event)"
                     >
                       <svg [lucideIcon]="downloadIcon" aria-hidden="true"></svg>Export<svg
@@ -387,7 +387,7 @@
         aerisToolbarItem
         menu
         [expanded]="menuOpen()"
-        [ariaControls]="actionMenu.id()"
+        [ariaControls]="menuOpen() ? actionMenu.id() : ''"
         (click)="actionMenu.toggle($event)"
       &gt;
         &lt;svg [lucideIcon]="downloadIcon" aria-hidden="true"&gt;&lt;/svg&gt;

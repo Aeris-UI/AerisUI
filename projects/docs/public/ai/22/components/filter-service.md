@@ -731,9 +731,9 @@ export class FilterServiceCustomDemo {
 
 ```html
 <div class="filter-demo">
-  <label for="filter-service-custom-code">Inventory code</label>
+  <label for="inventory-code-input">Inventory code</label>
   <aeris-input-text
-    inputId="filter-service-custom-code"
+    inputId="inventory-code-input"
     type="text"
     fluid
     [(value)]="customCode"

@@ -2,6 +2,36 @@ import { expect, test } from './fixtures';
 import { AccessibilityScan } from './accessibility-scan';
 import { COMPONENT_CATALOG } from '../../projects/docs/src/app/data/component-catalog';
 
+// Check the whole page: labels and portaled popups can refer outside a preview.
+function checkReferences(): string[] {
+  const problems: string[] = [];
+  const ids = new Set<string>();
+  for (const { id } of document.querySelectorAll('[id]')) {
+    if (!id) continue;
+    if (ids.has(id)) problems.push('Duplicate id: ' + id);
+    ids.add(id);
+  }
+
+  for (const attribute of [
+    'for',
+    'aria-controls',
+    'aria-owns',
+    'aria-labelledby',
+    'aria-describedby',
+    'aria-activedescendant',
+    'aria-errormessage',
+  ]) {
+    for (const element of document.querySelectorAll('[' + attribute + ']')) {
+      if (!element.getClientRects().length || element.closest('[hidden], [inert]')) continue;
+      const references = element.getAttribute(attribute) ?? '';
+      for (const id of references.split(/\s+/)) {
+        if (id && !ids.has(id)) problems.push(attribute + ' references missing id: ' + id);
+      }
+    }
+  }
+  return problems;
+}
+
 for (const { slug } of COMPONENT_CATALOG) {
   for (const scheme of ['light', 'dark'] as const) {
     const width = scheme === 'light' ? 320 : 1280;
@@ -17,8 +47,10 @@ for (const { slug } of COMPONENT_CATALOG) {
         width + 1,
       );
 
+      expect(await page.evaluate(checkReferences)).toEqual([]);
+
       const scan = await new AccessibilityScan({ page })
-        .include('.preview, [preview]')
+        .include('.preview, [preview], .docs-brand')
         .wcag()
         .analyze();
       for (const violation of scan.violations) {

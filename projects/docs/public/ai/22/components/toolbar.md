@@ -723,7 +723,7 @@ export class ToolbarMenuDemo {
         aerisToolbarItem
         menu
         [expanded]="menuOpen()"
-        [ariaControls]="actionMenu.id()"
+        [ariaControls]="menuOpen() ? actionMenu.id() : ''"
         (click)="actionMenu.toggle($event)"
       >
         <svg [lucideIcon]="downloadIcon" aria-hidden="true"></svg>

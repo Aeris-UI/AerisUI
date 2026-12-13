@@ -635,6 +635,7 @@ export class ContextMenuProgrammaticDemo {
 - Each actionable item uses role="menuitem". Separators use role="separator".
 - Disabled items are removed from roving focus and expose disabled state through native disabled buttons or aria-disabled links.
 - Submenu triggers expose aria-haspopup, aria-expanded, and aria-controls.
+- Menu items take their accessible name from their visible content. For an icon-only template, set the item's ariaLabel to describe the action.
 - Provide a specific ariaLabel or ariaLabelledBy when several context menus appear on the same page.
 
 ### Keyboard support
