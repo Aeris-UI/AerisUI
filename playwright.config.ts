@@ -39,6 +39,7 @@ const docsLayoutTests = [
   '**/component-content-regressions.spec.ts',
   '**/catalog-quality.spec.ts',
   '**/home-page.spec.ts',
+  '**/roadmap.spec.ts',
   '**/theming-guide.spec.ts',
 ];
 

@@ -41,6 +41,12 @@ describe('docs SEO metadata', () => {
     });
   });
 
+  it('exposes indexable metadata for the roadmap', () => {
+    const seo = resolveDocsSeo('/roadmap');
+    expect(seo).toMatchObject({ title: 'Roadmap - Aeris UI', path: '/roadmap', kind: 'page' });
+    expect(seo.noIndex).toBeUndefined();
+  });
+
   it('exposes indexable metadata for the support page', () => {
     const seo = resolveDocsSeo('/support');
 

@@ -41,6 +41,7 @@
       <a routerLink="/guides" routerLinkActive="active">Guides</a>
       <a routerLink="/components" routerLinkActive="active">Components</a>
       <a routerLink="/design-lab" routerLinkActive="active">Design Lab</a>
+      <a routerLink="/roadmap" routerLinkActive="active" ariaCurrentWhenActive="page">Roadmap</a>
       <button
         aerisButton
         data-docs-search
@@ -304,7 +305,7 @@
       <app-docs-navigation
         #docsSidebarShell
         class="docs-sidebar"
-        [landing]="isLandingPage()"
+        [landing]="usesFullWidthLayout()"
         [breakpoint]="navigationBreakpoint"
         [(open)]="sidebarOpen"
       />
@@ -314,14 +315,14 @@
 
     <main
       id="docs-content"
-      [class.docs-content]="!isLandingPage()"
-      [class.docs-content--landing]="isLandingPage()"
+      [class.docs-content]="!usesFullWidthLayout()"
+      [class.docs-content--landing]="usesFullWidthLayout()"
     >
       <docs-route-outlet />
     </main>
   </div>
 
-  @if (!isLandingPage()) {
+  @if (!usesFullWidthLayout()) {
     <aeris-scroll-top
       ariaLabel="Scroll documentation to top"
       [position]="activeDirectionId() === 'rtl' ? 'bottom-left' : 'bottom-right'"

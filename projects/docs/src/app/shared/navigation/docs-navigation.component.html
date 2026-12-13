@@ -117,6 +117,14 @@
         ></a>
         <a
           aerisSidebarItem
+          label="Roadmap"
+          routerLink="/roadmap"
+          routerLinkActive="active"
+          #roadmap="routerLinkActive"
+          [active]="roadmap.isActive"
+        ></a>
+        <a
+          aerisSidebarItem
           label="GitHub"
           href="https://github.com/Aeris-UI/AerisUI"
           target="_blank"

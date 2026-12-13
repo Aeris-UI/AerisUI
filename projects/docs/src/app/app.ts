@@ -110,10 +110,10 @@ export class App {
     ),
     { initialValue: null },
   );
-  protected readonly isLandingPage = computed(() => {
+  protected readonly usesFullWidthLayout = computed(() => {
     const event = this.navigationEnd();
     const path = (event?.urlAfterRedirects ?? this.router.url).split(/[?#]/)[0];
-    return path === '' || path === '/';
+    return path === '' || path === '/' || path === '/roadmap';
   });
   protected readonly isEmbeddedPreview = computed(() => {
     const url = this.navigationEnd()?.urlAfterRedirects ?? this.router.url;
@@ -144,7 +144,17 @@ export class App {
       path: `/components/${component.slug}`,
       kind: 'component' as const,
     }));
-    const entries = [...guides, ...components];
+    const entries = [
+      ...guides,
+      ...components,
+      {
+        name: 'Roadmap',
+        category: 'Project',
+        description: 'Explore planned features, work in progress and shipped milestones.',
+        path: '/roadmap',
+        kind: 'page' as const,
+      },
+    ];
 
     if (!query) return [...guides.slice(0, 5), ...components.slice(0, 3)];
 
@@ -225,7 +235,7 @@ export class App {
     ) {
       this.navigationTrigger()?.nativeElement.focus({ preventScroll: true });
     }
-    if (this.isLandingPage() && width > this.navigationBreakpoint) {
+    if (this.usesFullWidthLayout() && width > this.navigationBreakpoint) {
       this.sidebarOpen.set(false);
     }
   }
