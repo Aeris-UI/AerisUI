@@ -68,29 +68,29 @@
   border-color: var(--aeris-divider-border, var(--aeris-border));
 }
 
-:host([data-orientation='horizontal']) .aeris-divider__line {
+:host([data-orientation='horizontal']) > .aeris-divider__line {
   width: 100%;
   border-block-start: var(--_aeris-divider-line-size) solid;
 }
 
-:host([data-orientation='vertical']) .aeris-divider__line {
+:host([data-orientation='vertical']) > .aeris-divider__line {
   height: 100%;
   border-inline-start: var(--_aeris-divider-line-size) solid;
 }
 
-:host([data-line-style='dashed'][data-orientation='horizontal']) .aeris-divider__line {
+:host([data-line-style='dashed'][data-orientation='horizontal']) > .aeris-divider__line {
   border-block-start-style: dashed;
 }
 
-:host([data-line-style='dashed'][data-orientation='vertical']) .aeris-divider__line {
+:host([data-line-style='dashed'][data-orientation='vertical']) > .aeris-divider__line {
   border-inline-start-style: dashed;
 }
 
-:host([data-line-style='dotted'][data-orientation='horizontal']) .aeris-divider__line {
+:host([data-line-style='dotted'][data-orientation='horizontal']) > .aeris-divider__line {
   border-block-start-style: dotted;
 }
 
-:host([data-line-style='dotted'][data-orientation='vertical']) .aeris-divider__line {
+:host([data-line-style='dotted'][data-orientation='vertical']) > .aeris-divider__line {
   border-inline-start-style: dotted;
 }
 

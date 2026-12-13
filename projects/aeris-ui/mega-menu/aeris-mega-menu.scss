@@ -43,7 +43,7 @@
   list-style: none;
 }
 
-:host([data-orientation='vertical']) .aeris-mega-menu__root {
+:host([data-orientation='vertical']) > .aeris-mega-menu__nav > .aeris-mega-menu__root {
   width: min(100%, var(--aeris-mega-menu-vertical-width, 18rem));
   flex-direction: column;
 }
@@ -213,7 +213,11 @@
   transform-origin: top center;
 }
 
-:host([data-orientation='vertical']) .aeris-mega-menu__panel {
+:host([data-orientation='vertical'])
+  > .aeris-mega-menu__nav
+  > .aeris-mega-menu__root
+  > .aeris-mega-menu__root-item
+  > .aeris-mega-menu__panel {
   --aeris-overlay-motion-x: calc(var(--aeris-motion-distance, 0.25rem) * -1);
   --aeris-overlay-motion-y: 0;
 
@@ -307,7 +311,11 @@
   }
 
   .aeris-mega-menu__panel,
-  :host([data-orientation='vertical']) .aeris-mega-menu__panel {
+  :host([data-orientation='vertical'])
+    > .aeris-mega-menu__nav
+    > .aeris-mega-menu__root
+    > .aeris-mega-menu__root-item
+    > .aeris-mega-menu__panel {
     --aeris-overlay-motion-x: 0;
     --aeris-overlay-motion-y: calc(var(--aeris-motion-distance, 0.25rem) * -1);
 

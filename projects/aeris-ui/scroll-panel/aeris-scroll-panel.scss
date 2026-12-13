@@ -103,30 +103,40 @@
   margin-block-end: 0;
 }
 
-:host([data-orientation='vertical']) .aeris-scroll-panel__viewport {
+:host([data-orientation='vertical']) > .aeris-scroll-panel__frame > .aeris-scroll-panel__viewport {
   overflow-x: hidden;
   overflow-y: auto;
   // Reserving an inline gutter shifts the horizontal scroll limits in some browsers.
   scrollbar-gutter: stable;
 }
 
-:host([data-orientation='horizontal']) .aeris-scroll-panel__viewport {
+:host([data-orientation='horizontal'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__viewport {
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-:host([data-orientation='horizontal']) .aeris-scroll-panel__content,
-:host([data-orientation='both']) .aeris-scroll-panel__content {
+:host([data-orientation='horizontal'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__viewport
+  > .aeris-scroll-panel__content,
+:host([data-orientation='both'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__viewport
+  > .aeris-scroll-panel__content {
   inline-size: max-content;
   min-inline-size: 100%;
 }
 
-:host([data-variant='hover']) .aeris-scroll-panel__viewport {
+:host([data-variant='hover']) > .aeris-scroll-panel__frame > .aeris-scroll-panel__viewport {
   scrollbar-color: transparent transparent;
 }
 
 @media (hover: hover) {
-  :host([data-variant='hover']) .aeris-scroll-panel__viewport:is(:hover, :focus-within) {
+  :host([data-variant='hover'])
+    > .aeris-scroll-panel__frame
+    > .aeris-scroll-panel__viewport:is(:hover, :focus-within) {
     scrollbar-color: var(
         --aeris-scroll-panel-thumb,
         color-mix(in srgb, var(--aeris-text, #111111) 34%, transparent)
@@ -134,13 +144,16 @@
       var(--aeris-scroll-panel-track, transparent);
   }
 }
-:host([data-variant='hover']) .aeris-scroll-panel__viewport::-webkit-scrollbar-thumb {
+:host([data-variant='hover'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__viewport::-webkit-scrollbar-thumb {
   background: transparent;
 }
 
 @media (hover: hover) {
   :host([data-variant='hover'])
-    .aeris-scroll-panel__viewport:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
+    > .aeris-scroll-panel__frame
+    > .aeris-scroll-panel__viewport:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
     background: var(
       --aeris-scroll-panel-thumb,
       color-mix(in srgb, var(--aeris-text, #111111) 34%, transparent)
@@ -148,7 +161,7 @@
     background-clip: content-box;
   }
 }
-:host([data-variant='always']) .aeris-scroll-panel__viewport {
+:host([data-variant='always']) > .aeris-scroll-panel__frame > .aeris-scroll-panel__viewport {
   scrollbar-color: var(
       --aeris-scroll-panel-thumb-always,
       color-mix(in srgb, var(--aeris-text, #111111) 42%, transparent)
@@ -159,14 +172,18 @@
     );
 }
 
-:host([data-variant='always']) .aeris-scroll-panel__viewport::-webkit-scrollbar-track {
+:host([data-variant='always'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__viewport::-webkit-scrollbar-track {
   background: var(
     --aeris-scroll-panel-track-always,
     color-mix(in srgb, var(--aeris-text, #111111) 8%, transparent)
   );
 }
 
-:host([data-variant='always']) .aeris-scroll-panel__viewport::-webkit-scrollbar-thumb {
+:host([data-variant='always'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__viewport::-webkit-scrollbar-thumb {
   background: var(
     --aeris-scroll-panel-thumb-always,
     color-mix(in srgb, var(--aeris-text, #111111) 42%, transparent)
@@ -174,11 +191,13 @@
   background-clip: content-box;
 }
 
-:host([data-variant='hidden']) .aeris-scroll-panel__viewport {
+:host([data-variant='hidden']) > .aeris-scroll-panel__frame > .aeris-scroll-panel__viewport {
   scrollbar-width: none;
 }
 
-:host([data-variant='hidden']) .aeris-scroll-panel__viewport::-webkit-scrollbar {
+:host([data-variant='hidden'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__viewport::-webkit-scrollbar {
   display: none;
 }
 
@@ -246,10 +265,18 @@
   --_aeris-scroll-panel-fade-end: to right;
 }
 
-:host([data-fade='true'][data-scroll-top='true']) .aeris-scroll-panel__fade--top,
-:host([data-fade='true'][data-scroll-bottom='true']) .aeris-scroll-panel__fade--bottom,
-:host([data-fade='true'][data-scroll-start='true']) .aeris-scroll-panel__fade--start,
-:host([data-fade='true'][data-scroll-end='true']) .aeris-scroll-panel__fade--end {
+:host([data-fade='true'][data-scroll-top='true'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__fade--top,
+:host([data-fade='true'][data-scroll-bottom='true'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__fade--bottom,
+:host([data-fade='true'][data-scroll-start='true'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__fade--start,
+:host([data-fade='true'][data-scroll-end='true'])
+  > .aeris-scroll-panel__frame
+  > .aeris-scroll-panel__fade--end {
   opacity: 1;
 }
 

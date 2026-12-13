@@ -31,12 +31,14 @@
   gap: var(--aeris-meter-group-layout-gap, 1rem);
 }
 
-:host([data-orientation='vertical']) .aeris-meter-group__layout {
+:host([data-orientation='vertical']) > .aeris-meter-group__layout {
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
 }
 
-:host([data-orientation='vertical'][data-legend-position='before']) .aeris-meter-group__track {
+:host([data-orientation='vertical'][data-legend-position='before'])
+  > .aeris-meter-group__layout
+  > .aeris-meter-group__track {
   order: 2;
 }
 
@@ -51,11 +53,11 @@
   box-shadow: var(--aeris-meter-group-track-shadow, inset 0 0 0 1px rgb(0 0 0 / 2%));
 }
 
-:host([data-rounded]) .aeris-meter-group__track {
+:host([data-rounded]) > .aeris-meter-group__layout > .aeris-meter-group__track {
   border-radius: var(--aeris-radius-pill, 999px);
 }
 
-:host([data-orientation='vertical']) .aeris-meter-group__track {
+:host([data-orientation='vertical']) > .aeris-meter-group__layout > .aeris-meter-group__track {
   inline-size: var(--_aeris-meter-group-track-size);
   block-size: var(--aeris-meter-group-vertical-size, 14rem);
 }
@@ -73,7 +75,10 @@
   animation-name: aeris-meter-group-reveal-inline-rtl;
 }
 
-:host([data-orientation='vertical']) .aeris-meter-group__segments {
+:host([data-orientation='vertical'])
+  > .aeris-meter-group__layout
+  > .aeris-meter-group__track
+  .aeris-meter-group__segments {
   flex-direction: column-reverse;
   animation-name: aeris-meter-group-reveal-block;
 }
@@ -87,7 +92,10 @@
   background-color: var(--aeris-primary, #{aeris-fallbacks.$primary});
 }
 
-:host([data-orientation='vertical']) .aeris-meter-group__segment {
+:host([data-orientation='vertical'])
+  > .aeris-meter-group__layout
+  > .aeris-meter-group__track
+  .aeris-meter-group__segment {
   min-block-size: 0;
 }
 
@@ -136,7 +144,7 @@
   list-style: none;
 }
 
-:host([data-legend-layout='column']) .aeris-meter-group__legend {
+:host([data-legend-layout='column']) > .aeris-meter-group__layout > .aeris-meter-group__legend {
   display: grid;
   align-content: center;
 }
@@ -219,7 +227,7 @@
 }
 
 @media (max-width: 28rem) {
-  :host([data-orientation='vertical']) .aeris-meter-group__layout {
+  :host([data-orientation='vertical']) > .aeris-meter-group__layout {
     grid-template-columns: max-content minmax(0, 1fr);
     gap: 0.75rem;
   }

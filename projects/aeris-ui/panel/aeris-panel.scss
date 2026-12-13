@@ -91,12 +91,12 @@ aeris-panel {
   );
 }
 
-.aeris-panel[data-variant='plain'] .aeris-panel__header {
+.aeris-panel[data-variant='plain'] > .aeris-panel__header {
   padding-inline: 0;
   background: transparent;
 }
 
-.aeris-panel[data-collapsed='true'] .aeris-panel__header {
+.aeris-panel[data-collapsed='true'] > .aeris-panel__header {
   border-block-end-color: transparent;
 }
 
@@ -178,7 +178,7 @@ aeris-panel {
   transition: transform var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease);
 }
 
-.aeris-panel__toggle[aria-expanded='true'] .aeris-panel__toggle-icon svg {
+.aeris-panel__toggle[aria-expanded='true'] > .aeris-panel__toggle-icon svg {
   transform: rotate(180deg);
 }
 
@@ -196,7 +196,7 @@ aeris-panel {
   transition: grid-template-rows var(--aeris-motion-slow, 220ms) var(--aeris-ease-standard, ease);
 }
 
-.aeris-panel[data-collapsed='true'] .aeris-panel__content-shell {
+.aeris-panel[data-collapsed='true'] > .aeris-panel__content-shell {
   grid-template-rows: 0fr;
 }
 
@@ -213,12 +213,12 @@ aeris-panel {
     visibility 0s linear;
 }
 
-.aeris-panel[data-collapsed='true'] .aeris-panel__content {
+.aeris-panel[data-collapsed='true'] > .aeris-panel__content-shell > .aeris-panel__content {
   padding-block: 0;
   visibility: hidden;
 }
 
-.aeris-panel[data-variant='plain'] .aeris-panel__content {
+.aeris-panel[data-variant='plain'] > .aeris-panel__content-shell > .aeris-panel__content {
   padding-inline: 0;
 }
 
@@ -242,7 +242,7 @@ aeris-panel {
   background: var(--aeris-panel-footer-background, transparent);
 }
 
-.aeris-panel[data-collapsed='true'] .aeris-panel__footer {
+.aeris-panel[data-collapsed='true'] > .aeris-panel__footer {
   display: none;
 }
 
@@ -250,9 +250,9 @@ aeris-panel {
   opacity: var(--aeris-panel-disabled-opacity, 0.68);
 }
 
-.aeris-panel[data-animated='false'] .aeris-panel__content-shell,
-.aeris-panel[data-animated='false'] .aeris-panel__content,
-.aeris-panel[data-animated='false'] .aeris-panel__toggle-icon svg {
+.aeris-panel[data-animated='false'] > .aeris-panel__content-shell,
+.aeris-panel[data-animated='false'] > .aeris-panel__content-shell > .aeris-panel__content,
+.aeris-panel[data-animated='false'] > .aeris-panel__header .aeris-panel__toggle-icon svg {
   transition: none;
 }
 

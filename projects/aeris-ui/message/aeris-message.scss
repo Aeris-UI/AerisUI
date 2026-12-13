@@ -106,11 +106,11 @@
   color: var(--_accent);
 }
 
-:host([data-size='sm']) .aeris-message__icon {
+:host([data-size='sm']) > .aeris-message__icon {
   --aeris-message-icon-size: 1rem;
 }
 
-:host([data-size='lg']) .aeris-message__icon {
+:host([data-size='lg']) > .aeris-message__icon {
   --aeris-message-icon-size: 1.35rem;
 }
 
@@ -123,17 +123,17 @@
   mask: var(--aeris-icon-info, #{artwork.$info}) center / 100% 100% no-repeat;
 }
 
-:host([data-severity='success']) .aeris-message__default-icon {
+:host([data-severity='success']) > .aeris-message__icon > .aeris-message__default-icon {
   -webkit-mask-image: var(--aeris-icon-success, #{artwork.$success});
   mask-image: var(--aeris-icon-success, #{artwork.$success});
 }
 
-:host([data-severity='warning']) .aeris-message__default-icon {
+:host([data-severity='warning']) > .aeris-message__icon > .aeris-message__default-icon {
   -webkit-mask-image: var(--aeris-icon-warning, #{artwork.$warning});
   mask-image: var(--aeris-icon-warning, #{artwork.$warning});
 }
 
-:host([data-severity='danger']) .aeris-message__default-icon {
+:host([data-severity='danger']) > .aeris-message__icon > .aeris-message__default-icon {
   -webkit-mask-image: var(--aeris-icon-danger, #{artwork.$danger});
   mask-image: var(--aeris-icon-danger, #{artwork.$danger});
 }

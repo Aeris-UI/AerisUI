@@ -59,7 +59,7 @@
   display: none;
 }
 
-.aeris-form-field[data-reserve-message-space] .aeris-form-field__support {
+.aeris-form-field[data-reserve-message-space] > .aeris-form-field__support {
   min-block-size: var(--aeris-form-field-message-space, 1.2rem);
 }
 
@@ -83,6 +83,6 @@
   display: none;
 }
 
-.aeris-form-field[data-disabled] .aeris-form-field__label {
+.aeris-form-field[data-disabled] > .aeris-form-field__label {
   opacity: var(--aeris-form-field-disabled-opacity, 0.52);
 }

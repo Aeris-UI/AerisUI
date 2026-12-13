@@ -11,6 +11,7 @@
 }
 
 .aeris-table {
+  --_aeris-pinned-background: initial;
   --aeris-table-density-gap: var(--aeris-density-gap, 0.5rem);
   --aeris-table-cell-padding-y: var(--aeris-item-padding-y, 0.5rem);
   --aeris-table-cell-padding-x: var(--aeris-item-padding-x, 0.75rem);
@@ -133,7 +134,7 @@ tr[data-row-drop='after'] > td {
   overscroll-behavior-block: contain;
 }
 
-.aeris-table__frame:has(.aeris-table__viewport:focus-visible) {
+.aeris-table__frame:has(> .aeris-table__viewport:focus-visible) {
   outline: var(--aeris-focus-ring-width, 3px) solid
     var(
       --aeris-focus-ring-color,
@@ -310,8 +311,8 @@ th:has(> .aeris-table__resize:focus-visible) {
     var(--aeris-control-focus-ring-color, var(--aeris-focus-ring-color, transparent));
 }
 
-tbody tr:last-child td,
-.aeris-table__expansion-row td {
+tbody > tr:last-child > td,
+.aeris-table__expansion-row > td {
   border-block-end: 0;
 }
 
@@ -324,19 +325,27 @@ tbody tr:focus-visible {
   cursor: pointer;
 }
 
-.aeris-table[data-striped] tbody tr:nth-child(odd):not(.aeris-table__expansion-row) td {
+.aeris-table[data-striped]
+  #{pinning.$grid}
+  > tbody
+  > tr:nth-child(odd):not(.aeris-table__expansion-row)
+  > td {
   background: color-mix(in srgb, var(--aeris-surface-2, #f3f3f3) 55%, transparent);
 }
 
 @media (hover: hover) {
-  .aeris-table[data-hoverable] tbody tr:hover:not(.aeris-table__expansion-row) td {
+  .aeris-table[data-hoverable]
+    #{pinning.$grid}
+    > tbody
+    > tr:hover:not(.aeris-table__expansion-row)
+    > td {
     background: var(
       --aeris-table-row-hover,
       var(--aeris-interactive-hover, var(--aeris-surface-2, #f3f3f3))
     );
   }
 }
-.aeris-table tbody tr[data-context-menu-active] td {
+.aeris-table #{pinning.$grid} > tbody > tr[data-context-menu-active] > td {
   background: color-mix(
     in srgb,
     var(--aeris-primary, #{aeris-fallbacks.$primary}) 12%,
@@ -400,13 +409,13 @@ td[data-editable]:focus-within .aeris-table__edit-icon {
     opacity: 1;
   }
 }
-.aeris-table[data-gridlines] th,
-.aeris-table[data-gridlines] td {
+.aeris-table[data-gridlines] #{pinning.$grid} > thead > tr > th,
+.aeris-table[data-gridlines] #{pinning.$grid} > tbody > tr > td {
   border-inline-end: 1px solid var(--aeris-border);
 }
 
-.aeris-table[data-gridlines] th:last-child,
-.aeris-table[data-gridlines] td:last-child {
+.aeris-table[data-gridlines] #{pinning.$grid} > thead > tr > th:last-child,
+.aeris-table[data-gridlines] #{pinning.$grid} > tbody > tr > td:last-child {
   border-inline-end: 0;
 }
 
@@ -416,8 +425,8 @@ td[data-editable]:focus-within .aeris-table__edit-icon {
   --aeris-table-action-size: max(1.625rem, calc(var(--aeris-control-height, 2.625rem) - 0.875rem));
 }
 
-.aeris-table[data-size='sm'] th,
-.aeris-table[data-size='sm'] td {
+.aeris-table[data-size='sm'] #{pinning.$grid} > thead > tr > th,
+.aeris-table[data-size='sm'] #{pinning.$grid} > tbody > tr > td {
   font-size: var(--aeris-font-size-md, 0.8125rem);
 }
 
@@ -550,7 +559,7 @@ td[data-editable]:focus-within .aeris-table__edit-icon {
 }
 @include toggle.styles;
 
-tr[data-selected] td {
+tr[data-selected] > td {
   background: color-mix(
     in srgb,
     var(--aeris-primary, #{aeris-fallbacks.$primary}) 12%,
@@ -558,7 +567,7 @@ tr[data-selected] td {
   );
 }
 
-.aeris-table__expansion-row td {
+.aeris-table__expansion-row > td {
   background: var(--aeris-surface-2, #f3f3f3);
   color: var(--aeris-text-2, #454545);
   line-height: var(--aeris-line-height-relaxed, 1.65);
@@ -592,23 +601,23 @@ tr[data-selected] td {
 }
 
 @media (max-width: 42rem) {
-  .aeris-table[data-responsive='stack'] .aeris-table__frame {
+  .aeris-table[data-responsive='stack'] > .aeris-table__frame {
     border: 0;
     background: transparent;
     overflow: visible;
   }
 
-  .aeris-table[data-responsive='stack'] .aeris-table__viewport {
+  .aeris-table[data-responsive='stack'] > .aeris-table__frame > .aeris-table__viewport {
     overflow: visible;
   }
 
-  .aeris-table[data-responsive='stack'] table {
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} {
     min-width: 0;
     display: block;
   }
 
-  .aeris-table[data-responsive='stack'] thead,
-  .aeris-table[data-responsive='stack'] caption {
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} > thead,
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} > caption {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -616,12 +625,15 @@ tr[data-selected] td {
     clip: rect(0 0 0 0);
   }
 
-  .aeris-table[data-responsive='stack'] tbody {
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} > tbody {
     display: grid;
     gap: calc(var(--aeris-table-density-gap) + 0.25rem);
   }
 
-  .aeris-table[data-responsive='stack'] tbody tr:not(.aeris-table__expansion-row) {
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > tr:not(.aeris-table__expansion-row) {
     display: grid;
     border: 1px solid var(--aeris-border);
     border-radius: var(
@@ -632,7 +644,11 @@ tr[data-selected] td {
     overflow: hidden;
   }
 
-  .aeris-table[data-responsive='stack'] tbody tr:not(.aeris-table__expansion-row) td {
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > tr:not(.aeris-table__expansion-row)
+    > td {
     display: grid;
     grid-template-columns: minmax(7rem, 0.42fr) minmax(0, 1fr);
     align-items: center;
@@ -643,27 +659,37 @@ tr[data-selected] td {
     text-align: start;
   }
 
-  .aeris-table[data-responsive='stack'] tbody tr:not(.aeris-table__expansion-row) td:last-child {
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > tr:not(.aeris-table__expansion-row)
+    > td:last-child {
     border-block-end: 0;
   }
 
   .aeris-table[data-responsive='stack'][data-striped]
-    tbody
-    tr:nth-child(odd):not(.aeris-table__expansion-row)
-    td,
-  .aeris-table[data-responsive='stack'] tbody tr[data-context-menu-active] td,
-  .aeris-table[data-responsive='stack'] tr[data-selected] td {
+    #{pinning.$grid}
+    > tbody
+    > tr:nth-child(odd):not(.aeris-table__expansion-row)
+    > td,
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > tr[data-context-menu-active]
+    > td,
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} > tbody > tr[data-selected] > td {
     background: transparent;
   }
   @media (hover: hover) {
     .aeris-table[data-responsive='stack'][data-hoverable]
-      tbody
-      tr:hover:not(.aeris-table__expansion-row)
-      td {
+      #{pinning.$grid}
+      > tbody
+      > tr:hover:not(.aeris-table__expansion-row)
+      > td {
       background: transparent;
     }
   }
-  .aeris-table[data-responsive='stack'] .aeris-table__expansion-row {
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} > tbody > .aeris-table__expansion-row {
     display: block;
     margin-top: calc(-1 * (var(--aeris-table-density-gap) + 0.25rem));
     border: 1px solid var(--aeris-border);
@@ -674,16 +700,24 @@ tr[data-selected] td {
     overflow: hidden;
   }
 
-  .aeris-table[data-responsive='stack'] .aeris-table__expansion-row td,
-  .aeris-table[data-responsive='stack'] .aeris-table__message {
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} > tbody > .aeris-table__expansion-row > td,
+  .aeris-table[data-responsive='stack'] #{pinning.$grid} > tbody > tr > td > .aeris-table__message {
     display: block;
   }
 
-  .aeris-table[data-responsive='stack'] .aeris-table__expansion-row td::before {
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > .aeris-table__expansion-row
+    > td::before {
     content: '';
   }
 
-  .aeris-table[data-responsive='stack'] tbody tr:not(.aeris-table__expansion-row) td::before {
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > tr:not(.aeris-table__expansion-row)
+    > td::before {
     color: var(--aeris-text-2, #454545);
     font-size: var(--aeris-font-size-sm, 0.75rem);
     font-weight: var(--aeris-font-weight-bold, 700);
@@ -691,13 +725,21 @@ tr[data-selected] td {
     content: attr(data-label);
   }
 
-  .aeris-table[data-responsive='stack'] .aeris-table__control-cell {
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > :is(thead, tbody)
+    > tr
+    > .aeris-table__control-cell {
     display: flex;
     justify-content: flex-end;
     width: auto;
   }
 
-  .aeris-table[data-responsive='stack'] .aeris-table__control-cell::before {
+  .aeris-table[data-responsive='stack']
+    #{pinning.$grid}
+    > :is(thead, tbody)
+    > tr
+    > .aeris-table__control-cell::before {
     content: '';
   }
 }

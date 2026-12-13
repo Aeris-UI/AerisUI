@@ -60,7 +60,7 @@
   clip-path: inset(0 0 0 calc(100% - var(--_aeris-compare-position)));
 }
 
-.aeris-compare[data-orientation='vertical'] .aeris-compare__layer--before {
+.aeris-compare[data-orientation='vertical'] > .aeris-compare__layer--before {
   clip-path: inset(calc(100% - var(--_aeris-compare-position)) 0 0 0);
 }
 
@@ -109,7 +109,7 @@
   pointer-events: none;
 }
 
-.aeris-compare[data-orientation='vertical'] .aeris-compare__divider {
+.aeris-compare[data-orientation='vertical'] > .aeris-compare__divider {
   inset-block-start: calc(100% - var(--_aeris-compare-position));
   inset-inline: 0;
   inline-size: auto;
@@ -140,7 +140,7 @@
   transition: background-color var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease);
 }
 
-.aeris-compare[data-orientation='vertical'] .aeris-compare__handle {
+.aeris-compare[data-orientation='vertical'] > .aeris-compare__handle {
   inline-size: var(--aeris-compare-handle-size, var(--aeris-compare-handle-length, 2rem));
   block-size: var(--aeris-compare-handle-size, var(--aeris-compare-handle-thickness, 0.1875rem));
   inset-block-start: calc(100% - var(--_aeris-compare-position));
@@ -203,7 +203,7 @@
   cursor: ew-resize;
 }
 
-.aeris-compare[data-orientation='vertical'] .aeris-compare__input {
+.aeris-compare[data-orientation='vertical'] > .aeris-compare__input {
   cursor: ns-resize;
   direction: rtl;
   touch-action: pan-x;
@@ -230,8 +230,8 @@
   opacity: var(--aeris-compare-disabled-opacity, 0.52);
 }
 
-.aeris-compare[data-disabled='true'] .aeris-compare__input,
-.aeris-compare[data-readonly='true'] .aeris-compare__input {
+.aeris-compare[data-disabled='true'] > .aeris-compare__input,
+.aeris-compare[data-readonly='true'] > .aeris-compare__input {
   cursor: default;
 }
 
