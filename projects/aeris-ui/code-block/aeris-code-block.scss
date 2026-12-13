@@ -50,22 +50,28 @@ button {
   font-size: var(--aeris-font-size-md, 0.8125rem);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--aeris-motion-normal, 150ms) ease;
+  transition:
+    background-color var(--aeris-motion-normal, 150ms) ease,
+    color var(--aeris-motion-normal, 150ms) ease;
 }
 button[aria-selected='true'] {
-  background: var(--aeris-surface, #fff);
+  background: var(--aeris-primary, #111);
+  color: var(--aeris-on-primary, #fff);
 }
 button:focus-visible,
 .aeris-code-block__pre:focus-visible {
   outline: 2px solid var(--aeris-focus, #111111);
   outline-offset: -2px;
 }
+button[aria-selected='true']:focus-visible {
+  outline-color: currentColor;
+}
 button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
 @media (hover: hover) {
-  button:hover:not(:disabled) {
+  button:hover:not(:disabled, [aria-selected='true']) {
     background: var(--aeris-interactive-hover, #e5e5e5);
   }
 }

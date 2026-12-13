@@ -628,7 +628,12 @@ interface AerisChipRemoveIconContext {
     {
       name: '--aeris-chip-group-selected-background',
       purpose: 'Selected group-chip background.',
-      fallback: '--aeris-primary-soft',
+      fallback: '--aeris-primary',
+    },
+    {
+      name: '--aeris-chip-group-selected-color',
+      purpose: 'Selected group-chip foreground.',
+      fallback: '--aeris-on-primary',
     },
     {
       name: '--aeris-chip-height',

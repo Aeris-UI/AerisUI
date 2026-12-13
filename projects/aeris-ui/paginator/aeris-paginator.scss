@@ -78,7 +78,7 @@ button {
 }
 
 @media (hover: hover) {
-  button:hover:not(:disabled) {
+  button:hover:not(:disabled, [aria-current='page']) {
     border-color: color-mix(
       in srgb,
       var(--aeris-primary, #{aeris-fallbacks.$primary}) 58%,
@@ -89,25 +89,10 @@ button {
     transform: translateY(-1px);
   }
 }
-@media (hover: hover) {
-  .aeris-paginator__pages > button[aria-current='page']:hover {
-    background: color-mix(
-      in srgb,
-      var(--aeris-primary, #{aeris-fallbacks.$primary}) 22%,
-      var(--aeris-surface, #fff)
-    );
-  }
-}
 button[aria-current='page'] {
   border-color: var(--aeris-primary, #{aeris-fallbacks.$primary});
-  background: color-mix(
-    in srgb,
-    var(--aeris-primary, #{aeris-fallbacks.$primary}) 16%,
-    var(--aeris-surface, #fff)
-  );
-  color: var(--aeris-primary-text, #{aeris-fallbacks.$primary-text});
-  box-shadow: inset 0 0 0 1px
-    color-mix(in srgb, var(--aeris-primary, #{aeris-fallbacks.$primary}) 28%, transparent);
+  background: var(--aeris-primary, #{aeris-fallbacks.$primary});
+  color: var(--aeris-on-primary, #{aeris-fallbacks.$on-primary});
 }
 
 button:disabled {

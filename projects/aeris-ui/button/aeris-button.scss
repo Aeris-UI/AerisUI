@@ -6,9 +6,9 @@
 :host(
   .aeris-button[data-selected='true']:is(:hover, :active):not(:disabled):not([aria-disabled='true'])
 ) {
-  background: var(--aeris-button-selected-background, var(--_aeris-button-active-fill));
+  background: var(--aeris-button-selected-background, var(--_aeris-button-fill));
   border-color: var(--aeris-button-selected-border, var(--_aeris-button-boundary));
-  color: var(--aeris-button-selected-color, var(--_aeris-button-on-active));
+  color: var(--aeris-button-selected-color, var(--_aeris-button-on-fill));
 }
 
 :host(.aeris-button[aria-invalid='true']) {
@@ -82,6 +82,12 @@
   box-shadow: var(--aeris-shadow-xs, 0 1px 2px rgb(0 0 0 / 10%));
 }
 
+:host(.aeris-button--solid[data-selected='false']) {
+  background: var(--aeris-surface, #fff);
+  color: var(--_aeris-button-text);
+  box-shadow: none;
+}
+
 :host(.aeris-button--outline) {
   border-color: var(--_aeris-button-boundary);
   background: transparent;
@@ -109,6 +115,7 @@
     color: var(--_aeris-button-on-hover);
   }
 
+  :host(.aeris-button[data-selected='false']:hover:not(:disabled):not([aria-disabled='true'])),
   :host(.aeris-button--ghost:hover:not(:disabled):not([aria-disabled='true'])) {
     background: var(--_aeris-button-soft);
     color: var(--_aeris-button-on-soft);
