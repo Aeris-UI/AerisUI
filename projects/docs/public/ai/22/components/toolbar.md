@@ -140,7 +140,7 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';
 | `--aeris-toolbar-min-height` | `CSS value` | `auto` | Minimum content-row height. |
 | `--aeris-toolbar-max-height` | `CSS value` | `none` | Maximum viewport height, useful for scrollable vertical palettes. |
 | `--aeris-toolbar-spacer-min-size` | `CSS value` | `1rem` | Minimum flexible-spacer size. |
-| `--aeris-toolbar-disabled-opacity` | `CSS value` | `0.62` | Disabled toolbar opacity. |
+| `--aeris-toolbar-disabled-opacity` | `CSS value` | `var(--aeris-disabled-opacity, 0.52)` | Disabled toolbar opacity. |
 | `--aeris-toolbar-padding-block-sm` | `CSS value` | `0.25rem` | sm block padding. |
 | `--aeris-toolbar-padding-inline-sm` | `CSS value` | `0.25rem` | sm inline padding. |
 | `--aeris-toolbar-gap-sm` | `CSS value` | `0.5rem` | sm inter-group gap. |

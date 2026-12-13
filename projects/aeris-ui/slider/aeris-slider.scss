@@ -157,7 +157,7 @@
     color-mix(in srgb, var(--aeris-primary, #{aeris-fallbacks.$primary}) 16%, transparent);
 }
 @media (hover: hover) {
-  .aeris-slider__thumb:hover:not(:disabled) {
+  .aeris-slider__thumb:hover:not(:disabled, [aria-readonly='true']) {
     border-color: var(--aeris-slider-thumb-hover, var(--aeris-focus, #{aeris-fallbacks.$focus}));
     box-shadow: 0 0 0 0.3125rem
       color-mix(in srgb, var(--aeris-primary, #{aeris-fallbacks.$primary}) 16%, transparent);
@@ -280,13 +280,15 @@
   align-items: center;
 }
 
-.aeris-slider[data-disabled],
-.aeris-slider[data-readonly] {
+.aeris-slider[data-disabled] {
   opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
+.aeris-slider[data-readonly] :is(.aeris-slider__track, .aeris-slider__thumb) {
+  cursor: default;
+}
+
 .aeris-slider[data-disabled] .aeris-slider__track,
-.aeris-slider[data-readonly] .aeris-slider__track,
 .aeris-slider__thumb:disabled {
   cursor: not-allowed;
 }

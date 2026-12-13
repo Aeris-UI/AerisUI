@@ -632,9 +632,9 @@
   cursor: pointer;
 }
 
-.aeris-color-picker__presets button:disabled {
+.aeris-color-picker:not([data-disabled], [data-readonly]) .aeris-color-picker__presets button:disabled {
   cursor: not-allowed;
-  opacity: var(--aeris-control-disabled-opacity, 0.5);
+  opacity: var(--aeris-control-disabled-opacity, var(--aeris-disabled-opacity, 0.52));
 }
 
 .aeris-color-picker__preset-check {
@@ -663,7 +663,7 @@
 }
 
 @media (hover: hover) {
-  .aeris-color-picker__trigger:hover,
+  .aeris-color-picker__trigger:hover:enabled,
   .aeris-color-picker__panel-value input:hover {
     border-color: var(
       --aeris-control-hover-border,
@@ -676,7 +676,7 @@
   color: var(--aeris-text, #111111);
 }
 @media (hover: hover) {
-  .aeris-color-picker__clear:hover {
+  .aeris-color-picker__clear:hover:enabled {
     background: var(--aeris-surface-2, #f3f3f3);
     color: var(--aeris-text, #111111);
   }
@@ -687,7 +687,7 @@
 }
 
 @media (hover: hover) {
-  .aeris-color-picker__presets button:hover {
+  .aeris-color-picker__presets button:hover:enabled {
     box-shadow: 0 0 0 1px var(--aeris-primary, #{aeris-fallbacks.$primary});
   }
 }
@@ -751,25 +751,15 @@
     var(--aeris-control-invalid-focus-ring-color, transparent);
 }
 
-.aeris-color-picker[data-disabled],
-.aeris-color-picker[data-readonly]:is([data-presentation='picker'], [data-presentation='palette']) {
-  opacity: 0.72;
+.aeris-color-picker[data-disabled] {
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
-.aeris-color-picker[data-readonly] .aeris-color-picker__channel input {
+.aeris-color-picker[data-readonly] :is(input, button) {
   cursor: default;
 }
 
-.aeris-color-picker[data-disabled] .aeris-color-picker__channel input {
-  cursor: not-allowed;
-}
-
-.aeris-color-picker[data-disabled] .aeris-color-picker__trigger,
-.aeris-color-picker[data-disabled] .aeris-color-picker__text,
-.aeris-color-picker[data-disabled] .aeris-color-picker__clear,
-.aeris-color-picker[data-readonly] .aeris-color-picker__trigger,
-.aeris-color-picker[data-readonly] .aeris-color-picker__text,
-.aeris-color-picker[data-readonly] .aeris-color-picker__clear {
+.aeris-color-picker[data-disabled] :is(input, button) {
   cursor: not-allowed;
 }
 

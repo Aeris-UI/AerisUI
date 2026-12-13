@@ -104,7 +104,7 @@
   );
 }
 @media (hover: hover) {
-  .aeris-auto-complete__input:hover {
+  .aeris-auto-complete__input:hover:not(:disabled, :read-only) {
     border-color: var(
       --aeris-auto-complete-hover-border,
       var(--aeris-control-hover-border, var(--aeris-primary, #{aeris-fallbacks.$primary}))
@@ -131,8 +131,12 @@
     var(--aeris-control-invalid-focus-ring-color, transparent);
 }
 
+.aeris-auto-complete__input[readonly] {
+  cursor: default;
+}
+
 .aeris-auto-complete[data-disabled] .aeris-auto-complete__input {
-  opacity: var(--aeris-disabled-opacity, 0.5);
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 
@@ -290,7 +294,7 @@
   );
 }
 @media (hover: hover) {
-  .aeris-auto-complete__option:hover {
+  .aeris-auto-complete__option:hover:not(:disabled) {
     background: var(
       --aeris-auto-complete-option-hover,
       var(--aeris-interactive-hover, var(--aeris-surface-2, #f3f3f3))
@@ -304,7 +308,7 @@
 }
 
 .aeris-auto-complete__option:disabled {
-  opacity: var(--aeris-disabled-opacity, 0.5);
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 

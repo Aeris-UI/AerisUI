@@ -175,7 +175,7 @@
 
 .aeris-split-button__item:disabled,
 .aeris-split-button__item[aria-disabled='true'] {
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 

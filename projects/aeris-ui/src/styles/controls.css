@@ -149,15 +149,12 @@ kbd.aeris-kbd[data-variant='ghost'] {
 }
 
 @media (hover: hover) {
-  .aeris-input-text:hover:not(:disabled):not([readonly]),
-  .aeris-textarea:hover:not(:disabled):not([readonly]),
+  :is(.aeris-input-text, .aeris-textarea):hover:not(:disabled):not([readonly]),
   .aeris-native-select:hover:not(:disabled) {
     border-color: var(--aeris-control-hover-border, var(--aeris-primary, #111111));
   }
 }
-.aeris-input-text:focus,
-.aeris-textarea:focus,
-.aeris-native-select:focus {
+:is(.aeris-input-text, .aeris-textarea, .aeris-native-select):focus {
   border-color: var(--aeris-control-focus-border, var(--aeris-focus, #111111));
   outline: 0;
   box-shadow: 0 0 0 var(--aeris-focus-ring-width, 3px)
@@ -176,30 +173,18 @@ kbd.aeris-kbd[data-variant='ghost'] {
   background-color: var(--aeris-surface, #fff);
 }
 
-.aeris-input-text--invalid,
-.aeris-input-text:user-invalid,
-.aeris-textarea--invalid,
-.aeris-textarea:user-invalid,
-.aeris-native-select--invalid,
-.aeris-native-select:user-invalid {
+:is(.aeris-input-text--invalid, .aeris-textarea--invalid, .aeris-native-select--invalid),
+:is(.aeris-input-text, .aeris-textarea, .aeris-native-select):user-invalid {
   border-color: var(--aeris-control-invalid-border, var(--aeris-danger, #c81e2a));
 }
 @media (hover: hover) {
-  .aeris-input-text--invalid:hover,
-  .aeris-input-text:user-invalid:hover,
-  .aeris-textarea--invalid:hover,
-  .aeris-textarea:user-invalid:hover,
-  .aeris-native-select--invalid:hover,
-  .aeris-native-select:user-invalid:hover {
+  :is(.aeris-input-text--invalid, .aeris-textarea--invalid, .aeris-native-select--invalid):hover,
+  :is(.aeris-input-text, .aeris-textarea, .aeris-native-select):user-invalid:hover {
     border-color: var(--aeris-control-invalid-border, var(--aeris-danger, #c81e2a));
   }
 }
-.aeris-input-text--invalid:focus,
-.aeris-input-text:user-invalid:focus,
-.aeris-textarea--invalid:focus,
-.aeris-textarea:user-invalid:focus,
-.aeris-native-select--invalid:focus,
-.aeris-native-select:user-invalid:focus {
+:is(.aeris-input-text--invalid, .aeris-textarea--invalid, .aeris-native-select--invalid):focus,
+:is(.aeris-input-text, .aeris-textarea, .aeris-native-select):user-invalid:focus {
   box-shadow: 0 0 0 var(--aeris-focus-ring-width, 3px)
     var(
       --aeris-control-invalid-focus-ring-color,
@@ -214,10 +199,23 @@ kbd.aeris-kbd[data-variant='ghost'] {
   cursor: default;
 }
 
-.aeris-input-text:disabled,
-.aeris-textarea:disabled,
-.aeris-native-select:disabled {
-  opacity: 0.52;
+:is(
+  .aeris-input-mask__input,
+  .aeris-input-number__input,
+  .aeris-input-otp__slot,
+  .aeris-password input
+) {
+  &[readonly] {
+    cursor: default;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+:is(.aeris-input-text, .aeris-textarea, .aeris-native-select):disabled {
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 

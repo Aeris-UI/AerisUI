@@ -320,12 +320,15 @@
   outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus-ring-color);
   outline-offset: calc(-1 * var(--aeris-focus-ring-width, 3px));
 }
+.aeris-toolbar[data-disabled] .aeris-toolbar__item {
+  --aeris-disabled-opacity: 1;
+}
 .aeris-toolbar__item:disabled {
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 .aeris-toolbar[data-disabled='true'] {
-  opacity: var(--aeris-toolbar-disabled-opacity, 0.62);
+  opacity: var(--aeris-toolbar-disabled-opacity, var(--aeris-disabled-opacity, 0.52));
 }
 .aeris-toolbar__group[data-attached] {
   gap: 0;

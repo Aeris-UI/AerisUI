@@ -90,5 +90,5 @@
 }
 
 .aeris-form-field[data-disabled] > .aeris-form-field__label {
-  opacity: var(--aeris-form-field-disabled-opacity, 0.52);
+  opacity: var(--aeris-form-field-disabled-opacity, var(--aeris-disabled-opacity, 0.52));
 }

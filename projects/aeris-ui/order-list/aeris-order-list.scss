@@ -70,7 +70,7 @@
 
 .aeris-order-list__controls button:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
 .aeris-order-list__controls button:focus-visible,

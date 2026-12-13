@@ -101,22 +101,19 @@
   box-sizing: border-box;
 }
 
-:where(button, input, select, textarea)[class^='aeris-'],
-:where(button, input, select, textarea)[class*=' aeris-'] {
+:where(button, input, select, textarea):is([class^='aeris-'], [class*=' aeris-']) {
   margin: 0;
   font-family: inherit;
   letter-spacing: inherit;
 }
 
-:where(ol, ul, menu)[class^='aeris-'],
-:where(ol, ul, menu)[class*=' aeris-'] {
+:where(ol, ul, menu):is([class^='aeris-'], [class*=' aeris-']) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-:where(h1, h2, h3, h4, h5, h6, p)[class^='aeris-'],
-:where(h1, h2, h3, h4, h5, h6, p)[class*=' aeris-'] {
+:where(h1, h2, h3, h4, h5, h6, p):is([class^='aeris-'], [class*=' aeris-']) {
   margin-block: 0;
 }
 

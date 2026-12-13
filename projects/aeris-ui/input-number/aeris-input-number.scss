@@ -91,7 +91,7 @@
 }
 
 .aeris-input-number[data-disabled] {
-  opacity: 0.54;
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
 .aeris-input-number[data-disabled] .aeris-input-number__field,
@@ -120,14 +120,6 @@
 .aeris-input-number__input::placeholder {
   color: var(--aeris-text-2, #454545);
   opacity: 0.72;
-}
-
-.aeris-input-number__input:disabled {
-  cursor: not-allowed;
-}
-
-.aeris-input-number__input:read-only {
-  cursor: default;
 }
 
 .aeris-input-number__affix {
@@ -212,8 +204,12 @@
   outline-offset: var(--aeris-focus-ring-offset, 2px);
 }
 
+.aeris-input-number[data-disabled] .aeris-input-number__button {
+  --aeris-disabled-opacity: 1;
+}
+
 .aeris-input-number__button:disabled {
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 

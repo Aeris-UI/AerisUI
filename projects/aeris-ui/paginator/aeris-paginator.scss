@@ -97,7 +97,7 @@ button[aria-current='page'] {
 }
 
 button:disabled {
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 

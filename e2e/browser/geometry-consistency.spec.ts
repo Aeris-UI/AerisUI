@@ -102,6 +102,65 @@ for (const [route, selector] of [
   });
 }
 
+for (const [route, selector] of [
+  ['input-group', '.aeris-input-text'],
+  ['icon-field', '.aeris-input-text'],
+  [
+    'input-number',
+    '.aeris-input-number[data-disabled] :is(input, button), .aeris-input-number__input[readonly]',
+  ],
+  ['slider', '.aeris-slider__thumb'],
+  ['multi-select', '.aeris-multi-select__trigger'],
+  ['input-mask', '.aeris-input-mask__input'],
+  ['input-otp', '.aeris-input-otp__slot'],
+  ['password', 'input'],
+  ['auto-complete', '.aeris-auto-complete__input'],
+  ['color-picker', '.aeris-color-picker__trigger'],
+]) {
+  test(`${route} applies the disabled token once and keeps read-only text legible`, async ({
+    page,
+  }) => {
+    await page.goto(`/components/${route}`);
+    const fields = page.locator('main [preview]').locator(selector);
+    // MultiSelect is an ARIA combobox. ColorPicker also locks its button when read-only.
+    const disabled = fields
+      .and(page.locator(':is(:disabled, [aria-disabled="true"]):not([data-readonly] *)'))
+      .filter({ visible: true });
+    await expect(disabled.first()).toBeVisible();
+    await page
+      .locator('main')
+      .evaluate((main) => main.style.setProperty('--aeris-disabled-opacity', '0.65'));
+    for (const [controls, expectedOpacity, cursor] of [
+      [disabled, 0.65, 'not-allowed'],
+      [
+        fields
+          .and(
+            page.locator(
+              '[readonly]:enabled, [aria-readonly="true"], [data-readonly] .aeris-color-picker__trigger',
+            ),
+          )
+          .filter({ visible: true }),
+        1,
+        'default',
+      ],
+    ] as const) {
+      const states = await controls.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          let opacity = 1;
+          for (let e: Element | null = node; e; e = e.parentElement) {
+            opacity *= Number(getComputedStyle(e).opacity);
+          }
+          return { opacity, cursor: getComputedStyle(node).cursor };
+        }),
+      );
+      for (const state of states) {
+        expect(state.opacity).toBeCloseTo(expectedOpacity);
+        expect(state.cursor).toBe(cursor);
+      }
+    }
+  });
+}
+
 const fieldHeights = {
   compact: [24, 28, 34, 42],
   medium: [28, 34, 42, 50],

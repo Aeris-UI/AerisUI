@@ -193,12 +193,11 @@
 
 .aeris-icon-field--disabled {
   cursor: not-allowed;
-  opacity: 0.62;
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
-.aeris-icon-field--disabled input,
-.aeris-icon-field--disabled textarea,
-.aeris-icon-field--disabled select {
+.aeris-icon-field--disabled :is(input, textarea, select, button) {
+  --aeris-disabled-opacity: 1;
   cursor: not-allowed;
 }
 

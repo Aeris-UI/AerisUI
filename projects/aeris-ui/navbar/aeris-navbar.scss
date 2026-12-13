@@ -139,7 +139,7 @@
   }
 }
 .aeris-navbar__item[aria-disabled='true'] {
-  opacity: 0.48;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 .aeris-navbar__item:focus-visible,

@@ -712,7 +712,7 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';`;
     {
       name: '--aeris-toolbar-disabled-opacity',
       type: 'CSS value',
-      defaultValue: '0.62',
+      defaultValue: 'var(--aeris-disabled-opacity, 0.52)',
       description: 'Disabled toolbar opacity.',
     },
     {
