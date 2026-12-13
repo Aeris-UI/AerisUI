@@ -199,19 +199,12 @@ kbd.aeris-kbd[data-variant='ghost'] {
   cursor: default;
 }
 
-:is(
-  .aeris-input-mask__input,
-  .aeris-input-number__input,
-  .aeris-input-otp__slot,
-  .aeris-password input
-) {
-  &[readonly] {
-    cursor: default;
-  }
+:is(aeris-input-mask, aeris-input-number, aeris-input-otp, aeris-password) input[readonly] {
+  cursor: default;
+}
 
-  &:disabled {
-    cursor: not-allowed;
-  }
+:is(aeris-input-mask, aeris-input-number, aeris-input-otp, aeris-password) input:disabled {
+  cursor: not-allowed;
 }
 
 :is(.aeris-input-text, .aeris-textarea, .aeris-native-select):disabled {
