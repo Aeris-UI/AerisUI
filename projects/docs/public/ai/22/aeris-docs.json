@@ -28923,7 +28923,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-reading {\n  min-inline-size: 3.5rem;\n  text-align: center;\n  font-variant-numeric: tabular-nums;\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-reading {\n  min-inline-size: 3.5rem;\n  text-align: center;\n  font-variant-numeric: tabular-nums;\n}"
             }
           ]
         },
@@ -28945,7 +28945,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-preview {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 1.25rem;\n  inline-size: 100%;\n  border-radius: var(--aeris-radius-surface);\n  background: var(--aeris-surface-2);\n  line-height: 1.7;\n}\n\n.toolbar-vertical-demo .toolbar-preview {\n  flex: 1 1 9rem;\n  display: grid;\n  place-items: center;\n  min-inline-size: 0;\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-preview {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 1.25rem;\n  inline-size: 100%;\n  border-radius: var(--aeris-radius-surface);\n  background: var(--aeris-surface-2);\n  line-height: 1.7;\n}\n\n.toolbar-vertical-demo .toolbar-preview {\n  flex: 1 1 9rem;\n  display: grid;\n  place-items: center;\n  min-inline-size: 0;\n}"
             }
           ]
         },
@@ -28967,7 +28967,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-preview {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 1.25rem;\n  inline-size: 100%;\n  border-radius: var(--aeris-radius-surface);\n  background: var(--aeris-surface-2);\n  line-height: 1.7;\n}\n\n.toolbar-vertical-demo .toolbar-preview {\n  flex: 1 1 9rem;\n  display: grid;\n  place-items: center;\n  min-inline-size: 0;\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-preview {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 1.25rem;\n  inline-size: 100%;\n  border-radius: var(--aeris-radius-surface);\n  background: var(--aeris-surface-2);\n  line-height: 1.7;\n}\n\n.toolbar-vertical-demo .toolbar-preview {\n  flex: 1 1 9rem;\n  display: grid;\n  place-items: center;\n  min-inline-size: 0;\n}"
             }
           ]
         },
@@ -28989,7 +28989,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-preview {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 1.25rem;\n  inline-size: 100%;\n  border-radius: var(--aeris-radius-surface);\n  background: var(--aeris-surface-2);\n  line-height: 1.7;\n}\n\n.toolbar-vertical-demo .toolbar-preview {\n  flex: 1 1 9rem;\n  display: grid;\n  place-items: center;\n  min-inline-size: 0;\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-preview {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 1.25rem;\n  inline-size: 100%;\n  border-radius: var(--aeris-radius-surface);\n  background: var(--aeris-surface-2);\n  line-height: 1.7;\n}\n\n.toolbar-vertical-demo .toolbar-preview {\n  flex: 1 1 9rem;\n  display: grid;\n  place-items: center;\n  min-inline-size: 0;\n}"
             }
           ]
         },
@@ -29033,7 +29033,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}"
             }
           ]
         },
@@ -29055,7 +29055,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-search {\n  inline-size: 11rem;\n  min-inline-size: 0;\n}"
+              "code": ".toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-search {\n  inline-size: 11rem;\n  min-inline-size: 0;\n}"
             }
           ]
         },
@@ -29077,7 +29077,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-constrained {\n  max-inline-size: 25rem;\n}"
+              "code": ".toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-constrained {\n  max-inline-size: 25rem;\n}"
             }
           ]
         },
@@ -29099,7 +29099,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-selection-region {\n  inline-size: 100%;\n  padding-block-end: 5.5rem;\n}\n\n.toolbar-selection-region > [tabindex=\"-1\"]:focus-visible {\n  outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus-ring-color);\n  outline-offset: 0.25rem;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-caption {\n  padding-inline: var(--aeris-toolbar-item-padding, 0.625rem);\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-selection-region {\n  inline-size: 100%;\n  padding-block-end: 5.5rem;\n}\n\n.toolbar-selection-region > [tabindex=\"-1\"]:focus-visible {\n  outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus-ring-color);\n  outline-offset: 0.25rem;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-caption {\n  padding-inline: var(--aeris-toolbar-item-padding, 0.625rem);\n}"
             }
           ]
         },
@@ -29121,7 +29121,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-launchers {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-launchers {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}"
             }
           ]
         },
@@ -29143,7 +29143,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-caption {\n  padding-inline: var(--aeris-toolbar-item-padding, 0.625rem);\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.toolbar-note {\n  margin: 0;\n  color: var(--aeris-text-muted);\n  font-size: var(--aeris-body-font-size);\n}\n\n.toolbar-caption {\n  padding-inline: var(--aeris-toolbar-item-padding, 0.625rem);\n}"
             }
           ]
         },
@@ -29165,7 +29165,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}"
+              "code": "svg:where([lucideIcon]) {\n  width: var(--aeris-icon-size, 1rem);\n  height: var(--aeris-icon-size, 1rem);\n  flex-shrink: 0;\n  stroke-width: 2;\n}\n\n.toolbar-stack {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  justify-items: start;\n  gap: 1rem;\n  inline-size: 100%;\n  min-inline-size: 0;\n}"
             }
           ]
         },

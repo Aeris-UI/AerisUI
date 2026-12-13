@@ -235,6 +235,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -326,6 +327,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -450,6 +452,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -551,6 +554,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -766,6 +770,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -841,6 +846,7 @@ export class ToolbarMixedDemo {
 ```css
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -920,6 +926,7 @@ export class ToolbarWrappingDemo {
 ```css
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1072,6 +1079,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1186,6 +1194,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1260,6 +1269,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1358,6 +1368,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
