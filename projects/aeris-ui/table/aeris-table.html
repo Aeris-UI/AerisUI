@@ -54,7 +54,7 @@
             }
             @if (selectionMode() && selectionControl() === 'control') {
               <th class="aeris-table__control-cell" scope="col">
-                @if (selectionMode() === 'multiple' && selectionControl() === 'control') {
+                @if (selectionMode() === 'multiple') {
                   <aeris-checkbox
                     size="sm"
                     [checked]="allVisibleRowsSelected()"
@@ -90,30 +90,22 @@
                     (click)="toggleSort(column, $event)"
                     (keydown)="handleHeaderKeydown(column.field, $event)"
                   >
-                    @if (headerTemplate(); as header) {
-                      <span
-                        class="aeris-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                    <span
+                      class="aeris-table__header-label"
+                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
+                      aerisTooltipEvent="hover"
+                      aerisTooltipTruncatedOnly
+                      [aerisTooltipShowDelay]="300"
+                    >
+                      @if (headerTemplate(); as header) {
                         <ng-container
                           [ngTemplateOutlet]="header.template"
                           [ngTemplateOutletContext]="{ $implicit: column, column }"
                         />
-                      </span>
-                    } @else {
-                      <span
-                        class="aeris-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                      } @else {
                         {{ column.header }}
-                      </span>
-                    }
+                      }
+                    </span>
                     @if (sortIconTemplate(); as customIcon) {
                       <span
                         class="aeris-table__sort-mark"
@@ -140,34 +132,24 @@
                     }
                   </button>
                 } @else {
-                  @if (headerTemplate(); as header) {
-                    <span
-                      class="aeris-table__header-label"
-                      [attr.tabindex]="reorderableColumns() ? 0 : null"
-                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                      aerisTooltipEvent="hover"
-                      aerisTooltipTruncatedOnly
-                      [aerisTooltipShowDelay]="300"
-                      (keydown)="handleHeaderKeydown(column.field, $event)"
-                    >
+                  <span
+                    class="aeris-table__header-label"
+                    [attr.tabindex]="reorderableColumns() ? 0 : null"
+                    [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
+                    aerisTooltipEvent="hover"
+                    aerisTooltipTruncatedOnly
+                    [aerisTooltipShowDelay]="300"
+                    (keydown)="handleHeaderKeydown(column.field, $event)"
+                  >
+                    @if (headerTemplate(); as header) {
                       <ng-container
                         [ngTemplateOutlet]="header.template"
                         [ngTemplateOutletContext]="{ $implicit: column, column }"
                       />
-                    </span>
-                  } @else {
-                    <span
-                      class="aeris-table__header-label"
-                      [attr.tabindex]="reorderableColumns() ? 0 : null"
-                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                      aerisTooltipEvent="hover"
-                      aerisTooltipTruncatedOnly
-                      [aerisTooltipShowDelay]="300"
-                      (keydown)="handleHeaderKeydown(column.field, $event)"
-                    >
+                    } @else {
                       {{ column.header }}
-                    </span>
-                  }
+                    }
+                  </span>
                 }
                 @if (resizableColumns() && columnIndex < columns().length - 1) {
                   <span
@@ -290,7 +272,7 @@
                 "
                 [attr.data-selected]="isSelected(row) || null"
                 [attr.data-expanded]="isExpanded(row) || null"
-                [attr.data-context-menu-active]="isContextMenuRow(row) || null"
+                [attr.data-context-menu-active]="contextMenuRowKey() === rowKey(row) || null"
                 [attr.data-context-menu-disabled]="
                   contextMenuRowDisabled(row, pageStart() + rowIndex) || null
                 "
@@ -351,11 +333,11 @@
                       (click)="toggleExpanded(row)"
                     >
                       @if (toggleIconTemplate(); as customIcon) {
-                        <span aria-hidden="true" data-aeris-custom-icon
+                        <span class="aeris-table-toggle-icon" aria-hidden="true" data-aeris-custom-icon
                           ><ng-container [ngTemplateOutlet]="customIcon"
                         /></span>
                       } @else {
-                        <span aerisInternalIcon="chevron" aria-hidden="true"></span>
+                        <span class="aeris-table-toggle-icon" aerisInternalIcon="chevron" aria-hidden="true"></span>
                       }
                     </button>
                   </td>
@@ -405,18 +387,16 @@
                         @if (editorTemplate(); as customEditor) {
                           <ng-container
                             [ngTemplateOutlet]="customEditor.template"
-                            [ngTemplateOutletContext]="editorContext()"
+                            [ngTemplateOutletContext]="context"
                           />
                         } @else {
                           <input
+                            #cellInput
                             class="aeris-table__cell-editor"
                             type="text"
                             [attr.aria-label]="i18n.format('editColumn', { column: column.header })"
-                            [value]="editValue()"
-                            (input)="
-                              editorContext()?.editor.value.set($any($event.target).value)
-                            "
-                            (keydown)="handleEditKeydown($event, row, column.field)"
+                            [value]="context.editor.value()"
+                            (input)="context.editor.value.set(cellInput.value)"
                             (blur)="commitCellEdit($event, row, column.field)"
                           />
                         }

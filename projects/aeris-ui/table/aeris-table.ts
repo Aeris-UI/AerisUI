@@ -495,7 +495,7 @@ export class AerisTable {
     }
     untracked(() => {
       const value = context.editor.value();
-      this.finishCellEdit(false);
+      this.finishCellEdit();
       this.editCancelled.emit({
         originalEvent: new Event('editcancel'),
         row: context.row,
@@ -507,14 +507,6 @@ export class AerisTable {
   protected readonly expansionTemplate = contentChild(AerisTableExpansionTemplate);
   protected readonly emptyTemplate = contentChild(AerisTableEmptyTemplate);
   protected readonly loadingTemplate = contentChild(AerisTableLoadingTemplate);
-  protected readonly editingCell = computed(() => {
-    const context = this.editorContext();
-    return context ? `${this.rowKey(context.row)}:${context.column.field}` : '';
-  });
-  protected readonly editValue = computed(() => {
-    const context = this.editorContext();
-    return context ? context.editor.value() : '';
-  });
   protected readonly draggedRowIndex = signal<number | null>(null);
   protected readonly rowDropIndex = signal<number | null>(null);
   protected readonly rowReorderAnnouncement = signal('');
@@ -538,7 +530,7 @@ export class AerisTable {
       this.rowPinSides().size ||
       this.sort() ||
       this.filterValue().trim() ||
-      this.editingCell() ||
+      this.editorContext() ||
       Object.values(this.columnFilters()).some((value) => value.trim())
     )
       return false;
@@ -659,7 +651,7 @@ export class AerisTable {
         : null;
     this.pickedRow.set(null);
     this.data.set(data);
-    if (restoreFocus) this.restoreRowReorderFocus(restoreFocus);
+    if (restoreFocus) this.restoreFocusAfterRender(restoreFocus);
     this.rowReorderAnnouncement.set(
       this.i18n.format('moved', { from: fromIndex + 1, to: toIndex + 1, total: data.length }),
     );
@@ -667,7 +659,7 @@ export class AerisTable {
     return true;
   }
 
-  private restoreRowReorderFocus(target: HTMLElement): void {
+  private restoreFocusAfterRender(target: HTMLElement): void {
     afterNextRender(
       () => {
         if (target.isConnected) target.focus({ preventScroll: true });
@@ -726,7 +718,7 @@ export class AerisTable {
       const source = this.data().findIndex((item) => this.rowKey(item) === picked.key);
       this.pickedRow.set(null);
       if (source === index) this.rowReorderAnnouncement.set(this.i18n.get('moveCancelled'));
-      else if (this.moveRow(source, index, event)) this.restoreRowReorderFocus(picked.handle);
+      else if (this.moveRow(source, index, event)) this.restoreFocusAfterRender(picked.handle);
       else this.rowReorderAnnouncement.set(this.i18n.get('moveBlocked'));
     } else {
       this.pickedRow.set({
@@ -990,10 +982,6 @@ export class AerisTable {
     return this.expandedKeySet().has(this.rowKey(row));
   }
 
-  protected isContextMenuRow(row: AerisTableData): boolean {
-    return this.contextMenuRowKey() === this.rowKey(row);
-  }
-
   protected contextMenuRowDisabled(row: AerisTableData, rowIndex: number): boolean {
     const disabled = this.contextMenuDisabled();
     return typeof disabled === 'function' ? disabled(row, rowIndex) : disabled;
@@ -1029,15 +1017,15 @@ export class AerisTable {
 
   protected toggleRow(row: AerisTableData, originalEvent: Event): void {
     const key = this.rowKey(row);
+    const wasSelected = this.selectedKeySet().has(key);
     const next =
       this.selectionMode() === 'single'
-        ? this.isSelected(row)
+        ? wasSelected
           ? []
           : [key]
-        : this.isSelected(row)
+        : wasSelected
           ? this.selectedKeys().filter((item) => item !== key)
           : [...this.selectedKeys(), key];
-    const wasSelected = this.isSelected(row);
     this.selectedKeys.set(next);
     const event = { originalEvent, keys: next, row };
     this.selectionChanged.emit(event);
@@ -1382,21 +1370,13 @@ export class AerisTable {
       originalEvent,
       row,
       field: column.field,
-      value: this.editValue(),
+      value: editor.value(),
     });
   }
 
   protected isEditing(row: AerisTableData, field: string): boolean {
-    return this.editingCell() === `${this.rowKey(row)}:${field}`;
-  }
-
-  protected handleEditKeydown(event: KeyboardEvent, row: AerisTableData, field: string): void {
-    if (event.defaultPrevented || event.isComposing) return;
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      event.stopPropagation();
-      this.commitCellEdit(event, row, field);
-    }
+    const context = this.editorContext();
+    return context?.column.field === field && this.rowKey(context.row) === this.rowKey(row);
   }
 
   protected handleCellKeydown(
@@ -1413,24 +1393,18 @@ export class AerisTable {
 
   protected cancelCellEdit(originalEvent: Event, row: AerisTableData, field: string): void {
     if (!this.isEditing(row, field)) return;
-    const value = this.editValue();
-    this.finishCellEdit(
-      !['blur', 'focusout', 'focusin', 'pointerdown', 'dblclick'].includes(originalEvent.type),
-    );
+    const value = this.editorContext()?.editor.value();
+    this.finishCellEdit(originalEvent);
     this.editCancelled.emit({ originalEvent, row, field, value });
   }
 
-  private finishCellEdit(restoreFocus = true): void {
+  private finishCellEdit(event?: Event): void {
+    const restoreFocus =
+      event && !['blur', 'focusout', 'focusin', 'pointerdown', 'dblclick'].includes(event.type);
     const cell = this.returnCell;
     this.returnCell = null;
     this.editorContext.set(null);
-    if (restoreFocus)
-      afterNextRender(
-        () => {
-          if (cell?.isConnected) cell.focus({ preventScroll: true });
-        },
-        { injector: this.injector },
-      );
+    if (restoreFocus && cell) this.restoreFocusAfterRender(cell);
   }
 
   protected commitCellEdit(originalEvent: Event, row: AerisTableData, field: string): void {
@@ -1444,11 +1418,9 @@ export class AerisTable {
       originalEvent,
       row,
       field,
-      value: this.editValue(),
+      value: this.editorContext()?.editor.value(),
     };
-    this.finishCellEdit(
-      !['blur', 'focusout', 'focusin', 'pointerdown', 'dblclick'].includes(originalEvent.type),
-    );
+    this.finishCellEdit(originalEvent);
     this.cellEdited.emit(event);
     this.editCompleted.emit(event);
   }

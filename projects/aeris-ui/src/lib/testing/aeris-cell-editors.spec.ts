@@ -144,6 +144,22 @@ class EditorHost {
   }
 }
 
+it('opens a single Table editor when row keys and field names contain colons', async () => {
+  const fixture = TestBed.createComponent(EditorHost);
+  const host = fixture.componentInstance;
+  host.custom.set(false);
+  host.columns.push({ field: 'net:amount', header: 'Net amount' });
+  host.tableRows.set([{ id: 'one:net', amount: 7 }, { id: 'one', 'net:amount': 42 }]);
+  await fixture.whenStable();
+
+  const root = fixture.nativeElement as HTMLElement;
+  const cell = root.querySelector('td[data-label="Amount"]') as HTMLTableCellElement;
+  cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'F2', bubbles: true }));
+  await fixture.whenStable();
+  expect(root.querySelectorAll('.aeris-cell-editor')).toHaveLength(1);
+  expect(document.activeElement).toBe(cell.querySelector('input'));
+});
+
 for (const tree of [false, true]) {
   describe(`${tree ? 'TreeTable' : 'Table'} cell editors`, () => {
     async function setup(custom = true) {

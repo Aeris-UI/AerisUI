@@ -74,14 +74,14 @@
                     (click)="toggleSort(column, $event)"
                     (keydown)="handleHeaderKeydown(column.field, $event)"
                   >
-                    @if (headerTemplate(); as customHeader) {
-                      <span
-                        class="aeris-tree-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                    <span
+                      class="aeris-tree-table__header-label"
+                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
+                      aerisTooltipEvent="hover"
+                      aerisTooltipTruncatedOnly
+                      [aerisTooltipShowDelay]="300"
+                    >
+                      @if (headerTemplate(); as customHeader) {
                         <ng-container
                           [ngTemplateOutlet]="customHeader.template"
                           [ngTemplateOutletContext]="{
@@ -90,18 +90,10 @@
                             sort: sortDirection(column.field),
                           }"
                         />
-                      </span>
-                    } @else {
-                      <span
-                        class="aeris-tree-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                      } @else {
                         {{ column.header }}
-                      </span>
-                    }
+                      }
+                    </span>
                     @if (sortIconTemplate(); as customIcon) {
                       <span
                         class="aeris-tree-table__sort-mark"
@@ -303,11 +295,11 @@
                             }
                           } @else {
                             @if (toggleIconTemplate(); as customIcon) {
-                              <span aria-hidden="true" data-aeris-custom-icon>
+                              <span class="aeris-table-toggle-icon" aria-hidden="true" data-aeris-custom-icon>
                                 <ng-container [ngTemplateOutlet]="customIcon" />
                               </span>
                             } @else {
-                              <span aerisInternalIcon="chevron" aria-hidden="true"></span>
+                              <span class="aeris-table-toggle-icon" aerisInternalIcon="chevron" aria-hidden="true"></span>
                             }
                           }
                         </button>
@@ -331,18 +323,16 @@
                           @if (editorTemplate(); as customEditor) {
                             <ng-container
                               [ngTemplateOutlet]="customEditor.template"
-                              [ngTemplateOutletContext]="editorContext()"
+                              [ngTemplateOutletContext]="context"
                             />
                           } @else {
                             <input
+                              #cellInput
                               class="aeris-tree-table__editor"
                               type="text"
                               [value]="editValue()"
                               [attr.aria-label]="i18n.format('editColumn', { column: column.header })"
-                              (input)="
-                                editorContext()?.editor.value.set($any($event.target).value)
-                              "
-                              (keydown)="handleEditKeydown(entry, column, $event)"
+                              (input)="context.editor.value.set(cellInput.value)"
                               (blur)="commitEdit(entry, column, $event)"
                             />
                           }

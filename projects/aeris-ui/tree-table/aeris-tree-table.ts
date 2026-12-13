@@ -805,19 +805,6 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     this.beginEdit(entry, column, originalEvent);
   }
 
-  protected handleEditKeydown(
-    entry: TreeTableRenderedEntry<TData>,
-    column: AerisTreeTableColumn,
-    originalEvent: KeyboardEvent,
-  ): void {
-    if (originalEvent.defaultPrevented || originalEvent.isComposing) return;
-    if (originalEvent.key === 'Enter') {
-      originalEvent.preventDefault();
-      originalEvent.stopPropagation();
-      this.commitEdit(entry, column, originalEvent);
-    }
-  }
-
   protected handleCellKeydown(
     entry: TreeTableRenderedEntry<TData>,
     column: AerisTreeTableColumn,

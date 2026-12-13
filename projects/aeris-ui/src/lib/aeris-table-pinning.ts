@@ -1,12 +1,4 @@
-import {
-  Directive,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  effect,
-  inject,
-  input,
-} from '@angular/core';
+import { Directive, DestroyRef, ElementRef, afterNextRender, inject, input } from '@angular/core';
 import { aerisInternalCreateFrameScheduler } from './aeris-frame-scheduler';
 
 export type AerisTableColumnPin = 'start' | 'end';
@@ -85,31 +77,25 @@ export class ɵAerisTablePinning {
   private readonly scheduler = aerisInternalCreateFrameScheduler(() => this.measure());
   private resizeObserver: ResizeObserver | null = null;
   private readonly observed = new Set<Element>();
-  private started = false;
 
   constructor() {
-    effect(() => {
-      this.aerisInternalTablePinning();
-      if (this.started) this.scheduler.schedule();
-    });
     afterNextRender(() => {
-      this.started = true;
-      if (typeof ResizeObserver !== 'undefined')
-        this.resizeObserver = new ResizeObserver(() => this.scheduler.schedule());
-      const mutations = new MutationObserver(() => this.scheduler.schedule());
+      const { schedule } = this.scheduler;
+      if (typeof ResizeObserver !== 'undefined') this.resizeObserver = new ResizeObserver(schedule);
+      const mutations = new MutationObserver(schedule);
       mutations.observe(this.viewport, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['data-pinned-column', 'data-pinned-row'],
+        attributeFilter: ['data-sticky-header', 'data-pinned-column', 'data-pinned-row'],
       });
       this.measure();
-      this.destroyRef.onDestroy(() => mutations.disconnect());
-    });
-    this.destroyRef.onDestroy(() => {
-      this.resizeObserver?.disconnect();
-      this.observed.clear();
-      this.scheduler.cancel();
+      this.destroyRef.onDestroy(() => {
+        mutations.disconnect();
+        this.resizeObserver?.disconnect();
+        this.observed.clear();
+        this.scheduler.cancel();
+      });
     });
   }
 
@@ -117,12 +103,12 @@ export class ɵAerisTablePinning {
   // measured sticky offsets without shifting the viewport on pointer activation.
   protected revealCell(event: FocusEvent): void {
     const cell = event.target;
+    const viewport = this.viewport;
     if (
       cell instanceof HTMLElement &&
       cell.matches('td[data-editable]:focus-visible') &&
-      cell.closest('[data-sticky-header]') === this.viewport &&
-      (this.viewport.scrollWidth > this.viewport.clientWidth ||
-        this.viewport.scrollHeight > this.viewport.clientHeight)
+      cell.closest('[data-sticky-header]') === viewport &&
+      (viewport.scrollWidth > viewport.clientWidth || viewport.scrollHeight > viewport.clientHeight)
     ) {
       cell.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     }
@@ -130,19 +116,14 @@ export class ɵAerisTablePinning {
 
   private measure(): void {
     if (this.destroyRef.destroyed) return;
-    const table = this.viewport.querySelector('table');
+    const viewport = this.viewport;
+    const table = viewport.querySelector('table');
     if (!table) return;
     const headers = Array.from(table.tHead?.rows ?? []);
     const headerCells = Array.from(headers[0]?.cells ?? []);
     const rows = Array.from(table.tBodies[0]?.rows ?? []);
     const pinnedRows = rows.filter((row) => row.hasAttribute('data-pinned-row'));
-    const wanted = new Set<Element>([
-      this.viewport,
-      table,
-      ...headers,
-      ...headerCells,
-      ...pinnedRows,
-    ]);
+    const wanted = new Set<Element>([viewport, table, ...headers, ...headerCells, ...pinnedRows]);
     for (const element of this.observed)
       if (!wanted.has(element)) {
         this.resizeObserver?.unobserve(element);
@@ -160,24 +141,23 @@ export class ɵAerisTablePinning {
       header.style.setProperty('--aeris-table-header-offset', `${headerHeight}px`);
       headerHeight += header.getBoundingClientRect().height;
     }
-    const headerDisabled = stacked || headerHeight > Math.max(0, this.viewport.clientHeight - 44);
-    this.viewport.toggleAttribute('data-pin-header-disabled', headerDisabled);
+    const headerDisabled = stacked || headerHeight > Math.max(0, viewport.clientHeight - 44);
+    viewport.toggleAttribute('data-pin-header-disabled', headerDisabled);
     if (!this.aerisInternalTablePinning() || headerDisabled) headerHeight = 0;
     const offsets = new Map<string, { side: string; offset: number }>();
-    let start = 0,
-      end = 0;
-    for (const cell of headerCells)
-      if (cell.dataset['pinnedColumn'] === 'start') {
-        offsets.set(cell.dataset['field'] ?? '', { side: 'start', offset: start });
-        start += cell.getBoundingClientRect().width;
+    const widths = { start: 0, end: 0 };
+    for (const side of ['start', 'end'] as const) {
+      // Accumulate from the outer edge toward the unpinned columns.
+      const cells = side === 'start' ? headerCells : [...headerCells].reverse();
+      for (const cell of cells) {
+        if (cell.dataset['pinnedColumn'] !== side) continue;
+        offsets.set(cell.dataset['field'] ?? '', { side, offset: widths[side] });
+        widths[side] += cell.getBoundingClientRect().width;
       }
-    for (const cell of [...headerCells].reverse())
-      if (cell.dataset['pinnedColumn'] === 'end') {
-        offsets.set(cell.dataset['field'] ?? '', { side: 'end', offset: end });
-        end += cell.getBoundingClientRect().width;
-      }
-    const inlineDisabled = stacked || start + end > Math.max(0, this.viewport.clientWidth - 44);
-    this.viewport.toggleAttribute('data-pin-inline-disabled', inlineDisabled);
+    }
+    const { start, end } = widths;
+    const inlineDisabled = stacked || start + end > Math.max(0, viewport.clientWidth - 44);
+    viewport.toggleAttribute('data-pin-inline-disabled', inlineDisabled);
     for (const cell of table.querySelectorAll<HTMLElement>(
       ':scope > thead > tr > th[data-pinned-column], :scope > tbody > tr > td[data-pinned-column]',
     )) {
@@ -204,11 +184,11 @@ export class ɵAerisTablePinning {
         bottom += row.getBoundingClientRect().height;
       }
     const blockDisabled =
-      stacked || top + bottom > Math.max(0, this.viewport.clientHeight - headerHeight - 44);
-    this.viewport.toggleAttribute('data-pin-block-disabled', blockDisabled);
-    this.viewport.style.scrollPaddingBlockStart = `${headerHeight + (blockDisabled ? 0 : top)}px`;
-    this.viewport.style.scrollPaddingBlockEnd = `${blockDisabled ? 0 : bottom}px`;
-    this.viewport.style.scrollPaddingInlineStart = `${inlineDisabled ? 0 : start}px`;
-    this.viewport.style.scrollPaddingInlineEnd = `${inlineDisabled ? 0 : end}px`;
+      stacked || top + bottom > Math.max(0, viewport.clientHeight - headerHeight - 44);
+    viewport.toggleAttribute('data-pin-block-disabled', blockDisabled);
+    viewport.style.scrollPaddingBlockStart = `${headerHeight + (blockDisabled ? 0 : top)}px`;
+    viewport.style.scrollPaddingBlockEnd = `${blockDisabled ? 0 : bottom}px`;
+    viewport.style.scrollPaddingInlineStart = `${inlineDisabled ? 0 : start}px`;
+    viewport.style.scrollPaddingInlineEnd = `${inlineDisabled ? 0 : end}px`;
   }
 }
