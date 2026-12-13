@@ -52,9 +52,11 @@ test('custom artwork preserves control geometry, interaction and direction', asy
   const artwork = fixture.locator('[data-custom-artwork]').first();
   await expect(artwork).toBeVisible();
   const bounds = await artwork.boundingBox();
-  expect(bounds?.width).toBeGreaterThanOrEqual(12);
-  expect(bounds?.width).toBeLessThanOrEqual(24);
-  expect(bounds?.height).toBe(bounds?.width);
+  if (!bounds) throw new Error('Expected visible custom icon bounds');
+  expect(bounds.width).toBeGreaterThanOrEqual(12);
+  expect(bounds.width).toBeLessThanOrEqual(24);
+  // Firefox can report slightly different fractional coordinates for a square SVG.
+  expect(bounds.height).toBeCloseTo(bounds.width, 3);
   const calendar = fixture.locator('aeris-date-picker');
   await calendar.getByRole('combobox', { name: 'Custom calendar' }).click();
   await expect(page.getByRole('button', { name: 'Next period', exact: true })).toBeVisible();
