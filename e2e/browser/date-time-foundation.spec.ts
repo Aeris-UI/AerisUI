@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test('DatePicker controls reference the dialog only while it is open', async ({ page }) => {
@@ -52,9 +52,9 @@ for (const mode of ['light', 'dark'] as const) {
     const time = hasTouch ? '01:01:00' : '13:30:00';
     await expect(hidden).toHaveValue(`2026-06-11T${time}`);
     await expect(trigger).toContainText(time);
-    const result = await new AxeBuilder({ page })
+    const result = await new AccessibilityScan({ page })
       .include(`#${panelId}`)
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(result.violations).toEqual([]);
     await hour.press('Escape');
@@ -102,9 +102,9 @@ for (const mode of ['light', 'dark'] as const) {
     await expect(page.locator('input[name="nativeBirthday"]')).toHaveValue('2024-02-29');
     await form.getByRole('button', { name: 'Submit date', exact: true }).click();
     await expect(page.getByRole('status', { name: 'Native submissions' })).toHaveText('1');
-    const result = await new AxeBuilder({ page })
+    const result = await new AccessibilityScan({ page })
       .include('[data-fixture="date-entry"]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(result.violations).toEqual([]);
   });

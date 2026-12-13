@@ -67,7 +67,7 @@
   flex: 0 0 auto;
   min-height: var(--aeris-input-group-height);
   padding-inline: var(--aeris-input-group-addon-padding);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text-muted, var(--aeris-text-2));
   font-size: var(--aeris-input-group-font-size);
@@ -170,7 +170,7 @@ svg.aeris-input-group__addon {
 .aeris-input-group > input:not([type='checkbox']):not([type='radio']):not(.aeris-input-text),
 .aeris-input-group > select,
 .aeris-input-group > textarea:not(.aeris-textarea) {
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);
   font: inherit;
@@ -218,7 +218,7 @@ aeris-input-group.aeris-input-group .aeris-input-group__stack > .aeris-button {
 .aeris-input-group > a:not(.aeris-button) {
   z-index: 2;
   flex: 0 0 auto;
-  border-color: var(--aeris-border, #efefef);
+  border-color: var(--aeris-control-border, #efefef);
   border-radius: 0;
 }
 
@@ -297,7 +297,7 @@ aeris-input-group.aeris-input-group
 .aeris-input-group--filled > button:not(.aeris-button),
 .aeris-input-group--filled > .aeris-input-group__stack > .aeris-input-group__addon,
 .aeris-input-group--filled > .aeris-input-group__stack > button:not(.aeris-button) {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f3f3f3);
   box-shadow: none;
 }

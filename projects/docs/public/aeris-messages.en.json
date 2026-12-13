@@ -1,0 +1,558 @@
+{
+  "autoComplete": {
+    "listboxAriaLabel": "Suggestions",
+    "dropdownAriaLabel": "Show suggestions",
+    "clearButtonAriaLabel": "Clear value",
+    "emptyMessage": "No suggestions found",
+    "loadingMessage": "Loading suggestions",
+    "ungrouped": "Options"
+  },
+  "breadcrumb": {
+    "ariaLabel": "Breadcrumb",
+    "ellipsisLabel": "Show hidden breadcrumb items"
+  },
+  "carousel": {
+    "ariaLabel": "Carousel",
+    "indicatorAriaLabel": "Carousel pages",
+    "previousAriaLabel": "Previous items",
+    "nextAriaLabel": "Next items",
+    "role": "carousel",
+    "showItems": "Show items {first} to {last}"
+  },
+  "cascadeSelect": {
+    "placeholder": "Select an option",
+    "clearButtonAriaLabel": "Clear value",
+    "emptyMessage": "No options available",
+    "options": "Options"
+  },
+  "chart": {
+    "disclosureLabel": "View data",
+    "ariaLabel": "Chart",
+    "emptyMessage": "No chart data available",
+    "dataset": "Dataset {index}",
+    "labels": "Labels: {labels}.",
+    "pointX": "x {value}",
+    "pointY": "y {value}",
+    "pointRadius": "r {value}"
+  },
+  "chip": {
+    "ariaLabel": "Chips",
+    "emptyMessage": "No chips",
+    "remove": "Remove",
+    "removeItem": "{action} {name}",
+    "removeChip": "Remove chip"
+  },
+  "codeBlock": {
+    "ariaLabel": "Code example",
+    "copyLabel": "Copy",
+    "copiedLabel": "Copied",
+    "copyAriaLabel": "Copy code",
+    "copiedMessage": "Code copied to clipboard.",
+    "copyErrorMessage": "Unable to copy code. Select the code and copy it manually.",
+    "sourceTabsLabel": "Code source",
+    "scrollHint": "Swipe sideways for long lines",
+    "scrollDescription": "Scroll horizontally to view long lines."
+  },
+  "colorPicker": {
+    "placeholder": "Enter color",
+    "triggerAriaLabel": "Choose color",
+    "nativeAriaLabel": "Color picker",
+    "textAriaLabel": "Color value",
+    "formatAriaLabel": "Color format",
+    "hueAriaLabel": "Hue",
+    "opacityLabel": "Opacity",
+    "alphaAriaLabel": "Opacity",
+    "planeAriaLabel": "Saturation and brightness",
+    "presetsAriaLabel": "Preset colors",
+    "presetsLabel": "Presets",
+    "emptyLabel": "No color",
+    "clearButtonAriaLabel": "Clear color",
+    "closeButtonAriaLabel": "Close color picker",
+    "eyeDropperAriaLabel": "Pick a color from the screen",
+    "requiredDescription": "Required field.",
+    "colorFormat": "{format} color",
+    "valueFormat": "{format} value",
+    "planeValue": "Saturation {saturation}%, brightness {brightness}%",
+    "selectPreset": "Select {value}",
+    "hue": "Hue",
+    "saturation": "Saturation",
+    "brightness": "Brightness",
+    "lightness": "Lightness",
+    "red": "Red",
+    "green": "Green",
+    "blue": "Blue"
+  },
+  "commandPalette": {
+    "title": "Commands",
+    "searchAriaLabel": "Search commands",
+    "resultsAriaLabel": "Command results",
+    "placeholder": "Search commands…",
+    "emptyMessage": "No commands found",
+    "loadingMessage": "Loading commands",
+    "resultsLabel": "results",
+    "helpText": "Use arrow keys to navigate and Enter to run.",
+    "closeAriaLabel": "Close command palette",
+    "resultCount": "{count} {label}"
+  },
+  "compare": {
+    "beforeLabel": "Before",
+    "afterLabel": "After",
+    "ariaLabel": "Comparison position"
+  },
+  "confirmDialog": {
+    "header": "Confirm action",
+    "acceptLabel": "Confirm",
+    "rejectLabel": "Cancel",
+    "closeAriaLabel": "Close confirmation dialog"
+  },
+  "confirmPopup": {
+    "header": "Confirm action",
+    "acceptLabel": "Confirm",
+    "rejectLabel": "Cancel"
+  },
+  "contextMenu": {
+    "ariaLabel": "Context menu"
+  },
+  "datePickerInput": {
+    "ariaLabel": "Date",
+    "required": "Date required.",
+    "incomplete": "Date incomplete.",
+    "invalid": "Date invalid.",
+    "min": "Date min.",
+    "max": "Date max.",
+    "unavailable": "Date unavailable.",
+    "configuration": "Date configuration."
+  },
+  "datePicker": {
+    "placeholder": "Choose a date",
+    "calendarAriaLabel": "Choose a date",
+    "timeAriaLabel": "Choose a time",
+    "todayLabel": "Today",
+    "clearLabel": "Clear",
+    "hourLabel": "Hour",
+    "minuteLabel": "Minute",
+    "secondLabel": "Second",
+    "periodLabel": "Period",
+    "clearButtonAriaLabel": "Clear date",
+    "previousButtonAriaLabel": "Previous period",
+    "nextButtonAriaLabel": "Next period",
+    "week": "Wk",
+    "chooseMonth": "Choose month",
+    "chooseYear": "Choose year",
+    "increase": "Increase {unit}",
+    "decrease": "Decrease {unit}"
+  },
+  "dialog": {
+    "closeAriaLabel": "Close dialog",
+    "restore": "Restore dialog size",
+    "maximize": "Maximize dialog"
+  },
+  "drawer": {
+    "snapAriaLabel": "Resize drawer",
+    "closeAriaLabel": "Close drawer",
+    "restore": "Restore drawer size",
+    "maximize": "Maximize drawer",
+    "height": "{percent}% of available height"
+  },
+  "editor": {
+    "placeholder": "Write something...",
+    "toolbarAriaLabel": "Formatting tools",
+    "undo": "Undo",
+    "redo": "Redo",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strikethrough": "Strikethrough",
+    "inlineCode": "Inline code",
+    "highlight": "Highlight",
+    "subscript": "Subscript",
+    "superscript": "Superscript",
+    "lowercase": "Lowercase",
+    "uppercase": "Uppercase",
+    "capitalize": "Capitalize",
+    "paragraph": "Paragraph",
+    "heading1": "Heading 1",
+    "heading": "Heading",
+    "heading2": "Heading 2",
+    "heading3": "Heading 3",
+    "heading4": "Heading 4",
+    "heading5": "Heading 5",
+    "heading6": "Heading 6",
+    "quote": "Quote",
+    "bulletedList": "Bulleted list",
+    "numberedList": "Numbered list",
+    "checklist": "Checklist",
+    "alignLeft": "Align left",
+    "alignStart": "Align start",
+    "alignCenter": "Align center",
+    "alignRight": "Align right",
+    "alignEnd": "Align end",
+    "justify": "Justify",
+    "decreaseIndent": "Decrease indent",
+    "increaseIndent": "Increase indent",
+    "clearFormatting": "Clear formatting"
+  },
+  "fileUpload": {
+    "chooseLabel": "Choose",
+    "uploadLabel": "Upload",
+    "clearLabel": "Clear",
+    "dropLabel": "Drop files or click to browse",
+    "emptyLabel": "No files selected.",
+    "inputAriaLabel": "Choose files",
+    "fileListAriaLabel": "Selected files",
+    "removeAriaLabel": "Remove file",
+    "invalidFileTypeMessage": "File type is not allowed.",
+    "invalidMinFileSizeMessage": "File is smaller than the minimum size.",
+    "invalidMaxFileSizeMessage": "File exceeds the maximum size.",
+    "invalidFileLimitMessage": "Too many files selected.",
+    "removeFile": "{action} {name}",
+    "preview": "Preview of {name}",
+    "progress": "Upload progress for {name}",
+    "noFile": "No file chosen",
+    "oneFile": "1 file selected",
+    "filesSelected": "{count} files selected",
+    "accepted": "Accepted: {types}",
+    "maxSize": "Up to {size} each",
+    "maxFiles": "Maximum {count} files",
+    "hint": "Use the choose button or drop files here.",
+    "failed": "Upload failed.",
+    "rejection": "{name}: {message}"
+  },
+  "formField": {
+    "optionalText": "Optional"
+  },
+  "galleria": {
+    "ariaLabel": "Image gallery",
+    "stageAriaLabel": "Current gallery item",
+    "gridAriaLabel": "Gallery grid",
+    "toolbarAriaLabel": "Image tools",
+    "thumbnailsAriaLabel": "Gallery thumbnails",
+    "previousAriaLabel": "Previous item",
+    "nextAriaLabel": "Next item",
+    "previousThumbnailsAriaLabel": "Previous thumbnails",
+    "nextThumbnailsAriaLabel": "Next thumbnails",
+    "enterFullscreenAriaLabel": "Enter fullscreen",
+    "exitFullscreenAriaLabel": "Exit fullscreen",
+    "rotateLeftAriaLabel": "Rotate counterclockwise",
+    "rotateRightAriaLabel": "Rotate clockwise",
+    "flipHorizontalAriaLabel": "Flip horizontally",
+    "flipVerticalAriaLabel": "Flip vertically",
+    "zoomOutAriaLabel": "Zoom out",
+    "zoomInAriaLabel": "Zoom in",
+    "zoomLevelAriaLabel": "Zoom level",
+    "resetTransformAriaLabel": "Reset image",
+    "downloadAriaLabel": "Download image",
+    "emptyMessage": "No gallery items available.",
+    "role": "gallery",
+    "showImage": "Show {alt}",
+    "showItem": "Show item {index}",
+    "position": "Item {index} of {count}"
+  },
+  "inplace": {
+    "label": "Show content",
+    "closeAriaLabel": "Close content"
+  },
+  "inputMask": {
+    "clearButtonAriaLabel": "Clear value"
+  },
+  "inputNumber": {
+    "clearButtonAriaLabel": "Clear value",
+    "incrementButtonAriaLabel": "Increase value",
+    "decrementButtonAriaLabel": "Decrease value"
+  },
+  "inputOtp": {
+    "slotAriaLabel": "Character {index} of {length}"
+  },
+  "inputText": {
+    "clearButtonAriaLabel": "Clear value"
+  },
+  "kbd": {
+    "command": "Command",
+    "control": "Control",
+    "shift": "Shift",
+    "option": "Option",
+    "alt": "Alt",
+    "meta": "Meta",
+    "win": "Windows",
+    "help": "Help",
+    "enter": "Enter",
+    "backspace": "Backspace",
+    "delete": "Delete",
+    "escape": "Escape",
+    "tab": "Tab",
+    "space": "Space",
+    "capsLock": "Caps Lock",
+    "arrowUp": "Arrow Up",
+    "arrowDown": "Arrow Down",
+    "arrowLeft": "Arrow Left",
+    "arrowRight": "Arrow Right",
+    "pageUp": "Page Up",
+    "pageDown": "Page Down",
+    "home": "Home",
+    "end": "End",
+    "fn": "Function",
+    "winSymbol": "Win",
+    "escapeSymbol": "Esc",
+    "fnSymbol": "Fn",
+    "altSymbol": "Alt",
+    "metaSymbol": "Meta"
+  },
+  "listbox": {
+    "filterPlaceholder": "Search options",
+    "filterAriaLabel": "Filter options",
+    "emptyMessage": "No options available",
+    "loadingMessage": "Loading options"
+  },
+  "megaMenu": {
+    "submenu": "{label} menu",
+    "ariaLabel": "Mega menu"
+  },
+  "menu": {
+    "ariaLabel": "Menu"
+  },
+  "menubar": {
+    "ariaLabel": "Menubar",
+    "toggleAriaLabel": "Toggle navigation menu"
+  },
+  "message": {
+    "closeAriaLabel": "Close message"
+  },
+  "meterGroup": {
+    "ariaLabel": "Meter group",
+    "total": "{value} of {max}",
+    "summary": "{items}. Total {total}.",
+    "empty": "No measurements. Total {total}."
+  },
+  "multiSelect": {
+    "placeholder": "Select options",
+    "listboxAriaLabel": "Options",
+    "selectedItemsLabel": "{count} items selected",
+    "selectionLimitMessage": "Selection limit reached",
+    "selectAllLabel": "Select all",
+    "clearButtonAriaLabel": "Clear selections",
+    "filterPlaceholder": "Search options",
+    "filterAriaLabel": "Search options",
+    "filterClearAriaLabel": "Clear search",
+    "emptyMessage": "No options available",
+    "emptyFilterMessage": "No matching options",
+    "loadingMessage": "Loading options",
+    "remove": "Remove",
+    "removeItem": "{action} {label}"
+  },
+  "navbar": {
+    "ariaLabel": "Primary navigation",
+    "openAriaLabel": "Open navigation",
+    "closeAriaLabel": "Close navigation"
+  },
+  "orderList": {
+    "emptyMessage": "No items available",
+    "ariaLabel": "Ordered list",
+    "moveTopAriaLabel": "Move selected items to top",
+    "moveUpAriaLabel": "Move selected items up",
+    "moveDownAriaLabel": "Move selected items down",
+    "moveBottomAriaLabel": "Move selected items to bottom",
+    "reorderControls": "Reorder controls"
+  },
+  "organizationChart": {
+    "ariaLabel": "Organization chart",
+    "emptyMessage": "No organization chart data available",
+    "expandAriaLabel": "Expand node",
+    "collapseAriaLabel": "Collapse node",
+    "node": "Organization chart node"
+  },
+  "paginator": {
+    "ariaLabel": "Pagination",
+    "rowsPerPageLabel": "Rows per page",
+    "firstAriaLabel": "First page",
+    "previousAriaLabel": "Previous page",
+    "nextAriaLabel": "Next page",
+    "lastAriaLabel": "Last page",
+    "currentPageReportTemplate": "{first}–{last} of {totalRecords}",
+    "pageAriaLabel": "Page {page}"
+  },
+  "password": {
+    "clearButtonAriaLabel": "Clear password",
+    "showPasswordAriaLabel": "Show password",
+    "hidePasswordAriaLabel": "Hide password",
+    "minLength": "At least {count} characters",
+    "uppercase": "One uppercase letter",
+    "lowercase": "One lowercase letter",
+    "digit": "One number",
+    "symbol": "One symbol",
+    "empty": "Enter a password",
+    "weak": "Weak password",
+    "medium": "Medium password",
+    "strong": "Strong password"
+  },
+  "pickList": {
+    "sourceHeader": "Available",
+    "targetHeader": "Selected",
+    "sourceAriaLabel": "Available items",
+    "targetAriaLabel": "Selected items",
+    "ariaLabel": "Item transfer",
+    "sourceFilterPlaceholder": "Filter available items",
+    "targetFilterPlaceholder": "Filter selected items",
+    "sourceFilterAriaLabel": "Filter available items",
+    "targetFilterAriaLabel": "Filter selected items",
+    "sourceEmptyMessage": "No available items",
+    "targetEmptyMessage": "No selected items",
+    "sourceFilterEmptyMessage": "No available items match the filter",
+    "targetFilterEmptyMessage": "No selected items match the filter",
+    "moveToTargetAriaLabel": "Move selected items to selected list",
+    "moveAllToTargetAriaLabel": "Move all items to selected list",
+    "moveToSourceAriaLabel": "Move selected items to available list",
+    "moveAllToSourceAriaLabel": "Move all items to available list",
+    "transferControls": "Transfer controls",
+    "reorderControls": "{list} reorder controls",
+    "moveTop": "Move selected {list} items to top",
+    "moveUp": "Move selected {list} items up",
+    "moveDown": "Move selected {list} items down",
+    "moveBottom": "Move selected {list} items to bottom",
+    "moved": "{count} items moved to {list}.",
+    "movedOne": "{count} item moved to {list}.",
+    "reordered": "Selected {list} items reordered."
+  },
+  "popover": {
+    "closeAriaLabel": "Close popover"
+  },
+  "progressSpinner": {
+    "ariaLabel": "Loading"
+  },
+  "rating": {
+    "ariaLabel": "Rating",
+    "valueText": "{value} of {max}"
+  },
+  "scrollPanel": {
+    "ariaLabel": "Scrollable content"
+  },
+  "scrollTop": {
+    "ariaLabel": "Scroll to top"
+  },
+  "select": {
+    "placeholder": "Select an option",
+    "listboxAriaLabel": "Options",
+    "filterPlaceholder": "Search options",
+    "filterAriaLabel": "Search options",
+    "filterClearAriaLabel": "Clear search",
+    "emptyMessage": "No options available",
+    "emptyFilterMessage": "No matching options",
+    "clearButtonAriaLabel": "Clear selection",
+    "loadingMessage": "Loading options"
+  },
+  "sidebar": {
+    "ariaLabel": "Navigation",
+    "collapseAriaLabel": "Collapse navigation",
+    "expandAriaLabel": "Expand navigation",
+    "closeAriaLabel": "Close navigation"
+  },
+  "slider": {
+    "ariaLabel": "Value",
+    "lowerAriaLabel": "Minimum value",
+    "upperAriaLabel": "Maximum value"
+  },
+  "speedDial": {
+    "ariaLabel": "Open actions",
+    "close": "Close action menu"
+  },
+  "splitButton": {
+    "menuAriaLabel": "Additional actions",
+    "moreActions": "More actions"
+  },
+  "splitter": {
+    "ariaLabel": "Resizable panels",
+    "separatorLabel": "Resize panels"
+  },
+  "stepper": {
+    "optionalLabel": "Optional"
+  },
+  "table": {
+    "loadingMessage": "Loading data",
+    "emptyMessage": "No records found",
+    "filterLabel": "Search",
+    "filterPlaceholder": "Search records",
+    "rowReorderAriaLabel": "Reorder row",
+    "rowReorderInstructions": "Drag, or activate this handle and then a destination handle. Alt plus Arrow Up or Arrow Down also moves the row. Escape cancels.",
+    "selectAllAriaLabel": "Select all visible rows",
+    "rowSelectionAriaLabel": "Select row",
+    "expandRowAriaLabel": "Expand row",
+    "collapseRowAriaLabel": "Collapse row",
+    "paginatorAriaLabel": "Table pagination",
+    "resizeColumn": "Resize {column} column",
+    "automaticWidth": "Automatic width",
+    "editColumn": "Edit {column}",
+    "filterColumn": "Filter {column}",
+    "sortBy": "Sort by {column}",
+    "details": "Toggle row details",
+    "rowNumber": "{label} {number}",
+    "sortDescending": "Sort {column} descending",
+    "clearSort": "Clear {column} sorting",
+    "moved": "Row {from} moved to position {to} of {total}.",
+    "moveStart": "Row {number} selected to move. Activate a destination row handle, or press Escape to cancel.",
+    "moveCancelled": "Row move cancelled.",
+    "moveBlocked": "This row cannot move across a fixed row."
+  },
+  "tabs": {
+    "backward": "Scroll tabs backward",
+    "forward": "Scroll tabs forward"
+  },
+  "textarea": {
+    "clearButtonAriaLabel": "Clear text"
+  },
+  "tieredMenu": {
+    "ariaLabel": "Tiered menu"
+  },
+  "timeline": {
+    "ariaLabel": "Timeline",
+    "emptyMessage": "No timeline events available"
+  },
+  "toast": {
+    "ariaLabel": "Notifications",
+    "closeAriaLabel": "Close notification"
+  },
+  "tree": {
+    "ariaLabel": "Tree",
+    "filterPlaceholder": "Search tree",
+    "filterAriaLabel": "Search tree",
+    "filterClearAriaLabel": "Clear search",
+    "emptyMessage": "No tree nodes available",
+    "emptyFilterMessage": "No matching nodes",
+    "loadingMessage": "Loading tree",
+    "moving": "Moving {label}.",
+    "before": "{source} moved before {target}.",
+    "inside": "{source} moved inside {target}.",
+    "after": "{source} moved after {target}.",
+    "reorderHelp": "Reorder the focused node with Alt plus Arrow Up or Arrow Down. Use Alt plus Arrow Right to move it into the previous branch, or Alt plus Arrow Left to move it out of its parent."
+  },
+  "treeSelect": {
+    "placeholder": "Select item",
+    "treeAriaLabel": "Tree options",
+    "clearButtonAriaLabel": "Clear selection",
+    "filterPlaceholder": "Search tree",
+    "filterAriaLabel": "Search tree",
+    "filterClearAriaLabel": "Clear search",
+    "emptyMessage": "No items available",
+    "emptyFilterMessage": "No matching items",
+    "collapseNode": "Collapse {label}",
+    "expandNode": "Expand {label}",
+    "selectedItemsLabel": "{count} items selected"
+  },
+  "treeTable": {
+    "ariaLabel": "Tree table",
+    "globalFilterLabel": "Search",
+    "globalFilterPlaceholder": "Search rows",
+    "loadingMessage": "Loading rows",
+    "emptyMessage": "No rows available",
+    "emptyFilterMessage": "No matching rows",
+    "expandAriaLabel": "Expand row",
+    "collapseAriaLabel": "Collapse row",
+    "selectRowAriaLabel": "Select row",
+    "paginatorAriaLabel": "Tree table pagination",
+    "resizeColumn": "Resize {column} column",
+    "automaticWidth": "Automatic width",
+    "editColumn": "Edit {column}",
+    "filterColumn": "Filter {column}",
+    "sortBy": "Sort by {column}",
+    "sortedAscending": "{column}, sorted ascending",
+    "sortedDescending": "{column}, sorted descending"
+  }
+}

@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -10,7 +11,9 @@ import {
   input,
   model,
   output,
+  signal,
 } from '@angular/core';
+import { orderListMessages } from './aeris-order-list.messages';
 
 export type AerisOrderListItem = object;
 
@@ -64,7 +67,11 @@ export class AerisOrderListEmptyTemplate {
 
       <div class="aeris-order-list__body">
         @if (showControls()) {
-          <div class="aeris-order-list__controls" aria-label="Reorder controls">
+          <div
+            class="aeris-order-list__controls"
+            role="group"
+            [attr.aria-label]="i18n.get('reorderControls')"
+          >
             <button
               type="button"
               [disabled]="!canMoveUp()"
@@ -159,7 +166,8 @@ export class AerisOrderListEmptyTemplate {
           role="listbox"
           [attr.aria-label]="ariaLabel()"
           [attr.aria-multiselectable]="multiple() || null"
-          [attr.tabindex]="disabled() ? null : 0"
+          [attr.tabindex]="disabled() || items().length ? null : 0"
+          [attr.aria-disabled]="disabled() || null"
           (keydown)="handleListKeydown($event)"
         >
           @if (items().length) {
@@ -168,6 +176,8 @@ export class AerisOrderListEmptyTemplate {
                 class="aeris-order-list__item"
                 type="button"
                 role="option"
+                [tabIndex]="activeIndex() === index ? 0 : -1"
+                (focus)="activeKey.set(itemKey(item, index))"
                 [attr.aria-selected]="isSelected(itemKey(item, index))"
                 [attr.data-selected]="isSelected(itemKey(item, index)) || null"
                 [disabled]="disabled()"
@@ -189,7 +199,12 @@ export class AerisOrderListEmptyTemplate {
               </button>
             }
           } @else {
-            <div class="aeris-order-list__empty" role="status">
+            <div
+              class="aeris-order-list__empty"
+              role="option"
+              aria-disabled="true"
+              aria-live="polite"
+            >
               @if (emptyTemplate(); as customEmpty) {
                 <ng-container [ngTemplateOutlet]="customEmpty.template" />
               } @else {
@@ -214,16 +229,26 @@ export class AerisOrderList<TItem extends AerisOrderListItem = AerisOrderListIte
   readonly optionLabel = input('label');
   readonly dataKey = input('id');
   readonly header = input('');
-  readonly emptyMessage = input('No items available');
-  readonly ariaLabel = input('Ordered list');
+  protected readonly i18n = ɵaerisMessages('orderList', orderListMessages);
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly fluid = input(true, { transform: booleanAttribute });
   readonly showControls = input(true, { transform: booleanAttribute });
-  readonly moveTopAriaLabel = input('Move selected items to top');
-  readonly moveUpAriaLabel = input('Move selected items up');
-  readonly moveDownAriaLabel = input('Move selected items down');
-  readonly moveBottomAriaLabel = input('Move selected items to bottom');
+  readonly moveTopAriaLabelOverride = input<string>(undefined, { alias: 'moveTopAriaLabel' });
+  readonly moveTopAriaLabel = this.i18n.text('moveTopAriaLabel', this.moveTopAriaLabelOverride);
+  readonly moveUpAriaLabelOverride = input<string>(undefined, { alias: 'moveUpAriaLabel' });
+  readonly moveUpAriaLabel = this.i18n.text('moveUpAriaLabel', this.moveUpAriaLabelOverride);
+  readonly moveDownAriaLabelOverride = input<string>(undefined, { alias: 'moveDownAriaLabel' });
+  readonly moveDownAriaLabel = this.i18n.text('moveDownAriaLabel', this.moveDownAriaLabelOverride);
+  readonly moveBottomAriaLabelOverride = input<string>(undefined, { alias: 'moveBottomAriaLabel' });
+  readonly moveBottomAriaLabel = this.i18n.text(
+    'moveBottomAriaLabel',
+    this.moveBottomAriaLabelOverride,
+  );
 
   readonly selectionChanged = output<AerisOrderListSelectionEvent<TItem>>();
   readonly reordered = output<AerisOrderListReorderEvent<TItem>>();
@@ -278,8 +303,41 @@ export class AerisOrderList<TItem extends AerisOrderListItem = AerisOrderListIte
     this.emitSelection(originalEvent);
   }
 
+  protected readonly activeKey = signal<string | null>(null);
+  protected readonly activeIndex = computed(() => {
+    const key = this.activeKey();
+    const index = this.items().findIndex((item, i) => this.itemKey(item, i) === key);
+    return index < 0 ? (this.selectedIndexes()[0] ?? 0) : index;
+  });
+
   protected handleListKeydown(event: KeyboardEvent): void {
     if (this.disabled()) return;
+    if (!event.altKey && event.currentTarget instanceof HTMLElement) {
+      const last = this.items().length - 1;
+      const index = this.activeIndex();
+      let next: number;
+      switch (event.key) {
+        case 'ArrowUp':
+          next = Math.max(index - 1, 0);
+          break;
+        case 'ArrowDown':
+          next = Math.min(index + 1, last);
+          break;
+        case 'Home':
+          next = 0;
+          break;
+        case 'End':
+          next = last;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      event.currentTarget
+        .querySelectorAll<HTMLButtonElement>('.aeris-order-list__item')
+        [next]?.focus();
+      return;
+    }
     if (event.altKey && event.key === 'ArrowUp') {
       event.preventDefault();
       this.moveSelectedUp();

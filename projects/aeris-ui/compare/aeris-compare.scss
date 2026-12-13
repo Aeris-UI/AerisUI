@@ -103,7 +103,7 @@
   inset-block: 0;
   inset-inline-start: var(--_aeris-compare-position);
   inline-size: var(--aeris-compare-divider-size, 1px);
-  background: var(--aeris-compare-divider-color, var(--aeris-border));
+  background: var(--aeris-compare-divider-color, var(--aeris-track-border, var(--aeris-border)));
   box-shadow: var(--aeris-compare-divider-shadow, none);
   transform: translateX(var(--_handle-offset));
   pointer-events: none;
@@ -127,7 +127,7 @@
   block-size: var(--aeris-compare-handle-size, var(--aeris-compare-handle-length, 2rem));
   place-items: center;
   border: var(--aeris-compare-handle-border-width, 0px) solid
-    var(--aeris-compare-handle-border, var(--aeris-border));
+    var(--aeris-compare-handle-border, var(--aeris-control-border));
   border-radius: var(--aeris-compare-handle-radius, 999px);
   background: var(
     --aeris-compare-handle-background,

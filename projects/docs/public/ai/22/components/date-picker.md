@@ -2,7 +2,7 @@
 
 > Locale-aware date and time selection with typed entry, ranges, month and year views, and forms support.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/date-picker`
 - Human-readable documentation: [https://aeris-ui.dev/components/date-picker](https://aeris-ui.dev/components/date-picker)
@@ -51,7 +51,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
 | `calendarAriaLabel` | `string` | `'Choose a date'` | Accessible name for the calendar dialog. |
 | `size` | `AerisDatePickerSize` | `'md'` | Control density from extra small through large. Options: 'xs', 'sm', 'md', 'lg'. |
 | `appearance` | `AerisDatePickerAppearance` | `'outline'` | Outlined or filled field treatment. Options: 'outline', 'filled'. |
-| `locale` | `string` | `'en-US'` | BCP 47 locale used for labels and formatted values. |
+| `locale` | `string` | `Aeris locale` | BCP 47 locale for labels and formatted dates. Defaults to the Aeris locale, then Angular’s LOCALE_ID. |
 | `dateStyle` | `AerisDatePickerDateStyle` | `'medium'` | Intl.DateTimeFormat date style used in the trigger for day selection. Month and year views show only their selected precision. Options: 'short', 'medium', 'long', 'full'. |
 | `hourCycle` | `AerisDatePickerHourCycle` | `'24'` | Formats and edits time with 00–23 hours in 24-hour mode, or 1–12 hours and AM/PM in 12-hour mode, including midnight. Options: 12, 24. |
 | `showSeconds` | `boolean` | `false` | Adds a seconds field to date-time and time-only modes, including editable entry. Existing hidden seconds are retained when editable entry changes other parts. |
@@ -795,6 +795,7 @@ import { AerisDatePicker, type AerisDatePickerValue } from '@aeris-ui/core/date-
   template: `
     <div class="wide-calendar-demo">
       <aeris-date-picker
+        ariaLabel="Date range"
         [value]="range()"
         selectionMode="range"
         [numberOfMonths]="2"
@@ -1054,10 +1055,10 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-row">
-      <aeris-date-picker size="xs" placeholder="Extra small" />
-      <aeris-date-picker size="sm" placeholder="Small" />
-      <aeris-date-picker size="md" placeholder="Medium" />
-      <aeris-date-picker size="lg" placeholder="Large" />
+      <aeris-date-picker size="xs" placeholder="Extra small" ariaLabel="Extra small date" />
+      <aeris-date-picker size="sm" placeholder="Small" ariaLabel="Small date" />
+      <aeris-date-picker size="md" placeholder="Medium" ariaLabel="Medium date" />
+      <aeris-date-picker size="lg" placeholder="Large" ariaLabel="Large date" />
     </div>
   `,
   styles: `
@@ -1105,7 +1106,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-grid">
-      <aeris-date-picker appearance="filled" placeholder="Filled" />
+      <aeris-date-picker appearance="filled" placeholder="Filled" ariaLabel="Filled date" />
       <aeris-date-picker invalid placeholder="Invalid" ariaLabel="Invalid date" />
       <aeris-date-picker disabled placeholder="Disabled" ariaLabel="Disabled date" />
       <aeris-date-picker

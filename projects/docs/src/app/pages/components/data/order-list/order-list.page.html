@@ -72,7 +72,6 @@
               id="order-list-template"
               title="Item template"
               description="Templates keep the reorder behavior while allowing richer item content."
-              [htmlCode]="templateHtmlCode"
               [cssCode]="templateCssCode"
             >
               <div preview class="order-list-demo">
@@ -91,6 +90,22 @@
                   </ng-template>
                 </aeris-order-list>
               </div>
+              <pre code><code ngNonBindable>&lt;div class="order-list-demo"&gt;
+  &lt;aeris-order-list
+    header="Inventory"
+    ariaLabel="Inventory order"
+    multiple
+    [(items)]="templateProducts"
+    [(selectedKeys)]="selectedTemplate"
+  &gt;
+    &lt;ng-template aerisOrderListItem let-product&gt;
+      &lt;span class="product-row"&gt;
+        &lt;strong&gt;&#123;&#123; $any(product).label &#125;&#125;&lt;/strong&gt;
+        &lt;small&gt;&#123;&#123; $any(product).category &#125;&#125; - &#123;&#123; $any(product).stock &#125;&#125;&lt;/small&gt;
+      &lt;/span&gt;
+    &lt;/ng-template&gt;
+  &lt;/aeris-order-list&gt;
+&lt;/div&gt;</code></pre>
             </app-form-demo>
 
             <app-form-demo
@@ -385,7 +400,13 @@
           <ng-container appReferenceRow>
             <ng-template appReferenceCell><kbd>Tab</kbd></ng-template
             ><ng-template appReferenceCell
-              ><span>Moves focus through reorder controls and list items.</span></ng-template
+              ><span>Moves through reorder controls and enters the list at its current option.</span></ng-template
+            >
+          </ng-container>
+          <ng-container appReferenceRow>
+            <ng-template appReferenceCell><span>Up / Down / Home / End</span></ng-template
+            ><ng-template appReferenceCell
+              ><span>Moves to the previous, next, first or last option without changing selection.</span></ng-template
             >
           </ng-container>
           <ng-container appReferenceRow>

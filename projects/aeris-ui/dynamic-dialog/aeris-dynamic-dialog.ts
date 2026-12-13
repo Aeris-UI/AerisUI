@@ -22,13 +22,14 @@ import {
 
 import {
   AerisDialog,
+  ɵaerisDialogMessages,
   type AerisDialogCloseReason,
   type AerisDialogTemplateContext,
   type AerisDialogPosition,
   type AerisDialogSize,
   type AerisDialogVisibilityChangeEvent,
 } from '@aeris-ui/core/dialog';
-import type { AerisAppendTo } from '@aeris-ui/core';
+import { ɵaerisMessages, type AerisAppendTo } from '@aeris-ui/core';
 
 export interface AerisDynamicDialogConfig<TData = unknown> {
   readonly header?: string;
@@ -325,6 +326,7 @@ export class AerisDynamicDialogHost {
 
 @Service()
 export class AerisDynamicDialogService {
+  private readonly i18n = ɵaerisMessages('dialog', ɵaerisDialogMessages);
   private readonly appRef = inject(ApplicationRef);
   private readonly document = inject(DOCUMENT);
   private readonly environmentInjector = inject(EnvironmentInjector);
@@ -402,6 +404,7 @@ export class AerisDynamicDialogService {
   private resolveConfig<TData>(
     config: AerisDynamicDialogConfig<TData>,
   ): AerisDynamicDialogResolvedConfig<TData> {
+    const i18n = this.i18n;
     return {
       header: config.header ?? '',
       appendTo: config.appendTo,
@@ -433,7 +436,9 @@ export class AerisDynamicDialogService {
       maxHeight: config.maxHeight ?? '',
       mobileWidth: config.mobileWidth ?? '',
       closeIconTemplate: config.closeIconTemplate,
-      closeAriaLabel: config.closeAriaLabel ?? 'Close dialog',
+      get closeAriaLabel() {
+        return config.closeAriaLabel ?? i18n.get('closeAriaLabel', 'close');
+      },
       ariaLabel: config.ariaLabel ?? '',
       ariaLabelledBy: config.ariaLabelledBy ?? '',
       ariaDescribedBy: config.ariaDescribedBy ?? '',

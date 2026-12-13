@@ -38,6 +38,7 @@ describe('AerisThemeService', () => {
     storage.clear();
     const root = document.documentElement;
     delete root.dataset['aerisTheme'];
+    delete root.dataset['aerisControlContrast'];
     delete root.dataset['aerisDensity'];
     delete root.dataset['aerisRadius'];
     delete root.dataset['aerisDirection'];
@@ -48,6 +49,19 @@ describe('AerisThemeService', () => {
       configurable: true,
       value: originalMatchMedia,
     });
+  });
+
+  it('changes control contrast independently of the color mode and palette', () => {
+    TestBed.configureTestingModule({ providers: [provideAeris({ controlContrast: 'enhanced' })] });
+    const service = TestBed.inject(AerisThemeService);
+    TestBed.tick();
+    const root = document.documentElement;
+    expect(root.dataset['aerisControlContrast']).toBe('enhanced');
+    const border = root.style.getPropertyValue('--aeris-border');
+    service.controlContrast.set('system');
+    TestBed.tick();
+    expect(root.dataset['aerisControlContrast']).toBe('system');
+    expect(root.style.getPropertyValue('--aeris-border')).toBe(border);
   });
 
   it('uses Monochrome when no theme is configured', () => {

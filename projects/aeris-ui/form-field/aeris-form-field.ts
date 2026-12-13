@@ -8,7 +8,8 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { formFieldMessages } from './aeris-form-field.messages';
 
 export type AerisFormErrorLive = 'off' | 'polite' | 'assertive';
 
@@ -47,7 +48,9 @@ export class AerisFormFieldComponent {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   readonly optional = input(false, { transform: booleanAttribute });
-  readonly optionalText = input('Optional');
+  protected readonly i18n = ɵaerisMessages('formField', formFieldMessages);
+  readonly optionalTextOverride = input<string>(undefined, { alias: 'optionalText' });
+  readonly optionalText = this.i18n.text('optionalText', this.optionalTextOverride, 'optional');
   readonly fluid = input(false, { transform: booleanAttribute });
   readonly reserveMessageSpace = input(false, { transform: booleanAttribute });
   readonly ariaDescribedBy = input('');

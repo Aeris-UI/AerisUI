@@ -2,7 +2,7 @@
 
 > Accessible inputmask component for Angular.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/input-mask`
 - Human-readable documentation: [https://aeris-ui.dev/components/input-mask](https://aeris-ui.dev/components/input-mask)
@@ -404,9 +404,9 @@ import { AerisInputMask } from '@aeris-ui/core/input-mask';
   imports: [AerisInputMask],
   template: `
     <div class="field">
-      <label for="mask-complete-code">Access code</label>
+      <label for="mask-access-code">Access code</label>
       <aeris-input-mask
-        inputId="mask-complete-code"
+        inputId="mask-access-code"
         mask="999-999"
         (completed)="completedValue.set($event)"
         fluid

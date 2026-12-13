@@ -558,12 +558,14 @@ protected readonly columns: readonly AerisTableColumn[] = [
     {
       name: 'filter',
       signature: 'filter<T>(values, options): T[]',
-      description: 'Returns a new ordered array containing items that satisfy the selected mode.',
+      description:
+        'Returns matching items in their original order. Set options.locale to override the Aeris locale.',
     },
     {
       name: 'matches',
       signature: 'matches(value, filter, mode?, locale?): boolean',
-      description: 'Tests one value against a built-in or registered constraint.',
+      description:
+        'Tests one value against a built-in or registered constraint using the supplied locale or the Aeris locale.',
     },
     {
       name: 'register',

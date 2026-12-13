@@ -183,7 +183,7 @@
             <app-form-demo
               id="splitter-controlled"
               title="Controlled"
-              description="Bind the sizes model and update it from application controls or resize events."
+              description="Adjust either divider in five percentage point steps without dragging. Changes share the sizes model with pointer and keyboard resizing."
               [tsCode]="controlledTsCode"
               [cssCode]="controlledCssCode + '\n\n' + paneCssCode"
             >
@@ -202,6 +202,10 @@
                   >
                     Focus content
                   </button>
+                  <button aerisButton size="sm" variant="outline" type="button" (click)="adjustPanel(0, -5)">Narrow first</button>
+                  <button aerisButton size="sm" variant="outline" type="button" (click)="adjustPanel(0, 5)">Widen first</button>
+                  <button aerisButton size="sm" variant="outline" type="button" (click)="adjustPanel(2, -5)">Narrow last</button>
+                  <button aerisButton size="sm" variant="outline" type="button" (click)="adjustPanel(2, 5)">Widen last</button>
                 </div>
                 <aeris-splitter
                   height="15rem"
@@ -226,7 +230,7 @@
                   </aeris-splitter-panel>
                 </aeris-splitter>
                 <p class="splitter-status" role="status" aria-live="polite">
-                  Sizes: {{ lastResize }}
+                  Sizes: {{ lastResize() }}
                 </p>
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
@@ -243,6 +247,42 @@
       (click)="setFocusLayout()"
     &gt;
       Focus content
+    &lt;/button&gt;
+    &lt;button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(0, -5)"
+    &gt;
+      Narrow first
+    &lt;/button&gt;
+    &lt;button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(0, 5)"
+    &gt;
+      Widen first
+    &lt;/button&gt;
+    &lt;button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(2, -5)"
+    &gt;
+      Narrow last
+    &lt;/button&gt;
+    &lt;button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(2, 5)"
+    &gt;
+      Widen last
     &lt;/button&gt;
   &lt;/div&gt;
   &lt;aeris-splitter
@@ -270,7 +310,9 @@
       &lt;/div&gt;
     &lt;/aeris-splitter-panel&gt;
   &lt;/aeris-splitter&gt;
-  &lt;p class="splitter-status" role="status" aria-live="polite"&gt;Sizes: &#123;&#123; lastResize &#125;&#125;&lt;/p&gt;
+  &lt;p class="splitter-status" role="status" aria-live="polite"&gt;
+    Sizes: &#123;&#123; lastResize() &#125;&#125;
+  &lt;/p&gt;
 &lt;/div&gt;</code></pre>
             </app-form-demo>
 
@@ -816,7 +858,7 @@
           </ng-container>
           <ng-container appReferenceRow>
             <ng-template appReferenceCell><code>--aeris-splitter-gutter-size</code></ng-template
-            ><ng-template appReferenceCell><span>Default gutter thickness.</span></ng-template
+            ><ng-template appReferenceCell><span>Hit area thickness, with a 24px minimum.</span></ng-template
             ><ng-template appReferenceCell><code>0.75rem</code></ng-template>
           </ng-container>
           <ng-container appReferenceRow>
@@ -886,7 +928,7 @@
           </li>
           <li>Handles reference the adjacent panels with <code>aria-controls</code>.</li>
           <li>
-            Pointer resizing and keyboard resizing update the same controlled
+            Provide step buttons like the Controlled example for people who cannot drag. Pointer and keyboard resizing update the same controlled
             <code>sizes</code> model and emit the same resize event payload.
           </li>
           <li>
@@ -913,7 +955,7 @@
             <ng-template appReferenceCell><kbd>Tab</kbd></ng-template
             ><ng-template appReferenceCell
               ><span
-                >Moves focus to resize separators and projected interactive content.</span
+                >Moves through panel scroll areas, projected controls and resize separators.</span
               ></ng-template
             >
           </ng-container>

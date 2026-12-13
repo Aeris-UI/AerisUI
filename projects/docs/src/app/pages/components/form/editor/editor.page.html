@@ -49,9 +49,10 @@
               [tsCode]="modelCode"
             >
               <div preview class="field editor-field">
-                <label for="product-notes">Product notes</label>
+                <span id="product-notes-label">Product notes</span>
                 <aeris-editor
                   inputId="product-notes"
+                  ariaLabelledBy="product-notes-label"
                   [(value)]="content"
                   placeholder="Write product notes..."
                   fluid
@@ -59,9 +60,10 @@
                 <small>HTML length: {{ content().length }}</small>
               </div>
               <pre code><code ngNonBindable>&lt;div class="field editor-field"&gt;
-  &lt;label for="product-notes"&gt;Product notes&lt;/label&gt;
+  &lt;span id="product-notes-label"&gt;Product notes&lt;/span&gt;
   &lt;aeris-editor
     inputId="product-notes"
+    ariaLabelledBy="product-notes-label"
     [(value)]="content"
     placeholder="Write product notes..."
     fluid
@@ -76,18 +78,20 @@
               description="The default toolbar includes undo, redo, inline formatting, headings, quotes, and list actions."
             >
               <div preview class="field editor-field">
-                <label for="release-notes">Release notes</label>
+                <span id="release-notes-label">Release notes</span>
                 <aeris-editor
                   inputId="release-notes"
+                  ariaLabelledBy="release-notes-label"
                   value="&lt;h2&gt;Version notes&lt;/h2&gt;&lt;p&gt;Use the toolbar to format text.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Fast setup&lt;/li&gt;&lt;li&gt;Accessible controls&lt;/li&gt;&lt;/ul&gt;"
                   minHeight="14rem"
                   fluid
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field editor-field"&gt;
-  &lt;label for="release-notes"&gt;Release notes&lt;/label&gt;
+  &lt;span id="release-notes-label"&gt;Release notes&lt;/span&gt;
   &lt;aeris-editor
     inputId="release-notes"
+    ariaLabelledBy="release-notes-label"
     value="&amp;lt;h2&amp;gt;Version notes&amp;lt;/h2&amp;gt;&amp;lt;p&amp;gt;Use the toolbar to format text.&amp;lt;/p&amp;gt;&amp;lt;ul&amp;gt;&amp;lt;li&amp;gt;Fast setup&amp;lt;/li&amp;gt;&amp;lt;li&amp;gt;Accessible controls&amp;lt;/li&amp;gt;&amp;lt;/ul&amp;gt;"
     minHeight="14rem"
     fluid
@@ -102,9 +106,10 @@
               [tsCode]="comprehensiveCode"
             >
               <div preview class="field editor-field editor-comprehensive">
-                <label for="comprehensive-editor">Product brief</label>
+                <span id="comprehensive-editor-label">Product brief</span>
                 <aeris-editor
                   inputId="comprehensive-editor"
+                  ariaLabelledBy="comprehensive-editor-label"
                   [(value)]="comprehensiveContent"
                   [formats]="allFormats"
                   minHeight="20rem"
@@ -114,9 +119,10 @@
               <pre
                 code
               ><code ngNonBindable>&lt;div class="field editor-field editor-comprehensive"&gt;
-  &lt;label for="comprehensive-editor"&gt;Product brief&lt;/label&gt;
+  &lt;span id="comprehensive-editor-label"&gt;Product brief&lt;/span&gt;
   &lt;aeris-editor
     inputId="comprehensive-editor"
+    ariaLabelledBy="comprehensive-editor-label"
     [(value)]="comprehensiveContent"
     [formats]="allFormats"
     minHeight="20rem"
@@ -167,9 +173,10 @@
               [tsCode]="extensionCode"
             >
               <div preview class="field editor-field">
-                <label for="extension-editor">Article draft</label>
+                <span id="extension-editor-label">Article draft</span>
                 <aeris-editor
                   inputId="extension-editor"
+                  ariaLabelledBy="extension-editor-label"
                   [(value)]="extensionContent"
                   [extensions]="wordCountExtension"
                   fluid
@@ -177,9 +184,10 @@
                 <small aria-live="polite">{{ extensionWordCount() }} words</small>
               </div>
               <pre code><code ngNonBindable>&lt;div class="field editor-field"&gt;
-  &lt;label for="extension-editor"&gt;Article draft&lt;/label&gt;
+  &lt;span id="extension-editor-label"&gt;Article draft&lt;/span&gt;
   &lt;aeris-editor
     inputId="extension-editor"
+    ariaLabelledBy="extension-editor-label"
     [(value)]="extensionContent"
     [extensions]="wordCountExtension"
     fluid
@@ -195,9 +203,10 @@
               [tsCode]="toolbarCode"
             >
               <div preview class="field editor-field">
-                <label for="short-summary">Short summary</label>
+                <span id="short-summary-label">Short summary</span>
                 <aeris-editor
                   inputId="short-summary"
+                  ariaLabelledBy="short-summary-label"
                   [(value)]="compactContent"
                   [formats]="inlineFormats"
                   minHeight="8rem"
@@ -205,9 +214,10 @@
                 />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field editor-field"&gt;
-  &lt;label for="short-summary"&gt;Short summary&lt;/label&gt;
+  &lt;span id="short-summary-label"&gt;Short summary&lt;/span&gt;
   &lt;aeris-editor
     inputId="short-summary"
+    ariaLabelledBy="short-summary-label"
     [(value)]="compactContent"
     [formats]="inlineFormats"
     minHeight="8rem"
@@ -314,9 +324,10 @@
               [tsCode]="validationCode"
             >
               <div preview class="field editor-field">
-                <label for="validated-editor">Article body</label>
+                <span id="validated-editor-label">Article body</span>
                 <aeris-editor
                   inputId="validated-editor"
+                  ariaLabelledBy="validated-editor-label"
                   [(value)]="validationContent"
                   required
                   [invalid]="validationInvalid()"
@@ -335,9 +346,10 @@
                 }
               </div>
               <pre code><code ngNonBindable>&lt;div class="field editor-field"&gt;
-  &lt;label for="validated-editor"&gt;Article body&lt;/label&gt;
+  &lt;span id="validated-editor-label"&gt;Article body&lt;/span&gt;
   &lt;aeris-editor
     inputId="validated-editor"
+    ariaLabelledBy="validated-editor-label"
     [(value)]="validationContent"
     required
     [invalid]="validationInvalid()"
@@ -365,18 +377,20 @@
             >
               <div preview class="field-grid editor-state-grid">
                 <div class="field">
-                  <label for="reactive-editor">Reactive Forms</label>
+                  <span id="reactive-editor-label">Reactive Forms</span>
                   <aeris-editor
                     inputId="reactive-editor"
+                    ariaLabelledBy="reactive-editor-label"
                     [formControl]="reactiveContent"
                     minHeight="8rem"
                     fluid
                   />
                 </div>
                 <div class="field">
-                  <label for="template-editor">Template-driven forms</label>
+                  <span id="template-editor-label">Template-driven forms</span>
                   <aeris-editor
                     inputId="template-editor"
+                    ariaLabelledBy="template-editor-label"
                     name="templateEditor"
                     [(ngModel)]="templateContent"
                     minHeight="8rem"
@@ -386,18 +400,20 @@
               </div>
               <pre code><code ngNonBindable>&lt;div class="field-grid editor-state-grid"&gt;
   &lt;div class="field"&gt;
-    &lt;label for="reactive-editor"&gt;Reactive Forms&lt;/label&gt;
+    &lt;span id="reactive-editor-label"&gt;Reactive Forms&lt;/span&gt;
     &lt;aeris-editor
       inputId="reactive-editor"
+      ariaLabelledBy="reactive-editor-label"
       [formControl]="reactiveContent"
       minHeight="8rem"
       fluid
     /&gt;
   &lt;/div&gt;
   &lt;div class="field"&gt;
-    &lt;label for="template-editor"&gt;Template-driven forms&lt;/label&gt;
+    &lt;span id="template-editor-label"&gt;Template-driven forms&lt;/span&gt;
     &lt;aeris-editor
       inputId="template-editor"
+      ariaLabelledBy="template-editor-label"
       name="templateEditor"
       [(ngModel)]="templateContent"
       minHeight="8rem"
@@ -722,8 +738,9 @@
             <code>aria-multiline="true"</code>.
           </li>
           <li>
-            Associate a visible label through <code>inputId</code>, or provide
-            <code>ariaLabel</code> only when no visible label exists.
+            Use <code>ariaLabelledBy</code> to link to the ID of a visible label. The editable
+            textbox is not a native input, so <code>inputId</code> alone does not link a label.
+            Use <code>ariaLabel</code> when no visible label exists.
           </li>
           <li>
             The toolbar uses native buttons inside a labeled <code>role="toolbar"</code>; active

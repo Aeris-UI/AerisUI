@@ -846,8 +846,8 @@ Form controls keep their normal interaction.&lt;/textarea&gt;
             <ng-template appReferenceCell
               ><code>--aeris-drawer-swipe-handle-space</code></ng-template
             ><ng-template appReferenceCell
-              ><span>Reserved space at the draggable edge.</span></ng-template
-            ><ng-template appReferenceCell><code>2rem</code></ng-template>
+              ><span>Space reserved for the handle. Its touch target stays at least 2rem deep.</span></ng-template
+            ><ng-template appReferenceCell><code>1rem</code></ng-template>
           </ng-container>
           <ng-container appReferenceRow>
             <ng-template appReferenceCell><code>--aeris-drawer-width</code></ng-template
@@ -1006,9 +1006,9 @@ Form controls keep their normal interaction.&lt;/textarea&gt;
           For snap points, enable <code>swipeHandle</code> to expose the height slider, or provide
           buttons that call <code>snapTo(point)</code>. The example provides both. Points use the
           available visual viewport, so the sheet stays above an on-screen keyboard; its body
-          scrolls to keep a focused form field visible. The largest snap point defines the maximum
-          height instead of <code>maxHeight</code>. Choose points that leave room for your header
-          and footer. Nested overlays retain their own gestures; only the topmost drawer can be
+          scrolls to keep a focused form field visible. A short snap point grows to fit the header,
+          footer and a usable portion of the body, up to the available height. Points that resolve
+          to the same height share one stop. Nested overlays retain their own gestures; only the topmost drawer can be
           dragged.
         </p>
         <app-reference-table class="api-table keyboard-table" caption="Drawer keyboard support">

@@ -49,12 +49,12 @@
             }
             @if (expandableRows()) {
               <th class="aeris-table__control-cell" scope="col">
-                <span class="aeris-table__sr">Toggle row details</span>
+                <span class="aeris-table__sr">{{ i18n.get('details') }}</span>
               </th>
             }
             @if (selectionMode() && selectionControl() === 'control') {
               <th class="aeris-table__control-cell" scope="col">
-                @if (selectionMode() === 'multiple' && selectionControl() === 'control') {
+                @if (selectionMode() === 'multiple') {
                   <aeris-checkbox
                     size="sm"
                     [checked]="allVisibleRowsSelected()"
@@ -63,7 +63,7 @@
                     (changed)="toggleVisibleRows($event.originalEvent)"
                   />
                 } @else {
-                  <span class="aeris-table__sr">Select row</span>
+                  <span class="aeris-table__sr">{{ rowSelectionAriaLabel() }}</span>
                 }
               </th>
             }
@@ -90,30 +90,22 @@
                     (click)="toggleSort(column, $event)"
                     (keydown)="handleHeaderKeydown(column.field, $event)"
                   >
-                    @if (headerTemplate(); as header) {
-                      <span
-                        class="aeris-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                    <span
+                      class="aeris-table__header-label"
+                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
+                      aerisTooltipEvent="hover"
+                      aerisTooltipTruncatedOnly
+                      [aerisTooltipShowDelay]="300"
+                    >
+                      @if (headerTemplate(); as header) {
                         <ng-container
                           [ngTemplateOutlet]="header.template"
                           [ngTemplateOutletContext]="{ $implicit: column, column }"
                         />
-                      </span>
-                    } @else {
-                      <span
-                        class="aeris-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                      } @else {
                         {{ column.header }}
-                      </span>
-                    }
+                      }
+                    </span>
                     @if (sortIconTemplate(); as customIcon) {
                       <span
                         class="aeris-table__sort-mark"
@@ -140,34 +132,24 @@
                     }
                   </button>
                 } @else {
-                  @if (headerTemplate(); as header) {
-                    <span
-                      class="aeris-table__header-label"
-                      [attr.tabindex]="reorderableColumns() ? 0 : null"
-                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                      aerisTooltipEvent="hover"
-                      aerisTooltipTruncatedOnly
-                      [aerisTooltipShowDelay]="300"
-                      (keydown)="handleHeaderKeydown(column.field, $event)"
-                    >
+                  <span
+                    class="aeris-table__header-label"
+                    [attr.tabindex]="reorderableColumns() ? 0 : null"
+                    [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
+                    aerisTooltipEvent="hover"
+                    aerisTooltipTruncatedOnly
+                    [aerisTooltipShowDelay]="300"
+                    (keydown)="handleHeaderKeydown(column.field, $event)"
+                  >
+                    @if (headerTemplate(); as header) {
                       <ng-container
                         [ngTemplateOutlet]="header.template"
                         [ngTemplateOutletContext]="{ $implicit: column, column }"
                       />
-                    </span>
-                  } @else {
-                    <span
-                      class="aeris-table__header-label"
-                      [attr.tabindex]="reorderableColumns() ? 0 : null"
-                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                      aerisTooltipEvent="hover"
-                      aerisTooltipTruncatedOnly
-                      [aerisTooltipShowDelay]="300"
-                      (keydown)="handleHeaderKeydown(column.field, $event)"
-                    >
+                    } @else {
                       {{ column.header }}
-                    </span>
-                  }
+                    }
+                  </span>
                 }
                 @if (resizableColumns() && columnIndex < columns().length - 1) {
                   <span
@@ -175,11 +157,11 @@
                     role="separator"
                     tabindex="0"
                     aria-orientation="vertical"
-                    [attr.aria-label]="'Resize ' + column.header + ' column'"
+                    [attr.aria-label]="i18n.format('resizeColumn', { column: column.header })"
                     [attr.aria-valuemin]="resizeHandleValues()[columnIndex]?.min"
                     [attr.aria-valuemax]="resizeHandleValues()[columnIndex]?.max"
                     [attr.aria-valuenow]="resizeHandleValues()[columnIndex]?.now"
-                    [attr.aria-valuetext]="column.width || 'Automatic width'"
+                    [attr.aria-valuetext]="column.width || i18n.get('automaticWidth')"
                     [attr.data-resizing]="resizingField() === column.field ? true : null"
                     (pointerdown)="handleResizeStart(column.field, columnIndex, $event)"
                     (keydown)="handleResizeKeydown(column.field, $event)"
@@ -223,7 +205,7 @@
                 >
                   @if (column.filterable !== false) {
                     <label>
-                      <span class="aeris-table__sr">Filter {{ column.header }}</span>
+                      <span class="aeris-table__sr">{{ i18n.format('filterColumn', { column: column.header }) }}</span>
                       <input
                         type="search"
                         [value]="columnFilterValue(column.field)"
@@ -290,16 +272,16 @@
                 "
                 [attr.data-selected]="isSelected(row) || null"
                 [attr.data-expanded]="isExpanded(row) || null"
-                [attr.data-context-menu-active]="isContextMenuRow(row) || null"
+                [attr.data-context-menu-active]="contextMenuRowKey() === rowKey(row) || null"
                 [attr.data-context-menu-disabled]="
-                  contextMenuRowDisabled(row, first() + rowIndex) || null
+                  contextMenuRowDisabled(row, pageStart() + rowIndex) || null
                 "
                 [attr.tabindex]="rowNavigation() ? 0 : null"
                 [class.aeris-table__selectable-row]="
                   selectionMode() && selectionControl() === 'row'
                 "
                 (click)="handleRowClick(row, $event)"
-                (contextmenu)="handleRowContextMenu(row, first() + rowIndex, $event)"
+                (contextmenu)="handleRowContextMenu(row, pageStart() + rowIndex, $event)"
                 (dblclick)="handleRowDoubleClick($event)"
                 (keydown)="handleRowKeydown($event, row)"
               >
@@ -309,7 +291,7 @@
                       type="button"
                       class="aeris-table__icon-button aeris-table__row-reorder"
                       [disabled]="!rowReorderEnabled() || rowReorderIsDisabled(row, rowIndex)"
-                      [attr.aria-label]="rowReorderAriaLabel() + ' ' + (rowIndex + 1)"
+                      [attr.aria-label]="i18n.format('rowNumber', { label: rowReorderAriaLabel(), number: rowIndex + 1 })"
                       [attr.aria-describedby]="tableId + '-reorder-help'"
                       [attr.aria-pressed]="pickedRowKey() === rowKey(row)"
                       (pointerdown)="startRowReorder(rowIndex, $event)"
@@ -351,11 +333,11 @@
                       (click)="toggleExpanded(row)"
                     >
                       @if (toggleIconTemplate(); as customIcon) {
-                        <span aria-hidden="true" data-aeris-custom-icon
+                        <span class="aeris-table-toggle-icon" aria-hidden="true" data-aeris-custom-icon
                           ><ng-container [ngTemplateOutlet]="customIcon"
                         /></span>
                       } @else {
-                        <span aerisInternalIcon="chevron" aria-hidden="true"></span>
+                        <span class="aeris-table-toggle-icon" aerisInternalIcon="chevron" aria-hidden="true"></span>
                       }
                     </button>
                   </td>
@@ -405,18 +387,16 @@
                         @if (editorTemplate(); as customEditor) {
                           <ng-container
                             [ngTemplateOutlet]="customEditor.template"
-                            [ngTemplateOutletContext]="editorContext()"
+                            [ngTemplateOutletContext]="context"
                           />
                         } @else {
                           <input
+                            #cellInput
                             class="aeris-table__cell-editor"
                             type="text"
-                            [attr.aria-label]="'Edit ' + column.header"
-                            [value]="editValue()"
-                            (input)="
-                              editorContext()?.editor.value.set($any($event.target).value)
-                            "
-                            (keydown)="handleEditKeydown($event, row, column.field)"
+                            [attr.aria-label]="i18n.format('editColumn', { column: column.header })"
+                            [value]="context.editor.value()"
+                            (input)="context.editor.value.set(cellInput.value)"
                             (blur)="commitCellEdit($event, row, column.field)"
                           />
                         }
@@ -439,7 +419,7 @@
                               value: value(row, column.field),
                               row,
                               column,
-                              rowIndex: first() + rowIndex,
+                              rowIndex: pageStart() + rowIndex,
                             }"
                           />
                         } @else {
@@ -464,7 +444,7 @@
                         [ngTemplateOutletContext]="{
                           $implicit: row,
                           row,
-                          rowIndex: first() + rowIndex,
+                          rowIndex: pageStart() + rowIndex,
                         }"
                       />
                     } @else {
@@ -489,6 +469,7 @@
     }}</span>
   }
   @if (paginator()) {
+    @let settings = paginatorSettings();
     <aeris-paginator
       [ariaLabel]="paginatorAriaLabel()"
       [(first)]="first"
@@ -497,6 +478,18 @@
       [pageLinkSize]="pageLinkSize()"
       [rowsPerPageOptions]="rowsPerPageOptions()"
       [appendTo]="paginatorDropdownAppendTo()"
+      [viewportMargin]="settings.viewportMargin"
+      [rowsPerPageLabel]="settings.rowsPerPageLabel"
+      [rowsPerPageLabelVisibility]="settings.rowsPerPageLabelVisibility"
+      [showCurrentPageReport]="settings.showCurrentPageReport"
+      [showFirstLastButtons]="settings.showFirstLastButtons"
+      [responsive]="settings.responsive"
+      [currentPageReportTemplate]="settings.currentPageReportTemplate"
+      [firstAriaLabel]="settings.firstAriaLabel"
+      [previousAriaLabel]="settings.previousAriaLabel"
+      [nextAriaLabel]="settings.nextAriaLabel"
+      [lastAriaLabel]="settings.lastAriaLabel"
+      [pageAriaLabel]="settings.pageAriaLabel"
       (page)="handlePage($event)"
     />
   }

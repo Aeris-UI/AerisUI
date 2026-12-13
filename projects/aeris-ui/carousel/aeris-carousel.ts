@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   Component,
@@ -18,6 +18,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { carouselMessages } from './aeris-carousel.messages';
 
 export type AerisCarouselOrientation = 'horizontal' | 'vertical';
 export type AerisCarouselChangeReason =
@@ -78,7 +79,7 @@ export class AerisCarouselFooterTemplate {
     <section
       class="aeris-carousel"
       [attr.aria-label]="ariaLabel()"
-      [attr.aria-roledescription]="'carousel'"
+      [attr.aria-roledescription]="i18n.get('role')"
     >
       <ng-template #indicatorList>
         <div
@@ -247,10 +248,18 @@ export class AerisCarousel<T = unknown> {
   readonly pauseOnHover = input(true, { transform: booleanAttribute });
   readonly orientation = input<AerisCarouselOrientation>('horizontal');
   readonly verticalViewportHeight = input('20rem');
-  readonly ariaLabel = input('Carousel');
-  readonly indicatorAriaLabel = input('Carousel pages');
-  readonly previousAriaLabel = input('Previous items');
-  readonly nextAriaLabel = input('Next items');
+  protected readonly i18n = ɵaerisMessages('carousel', carouselMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly indicatorAriaLabelOverride = input<string>(undefined, { alias: 'indicatorAriaLabel' });
+  readonly indicatorAriaLabel = this.i18n.text(
+    'indicatorAriaLabel',
+    this.indicatorAriaLabelOverride,
+  );
+  readonly previousAriaLabelOverride = input<string>(undefined, { alias: 'previousAriaLabel' });
+  readonly previousAriaLabel = this.i18n.text('previousAriaLabel', this.previousAriaLabelOverride);
+  readonly nextAriaLabelOverride = input<string>(undefined, { alias: 'nextAriaLabel' });
+  readonly nextAriaLabel = this.i18n.text('nextAriaLabel', this.nextAriaLabelOverride);
 
   readonly pageChanged = output<AerisCarouselPageEvent>();
 
@@ -305,7 +314,7 @@ export class AerisCarousel<T = unknown> {
   protected readonly indicators = computed(() =>
     Array.from({ length: this.pageCount() }, (_, page) => ({
       page,
-      label: `Show items ${this.indicatorRange(page)}`,
+      label: this.indicatorLabel(page),
     })),
   );
   protected readonly previousDisabled = computed(
@@ -540,13 +549,13 @@ export class AerisCarousel<T = unknown> {
     return amount * rootSize;
   }
 
-  private indicatorRange(page: number): string {
+  private indicatorLabel(page: number): string {
     const first = Math.min(
       page * this.resolvedSettings().numScroll,
       Math.max(0, this.value().length - this.visibleCount()),
     );
     const last = Math.min(this.value().length, first + this.visibleCount());
-    return `${first + 1} to ${last}`;
+    return this.i18n.format('showItems', { first: first + 1, last });
   }
 
   private isRtl(): boolean {

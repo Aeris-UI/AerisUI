@@ -16,13 +16,27 @@ export const AERIS_COMPATIBILITY: readonly AerisCompatibilityEntry[] = [
   {
     aeris: '22.x',
     angular: '22.x',
-    status: 'Alpha',
+    status: 'Beta',
     notes:
       'Aeris 22 requires Angular 22.0.6 or newer. This line is under active development and is not production ready.',
   },
 ];
 
 export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
+  {
+    version: '22.0.0-beta.0',
+    date: '13 December 2026',
+    status: 'Beta',
+    changes: [
+      'Choose quick setup, customize a theme or import a Design Lab export with ng add. Use configure to update generated settings and doctor to check an installation.',
+      'Configure built-in English messages and locale through provideAerisI18n. Local labels take precedence, and changing the language updates open controls.',
+      'Use responsive pagination in Paginator, Table and TreeTable. Both tables accept paginatorOptions and clamp the local page when the data shrinks.',
+      'Choose system, standard or enhanced control contrast and preview field boundaries in Design Lab.',
+      'Improve keyboard navigation, focus restoration, forced colors and accessible names in overlays, menus and form controls.',
+      'Keep long labels, rating scales, passwords and bottom drawers usable in constrained layouts.',
+      'Angular support remains >=22.0.6 <23.0.0. Template bindings are preserved. See Updating for TypeScript signal types and generated theme CSS.',
+    ],
+  },
   {
     version: '22.0.0-alpha.15',
     date: '7 December 2026',

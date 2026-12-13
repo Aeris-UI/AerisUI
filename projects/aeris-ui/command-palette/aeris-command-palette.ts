@@ -21,6 +21,7 @@ import { AerisDialogModule } from '@aeris-ui/core/dialog';
 import { AerisInputTextDirective } from '@aeris-ui/core/input-text';
 import { AerisIconFieldComponent, AerisIconStartDirective } from '@aeris-ui/core/icon-field';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   boundarySelectValue,
   filterSelectOptions,
@@ -28,6 +29,7 @@ import {
   nextEnabledSelectValue,
   type AerisAppendTo,
 } from '@aeris-ui/core';
+import { commandPaletteMessages } from './aeris-command-palette.messages';
 
 export interface AerisCommandPaletteCommand {
   readonly id: string;
@@ -117,15 +119,33 @@ export class AerisCommandPaletteComponent {
   readonly filter = input(true, { transform: booleanAttribute });
   readonly loading = input(false, { transform: booleanAttribute });
   readonly closeOnExecute = input(true, { transform: booleanAttribute });
-  readonly title = input('Commands');
-  readonly searchAriaLabel = input('Search commands');
-  readonly resultsAriaLabel = input('Command results');
-  readonly placeholder = input('Search commands…');
-  readonly emptyMessage = input('No commands found');
-  readonly loadingMessage = input('Loading commands');
-  readonly resultsLabel = input('results');
-  readonly helpText = input('Use arrow keys to navigate and Enter to run.');
-  readonly closeAriaLabel = input('Close command palette');
+  protected readonly i18n = ɵaerisMessages('commandPalette', commandPaletteMessages);
+  readonly titleOverride = input<string>(undefined, { alias: 'title' });
+  readonly title = this.i18n.text('title', this.titleOverride);
+  readonly searchAriaLabelOverride = input<string>(undefined, { alias: 'searchAriaLabel' });
+  readonly searchAriaLabel = this.i18n.text(
+    'searchAriaLabel',
+    this.searchAriaLabelOverride,
+    'search',
+  );
+  readonly resultsAriaLabelOverride = input<string>(undefined, { alias: 'resultsAriaLabel' });
+  readonly resultsAriaLabel = this.i18n.text('resultsAriaLabel', this.resultsAriaLabelOverride);
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride, 'search');
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
+  readonly loadingMessage = this.i18n.text(
+    'loadingMessage',
+    this.loadingMessageOverride,
+    'loading',
+  );
+  readonly resultsLabelOverride = input<string>(undefined, { alias: 'resultsLabel' });
+  readonly resultsLabel = this.i18n.text('resultsLabel', this.resultsLabelOverride);
+  readonly helpTextOverride = input<string>(undefined, { alias: 'helpText' });
+  readonly helpText = this.i18n.text('helpText', this.helpTextOverride);
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly width = input('38rem');
   readonly appendTo = input<AerisAppendTo>();
   readonly autoFocus = input(true, { transform: booleanAttribute });
@@ -165,6 +185,7 @@ export class AerisCommandPaletteComponent {
       this.filter() ? this.query() : '',
       ['label', 'description', 'group'],
       'contains',
+      this.i18n.locale(),
     );
   });
   private readonly optionGroups = computed(() => groupSelectOptions(this.filteredOptions()));
@@ -210,7 +231,10 @@ export class AerisCommandPaletteComponent {
       ? this.loadingMessage()
       : !this.filteredOptions().length
         ? this.emptyMessage()
-        : `${this.filteredOptions().length} ${this.resultsLabel()}`,
+        : this.i18n.format('resultCount', {
+            count: this.filteredOptions().length,
+            label: this.resultsLabel(),
+          }),
   );
 
   constructor() {

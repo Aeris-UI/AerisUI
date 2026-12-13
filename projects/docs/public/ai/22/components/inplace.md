@@ -2,7 +2,7 @@
 
 > Switch between a compact display and lazily rendered content with controlled state and accessible focus management.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/inplace`
 - Human-readable documentation: [https://aeris-ui.dev/components/inplace](https://aeris-ui.dev/components/inplace)
@@ -347,7 +347,7 @@ export class InplaceInputDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="Edit profile name">
+  <aeris-inplace>
     <ng-template aerisInplaceDisplay>
       <span>
         Name:
@@ -440,7 +440,7 @@ export class InplaceMediaDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="View Milo's profile" closable>
+  <aeris-inplace closable>
     <ng-template aerisInplaceDisplay>
       <span class="inplace-photo-trigger">
         <img ngSrc="/puppies/puppy1.jpg" width="120" height="80" alt="" />

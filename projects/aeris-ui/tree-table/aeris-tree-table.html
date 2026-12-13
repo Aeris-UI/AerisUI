@@ -74,14 +74,14 @@
                     (click)="toggleSort(column, $event)"
                     (keydown)="handleHeaderKeydown(column.field, $event)"
                   >
-                    @if (headerTemplate(); as customHeader) {
-                      <span
-                        class="aeris-tree-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                    <span
+                      class="aeris-tree-table__header-label"
+                      [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
+                      aerisTooltipEvent="hover"
+                      aerisTooltipTruncatedOnly
+                      [aerisTooltipShowDelay]="300"
+                    >
+                      @if (headerTemplate(); as customHeader) {
                         <ng-container
                           [ngTemplateOutlet]="customHeader.template"
                           [ngTemplateOutletContext]="{
@@ -90,18 +90,10 @@
                             sort: sortDirection(column.field),
                           }"
                         />
-                      </span>
-                    } @else {
-                      <span
-                        class="aeris-tree-table__header-label"
-                        [aerisTooltip]="showOverflowTooltip() ? column.header : ''"
-                        aerisTooltipEvent="hover"
-                        aerisTooltipTruncatedOnly
-                        [aerisTooltipShowDelay]="300"
-                      >
+                      } @else {
                         {{ column.header }}
-                      </span>
-                    }
+                      }
+                    </span>
                     @if (sortIconTemplate(); as customIcon) {
                       <span
                         class="aeris-tree-table__sort-mark"
@@ -153,11 +145,11 @@
                     role="separator"
                     tabindex="0"
                     aria-orientation="vertical"
-                    [attr.aria-label]="'Resize ' + column.header + ' column'"
+                    [attr.aria-label]="i18n.format('resizeColumn', { column: column.header })"
                     [attr.aria-valuemin]="resizeHandleValues()[columnIndex]?.min"
                     [attr.aria-valuemax]="resizeHandleValues()[columnIndex]?.max"
                     [attr.aria-valuenow]="resizeHandleValues()[columnIndex]?.now"
-                    [attr.aria-valuetext]="column.width || 'Automatic width'"
+                    [attr.aria-valuetext]="column.width || i18n.get('automaticWidth')"
                     [attr.data-resizing]="resizingField() === column.field ? true : null"
                     (pointerdown)="handleResizeStart(column.field, columnIndex, $event)"
                     (keydown)="handleResizeKeydown(column.field, $event)"
@@ -177,7 +169,7 @@
                 >
                   @if (column.filterable !== false) {
                     <label>
-                      <span class="aeris-tree-table__sr">Filter {{ column.header }}</span>
+                      <span class="aeris-tree-table__sr">{{ i18n.format('filterColumn', { column: column.header }) }}</span>
                       <input
                         type="search"
                         [value]="columnFilterValue(column.field)"
@@ -303,11 +295,11 @@
                             }
                           } @else {
                             @if (toggleIconTemplate(); as customIcon) {
-                              <span aria-hidden="true" data-aeris-custom-icon>
+                              <span class="aeris-table-toggle-icon" aria-hidden="true" data-aeris-custom-icon>
                                 <ng-container [ngTemplateOutlet]="customIcon" />
                               </span>
                             } @else {
-                              <span aerisInternalIcon="chevron" aria-hidden="true"></span>
+                              <span class="aeris-table-toggle-icon" aerisInternalIcon="chevron" aria-hidden="true"></span>
                             }
                           }
                         </button>
@@ -331,18 +323,16 @@
                           @if (editorTemplate(); as customEditor) {
                             <ng-container
                               [ngTemplateOutlet]="customEditor.template"
-                              [ngTemplateOutletContext]="editorContext()"
+                              [ngTemplateOutletContext]="context"
                             />
                           } @else {
                             <input
+                              #cellInput
                               class="aeris-tree-table__editor"
                               type="text"
                               [value]="editValue()"
-                              [attr.aria-label]="'Edit ' + column.header"
-                              (input)="
-                                editorContext()?.editor.value.set($any($event.target).value)
-                              "
-                              (keydown)="handleEditKeydown(entry, column, $event)"
+                              [attr.aria-label]="i18n.format('editColumn', { column: column.header })"
+                              (input)="context.editor.value.set(cellInput.value)"
                               (blur)="commitEdit(entry, column, $event)"
                             />
                           }
@@ -383,6 +373,7 @@
   </div>
 
   @if (paginator()) {
+    @let settings = paginatorSettings();
     <aeris-paginator
       [ariaLabel]="paginatorAriaLabel()"
       [(first)]="first"
@@ -391,6 +382,18 @@
       [pageLinkSize]="pageLinkSize()"
       [rowsPerPageOptions]="rowsPerPageOptions()"
       [appendTo]="paginatorDropdownAppendTo()"
+      [viewportMargin]="settings.viewportMargin"
+      [rowsPerPageLabel]="settings.rowsPerPageLabel"
+      [rowsPerPageLabelVisibility]="settings.rowsPerPageLabelVisibility"
+      [showCurrentPageReport]="settings.showCurrentPageReport"
+      [showFirstLastButtons]="settings.showFirstLastButtons"
+      [responsive]="settings.responsive"
+      [currentPageReportTemplate]="settings.currentPageReportTemplate"
+      [firstAriaLabel]="settings.firstAriaLabel"
+      [previousAriaLabel]="settings.previousAriaLabel"
+      [nextAriaLabel]="settings.nextAriaLabel"
+      [lastAriaLabel]="settings.lastAriaLabel"
+      [pageAriaLabel]="settings.pageAriaLabel"
       (page)="handlePage($event)"
     />
   }

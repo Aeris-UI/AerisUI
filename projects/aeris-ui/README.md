@@ -3,34 +3,27 @@
 Angular 22 UI components with accessible behavior, signal-based APIs, secondary entry points,
 and CSS custom property theming.
 
-> **Prerelease:** Aeris UI is alpha software and is not production ready. Pin the exact prerelease
+> **Prerelease:** Aeris UI is beta software and is not production ready. Pin the exact prerelease
 > version and review the changelog when updating.
 
 The package is available on npm as [`@aeris-ui/core`](https://www.npmjs.com/package/@aeris-ui/core).
 
 ## Setup
 
-CodeBlock has an optional [Shiki](https://shiki.style/) peer dependency:
-
-```bash
-npm install shiki
-```
-
-Install it only when importing `@aeris-ui/core/code-block`. Highlighting is lazy-loaded;
-other Aeris components do not require or load Shiki.
-
 Use the Angular initializer for guided or reproducible setup:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15
+ng add @aeris-ui/core@22.0.0-beta.0
 ```
 
-It configures an application project, theme or custom palette seeds, built-in density and corners,
-light/dark support, runtime or build-time theming, mode persistence, initial direction, style order,
-and framework detection. Use a schema-backed setup file for repeatable installation:
+Choose **Quick setup** for Monochrome, medium density, rounded corners and system preferences.
+**Customize** lets you choose a brand color, five palette seeds or a preset, runtime or generated
+CSS, contrast, direction and optional dependencies. Use Space to select features and Esc to go back.
+For **Import**, place a [Design Lab](https://aeris-ui.dev/design-lab) export or a setup file at the
+workspace root. The following command also works without a terminal:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15 --config=aeris.setup.json
+ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json
 ```
 
 ```json
@@ -46,6 +39,18 @@ ng add @aeris-ui/core@22.0.0-alpha.15 --config=aeris.setup.json
   "direction": "ltr"
 }
 ```
+
+For automated installs, pass `--skip-prompts` with flags such as `--brand="#265ea8"`,
+`--control-contrast=enhanced` or `--features=chart,editor,code-block`. No optional peers are added
+unless selected. After setup:
+
+```bash
+ng generate @aeris-ui/core:doctor
+ng generate @aeris-ui/core:configure --density=compact
+```
+
+The first command reports setup issues without writing files. The second updates a generated
+configuration. If you have customized the generated files, edit them directly instead.
 
 For manual runtime setup:
 
@@ -70,6 +75,20 @@ theme, or provide a custom `AerisThemeOverride` when the application needs its o
 @import '@aeris-ui/core/styles/aeris.css';
 @import '@aeris-ui/core/styles/controls.css';
 ```
+
+## Optional features
+
+Install only the peers for the entry points you use. Keep all Lexical packages on the same version.
+
+| Entry point | Peer dependencies |
+| --- | --- |
+| `@aeris-ui/core/chart` | Chart.js `^4.5.1` |
+| `@aeris-ui/core/code-block` | Shiki `^4.6.0` (highlighting loads lazily) |
+| `@aeris-ui/core/editor` | Lexical and its companion packages `^0.49.0` |
+
+See the [installation guide](https://aeris-ui.dev/guides/installation) for the commands.
+For [localization](https://aeris-ui.dev/guides/i18n), English is built in. Register
+`provideAerisI18n` from `@aeris-ui/core` to supply translated messages and a locale.
 
 ## Tailwind CSS and Bootstrap
 
@@ -209,6 +228,12 @@ Ordinary text stays achromatic through `--aeris-text`, `--aeris-text-2`, and
 states. Use contrast-aware tokens such as `--aeris-primary-text` or `--aeris-success-text`
 when colored text is intentional, and paired tokens such as `--aeris-on-primary` for content
 on filled semantic backgrounds.
+
+Control contrast is independent of palette and light/dark mode. The default, `system`, follows
+`prefers-contrast: more` and otherwise uses the subtle `standard` treatment. If a field needs
+a visible edge to be identifiable, use `provideAeris({ controlContrast: 'enhanced' })` or set
+`data-aeris-control-contrast="enhanced"` on a CSS theme root. Check custom surfaces and
+transparent backgrounds in context; these controls do not change decorative card borders.
 
 ```ts
 const theme = inject(AerisThemeService);

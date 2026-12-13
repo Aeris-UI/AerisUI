@@ -138,6 +138,27 @@
 
         <aeris-card padding="lg">
           <fieldset>
+            <legend>Control contrast</legend>
+            <p>System follows your device’s preference for stronger boundaries.</p>
+            <div role="group" aria-label="Preview control contrast">
+              @for (item of contrastOptions; track item.id) {
+                <button
+                  aerisButton
+                  type="button"
+                  size="sm"
+                  [variant]="controlContrast() === item.id ? 'solid' : 'ghost'"
+                  [attr.aria-pressed]="controlContrast() === item.id"
+                  (click)="controlContrast.set(item.id)"
+                >
+                  {{ item.name }}
+                </button>
+              }
+            </div>
+          </fieldset>
+        </aeris-card>
+
+        <aeris-card padding="lg">
+          <fieldset>
             <legend>Density</legend>
             <p>Adjust control height, spacing, icons, and item rhythm together.</p>
             <div role="group" aria-label="Component density">
@@ -379,10 +400,12 @@
         <header class="design-lab__contrast-heading">
           <div>
             <p>Accessibility report</p>
-            <h3 id="contrast-report-title">Contrast across the complete theme.</h3>
+            <h3 id="contrast-report-title">Contrast across theme surfaces.</h3>
             <span>
               Live WCAG 2.2 AA checks cover text, semantic states, focus indicators, borders, and
-              control boundaries in both color schemes.
+              control boundaries in both color schemes. Field edges use the {{ previewContrast() }}
+              setting. When an edge identifies an empty field, aim for at least 3:1. Switch
+              control contrast above to compare results.
             </span>
           </div>
           <div class="design-lab__contrast-actions">
@@ -607,12 +630,16 @@
       >
     </header>
     <p class="design-lab__handoff-note">
-      Already using Aeris? Keep your existing providers and stylesheet imports; update only the
-      theme configuration.
+      For a new app, download the setup file to your workspace root and run
+      <code>{{ setupCommand }}</code>. Already using Aeris?
+      Keep your providers and stylesheet imports; update only the theme configuration.
     </p>
     <div class="design-lab__workflow">
       <button aerisButton type="button" size="sm" (click)="downloadTheme()">
         Export theme JSON
+      </button>
+      <button aerisButton type="button" size="sm" variant="outline" (click)="downloadTheme('aeris.setup.json')">
+        Download setup file
       </button>
       <button aerisButton type="button" size="sm" variant="ghost" (click)="clearDraft()">
         Clear saved draft

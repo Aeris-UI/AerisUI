@@ -6,6 +6,7 @@ import {
   type AerisSemanticToneName,
   type AerisTheme,
   type AerisThemeMode,
+  type AerisControlContrast,
   type AerisThemeOverride,
   type AerisThemeScheme,
 } from '@aeris-ui/core/theming';
@@ -37,6 +38,8 @@ export const LAB_SCHEME_KEYS = [
   'text3',
   'border',
   'borderStrong',
+  'controlBorder',
+  'controlBorderEnhanced',
   'focus',
   'shadowXs',
   'shadowSm',
@@ -46,6 +49,7 @@ export const LAB_SCHEME_KEYS = [
 
 export interface LabThemeDocument {
   readonly version: 1;
+  readonly controlContrast: AerisControlContrast;
   readonly mode: AerisThemeMode;
   readonly theme: AerisThemeOverride;
 }
@@ -111,8 +115,8 @@ function compactScheme(scheme: AerisThemeScheme): AerisThemeScheme {
   return { ...values, ...(Object.keys(tones).length ? { tones } : {}) };
 }
 
-export function labThemeDocument(theme: AerisTheme, mode: AerisThemeMode): LabThemeDocument {
-  return { version: 1, mode, theme: labThemeOverride(theme) };
+export function labThemeDocument(theme: AerisTheme, mode: AerisThemeMode, controlContrast: AerisControlContrast = 'system'): LabThemeDocument {
+  return { version: 1, mode, controlContrast, theme: labThemeOverride(theme) };
 }
 
 /** Only JSON data is accepted; imports are never evaluated as JavaScript or TypeScript. */
@@ -127,10 +131,13 @@ export function parseLabThemeDocument(source: string): LabThemeDocument {
   const document = record(value, 'document');
   const wrapped = Object.hasOwn(document, 'theme');
   if (wrapped) {
-    keys(document, ['version', 'mode', 'theme'], 'document');
+    keys(document, ['version', 'mode', 'controlContrast', 'theme'], 'document');
     if (document['version'] !== 1)
       throw new Error('This Design Lab document version is not supported.');
   }
+  const controlContrast = wrapped ? document['controlContrast'] ?? 'system' : 'system';
+  if (controlContrast !== 'system' && controlContrast !== 'standard' && controlContrast !== 'enhanced')
+    throw new Error('Choose system, standard, or enhanced control contrast.');
   const mode = wrapped ? document['mode'] : 'system';
   if (mode !== 'system' && mode !== 'light' && mode !== 'dark')
     throw new Error('mode must be system, light, or dark.');
@@ -207,7 +214,7 @@ export function parseLabThemeDocument(source: string): LabThemeDocument {
     (issue) => issue.code !== 'contrast-failed',
   );
   if (invalid) throw new Error(invalid.message);
-  return { version: 1, mode, theme: override };
+  return { version: 1, mode, controlContrast, theme: override };
 }
 
 function record(value: unknown, path: string): Record<string, unknown> {

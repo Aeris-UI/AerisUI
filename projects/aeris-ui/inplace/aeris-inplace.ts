@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -14,6 +14,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { inplaceMessages } from './aeris-inplace.messages';
 
 export type AerisInplaceChangeReason = 'display' | 'close' | 'escape' | 'api';
 export type AerisInplaceAriaLive = 'off' | 'polite' | 'assertive';
@@ -134,12 +135,15 @@ export class AerisInplace {
   private readonly closeCallback = (): void => this.deactivate();
 
   readonly active = model(false);
-  readonly label = input('Show content');
+  protected readonly i18n = ɵaerisMessages('inplace', inplaceMessages);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = this.i18n.text('label', this.labelOverride);
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly closable = input(false, { transform: booleanAttribute });
   readonly autofocusContent = input(true, { transform: booleanAttribute });
   readonly closeOnEscape = input(true, { transform: booleanAttribute });
-  readonly closeAriaLabel = input('Close content');
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly contentId = input(this.generatedContentId);
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');

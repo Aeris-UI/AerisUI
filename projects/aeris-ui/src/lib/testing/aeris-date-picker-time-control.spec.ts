@@ -4,6 +4,7 @@ import { ɵAerisDatePickerTimeControl } from '../../../date-picker/aeris-date-pi
 async function createControl(value = 15, step = 1) {
   const fixture = TestBed.createComponent(ɵAerisDatePickerTimeControl);
   fixture.componentRef.setInput('value', value);
+  fixture.componentRef.setInput('digits', new Intl.NumberFormat('en', { minimumIntegerDigits: 2 }));
   fixture.componentRef.setInput('label', 'Minute');
   fixture.componentRef.setInput('labelId', 'test-minute');
   fixture.componentRef.setInput('step', step);

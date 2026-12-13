@@ -15,7 +15,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    title: 'Aeris UI Alpha - Angular component library',
+    title: 'Aeris UI - Angular component library',
     loadComponent: () => import('./pages/home.page').then((page) => page.HomePage),
   },
   {
@@ -65,6 +65,12 @@ export const routes: Routes = [
     title: 'Icons - Aeris UI',
     loadComponent: () => import('./pages/guides/guide.page').then((page) => page.GuidePage),
     data: { guideId: 'icons' },
+  },
+  {
+    path: 'guides/i18n',
+    title: 'Internationalization - Aeris UI',
+    loadComponent: () => import('./pages/guides/guide.page').then((page) => page.GuidePage),
+    data: { guideId: 'i18n' },
   },
   {
     path: 'guides/rtl',

@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -17,6 +17,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { treeMessages } from './aeris-tree.messages';
 
 export type AerisTreeSelectionMode = 'single' | 'multiple' | 'checkbox';
 export type AerisTreeDropPosition = 'before' | 'inside' | 'after';
@@ -197,9 +198,7 @@ let treeId = 0;
       } @else if (renderedNodes().length) {
         @if (dragDrop()) {
           <p class="aeris-tree__visually-hidden" [id]="dragHelpId">
-            Reorder the focused node with Alt plus Arrow Up or Arrow Down. Use Alt plus Arrow Right
-            to move it into the previous branch, or Alt plus Arrow Left to move it out of its
-            parent.
+            {{ i18n.get('reorderHelp') }}
           </p>
         }
         <div
@@ -340,13 +339,43 @@ export class AerisTree<TData = unknown> {
   readonly loading = input(false, { transform: booleanAttribute });
   readonly loadingKeys = input<readonly string[]>([]);
   readonly dragDrop = input(false, { transform: booleanAttribute });
-  readonly ariaLabel = input('Tree');
-  readonly filterPlaceholder = input('Search tree');
-  readonly filterAriaLabel = input('Search tree');
-  readonly filterClearAriaLabel = input('Clear search');
-  readonly emptyMessage = input('No tree nodes available');
-  readonly emptyFilterMessage = input('No matching nodes');
-  readonly loadingMessage = input('Loading tree');
+  protected readonly i18n = ɵaerisMessages('tree', treeMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly filterPlaceholderOverride = input<string>(undefined, { alias: 'filterPlaceholder' });
+  readonly filterPlaceholder = this.i18n.text(
+    'filterPlaceholder',
+    this.filterPlaceholderOverride,
+    'search',
+  );
+  readonly filterAriaLabelOverride = input<string>(undefined, { alias: 'filterAriaLabel' });
+  readonly filterAriaLabel = this.i18n.text(
+    'filterAriaLabel',
+    this.filterAriaLabelOverride,
+    'search',
+  );
+  readonly filterClearAriaLabelOverride = input<string>(undefined, {
+    alias: 'filterClearAriaLabel',
+  });
+  readonly filterClearAriaLabel = this.i18n.text(
+    'filterClearAriaLabel',
+    this.filterClearAriaLabelOverride,
+    'clear',
+  );
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly emptyFilterMessageOverride = input<string>(undefined, { alias: 'emptyFilterMessage' });
+  readonly emptyFilterMessage = this.i18n.text(
+    'emptyFilterMessage',
+    this.emptyFilterMessageOverride,
+    'noMatches',
+  );
+  readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
+  readonly loadingMessage = this.i18n.text(
+    'loadingMessage',
+    this.loadingMessageOverride,
+    'loading',
+  );
 
   readonly selectionChanged = output<AerisTreeSelectionEvent<TData>>();
   readonly nodeSelected = output<AerisTreeSelectionEvent<TData>>();
@@ -372,7 +401,10 @@ export class AerisTree<TData = unknown> {
   protected readonly dragHelpId = `${this.resolvedTreeId}-drag-help`;
 
   private readonly structure = computed(() =>
-    this.buildStructure(this.value(), this.filterValue().trim().toLocaleLowerCase()),
+    this.buildStructure(
+      this.value(),
+      this.filterValue().trim().toLocaleLowerCase(this.i18n.locale()),
+    ),
   );
   private readonly resolvedActiveKey = computed(() => {
     const nodes = this.structure();
@@ -555,7 +587,7 @@ export class AerisTree<TData = unknown> {
       originalEvent.dataTransfer.effectAllowed = 'move';
       originalEvent.dataTransfer.setData('text/plain', entry.key);
     }
-    this.dragAnnouncement.set(`Moving ${entry.node.label}.`);
+    this.dragAnnouncement.set(this.i18n.format('moving', { label: entry.node.label }));
   }
 
   protected handleDragOver(originalEvent: DragEvent, entry: TreeRenderedEntry<TData>): void {
@@ -660,7 +692,9 @@ export class AerisTree<TData = unknown> {
     if (position === 'inside' && !this.expandedKeys().includes(targetKey)) {
       this.expandedKeys.set([...this.expandedKeys(), targetKey]);
     }
-    this.dragAnnouncement.set(`${source.label} moved ${position} ${target.label}.`);
+    this.dragAnnouncement.set(
+      this.i18n.format(position, { source: source.label, target: target.label }),
+    );
     this.nodeDropped.emit({
       originalEvent,
       node: source,
@@ -872,7 +906,8 @@ export class AerisTree<TData = unknown> {
           level + 1,
           node.key,
         );
-        const matched = node.label.toLocaleLowerCase().includes(query) || childResult.matched;
+        const matched =
+          node.label.toLocaleLowerCase(this.i18n.locale()).includes(query) || childResult.matched;
         return { node, childResult, matched };
       })
       .filter((result) => result.matched);
@@ -956,7 +991,7 @@ export class AerisTree<TData = unknown> {
 
   private handleTypeahead(event: KeyboardEvent, currentIndex: number): void {
     if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
-    this.typeahead += event.key.toLocaleLowerCase();
+    this.typeahead += event.key.toLocaleLowerCase(this.i18n.locale());
     if (this.typeaheadTimer) clearTimeout(this.typeaheadTimer);
     this.typeaheadTimer = setTimeout(() => {
       this.typeahead = '';
@@ -965,7 +1000,7 @@ export class AerisTree<TData = unknown> {
     const nodes = this.renderedNodes();
     const ordered = [...nodes.slice(currentIndex + 1), ...nodes.slice(0, currentIndex + 1)];
     const match = ordered.find((entry) =>
-      entry.node.label.toLocaleLowerCase().startsWith(this.typeahead),
+      entry.node.label.toLocaleLowerCase(this.i18n.locale()).startsWith(this.typeahead),
     );
     if (match) {
       event.preventDefault();

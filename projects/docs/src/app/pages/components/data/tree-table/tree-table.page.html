@@ -51,7 +51,7 @@
               [cssCode]="controlsCssCode"
             >
               <div preview class="tree-table-demo tree-table-demo--stack">
-                <div class="tree-table-controls" aria-label="TreeTable expansion controls">
+                <div class="tree-table-controls" role="group" aria-label="TreeTable expansion controls">
                   <button aerisButton type="button" (click)="expandAll()">Expand all</button>
                   <button aerisButton type="button" (click)="collapseAll()">Collapse all</button>
                 </div>
@@ -65,7 +65,7 @@
               <pre
                 code
               ><code ngNonBindable>&lt;div class="tree-table-demo tree-table-demo--stack"&gt;
-  &lt;div class="tree-table-controls" aria-label="TreeTable expansion controls"&gt;
+  &lt;div class="tree-table-controls" role="group" aria-label="TreeTable expansion controls"&gt;
     &lt;button aerisButton type="button" (click)="expandAll()"&gt;Expand all&lt;/button&gt;
     &lt;button aerisButton type="button" (click)="collapseAll()"&gt;Collapse all&lt;/button&gt;
   &lt;/div&gt;
@@ -429,7 +429,7 @@
             <app-form-demo
               id="tree-table-pagination"
               title="Pagination"
-              description="Pagination counts root nodes while descendants remain attached to their parent page."
+              description="Pages count root folders and files, not expanded children. Use paginatorOptions to label the page size and customize the report."
               [tsCode]="paginationTsCode"
             >
               <div preview class="tree-table-demo">
@@ -437,6 +437,7 @@
                   paginator
                   ariaLabel="Paginated project files"
                   [rowsPerPageOptions]="[1, 2, 3]"
+                  [paginatorOptions]="{ rowsPerPageLabel: 'Roots per page', currentPageReportTemplate: 'Roots {first}–{last} of {totalRecords}' }"
                   [value]="files"
                   [columns]="columns"
                   [(first)]="pageFirst"
@@ -448,6 +449,10 @@
     paginator
     ariaLabel="Paginated project files"
     [rowsPerPageOptions]="[1, 2, 3]"
+    [paginatorOptions]="&#123;
+      rowsPerPageLabel: 'Roots per page',
+      currentPageReportTemplate: 'Roots &#123;first&#125;–&#123;last&#125; of &#123;totalRecords&#125;',
+    &#125;"
     [value]="files"
     [columns]="columns"
     [(first)]="pageFirst"
@@ -911,7 +916,7 @@
             <app-form-demo
               id="tree-table-lazy"
               title="Lazy loading"
-              description="Lazy mode reports paging, sorting, and filtering state while branch expansion requests children independently."
+              description="Each page request replaces the loaded roots. Expand a workspace to load its children independently. This example simulates the server locally."
               [tsCode]="lazyTsCode"
             >
               <div preview class="tree-table-demo tree-table-demo--stack">
@@ -919,6 +924,7 @@
                   lazy
                   paginator
                   [totalRecords]="100"
+                  [rowsPerPageOptions]="[5, 10, 20]"
                   ariaLabel="Remote project files"
                   [(value)]="lazyRows"
                   [columns]="columns"
@@ -931,13 +937,12 @@
                 />
                 <small aria-live="polite">{{ eventText() }}</small>
               </div>
-              <pre
-                code
-              ><code ngNonBindable>&lt;div class="tree-table-demo tree-table-demo--stack"&gt;
+              <pre code><code ngNonBindable>&lt;div class="tree-table-demo tree-table-demo--stack"&gt;
   &lt;aeris-tree-table
     lazy
     paginator
     [totalRecords]="100"
+    [rowsPerPageOptions]="[5, 10, 20]"
     ariaLabel="Remote project files"
     [(value)]="lazyRows"
     [columns]="columns"
@@ -956,8 +961,7 @@
               id="tree-table-templates"
               title="Header and cell templates"
               description="Typed templates customize content while Aeris retains treegrid structure, sorting, hierarchy, and responsive labels."
-              [htmlCode]="templateHtmlCode"
-              [tsCode]="basicTsCode"
+              [tsCode]="templateTsCode"
               [cssCode]="templateCssCode"
             >
               <div preview class="tree-table-demo">
@@ -986,6 +990,32 @@
                   </ng-template>
                 </aeris-tree-table>
               </div>
+              <pre code><code ngNonBindable>&lt;div class="tree-table-demo"&gt;
+  &lt;aeris-tree-table
+    ariaLabel="Project review hierarchy"
+    [value]="files"
+    [columns]="columns"
+    [expandedKeys]="['workspace', 'source']"
+  &gt;
+    &lt;ng-template aerisTreeTableHeader let-column let-sort="sort"&gt;
+      &lt;span class="column-heading" [attr.data-sorted]="sort || null"&gt;
+        &#123;&#123; column.header &#125;&#125;
+      &lt;/span&gt;
+    &lt;/ng-template&gt;
+    &lt;ng-template aerisTreeTableCell let-value let-data="data" let-column="column"&gt;
+      &#64;if (column.field === 'type') &#123;
+        &lt;aeris-badge
+          [value]="$any(value)"
+          [severity]="$any(statusSeverities)[$any(data).status]"
+          size="sm"
+          variant="soft"
+        /&gt;
+      &#125; &#64;else &#123;
+        &#123;&#123; value &#125;&#125;
+      &#125;
+    &lt;/ng-template&gt;
+  &lt;/aeris-tree-table&gt;
+&lt;/div&gt;</code></pre>
             </app-form-demo>
 
             <app-form-demo

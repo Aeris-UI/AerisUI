@@ -45,19 +45,6 @@ export interface AerisThemeContrastReport {
   readonly status: AerisContrastStatus;
 }
 
-interface ResolvedSchemeColors {
-  readonly page: string;
-  readonly surface: string;
-  readonly surface2: string;
-  readonly interactiveHover: string;
-  readonly text: string;
-  readonly text2: string;
-  readonly text3: string;
-  readonly border: string;
-  readonly borderStrong: string;
-  readonly focus: string;
-}
-
 interface CheckDefinition {
   readonly id: string;
   readonly label: string;
@@ -85,8 +72,9 @@ const TONE_NAMES: readonly AerisSemanticToneName[] = [
 export function auditAerisThemeContrast(
   theme: AerisTheme,
   mode: 'light' | 'dark',
+  controlContrast?: 'standard' | 'enhanced',
 ): AerisThemeContrastReport {
-  const scheme = resolveSchemeColors(theme, mode);
+  const scheme = resolveAerisFoundation(theme, mode);
   const tones = resolveAerisSemanticTones(theme, mode);
   const checks: AerisContrastCheck[] = [
     createCheck({
@@ -194,6 +182,24 @@ export function auditAerisThemeContrast(
       requiredRatio: 3,
       guidance: 'Strengthen the focus color against the page background.',
     }),
+    ...(controlContrast
+      ? (['page', 'surface', 'surface2', 'surface3'] as const).map((background) => {
+          const property = controlContrast === 'enhanced' ? 'controlBorderEnhanced' : 'controlBorder';
+          return createCheck({
+            id: 'control-border-' + background,
+            label: `Field edge on ${background} (${controlContrast})`,
+            description: 'Applies when the edge is needed to identify an empty control.',
+            category: 'boundary',
+            kind: 'non-text',
+            foreground: scheme[property],
+            background: scheme[background],
+            foregroundProperty: property,
+            backgroundProperty: background,
+            requiredRatio: 3,
+            guidance: 'Choose Enhanced control contrast or adjust the field boundary color.',
+          });
+        })
+      : []),
     createCheck({
       id: 'border-strong-surface',
       label: 'Emphasized boundary on surface',
@@ -340,10 +346,6 @@ function createCheck(definition: CheckDefinition): AerisContrastCheck {
     ratio,
     status,
   };
-}
-
-function resolveSchemeColors(theme: AerisTheme, mode: 'light' | 'dark'): ResolvedSchemeColors {
-  return resolveAerisFoundation(theme, mode);
 }
 
 function titleCase(value: string): string {

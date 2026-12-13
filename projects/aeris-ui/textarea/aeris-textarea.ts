@@ -16,7 +16,8 @@ import {
   TemplateRef,
 } from '@angular/core';
 import { COMPOSITION_BUFFER_MODE, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { textareaMessages } from './aeris-textarea.messages';
 
 export type AerisTextareaSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisTextareaAppearance = 'outline' | 'filled';
@@ -123,9 +124,9 @@ let textareaId = 0;
           [attr.aria-live]="countLive() ? 'polite' : null"
         >
           @if (maxLength(); as maximum) {
-            {{ characterCount() }} / {{ maximum }}
+            {{ i18n.number(characterCount()) }} / {{ i18n.number(maximum) }}
           } @else {
-            {{ characterCount() }}
+            {{ i18n.number(characterCount()) }}
           }
         </span>
       }
@@ -176,7 +177,15 @@ export class AerisTextareaComponent implements ControlValueAccessor {
   readonly showCount = input(false, { transform: booleanAttribute });
   readonly countLive = input(false, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear text');
+  protected readonly i18n = ɵaerisMessages('textarea', textareaMessages);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
 
   readonly focused = output<FocusEvent>();
   readonly blurred = output<FocusEvent>();

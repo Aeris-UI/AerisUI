@@ -17,7 +17,7 @@
   display: grid;
   overflow: hidden;
   width: min(100%, 44rem);
-  border: 1px solid var(--aeris-border);
+  border: 1px solid var(--aeris-control-border);
   border-radius: var(
     --aeris-radius-structured-control,
     var(--aeris-radius-control, var(--aeris-radius-md, 0.5625rem))
@@ -250,7 +250,7 @@
   inset-inline-start: 0;
   width: 1rem;
   height: 1rem;
-  border: 1px solid var(--aeris-border);
+  border: 1px solid var(--aeris-choice-border);
   border-radius: var(--aeris-radius-xs, 0.25rem);
   background: var(--aeris-surface);
   content: '';

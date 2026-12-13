@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -10,6 +11,7 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
+import { progressSpinnerMessages } from './aeris-progress-spinner.messages';
 
 export type AerisProgressSpinnerSize = 'sm' | 'md' | 'lg';
 export type AerisProgressSpinnerTone =
@@ -111,7 +113,9 @@ export class AerisProgressSpinner {
   readonly showTrack = input(true, { transform: booleanAttribute });
   readonly showValue = input(true, { transform: booleanAttribute });
   readonly rounded = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Loading');
+  protected readonly i18n = ɵaerisMessages('progressSpinner', progressSpinnerMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride, 'loading');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
   readonly ariaValueText = input('');
@@ -166,7 +170,7 @@ export class AerisProgressSpinner {
   protected readonly valueText = computed(() => {
     const formatter = this.valueFormatter();
     if (formatter) return formatter(this.valueContext());
-    return `${Math.round(this.percent())}%`;
+    return this.i18n.percent(this.percent());
   });
 
   protected readonly resolvedAriaValueText = computed(() => {

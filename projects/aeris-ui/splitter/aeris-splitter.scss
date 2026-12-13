@@ -84,7 +84,7 @@
 }
 
 .aeris-splitter__gutter {
-  --aeris-splitter-gutter-current-size: var(--aeris-splitter-gutter-size, 0.75rem);
+  --aeris-splitter-gutter-current-size: max(24px, var(--aeris-splitter-gutter-size, 0.75rem));
 
   position: relative;
   z-index: 1;
@@ -113,7 +113,7 @@
   border-radius: var(--aeris-radius-pill, 999px);
   background: var(
     --aeris-splitter-divider-color,
-    var(--aeris-border, color-mix(in srgb, var(--aeris-border, #efefef) 86%, transparent))
+    var(--aeris-track-border, var(--aeris-border, #efefef))
   );
   content: '';
 }
@@ -217,7 +217,7 @@
 }
 
 :host([data-size='sm']) > .aeris-splitter__root > .aeris-splitter__gutter {
-  --aeris-splitter-gutter-current-size: var(--aeris-splitter-gutter-size-sm, 0.625rem);
+  --aeris-splitter-gutter-current-size: max(24px, var(--aeris-splitter-gutter-size-sm, 0.625rem));
 }
 
 :host([data-size='lg'])
@@ -228,7 +228,7 @@
 }
 
 :host([data-size='lg']) > .aeris-splitter__root > .aeris-splitter__gutter {
-  --aeris-splitter-gutter-current-size: var(--aeris-splitter-gutter-size-lg, 0.875rem);
+  --aeris-splitter-gutter-current-size: max(24px, var(--aeris-splitter-gutter-size-lg, 0.875rem));
 }
 
 :host([data-orientation='horizontal'][data-size='sm'])

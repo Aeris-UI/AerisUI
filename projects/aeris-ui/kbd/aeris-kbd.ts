@@ -1,33 +1,35 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { Component, Directive, computed, input } from '@angular/core';
+import { kbdMessages } from './aeris-kbd.messages';
 
 export type AerisKbdSize = 'sm' | 'md' | 'lg';
 export type AerisKbdVariant = 'filled' | 'ghost';
 
 const KEY_LABELS = {
-  command: ['⌘', 'Command'],
-  control: ['⌃', 'Control'],
-  shift: ['⇧', 'Shift'],
-  option: ['⌥', 'Option'],
-  alt: ['Alt', 'Alt'],
-  meta: ['Meta', 'Meta'],
-  win: ['Win', 'Windows'],
-  help: ['?', 'Help'],
-  enter: ['↵', 'Enter'],
-  backspace: ['⌫', 'Backspace'],
-  delete: ['⌦', 'Delete'],
-  escape: ['Esc', 'Escape'],
-  tab: ['⇥', 'Tab'],
-  space: ['␣', 'Space'],
-  capsLock: ['⇪', 'Caps Lock'],
-  arrowUp: ['↑', 'Arrow Up'],
-  arrowDown: ['↓', 'Arrow Down'],
-  arrowLeft: ['←', 'Arrow Left'],
-  arrowRight: ['→', 'Arrow Right'],
-  pageUp: ['⇞', 'Page Up'],
-  pageDown: ['⇟', 'Page Down'],
-  home: ['↖', 'Home'],
-  end: ['↘', 'End'],
-  fn: ['Fn', 'Function'],
+  command: '⌘',
+  control: '⌃',
+  shift: '⇧',
+  option: '⌥',
+  alt: 'altSymbol',
+  meta: 'metaSymbol',
+  win: 'winSymbol',
+  help: '?',
+  enter: '↵',
+  backspace: '⌫',
+  delete: '⌦',
+  escape: 'escapeSymbol',
+  tab: '⇥',
+  space: '␣',
+  capsLock: '⇪',
+  arrowUp: '↑',
+  arrowDown: '↓',
+  arrowLeft: '←',
+  arrowRight: '→',
+  pageUp: '⇞',
+  pageDown: '⇟',
+  home: '↖',
+  end: '↘',
+  fn: 'fnSymbol',
 } as const;
 
 export type AerisKbdKeyValue = keyof typeof KEY_LABELS;
@@ -43,7 +45,15 @@ export type AerisKbdKeyValue = keyof typeof KEY_LABELS;
 })
 export class AerisKbdKey {
   readonly key = input.required<AerisKbdKeyValue>({ alias: 'aerisKbdKey' });
-  protected readonly label = computed(() => KEY_LABELS[this.key()]);
+  private readonly i18n = ɵaerisMessages('kbd', kbdMessages);
+  protected readonly label = computed(() => {
+    const key = this.key();
+    const symbol = KEY_LABELS[key];
+    return [
+      symbol in kbdMessages ? this.i18n.get(symbol as keyof typeof kbdMessages) : symbol,
+      this.i18n.get(key),
+    ];
+  });
 }
 
 /** Optional main-key styling inside a combined shortcut. */

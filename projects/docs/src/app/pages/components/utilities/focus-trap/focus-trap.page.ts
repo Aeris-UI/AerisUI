@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisInputText } from '@aeris-ui/core/input-text';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
@@ -41,8 +41,19 @@ interface ApiRow {
   styleUrl: './focus-trap.page.scss',
 })
 export class FocusTrapPage {
-  protected readonly trapEnabled = signal(true);
+  protected readonly basicTrapEnabled = signal(false);
+  protected readonly trapEnabled = signal(false);
+  protected readonly dynamicTrapEnabled = signal(false);
   protected readonly secondaryFieldVisible = signal(false);
+  protected readonly basicStartButton = viewChild('basicStart', {
+    read: ElementRef<HTMLButtonElement>,
+  });
+  protected readonly controlledStartButton = viewChild('controlledStart', {
+    read: ElementRef<HTMLButtonElement>,
+  });
+  protected readonly dynamicStartButton = viewChild('dynamicStart', {
+    read: ElementRef<HTMLButtonElement>,
+  });
 
   protected readonly importCode = `import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';`;
   protected readonly featureLinks: readonly PageTocLink[] = [
@@ -102,7 +113,11 @@ ${this.cardCssCode}
   }
 }`;
 
-  protected readonly controlledTsCode = `protected readonly trapEnabled = signal(true);
+  protected readonly basicTsCode = `protected readonly basicTrapEnabled = signal(false);
+protected readonly basicStartButton = viewChild('basicStart', { read: ElementRef<HTMLButtonElement> });`;
+
+  protected readonly controlledTsCode = `protected readonly trapEnabled = signal(false);
+protected readonly controlledStartButton = viewChild('controlledStart', { read: ElementRef<HTMLButtonElement> });
 
 protected toggleTrap(): void {
   this.trapEnabled.update((enabled) => !enabled);
@@ -130,7 +145,9 @@ ${this.cardCssCode}
   }
 }`;
 
-  protected readonly dynamicTsCode = `protected readonly secondaryFieldVisible = signal(false);
+  protected readonly dynamicTsCode = `protected readonly dynamicTrapEnabled = signal(false);
+protected readonly dynamicStartButton = viewChild('dynamicStart', { read: ElementRef<HTMLButtonElement> });
+protected readonly secondaryFieldVisible = signal(false);
 
 protected toggleSecondaryField(): void {
   this.secondaryFieldVisible.update((visible) => !visible);

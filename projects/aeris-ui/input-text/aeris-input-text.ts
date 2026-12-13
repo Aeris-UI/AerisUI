@@ -15,7 +15,8 @@ import {
   TemplateRef,
 } from '@angular/core';
 import { COMPOSITION_BUFFER_MODE, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { inputTextMessages } from './aeris-input-text.messages';
 
 export type AerisInputTextSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisInputTextAppearance = 'outline' | 'filled';
@@ -147,7 +148,15 @@ export class AerisInputTextComponent implements ControlValueAccessor {
   readonly required = input(false, { transform: booleanAttribute });
   readonly fluid = input(false, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear value');
+  protected readonly i18n = ɵaerisMessages('inputText', inputTextMessages);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
 
   readonly focused = output<FocusEvent>();
   readonly blurred = output<FocusEvent>();

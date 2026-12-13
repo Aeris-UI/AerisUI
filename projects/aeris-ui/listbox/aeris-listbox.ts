@@ -21,6 +21,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  ɵaerisMessages,
   ɵaerisDisplayInvalid,
   filterSelectOptions,
   groupSelectOptions,
@@ -28,6 +29,7 @@ import {
   nextEnabledSelectValue,
   type AerisSelectOption,
 } from '@aeris-ui/core';
+import { listboxMessages } from './aeris-listbox.messages';
 
 export type AerisListboxOption = AerisSelectOption;
 export type AerisListboxSelectionMode = 'single' | 'multiple';
@@ -103,10 +105,27 @@ export class AerisListboxComponent implements ControlValueAccessor {
   readonly value = model<AerisListboxValue>(null);
   readonly filter = input(false, { transform: booleanAttribute });
   readonly query = model('');
-  readonly filterPlaceholder = input('Search options');
-  readonly filterAriaLabel = input('Filter options');
-  readonly emptyMessage = input('No options available');
-  readonly loadingMessage = input('Loading options');
+  protected readonly i18n = ɵaerisMessages('listbox', listboxMessages);
+  readonly filterPlaceholderOverride = input<string>(undefined, { alias: 'filterPlaceholder' });
+  readonly filterPlaceholder = this.i18n.text(
+    'filterPlaceholder',
+    this.filterPlaceholderOverride,
+    'search',
+  );
+  readonly filterAriaLabelOverride = input<string>(undefined, { alias: 'filterAriaLabel' });
+  readonly filterAriaLabel = this.i18n.text(
+    'filterAriaLabel',
+    this.filterAriaLabelOverride,
+    'search',
+  );
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride, 'noOptions');
+  readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
+  readonly loadingMessage = this.i18n.text(
+    'loadingMessage',
+    this.loadingMessageOverride,
+    'loading',
+  );
   readonly loading = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
@@ -139,6 +158,7 @@ export class AerisListboxComponent implements ControlValueAccessor {
       this.filter() ? this.query() : '',
       ['label', 'description', 'group'],
       'contains',
+      this.i18n.locale(),
     ),
   );
   protected readonly orderedOptions = computed(() =>
@@ -306,17 +326,19 @@ export class AerisListboxComponent implements ControlValueAccessor {
         } else if (!event.ctrlKey && !event.metaKey && event.key.length === 1) {
           event.preventDefault();
           clearTimeout(this.typeaheadTimer);
-          this.typeahead += event.key.toLocaleLowerCase();
+          this.typeahead += event.key.toLocaleLowerCase(this.i18n.locale());
           this.typeaheadTimer = setTimeout(() => {
             this.typeahead = '';
           }, 500);
           const query = [...this.typeahead].every((character) => character === this.typeahead[0])
-            ? event.key.toLocaleLowerCase()
+            ? event.key.toLocaleLowerCase(this.i18n.locale())
             : this.typeahead;
           const start = options.findIndex((option) => option.value === this.activeValue());
           const rotated = [...options.slice(start + 1), ...options.slice(0, start + 1)];
           next = rotated.find(
-            (option) => !option.disabled && option.label.toLocaleLowerCase().startsWith(query),
+            (option) =>
+              !option.disabled &&
+              option.label.toLocaleLowerCase(this.i18n.locale()).startsWith(query),
           )?.value;
         }
       }

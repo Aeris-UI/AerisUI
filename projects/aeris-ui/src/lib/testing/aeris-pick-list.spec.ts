@@ -65,6 +65,19 @@ describe('AerisPickList', () => {
     expect(itemRadius).toContain('--aeris-radius-item');
   });
 
+  it('names both reorder groups and the transfer group', () => {
+    const host: HTMLElement = setup().nativeElement;
+    const groups = host.querySelectorAll(
+      '.aeris-pick-list__reorder-controls, .aeris-pick-list__transfer-controls',
+    );
+    expect(Array.from(groups, (group) => group.getAttribute('aria-label'))).toEqual([
+      'Available reorder controls',
+      'Transfer controls',
+      'Selected reorder controls',
+    ]);
+    for (const group of groups) expect(group.getAttribute('role')).toBe('group');
+  });
+
   it('places reorder controls outside each list viewport', () => {
     const fixture = setup();
     const paneBodies = fixture.nativeElement.querySelectorAll(

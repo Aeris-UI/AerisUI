@@ -17,7 +17,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import {
   $createParagraphNode,
@@ -64,6 +64,7 @@ import {
 } from '@lexical/list';
 import { createEmptyHistoryState, registerHistory } from '@lexical/history';
 import { $setBlocksType } from '@lexical/selection';
+import { editorMessages } from './aeris-editor.messages';
 
 export type AerisEditorSize = 'sm' | 'md' | 'lg';
 export type AerisEditorAppearance = 'outline' | 'filled';
@@ -193,7 +194,12 @@ let editorId = 0;
       @if (showToolbar()) {
         <div class="aeris-editor__toolbar" role="toolbar" [attr.aria-label]="toolbarAriaLabel()">
           @if (availableFormats().has('undo')) {
-            <button type="button" aria-label="Undo" [disabled]="toolbarDisabled()" (click)="undo()">
+            <button
+              type="button"
+              [attr.aria-label]="i18n.get('undo')"
+              [disabled]="toolbarDisabled()"
+              (click)="undo()"
+            >
               @if (toolbarIcons()['undo']; as customIcon) {
                 <span class="aeris-custom-icon" aria-hidden="true" data-aeris-custom-icon
                   ><ng-container [ngTemplateOutlet]="customIcon"
@@ -207,7 +213,12 @@ let editorId = 0;
             </button>
           }
           @if (availableFormats().has('redo')) {
-            <button type="button" aria-label="Redo" [disabled]="toolbarDisabled()" (click)="redo()">
+            <button
+              type="button"
+              [attr.aria-label]="i18n.get('redo')"
+              [disabled]="toolbarDisabled()"
+              (click)="redo()"
+            >
               @if (toolbarIcons()['redo']; as customIcon) {
                 <span class="aeris-custom-icon" aria-hidden="true" data-aeris-custom-icon
                   ><ng-container [ngTemplateOutlet]="customIcon"
@@ -227,7 +238,7 @@ let editorId = 0;
           @if (availableFormats().has('bold')) {
             <button
               type="button"
-              aria-label="Bold"
+              [attr.aria-label]="i18n.get('bold')"
               [attr.aria-pressed]="activeBold()"
               [disabled]="toolbarDisabled()"
               (click)="format('bold')"
@@ -246,7 +257,7 @@ let editorId = 0;
           @if (availableFormats().has('italic')) {
             <button
               type="button"
-              aria-label="Italic"
+              [attr.aria-label]="i18n.get('italic')"
               [attr.aria-pressed]="activeItalic()"
               [disabled]="toolbarDisabled()"
               (click)="format('italic')"
@@ -267,7 +278,7 @@ let editorId = 0;
           @if (availableFormats().has('underline')) {
             <button
               type="button"
-              aria-label="Underline"
+              [attr.aria-label]="i18n.get('underline')"
               [attr.aria-pressed]="activeUnderline()"
               [disabled]="toolbarDisabled()"
               (click)="format('underline')"
@@ -287,7 +298,7 @@ let editorId = 0;
           @if (availableFormats().has('strikethrough')) {
             <button
               type="button"
-              aria-label="Strikethrough"
+              [attr.aria-label]="i18n.get('strikethrough')"
               [attr.aria-pressed]="activeStrikethrough()"
               [disabled]="toolbarDisabled()"
               (click)="format('strikethrough')"
@@ -308,7 +319,7 @@ let editorId = 0;
           @if (availableFormats().has('code')) {
             <button
               type="button"
-              aria-label="Inline code"
+              [attr.aria-label]="i18n.get('inlineCode')"
               [attr.aria-pressed]="activeCode()"
               [disabled]="toolbarDisabled()"
               (click)="format('code')"
@@ -328,7 +339,7 @@ let editorId = 0;
           @if (availableFormats().has('highlight')) {
             <button
               type="button"
-              aria-label="Highlight"
+              [attr.aria-label]="i18n.get('highlight')"
               [attr.aria-pressed]="activeHighlight()"
               [disabled]="toolbarDisabled()"
               (click)="format('highlight')"
@@ -348,7 +359,7 @@ let editorId = 0;
           @if (availableFormats().has('subscript')) {
             <button
               type="button"
-              aria-label="Subscript"
+              [attr.aria-label]="i18n.get('subscript')"
               [attr.aria-pressed]="activeSubscript()"
               [disabled]="toolbarDisabled()"
               (click)="format('subscript')"
@@ -371,7 +382,7 @@ let editorId = 0;
           @if (availableFormats().has('superscript')) {
             <button
               type="button"
-              aria-label="Superscript"
+              [attr.aria-label]="i18n.get('superscript')"
               [attr.aria-pressed]="activeSuperscript()"
               [disabled]="toolbarDisabled()"
               (click)="format('superscript')"
@@ -394,7 +405,7 @@ let editorId = 0;
           @if (availableFormats().has('lowercase')) {
             <button
               type="button"
-              aria-label="Lowercase"
+              [attr.aria-label]="i18n.get('lowercase')"
               [attr.aria-pressed]="activeLowercase()"
               [disabled]="toolbarDisabled()"
               (click)="format('lowercase')"
@@ -416,7 +427,7 @@ let editorId = 0;
           @if (availableFormats().has('uppercase')) {
             <button
               type="button"
-              aria-label="Uppercase"
+              [attr.aria-label]="i18n.get('uppercase')"
               [attr.aria-pressed]="activeUppercase()"
               [disabled]="toolbarDisabled()"
               (click)="format('uppercase')"
@@ -439,7 +450,7 @@ let editorId = 0;
           @if (availableFormats().has('capitalize')) {
             <button
               type="button"
-              aria-label="Capitalize"
+              [attr.aria-label]="i18n.get('capitalize')"
               [attr.aria-pressed]="activeCapitalize()"
               [disabled]="toolbarDisabled()"
               (click)="format('capitalize')"
@@ -465,7 +476,7 @@ let editorId = 0;
           @if (availableFormats().has('paragraph')) {
             <button
               type="button"
-              aria-label="Paragraph"
+              [attr.aria-label]="i18n.get('paragraph')"
               [attr.aria-pressed]="activeBlock() === 'paragraph'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('paragraph')"
@@ -486,7 +497,7 @@ let editorId = 0;
           @if (availableFormats().has('heading1')) {
             <button
               type="button"
-              aria-label="Heading 1"
+              [attr.aria-label]="i18n.get('heading1')"
               [attr.aria-pressed]="activeBlock() === 'h1'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('h1')"
@@ -508,7 +519,7 @@ let editorId = 0;
           @if (availableFormats().has('heading')) {
             <button
               type="button"
-              aria-label="Heading"
+              [attr.aria-label]="i18n.get('heading')"
               [attr.aria-pressed]="activeBlock() === 'h2'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('heading')"
@@ -530,7 +541,7 @@ let editorId = 0;
           @if (availableFormats().has('heading2')) {
             <button
               type="button"
-              aria-label="Heading 2"
+              [attr.aria-label]="i18n.get('heading2')"
               [attr.aria-pressed]="activeBlock() === 'h2'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('h2')"
@@ -552,7 +563,7 @@ let editorId = 0;
           @if (availableFormats().has('heading3')) {
             <button
               type="button"
-              aria-label="Heading 3"
+              [attr.aria-label]="i18n.get('heading3')"
               [attr.aria-pressed]="activeBlock() === 'h3'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('h3')"
@@ -575,7 +586,7 @@ let editorId = 0;
           @if (availableFormats().has('heading4')) {
             <button
               type="button"
-              aria-label="Heading 4"
+              [attr.aria-label]="i18n.get('heading4')"
               [attr.aria-pressed]="activeBlock() === 'h4'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('h4')"
@@ -598,7 +609,7 @@ let editorId = 0;
           @if (availableFormats().has('heading5')) {
             <button
               type="button"
-              aria-label="Heading 5"
+              [attr.aria-label]="i18n.get('heading5')"
               [attr.aria-pressed]="activeBlock() === 'h5'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('h5')"
@@ -621,7 +632,7 @@ let editorId = 0;
           @if (availableFormats().has('heading6')) {
             <button
               type="button"
-              aria-label="Heading 6"
+              [attr.aria-label]="i18n.get('heading6')"
               [attr.aria-pressed]="activeBlock() === 'h6'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('h6')"
@@ -644,7 +655,7 @@ let editorId = 0;
           @if (availableFormats().has('quote')) {
             <button
               type="button"
-              aria-label="Quote"
+              [attr.aria-label]="i18n.get('quote')"
               [attr.aria-pressed]="activeBlock() === 'quote'"
               [disabled]="toolbarDisabled()"
               (click)="setBlock('quote')"
@@ -672,7 +683,7 @@ let editorId = 0;
           @if (availableFormats().has('bulletList')) {
             <button
               type="button"
-              aria-label="Bulleted list"
+              [attr.aria-label]="i18n.get('bulletedList')"
               [attr.aria-pressed]="activeList() === 'bullet'"
               [disabled]="toolbarDisabled()"
               (click)="toggleBulletList()"
@@ -696,7 +707,7 @@ let editorId = 0;
           @if (availableFormats().has('numberedList')) {
             <button
               type="button"
-              aria-label="Numbered list"
+              [attr.aria-label]="i18n.get('numberedList')"
               [attr.aria-pressed]="activeList() === 'number'"
               [disabled]="toolbarDisabled()"
               (click)="toggleNumberedList()"
@@ -720,7 +731,7 @@ let editorId = 0;
           @if (availableFormats().has('checkList')) {
             <button
               type="button"
-              aria-label="Checklist"
+              [attr.aria-label]="i18n.get('checklist')"
               [attr.aria-pressed]="activeList() === 'check'"
               [disabled]="toolbarDisabled()"
               (click)="toggleCheckList()"
@@ -747,7 +758,7 @@ let editorId = 0;
           @if (availableFormats().has('alignLeft')) {
             <button
               type="button"
-              aria-label="Align left"
+              [attr.aria-label]="i18n.get('alignLeft')"
               [attr.aria-pressed]="activeAlignment() === 'left'"
               [disabled]="toolbarDisabled()"
               (click)="align('left')"
@@ -768,7 +779,7 @@ let editorId = 0;
           @if (availableFormats().has('alignStart')) {
             <button
               type="button"
-              aria-label="Align start"
+              [attr.aria-label]="i18n.get('alignStart')"
               [attr.aria-pressed]="activeAlignment() === 'start'"
               [disabled]="toolbarDisabled()"
               (click)="align('start')"
@@ -792,7 +803,7 @@ let editorId = 0;
           @if (availableFormats().has('alignCenter')) {
             <button
               type="button"
-              aria-label="Align center"
+              [attr.aria-label]="i18n.get('alignCenter')"
               [attr.aria-pressed]="activeAlignment() === 'center'"
               [disabled]="toolbarDisabled()"
               (click)="align('center')"
@@ -813,7 +824,7 @@ let editorId = 0;
           @if (availableFormats().has('alignRight')) {
             <button
               type="button"
-              aria-label="Align right"
+              [attr.aria-label]="i18n.get('alignRight')"
               [attr.aria-pressed]="activeAlignment() === 'right'"
               [disabled]="toolbarDisabled()"
               (click)="align('right')"
@@ -834,7 +845,7 @@ let editorId = 0;
           @if (availableFormats().has('alignEnd')) {
             <button
               type="button"
-              aria-label="Align end"
+              [attr.aria-label]="i18n.get('alignEnd')"
               [attr.aria-pressed]="activeAlignment() === 'end'"
               [disabled]="toolbarDisabled()"
               (click)="align('end')"
@@ -858,7 +869,7 @@ let editorId = 0;
           @if (availableFormats().has('alignJustify')) {
             <button
               type="button"
-              aria-label="Justify"
+              [attr.aria-label]="i18n.get('justify')"
               [attr.aria-pressed]="activeAlignment() === 'justify'"
               [disabled]="toolbarDisabled()"
               (click)="align('justify')"
@@ -883,7 +894,7 @@ let editorId = 0;
           @if (availableFormats().has('outdent')) {
             <button
               type="button"
-              aria-label="Decrease indent"
+              [attr.aria-label]="i18n.get('decreaseIndent')"
               [disabled]="toolbarDisabled()"
               (click)="outdent()"
             >
@@ -904,7 +915,7 @@ let editorId = 0;
           @if (availableFormats().has('indent')) {
             <button
               type="button"
-              aria-label="Increase indent"
+              [attr.aria-label]="i18n.get('increaseIndent')"
               [disabled]="toolbarDisabled()"
               (click)="indent()"
             >
@@ -925,7 +936,7 @@ let editorId = 0;
           @if (availableFormats().has('clear')) {
             <button
               type="button"
-              aria-label="Clear formatting"
+              [attr.aria-label]="i18n.get('clearFormatting')"
               [disabled]="toolbarDisabled()"
               (click)="clearFormatting()"
             >
@@ -998,11 +1009,14 @@ export class AerisEditorComponent implements ControlValueAccessor {
   readonly value = model('');
   readonly inputId = input('');
   readonly name = input('');
-  readonly placeholder = input('Write something...');
+  protected readonly i18n = ɵaerisMessages('editor', editorMessages);
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly toolbarAriaLabel = input('Formatting tools');
+  readonly toolbarAriaLabelOverride = input<string>(undefined, { alias: 'toolbarAriaLabel' });
+  readonly toolbarAriaLabel = this.i18n.text('toolbarAriaLabel', this.toolbarAriaLabelOverride);
   readonly size = input<AerisEditorSize>('md');
   readonly appearance = input<AerisEditorAppearance>('outline');
   readonly minHeight = input('12rem');

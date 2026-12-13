@@ -83,7 +83,7 @@ const descriptions: Readonly<Record<string, string>> = {
   password:
     'Password entry with visibility controls, strength feedback, and secure autofill semantics.',
   paginator:
-    'Navigate large record sets with page links, row count selection, and controlled state.',
+    'Responsive page links, localized reports, row count selection, and controlled pagination.',
   'pick-list':
     'Transfer and reorder items across two collections with filtering and drag-and-drop.',
   tabs: 'Accessible automatic and manual tab navigation with responsive layouts and custom headers.',

@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { chromium } from '@playwright/test';
+import { chromium, expect } from '@playwright/test';
 
 const workspace = resolve(process.argv[2]);
 const consumerRequire = createRequire(resolve(workspace, 'package.json'));
@@ -110,8 +110,18 @@ try {
   page.on('console', (message) => {
     if (['error', 'warning'].includes(message.type())) errors.push(message.text());
   });
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const command = (view) =>
+    view.locator('aeris-command-palette').getByRole('option', { name: 'Packed command', exact: true });
+  if (!codeBlockOnly) {
+    // Test the accessible name, whether provided by label text or an ARIA attribute.
+    const serverPage = await browser.newPage({ javaScriptEnabled: false });
+    await serverPage.goto(url);
+    assert.equal(await command(serverPage).count(), 1, 'Missing accessible server-rendered command.');
+    await serverPage.close();
+  }
   // Node identity must survive hydration, rather than silently rerendering the fixture.
-  await page.goto(`http://127.0.0.1:${server.address().port}`);
+  await page.goto(url);
   await page.waitForSelector('html[data-hydrated="true"]');
   assert.deepEqual(errors, [], 'Browser bootstrap or hydration logged errors.');
   if (codeBlockOnly) {
@@ -161,8 +171,21 @@ try {
       true,
       'Container toolbar escaped its host.',
     );
+    assert.equal(await command(page).count(), 1, 'Missing accessible command after hydration.');
+    const paginator = page.locator('aeris-paginator');
+    const previous = paginator.getByRole('button', { name: 'Local previous' });
+    await expect(previous).toBeDisabled();
+    await paginator.getByRole('button', { name: 'Translated next' }).click();
+    await expect(previous).toBeEnabled();
+
     await page.getByRole('tab', { name: 'Statistics', exact: true }).click();
     await page.locator('[data-deferred-statistics]').waitFor({ state: 'visible' });
+    await page.setViewportSize({ width: 320, height: 740 });
+    const passwordWidths = await page.locator('aeris-password input').evaluate((input) => ({
+      field: input.getBoundingClientRect().width,
+      host: input.closest('aeris-password').getBoundingClientRect().width,
+    }));
+    assert.equal(passwordWidths.field, passwordWidths.host, 'Fluid Password overflowed its host.');
   }
   assert.deepEqual(errors, [], 'Browser hydration logged errors.');
   console.log(

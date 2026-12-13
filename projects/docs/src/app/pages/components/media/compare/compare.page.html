@@ -59,7 +59,7 @@
               [cssCode]="controlsCss"
             >
               <div preview>
-                <div class="compare-demo-controls" aria-label="Comparison presets">
+                <div class="compare-demo-controls" role="group" aria-label="Comparison presets">
                   <button aerisButton type="button" (click)="setControlledValue(25)">25%</button>
                   <button aerisButton type="button" (click)="setControlledValue(50)">50%</button>
                   <button aerisButton type="button" (click)="setControlledValue(75)">75%</button>
@@ -79,7 +79,7 @@
                 </p>
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
-  &lt;div class="compare-demo-controls" aria-label="Comparison presets"&gt;
+  &lt;div class="compare-demo-controls" role="group" aria-label="Comparison presets"&gt;
     &lt;button aerisButton type="button" (click)="setControlledValue(25)"&gt;25%&lt;/button&gt;
     &lt;button aerisButton type="button" (click)="setControlledValue(50)"&gt;50%&lt;/button&gt;
     &lt;button aerisButton type="button" (click)="setControlledValue(75)"&gt;75%&lt;/button&gt;

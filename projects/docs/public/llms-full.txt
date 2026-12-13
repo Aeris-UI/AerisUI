@@ -1,16 +1,16 @@
 # Aeris UI full documentation
 
-> Complete machine-readable context for Aeris UI 22.0.0-alpha.15, an Angular >=22.0.6 <23.0.0 component library. Aeris is currently alpha software and is not production ready.
+> Complete machine-readable context for Aeris UI 22.0.0-beta.0, an Angular >=22.0.6 <23.0.0 component library. Aeris is currently beta software and is not production ready.
 
 This generated document combines the canonical developer guides and every component reference. The source documentation, generated component Markdown, and canonical JSON are validated together during documentation builds.
 
 ## Library contract
 
 - Package: `@aeris-ui/core`
-- Version: `22.0.0-alpha.15`
+- Version: `22.0.0-beta.0`
 - Angular peer range: `>=22.0.6 <23.0.0`
 - License: MIT
-- Aeris is alpha software and is not production ready.
+- Aeris is beta software and is not production ready.
 - Use Angular standalone APIs and import each component from its secondary entry point.
 - Aeris supports any icon library; documentation examples use Lucide only as a consumer-provided icon library.
 - Aeris components are responsive, themeable, and designed and tested to support WCAG 2.2 Level AA; final conformance depends on the complete application.
@@ -233,26 +233,20 @@ export function provideHardwareBack() {
 
 > Install Aeris, load its styles, configure the provider, and render your first component.
 
-Aeris is currently alpha software for evaluation in Angular 22 test projects. It is not production ready.
+Aeris is in beta for Angular 22. Use it to evaluate real application workflows before adopting it in production.
 
 Human-readable documentation: [https://aeris-ui.dev/guides/installation](https://aeris-ui.dev/guides/installation)
 
-#### Alpha status
+#### Beta status
 
-Aeris 22.0.0-alpha.15 is an active-development alpha release. It is not production ready and should not be used for critical or production applications yet.
+Aeris 22.0.0-beta.0 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version.
 
-Public APIs, styling contracts, component behavior, and migration requirements may change before the first stable release as consumer testing uncovers improvements.
-
-- Evaluate Aeris in prototypes, internal test applications, and disposable branches.
-- Pin the exact alpha version instead of depending on an unrestricted prerelease range.
-- Read the changelog and updating guide before moving between alpha versions.
-- Do not treat alpha compatibility entries as a production support commitment.
-
-> Note: The first stable release will be announced explicitly in the changelog and compatibility matrix. Until then, Aeris remains not production ready.
+- Pin the exact version and keep the lockfile in version control.
+- Review the changelog and updating guide before each upgrade.
 
 #### Requirements
 
-Aeris is built for Angular 22 applications using standalone APIs. The core package declares Angular Common, Core, and Forms as peer dependencies so your application keeps control of Angular versions.
+Aeris is built for Angular 22 applications using standalone APIs. The core package declares Angular Common, Core, Forms, and Platform Browser as peer dependencies so your application keeps control of Angular versions.
 
 - Angular 22.0.6 or newer within the supported Angular 22 range
 - A current browser covered by the Aeris browser-support guide
@@ -260,11 +254,11 @@ Aeris is built for Angular 22 applications using standalone APIs. The core packa
 
 #### Install and configure Aeris
 
-Use the Angular initializer for the recommended guided installation. It selects the target application in a multi-project workspace and configures the package, global styles, theme, density, corners, color schemes, persistence, and initial direction.
+Run the command from your Angular workspace. After the Angular CLI installs the package, press Enter on Quick setup to use the defaults. In a workspace with multiple apps, choose the one to configure.
 
-The initializer detects Tailwind CSS and Bootstrap, keeps their styles before Aeris, and never installs an icon library. Ordinary package installation remains silent for teams that prefer the manual steps below.
+Choose Customize to change the defaults, or Import to load JSON. Use the arrow keys to move, Space to select optional components, Enter to confirm and Esc to go back. Review the files before applying. Cancelling stops configuration but does not uninstall the package.
 
-Aeris is available from the public npm registry. Pin the exact alpha version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.
+Aeris is available from the public npm registry. Pin the exact version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.
 
 Schemes decide which light and dark token sets are available. Mode decides which available scheme is active when the application starts.
 
@@ -272,21 +266,23 @@ Schemes decide which light and dark token sets are available. Mode decides which
 
 | Decision | Choices | Recommended starting point |
 | --- | --- | --- |
-| Theme | Monochrome, Earth, Coastal, Orchid, or five custom seeds | Monochrome |
+| Theme | Monochrome, Earth, Coastal, Orchid, a brand color or five seeds | Monochrome |
 | Density | Compact, Medium, Comfortable | Medium for most applications |
 | Corners | Soft, Rounded, Pill | Rounded |
 | Schemes | Light and dark, light only, dark only | Light and dark |
 | Initial mode | System, light, dark when both schemes are enabled | System |
 | Strategy | Runtime or generated build-time CSS | Runtime unless the design is fixed and never changes in the browser |
-| Direction | LTR or RTL | LTR unless the primary language reads right to left |
+| Direction | Inherit, LTR or RTL | Keep the direction set by your app |
+| Control contrast | System, standard or enhanced | Follow system preferences |
+| Optional components | Chart, Editor and CodeBlock | None unless your app needs them |
 
-##### Pinned alpha (recommended)
+##### Pinned beta (recommended)
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15
+ng add @aeris-ui/core@22.0.0-beta.0
 ```
 
-##### Newest alpha
+##### Newest prerelease
 
 ```bash
 ng add @aeris-ui/core@next
@@ -301,8 +297,8 @@ The initializer makes only the workspace changes needed by the selected strategy
 - Adds the two Aeris global styles after application frameworks and resets.
 - Creates aeris.config.ts and registers provideAeris for runtime theming.
 - Alternatively creates aeris.theme.json, generated CSS, and package scripts for build-time theming.
-- Sets the initial document direction without installing an icon package.
-- Leaves an existing unmanaged Aeris provider in place instead of silently replacing it.
+- Preserves the document direction unless you choose LTR or RTL. No icon library is installed.
+- Installs the peers for selected components only: Chart.js for Chart, Lexical for Editor and Shiki for CodeBlock. Existing dependency ranges are preserved.
 
 #### Render your first component
 
@@ -332,11 +328,35 @@ ng serve
 
 - [Explore all components](https://aeris-ui.dev/components)
 
+#### Check or change an installation
+
+Run doctor to check Angular compatibility, global style order, providers, generated CSS and missing optional dependencies. It reads the workspace without executing your application or changing any files.
+
+Run configure without flags to choose a setting, or specify only what should change. Add --project=web to target one app. If you have edited the generated files, keep managing them directly instead of overwriting your changes.
+
+##### Check setup
+
+```bash
+ng generate @aeris-ui/core:doctor
+```
+
+##### Change density
+
+```bash
+ng generate @aeris-ui/core:configure --density=compact
+```
+
+##### Add chart support
+
+```bash
+ng generate @aeris-ui/core:configure --features=chart
+```
+
 #### Use a reproducible setup file
 
-Choose a setup file in the interactive wizard or pass it directly. CLI flags override values from the file, and missing values use the same guided prompts or safe defaults in non-interactive environments.
+In Design Lab, choose Download setup file. Save aeris.setup.json beside angular.json and select Import, or use the command below. Existing aeris-theme.json exports also work. A Design Lab export includes advanced overrides, so use it instead of preset or seed flags.
 
-The setup file controls installation. Build-time projects also receive aeris.theme.json, which remains the source for subsequent CSS generation.
+Alternatively, write a setup file like this one. Replace web with your application name. In CI, pass --config explicitly; omitted settings use defaults. Build-time setup also creates aeris.theme.json for subsequent CSS generation.
 
 ##### aeris.setup.json
 
@@ -353,26 +373,34 @@ The setup file controls installation. Build-time projects also receive aeris.the
   "defaultMode": "system",
   "strategy": "runtime",
   "persistMode": true,
-  "direction": "ltr"
+  "direction": "inherit",
+  "controlContrast": "system",
+  "features": ["chart"]
 }
 ```
 
 ##### Terminal
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15 --config=aeris.setup.json
+ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json
 ```
 
-#### Provide palette seeds
+#### Use your brand colors
 
-Select Custom in the wizard to enter surface, primary, secondary, accent, and contrast colors. For automation, provide all five values as flags or place them under theme.seeds in the setup file. Aeris validates the colors and complete theme before changing the workspace.
+Choose Brand to replace just the primary seed. Choose Custom to enter all five colors. Use opaque HEX, RGB or HSL. Invalid colors stop setup. Contrast warnings are advisory; review the results in Design Lab.
 
 > Note: Density and corner choices intentionally stay limited to the built-in presets during installation. Add a custom named scale manually after setup when a product needs one.
 
-##### Terminal
+##### One brand color
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15 --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts
+ng add @aeris-ui/core@22.0.0-beta.0 --brand="#2d63a8" --skip-prompts
+```
+
+##### All five seeds
+
+```bash
+ng add @aeris-ui/core@22.0.0-beta.0 --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts
 ```
 
 ##### aeris.setup.json
@@ -399,7 +427,7 @@ Install the package directly when a workspace should not be modified by the init
 ##### Terminal
 
 ```bash
-npm install @aeris-ui/core@22.0.0-alpha.15
+npm install @aeris-ui/core@22.0.0-beta.0
 ```
 
 #### Load the global styles
@@ -517,13 +545,13 @@ export const appConfig: ApplicationConfig = {
 
 #### Optional peer dependencies
 
-The core library has no required runtime package beyond Angular and tslib. Install feature-specific peers only when using the corresponding entry point.
+Aeris uses Angular, RxJS and tslib. Install only the peers for features you import. Keep the Lexical packages on the same version.
 
 | Feature | Install | Required when |
 | --- | --- | --- |
-| Chart | npm install chart.js | Importing @aeris-ui/core/chart |
-| CodeBlock | npm install shiki | Importing @aeris-ui/core/code-block; highlighting loads lazily |
-| Editor | npm install lexical @lexical/history @lexical/html @lexical/list @lexical/rich-text @lexical/selection | Importing @aeris-ui/core/editor |
+| Chart | npm install chart.js@4 | Importing @aeris-ui/core/chart |
+| CodeBlock | npm install shiki@4 | Importing @aeris-ui/core/code-block; highlighting loads lazily |
+| Editor | npm install lexical@0.49 @lexical/history@0.49 @lexical/html@0.49 @lexical/list@0.49 @lexical/rich-text@0.49 @lexical/selection@0.49 | Importing @aeris-ui/core/editor |
 
 #### Common setup problems
 
@@ -548,7 +576,7 @@ The core library has no required runtime package beyond Angular and tslib. Insta
 
 > Configure Aeris at application startup and update supported settings at runtime.
 
-Aeris keeps global configuration intentionally small: theme, color mode, persistence, direction, and overlay mounting are managed through one provider and service.
+Configure theme, color mode, persistence, direction and overlay mounting with provideAeris. To change built-in text and locale, add provideAerisI18n separately. It works with runtime and build-time themes.
 
 Human-readable documentation: [https://aeris-ui.dev/guides/configuration](https://aeris-ui.dev/guides/configuration)
 
@@ -575,6 +603,7 @@ Theme diagnostics are enabled only during development and can be disabled with t
 | Option | Type | Default | Purpose |
 | --- | --- | --- | --- |
 | mode | 'light' &#124; 'dark' &#124; 'system' | 'system' | Initial color-mode preference |
+| controlContrast | 'system' &#124; 'standard' &#124; 'enhanced' | 'system' | Control boundaries, independent of palette and light or dark mode. System follows prefers-contrast: more. |
 | theme | AerisThemeOverride | AERIS_DEFAULT_THEME | Palette, semantic tones, schemes, density, radius, and direction |
 | themeModeStorageKey | string &#124; false | 'aeris-theme-mode' | Mode persistence key, or false to disable persistence |
 | themeValidation | boolean | true | Emit development-only diagnostics, or set false to disable every runtime theme warning |
@@ -623,6 +652,8 @@ Use 'self' to keep an overlay in its component, 'body' to mount it under documen
 #### Runtime configuration
 
 Inject AerisThemeService when a user can change appearance or reading direction. Its public state is signal-based, so templates and computed values update without subscriptions.
+
+Set provideAeris({ controlContrast: 'enhanced' }) for stronger controls, or call themeService.controlContrast.set('enhanced') at runtime. Save the preference in your app if it should survive a reload.
 
 Aeris persists only the requested color mode when themeModeStorageKey is enabled. Persist a selected theme, density, corner style, or direction in application storage and reapply it during startup when those choices must survive a reload.
 
@@ -686,6 +717,7 @@ Use global configuration for coherent application defaults and component inputs 
 - [Installation](https://aeris-ui.dev/guides/installation)
 - [Forms](https://aeris-ui.dev/guides/forms)
 - [Theming](https://aeris-ui.dev/guides/theming)
+- [I18n](https://aeris-ui.dev/guides/i18n)
 
 ### Forms and validation
 
@@ -1283,6 +1315,8 @@ Use a semantic text token when color communicates a deliberate role. These text 
 
 #### Audit theme contrast
 
+In Design Lab, switch Control contrast to compare Standard and Enhanced field edges. Override controlBorder and controlBorderEnhanced in the light or dark scheme to change these colors independently of decorative borders. The active CSS token is --aeris-control-border. The static audit accepts a third argument, standard or enhanced, to include field edges.
+
 The Design Lab recalculates a WCAG 2.2 AA contrast report as the palette or semantic tones change. Review light and dark independently and filter to issues. Expand Trace colors on any check to see its exact configuration paths, CSS tokens, and whether each color is overridden, inherited from the starter, derived, or explicitly automatic. Edit foreground or Edit background opens the matching scheme and focuses its color picker. No colors are changed until you edit them; Inherit restores the starter behavior.
 
 The same deterministic audit is public for build scripts, tests, and custom theme tooling. It checks foundation text, every semantic interaction state, focus indicators, borders, and solid control boundaries without reading the document or depending on the active color mode.
@@ -1538,6 +1572,8 @@ export const appConfig: ApplicationConfig = {
 
 For applications with a fixed theme, the Aeris theme compiler can resolve the complete light and dark token set during the build instead of calculating and applying variables at runtime. The generated stylesheet uses the same color, foundation, semantic tone, density, radius, and contrast logic as AerisThemeService.
 
+For CSS-only theming, set data-aeris-control-contrast="enhanced" or "standard" on the theme root, or leave it unset for the system preference. On a scoped theme container, set the attribute to "system" to resolve its local colors.
+
 Create one JSON configuration, generate the CSS before the application build, and load it after the Aeris base styles. The default output follows the operating-system preference, supports explicit light and dark data attributes, and fails generation when a contrast check is unresolved or below its WCAG target.
 
 > Note: Choose this as an alternative to runtime theming, not an additional required step. Omit provideAeris for a static generated theme: the runtime provider writes inline tokens that override normal stylesheet values. Set data-aeris-theme="light", "dark", or "system" on the owning element; omitting it follows the system preference. Use runtime theming instead when users need persisted theme, density, radius, or direction changes.
@@ -1600,7 +1636,7 @@ Aeris assigns a public version to the color derivation algorithm. With the same 
 
 If a future Aeris release changes an existing derived color, the derivation version increases. A pinned build then stops with a clear mismatch instead of silently replacing the application palette. Review the release notes and regenerated colors, run the contrast report, and update the pinned version only after accepting the result.
 
-> Note: The contract covers derived color tokens. Density, radii, component layout, and newly introduced token names follow the normal Aeris release and changelog policy. During alpha, pin exact package versions as well as the derivation version.
+> Note: The contract covers derived color tokens. Density, radii, component layout, and newly introduced token names follow the normal Aeris release and changelog policy. During beta, pin exact package versions as well as the derivation version.
 
 | Change | Version policy | Consumer action |
 | --- | --- | --- |
@@ -1956,6 +1992,156 @@ Most Aeris controls size projected SVG elements from the current density tokens.
 - [Accessibility](https://aeris-ui.dev/guides/accessibility)
 - [Theming](https://aeris-ui.dev/guides/theming)
 
+### Internationalization
+
+> Translate visible text and accessible names, format values and switch languages at runtime.
+
+Aeris ships English only. Supply just the messages you want to change. No translation package, network request or extra setup is needed for English.
+
+Human-readable documentation: [https://aeris-ui.dev/guides/i18n](https://aeris-ui.dev/guides/i18n)
+
+#### Change the defaults
+
+Add provideAerisI18n alongside your existing application providers. A locale controls formatting; it does not translate text. This example changes the wording in an English app.
+
+> Note: An explicit component input wins, even an empty string. Next comes a component translation, then a shared message where supported, then the built-in English text. Keep accessible names meaningful.
+
+##### TS
+
+```ts
+import type { ApplicationConfig } from '@angular/core';
+import { provideAerisI18n, type AerisMessages } from '@aeris-ui/core';
+
+const messages = {
+  common: { search: 'Find', cancel: 'Go back' },
+  select: { placeholder: 'Choose an option', emptyMessage: 'Nothing available' },
+} satisfies AerisMessages;
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideAerisI18n({ locale: 'en-GB', messages })],
+};
+```
+
+#### Switch languages
+
+Use the paginator to move to page 2, then switch languages. The current page stays selected. The report and accessible names change together.
+
+This example provides a separate service for the preview. For an app-wide switch, inject the root service without adding component providers. setLanguage replaces all overrides, so an omitted message never comes from the previous language. reset returns to the configured source.
+
+##### TS
+
+```ts
+import { Component, inject } from '@angular/core';
+import { AerisI18nService, provideAerisI18n } from '@aeris-ui/core';
+import { AerisButton } from '@aeris-ui/core/button';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+
+@Component({
+  selector: 'app-language-example',
+  imports: [AerisButton, AerisPaginator],
+  providers: [AerisI18nService, provideAerisI18n({ locale: 'en' })],
+  styles: ':host { display: grid; gap: 1rem; min-width: 0; justify-items: start; }',
+  template: `
+    <button aerisButton type="button" (click)="switchLanguage()">
+      {{ i18n.locale() === 'en' ? 'Switch to German' : 'Switch to English' }}
+    </button>
+    <aeris-paginator
+      [attr.lang]="i18n.locale()"
+      [totalRecords]="80"
+      [showCurrentPageReport]="true"
+    />
+  `,
+})
+export class LanguageExample {
+  protected readonly i18n = inject(AerisI18nService);
+
+  protected switchLanguage(): void {
+    if (this.i18n.locale() === 'de') {
+      this.i18n.reset();
+      return;
+    }
+    this.i18n.setLanguage({
+      locale: 'de',
+      messages: {
+        paginator: {
+          ariaLabel: 'Seitennavigation',
+          currentPageReportTemplate: 'Seite {currentPage} von {totalPages}',
+          pageAriaLabel: 'Seite {page}',
+          firstAriaLabel: 'Erste Seite',
+          previousAriaLabel: 'Vorherige Seite',
+          nextAriaLabel: 'Nächste Seite',
+          lastAriaLabel: 'Letzte Seite',
+        },
+      },
+    });
+  }
+}
+```
+
+#### Translate the catalog
+
+Copy the English JSON into your translation system. The file lists every component key, including screen-reader text. Keep the keys and placeholders unchanged. Remove unused entries so shared overrides can take effect. Pass the resulting object as messages, not as the whole language.
+
+The optional common group provides shortcuts: close, cancel, clear, search, loading, optional, confirm, remove, noOptions, noMatches, expand and collapse. Use component keys for more specific wording.
+
+Translate application data, column headers, templates and your own errors separately. Set the document language and direction in your application. A locale input takes priority over the Aeris locale, which falls back to Angular’s LOCALE_ID.
+
+DatePicker localizes labels, digits and the first day of the week while keeping the Gregorian calendar. Changing the locale does not change the selected date.
+
+- [English messages (JSON)](https://aeris-ui.dev/aeris-messages.en.json)
+- [Right-to-left layouts](https://aeris-ui.dev/guides/rtl)
+
+#### Handle plurals and placeholders
+
+Use named placeholders like {count} to reorder values. Numbers in message strings use the active locale. For plural rules or richer wording, supply a formatter instead of a string. Its arguments are typed and numeric counts are passed as numbers. Return plain text, not HTML.
+
+##### TS
+
+```ts
+import type { AerisMessages } from '@aeris-ui/core';
+
+const numbers = new Intl.NumberFormat('en');
+const plurals = new Intl.PluralRules('en');
+
+export const messages = {
+  multiSelect: {
+    selectedItemsLabel: ({ count }) => {
+      const noun = plurals.select(count) === 'one' ? 'item' : 'items';
+      return numbers.format(count) + ' ' + noun + ' selected';
+    },
+  },
+} satisfies AerisMessages;
+```
+
+#### Connect an existing translation system
+
+Pass a signal or a function that reads signals to provideAerisI18n. Load messages in the app and update the locale and messages together. Use a new object on each switch. If you call setLanguage, that override stays active until reset.
+
+> Note: For server rendering, keep the active language in a request-scoped provider instead of a module-level writable signal.
+
+##### TS
+
+```ts
+import { signal, type ApplicationConfig } from '@angular/core';
+import { provideAerisI18n, type AerisLanguage } from '@aeris-ui/core';
+
+export const language = signal<AerisLanguage>({ locale: 'en' });
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideAerisI18n(language)],
+};
+
+export function applyLanguage(next: AerisLanguage): void {
+  language.set(next);
+}
+```
+
+#### Related guides
+
+- [Rtl](https://aeris-ui.dev/guides/rtl)
+- [Configuration](https://aeris-ui.dev/guides/configuration)
+- [Accessibility](https://aeris-ui.dev/guides/accessibility)
+
 ### Right-to-left layouts
 
 > Enable RTL globally and keep application styles, overlays, and projected content direction-aware.
@@ -2031,6 +2217,7 @@ Projected content and application wrappers remain application code. Use logical 
 
 #### Related guides
 
+- [I18n](https://aeris-ui.dev/guides/i18n)
 - [Configuration](https://aeris-ui.dev/guides/configuration)
 - [Accessibility](https://aeris-ui.dev/guides/accessibility)
 - [Browser support](https://aeris-ui.dev/guides/browser-support)
@@ -2158,14 +2345,14 @@ The server bundles the canonical documentation generated for its exact Aeris ver
 - The server does not inspect or modify the developer workspace.
 - No network connection, account, API key, telemetry, database, embeddings, or hosted backend is required at runtime.
 
-#### Requirements and alpha status
+#### Requirements and versions
 
 - Node.js 20 or newer for the local MCP process.
 - An AI editor, CLI, or desktop application that supports local stdio MCP servers.
-- Use @aeris-ui/mcp 22.0.0-alpha.15 with @aeris-ui/core 22.0.0-alpha.15.
+- Use @aeris-ui/mcp 22.0.0-beta.0 with @aeris-ui/core 22.0.0-beta.0.
 - Restart or reload the AI client after changing its MCP configuration.
 
-> Note: Pin the MCP and core packages to the same exact alpha version.
+> Note: Pin the MCP and core packages to the same exact version.
 
 #### Use the published package
 
@@ -2173,7 +2360,7 @@ The published @aeris-ui/mcp package is available from the public npm registry. T
 
 Add an Aeris server entry to the MCP configuration used by the chosen client. The configuration file location and outer property name differ between clients, but the command and arguments remain the same.
 
-Pin the exact version during alpha so the MCP documentation cannot move independently from the Aeris package being evaluated.
+Pin the exact version during beta so the MCP documentation cannot move independently from the Aeris package being evaluated.
 
 > Note: Do not add @aeris-ui/mcp to the Angular application dependencies. It belongs in the AI client configuration, not application source or runtime code.
 
@@ -2184,7 +2371,7 @@ Pin the exact version during alpha so the MCP documentation cannot move independ
   "mcpServers": {
     "aeris": {
       "command": "npx",
-      "args": ["-y", "@aeris-ui/mcp@22.0.0-alpha.15"]
+      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.0"]
     }
   }
 }
@@ -2201,7 +2388,7 @@ If the MCP client cannot use npx, or a persistent local installation is preferre
 ##### Install the MCP executable
 
 ```bash
-npm install --global @aeris-ui/mcp@22.0.0-alpha.15
+npm install --global @aeris-ui/mcp@22.0.0-beta.0
 ```
 
 ##### Global installation configuration
@@ -2262,7 +2449,7 @@ The AI client still controls which tools it permits a model to call and how retu
 
 The MCP major follows the Aeris and Angular major. Each published MCP package bundles the documentation corpus generated for that package version, so it remains usable offline and cannot silently change when the website is updated.
 
-After updating Aeris, update the MCP version in the client configuration and restart the client. Read the compatibility and updating guides before moving between alpha releases.
+After updating Aeris, update the MCP version in the client configuration and restart the client. Read the compatibility and updating guides before moving between prereleases.
 
 - [Version compatibility](https://aeris-ui.dev/guides/version-compatibility)
 - [Updating Aeris](https://aeris-ui.dev/guides/updating)
@@ -2342,7 +2529,7 @@ Human-readable documentation: [https://aeris-ui.dev/guides/accessibility](https:
 - Focus is managed for dialogs, drawers, menus, popovers, and other composite widgets.
 - Disabled, selected, expanded, invalid, and busy states are exposed programmatically.
 - Animations respect prefers-reduced-motion.
-- Theme defaults target AA contrast in both color modes.
+- Theme presets include contrast-aware text and an enhanced setting for identifying controls.
 
 #### Application responsibilities
 
@@ -2351,6 +2538,9 @@ A component cannot infer the meaning of application content. Consumers must prov
 - Give icon-only controls and unnamed regions an accessible name.
 - Associate form labels, descriptions, and error messages with their controls.
 - Preserve sufficient contrast when overriding palette or component tokens.
+- Give custom menu and list templates visible labels. Keep descriptions separate from the name, and avoid announcing decorative initials or icons twice.
+- Pair drag actions with an equivalent click or tap action. For example, the controlled Splitter uses buttons to adjust either divider.
+- For charts, provide meaningful labels, units and a text or table alternative. Include the values when a summary alone would lose information.
 - Write concise announcements and avoid duplicate live regions.
 - Return focus to a meaningful place after application-driven removal or navigation.
 - Keep pointer targets at least 24 by 24 CSS pixels or provide sufficient spacing around smaller targets.
@@ -2358,10 +2548,15 @@ A component cannot infer the meaning of application content. Consumers must prov
 
 #### Use component accessibility tables
 
+When a boundary is the only way to recognize an empty field, it needs 3:1 contrast against adjacent colors. Standard uses subtle borders that may fall below this target. Enhanced increases field contrast without changing decorative borders. System follows the device preference and otherwise uses Standard. Check custom surfaces in their final context.
+
 Every component page includes an Accessibility tab with semantics, naming requirements, keyboard support, and implementation notes. Treat those requirements as part of the public API.
 
 - [Browse component documentation](https://aeris-ui.dev/components)
 - [Build accessible forms](https://aeris-ui.dev/guides/forms)
+- [Control contrast](https://aeris-ui.dev/guides/configuration)
+- [Controlled resizing](https://aeris-ui.dev/components/splitter)
+- [Chart data tables](https://aeris-ui.dev/components/chart)
 
 #### Recommended test matrix
 
@@ -2376,13 +2571,16 @@ Every component page includes an Accessibility tab with semantics, naming requir
 
 #### What Aeris verifies
 
-Aeris runs automated WCAG A and AA scans against representative controls and open overlays across every shipped palette in light and dark mode. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.
+Aeris runs automated WCAG A and AA scans against representative controls across every shipped palette in light and dark mode. Separate scans cover open Select, Menu, Dialog and Toast states. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.
+
+The catalog checks rendered examples at narrow and desktop widths. Some combinations need manual review, including text over imagery, custom templates and the announcements made by assistive technology.
 
 Automated coverage does not replace testing the finished application. Aeris does not claim that every component and assistive-technology combination has been certified. Application teams should test their content and workflows with current browser and screen-reader combinations before release.
 
 #### Related guides
 
 - [Icons](https://aeris-ui.dev/guides/icons)
+- [I18n](https://aeris-ui.dev/guides/i18n)
 - [Rtl](https://aeris-ui.dev/guides/rtl)
 - [Theming](https://aeris-ui.dev/guides/theming)
 
@@ -2437,7 +2635,7 @@ Human-readable documentation: [https://aeris-ui.dev/guides/browser-support](http
 
 #### Supported browsers
 
-The table describes the Aeris browser support policy. During alpha, browser coverage is still limited; it is not a certification of every component and browser combination. Application CSS, content, and third-party integrations have their own compatibility requirements.
+The table describes the Aeris browser support policy. During beta, browser coverage is still limited; it is not a certification of every component and browser combination. Application CSS, content, and third-party integrations have their own compatibility requirements.
 
 > Note: Internet Explorer and other legacy browsers are not supported.
 
@@ -2457,11 +2655,11 @@ Optional visual effects such as backdrop blur degrade to the underlying transluc
 
 #### Server rendering and hydration
 
-Aeris guards browser-dependent observers and animation work. Automated SSR coverage includes deferred Tabs and body-targeted overlay controls, but does not establish SSR and hydration support for every component during alpha.
+Aeris guards browser-dependent observers and animation work. Automated SSR coverage includes deferred Tabs and body-targeted overlay controls, but does not establish SSR and hydration support for every component during beta.
 
 Keep application browser-only code behind platform guards and open overlays only after the browser is ready. A browser build does not validate server rendering; use your Angular SSR build and hydration diagnostics for the components rendered on the initial route.
 
-> Note: SSR and hydration support remain limited during alpha; do not assume every component is supported in server-rendered routes.
+> Note: SSR and hydration support remain limited during beta; do not assume every component is supported in server-rendered routes.
 
 #### Application testing
 
@@ -2483,17 +2681,17 @@ Keep application browser-only code behind platform guards and open overlays only
 
 > Choose an Aeris release line that is verified for the Angular version used by your application.
 
-The current package is Aeris 22.0.0-alpha.15, an alpha that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.
+The current package is Aeris 22.0.0-beta.0, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.
 
 Human-readable documentation: [https://aeris-ui.dev/guides/version-compatibility](https://aeris-ui.dev/guides/version-compatibility)
 
 #### Angular compatibility matrix
 
-Use this matrix before installing or upgrading Aeris. During alpha, a listed combination records the versions currently exercised by the project; it is not a production support commitment. Angular majors that are not listed have not been verified.
+Use this matrix before installing or upgrading Aeris. During beta, a listed combination records the versions currently exercised by the project; it is not a production support commitment. Angular majors that are not listed have not been verified.
 
 | Aeris version | Angular version | Status | Notes |
 | --- | --- | --- | --- |
-| 22.x | 22.x | Alpha | Aeris 22 requires Angular 22.0.6 or newer. This line is under active development and is not production ready. |
+| 22.x | 22.x | Beta | Aeris 22 requires Angular 22.0.6 or newer. This line is under active development and is not production ready. |
 
 #### Package enforcement
 
@@ -2506,14 +2704,14 @@ Check the peer dependency range for the version you plan to install before updat
 ##### Shell
 
 ```bash
-npm view @aeris-ui/core@22.0.0-alpha.15 peerDependencies
+npm view @aeris-ui/core@22.0.0-beta.0 peerDependencies
 ```
 
 #### How Aeris versions are managed
 
 - The Aeris major version matches the Angular major version supported by that release line.
-- Before the first stable release, alpha versions may introduce breaking API, styling, token, markup, and behavior changes without a deprecation cycle.
-- Alpha consumers should pin exact versions and review every changelog entry before updating.
+- Before the first stable release, prereleases may introduce breaking API, styling, token, markup, and behavior changes without a deprecation cycle.
+- During beta, pin exact versions and review every changelog entry before updating.
 - Patch releases contain compatible fixes and documentation improvements for the same release line.
 - Minor releases may add components, inputs, outputs, tokens, and other backward-compatible capabilities.
 - After the first stable release, public Aeris APIs will not be intentionally broken within an Angular-aligned major release line.
@@ -2521,7 +2719,7 @@ npm view @aeris-ui/core@22.0.0-alpha.15 peerDependencies
 - Angular support is expanded only after the complete library tests and documentation build pass against that Angular line.
 - The package peer dependency and this matrix are updated together for every compatibility change.
 
-> Note: A compatible Angular range does not make an alpha Aeris release production ready. Do not suppress peer-dependency warnings or skip application-level verification.
+> Note: A compatible Angular range does not make an Aeris prerelease production ready. Do not suppress peer-dependency warnings or skip application-level verification.
 
 #### Choose a version safely
 
@@ -2560,7 +2758,7 @@ Human-readable documentation: [https://aeris-ui.dev/guides/updating](https://aer
 ##### Shell
 
 ```bash
-npm ls @aeris-ui/core @angular/core @angular/common @angular/forms chart.js lexical
+npm ls @aeris-ui/core @angular/core @angular/common @angular/forms chart.js shiki lexical
 ```
 
 #### Update within a supported Angular major
@@ -2570,7 +2768,7 @@ When the compatibility matrix already covers the installed Angular major, update
 ##### Shell
 
 ```bash
-npm install @aeris-ui/core@22.0.0-alpha.15
+npm install @aeris-ui/core@22.0.0-beta.0
 ```
 
 #### Update Angular and Aeris together
@@ -2583,21 +2781,35 @@ For an Angular major update, use Angular CLI migrations first, then install an A
 
 ```bash
 ng update @angular/core@22 @angular/cli@22
-npm install @aeris-ui/core@22.0.0-alpha.15
+npm install @aeris-ui/core@22.0.0-beta.0
 ```
 
 #### Keep optional feature peers aligned
 
-Chart and Editor entry points rely on optional peer packages. Update them only when their Aeris entry point is used, and keep their versions within the ranges declared by the target package.
+Chart, CodeBlock and Editor entry points rely on optional peer packages. Update them only when their Aeris entry point is used, and keep their versions within the ranges declared by the target package.
 
 | Aeris feature | Peer packages | What to verify |
 | --- | --- | --- |
+| CodeBlock | shiki | Highlighting, language loading, and copy actions |
 | Chart | chart.js | Rendering, dynamic updates, themes, plugins, and exports |
 | Editor | lexical and @lexical/* | Loading, formatting, sanitization, forms, and persisted content |
 
-#### Release-specific migration notes
+#### From alpha.15 to beta.0
 
-Aeris 22.0.0-alpha.15 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.
+Keep existing template bindings. English remains the default. To translate built-in text, register provideAerisI18n; a label set on an individual control still wins.
+
+If you typed a reference to a localized label as InputSignal<string>, use Signal<string> instead. Reads such as select.placeholder() still return the resolved text.
+
+Regenerate build-time theme CSS for the new control border tokens. The default system setting follows the user’s contrast preference. Check custom field colors in Design Lab.
+
+Verify small table layouts: pagination now adapts to the space available. Use paginatorOptions on Table or TreeTable to customize it.
+
+- [Internationalization](https://aeris-ui.dev/guides/i18n)
+- [Changelog](https://aeris-ui.dev/guides/changelog)
+
+#### Deferred Tabs after alpha.4
+
+Aeris 22.0.0-beta.0 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.
 
 Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes.
 
@@ -2664,6 +2876,18 @@ Human-readable documentation: [https://aeris-ui.dev/guides/changelog](https://ae
 
 - [Repository changelog](https://github.com/Aeris-UI/AerisUI/blob/main/CHANGELOG.md)
 - [GitHub releases](https://github.com/Aeris-UI/AerisUI/releases)
+
+#### Aeris 22.0.0-beta.0
+
+Beta · 13 December 2026
+
+- Choose quick setup, customize a theme or import a Design Lab export with ng add. Use configure to update generated settings and doctor to check an installation.
+- Configure built-in English messages and locale through provideAerisI18n. Local labels take precedence, and changing the language updates open controls.
+- Use responsive pagination in Paginator, Table and TreeTable. Both tables accept paginatorOptions and clamp the local page when the data shrinks.
+- Choose system, standard or enhanced control contrast and preview field boundaries in Design Lab.
+- Improve keyboard navigation, focus restoration, forced colors and accessible names in overlays, menus and form controls.
+- Keep long labels, rating scales, passwords and bottom drawers usable in constrained layouts.
+- Angular support remains >=22.0.6 <23.0.0. Template bindings are preserved. See Updating for TypeScript signal types and generated theme CSS.
 
 #### Aeris 22.0.0-alpha.15
 
@@ -4855,25 +5079,8 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 @Component({
   selector: 'app-cascade-sizes-demo',
   imports: [AerisCascadeSelect],
-  template: `
-    <div class="field-stack cascade-field">
-      <aeris-cascade-select size="xs" placeholder="Extra small" [options]="locations" />
-      <aeris-cascade-select size="sm" placeholder="Small" [options]="locations" />
-      <aeris-cascade-select size="md" placeholder="Medium" [options]="locations" />
-      <aeris-cascade-select size="lg" placeholder="Large" [options]="locations" />
-    </div>
-  `,
-  styles: `
-    .field-stack {
-      width: 100%;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .cascade-field {
-      max-inline-size: 18rem;
-    }
-  `
+  templateUrl: './cascade-sizes.demo.html',
+  styleUrl: './cascade-sizes.demo.scss'
 })
 export class CascadeSizesDemo {
   protected readonly locations: readonly AerisCascadeSelectOption[] = [
@@ -4922,6 +5129,51 @@ export class CascadeSizesDemo {
         ],
       },
     ];
+}
+```
+
+###### HTML
+
+```html
+<div class="field-stack cascade-field">
+  <aeris-cascade-select
+    size="xs"
+    placeholder="Extra small"
+    ariaLabel="Extra small location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="sm"
+    placeholder="Small"
+    ariaLabel="Small location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="md"
+    placeholder="Medium"
+    ariaLabel="Medium location"
+    [options]="locations"
+  />
+  <aeris-cascade-select
+    size="lg"
+    placeholder="Large"
+    ariaLabel="Large location"
+    [options]="locations"
+  />
+</div>
+```
+
+###### CSS
+
+```css
+.field-stack {
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+}
+
+.cascade-field {
+  max-inline-size: 18rem;
 }
 ```
 
@@ -6084,7 +6336,8 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 | `clearable` | `boolean` | `false` | Shows a clear action while a value exists. |
 | `disabled` | `boolean` | `false` | Disables interaction and form submission. |
 | `readonly` | `boolean` | `false` | Allows the value to be read without editing. |
-| `required` | `boolean` | `false` | Sets required semantics on the picker text input. For palette presentation, configure a required validator in your Angular form; the palette has no native text input. |
+| `required` | `boolean` | `false` | Marks the picker text input as required and describes the requirement on the popup trigger. For palette presentation, configure a required validator in your Angular form. |
+| `requiredDescription` | `string` | `'Required field.'` | Accessible description appended to the popup trigger when required. Override it to translate the message, or use an empty string if your own description already explains the requirement. |
 | `invalid` | `boolean` | `false` | Applies invalid styling and synchronizes aria-invalid. |
 | `touched` | `boolean &#124; null` | `null` | Controls when invalid presentation is shown. Null preserves immediate manual invalid state; false defers it; true displays it. |
 | `fluid` | `boolean` | `false` | Fills the available inline space. |
@@ -7712,13 +7965,14 @@ export class ColorPickerValidationDemo {
 
 ```html
 <div class="field">
-  <label for="color-validation">Required color</label>
+  <label id="color-validation-label" for="color-validation">Required color</label>
   <aeris-color-picker
     inputId="color-validation"
     [(value)]="invalidColor"
     [invalid]="invalid()"
     required
     clearable
+    ariaLabelledBy="color-validation-label"
     ariaDescribedBy="color-validation-message"
     (blurred)="touched.set(true)"
   />
@@ -7728,7 +7982,7 @@ export class ColorPickerValidationDemo {
     [class.error]="invalid()"
     aria-live="polite"
   >
-    {{ invalid() ? 'Select a color.' : 'Required.' }}
+    {{ invalid() ? 'Select a color.' : 'Choose a color for this field.' }}
   </small>
 </div>
 ```
@@ -8056,7 +8310,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
 | `calendarAriaLabel` | `string` | `'Choose a date'` | Accessible name for the calendar dialog. |
 | `size` | `AerisDatePickerSize` | `'md'` | Control density from extra small through large. Options: 'xs', 'sm', 'md', 'lg'. |
 | `appearance` | `AerisDatePickerAppearance` | `'outline'` | Outlined or filled field treatment. Options: 'outline', 'filled'. |
-| `locale` | `string` | `'en-US'` | BCP 47 locale used for labels and formatted values. |
+| `locale` | `string` | `Aeris locale` | BCP 47 locale for labels and formatted dates. Defaults to the Aeris locale, then Angular’s LOCALE_ID. |
 | `dateStyle` | `AerisDatePickerDateStyle` | `'medium'` | Intl.DateTimeFormat date style used in the trigger for day selection. Month and year views show only their selected precision. Options: 'short', 'medium', 'long', 'full'. |
 | `hourCycle` | `AerisDatePickerHourCycle` | `'24'` | Formats and edits time with 00–23 hours in 24-hour mode, or 1–12 hours and AM/PM in 12-hour mode, including midnight. Options: 12, 24. |
 | `showSeconds` | `boolean` | `false` | Adds a seconds field to date-time and time-only modes, including editable entry. Existing hidden seconds are retained when editable entry changes other parts. |
@@ -8800,6 +9054,7 @@ import { AerisDatePicker, type AerisDatePickerValue } from '@aeris-ui/core/date-
   template: `
     <div class="wide-calendar-demo">
       <aeris-date-picker
+        ariaLabel="Date range"
         [value]="range()"
         selectionMode="range"
         [numberOfMonths]="2"
@@ -9059,10 +9314,10 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-row">
-      <aeris-date-picker size="xs" placeholder="Extra small" />
-      <aeris-date-picker size="sm" placeholder="Small" />
-      <aeris-date-picker size="md" placeholder="Medium" />
-      <aeris-date-picker size="lg" placeholder="Large" />
+      <aeris-date-picker size="xs" placeholder="Extra small" ariaLabel="Extra small date" />
+      <aeris-date-picker size="sm" placeholder="Small" ariaLabel="Small date" />
+      <aeris-date-picker size="md" placeholder="Medium" ariaLabel="Medium date" />
+      <aeris-date-picker size="lg" placeholder="Large" ariaLabel="Large date" />
     </div>
   `,
   styles: `
@@ -9110,7 +9365,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
   imports: [AerisDatePicker],
   template: `
     <div class="field-grid">
-      <aeris-date-picker appearance="filled" placeholder="Filled" />
+      <aeris-date-picker appearance="filled" placeholder="Filled" ariaLabel="Filled date" />
       <aeris-date-picker invalid placeholder="Invalid" ariaLabel="Invalid date" />
       <aeris-date-picker disabled placeholder="Disabled" ariaLabel="Disabled date" />
       <aeris-date-picker
@@ -9368,7 +9623,7 @@ export class DatePickerFormsDemo {
 #### Import
 
 ```ts
-npm install lexical @lexical/history @lexical/html @lexical/list @lexical/rich-text @lexical/selection
+npm install lexical@0.49 @lexical/history@0.49 @lexical/html@0.49 @lexical/list@0.49 @lexical/rich-text@0.49 @lexical/selection@0.49
 
 import { AerisEditor } from '@aeris-ui/core/editor';
 ```
@@ -9546,9 +9801,10 @@ import { AerisEditor } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="product-notes">Product notes</label>
+      <span id="product-notes-label">Product notes</span>
       <aeris-editor
         inputId="product-notes"
+        ariaLabelledBy="product-notes-label"
         [(value)]="content"
         placeholder="Write product notes..."
         fluid
@@ -9614,9 +9870,10 @@ import { AerisEditor } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="release-notes">Release notes</label>
+      <span id="release-notes-label">Release notes</span>
       <aeris-editor
         inputId="release-notes"
+        ariaLabelledBy="release-notes-label"
         value="&lt;h2&gt;Version notes&lt;/h2&gt;&lt;p&gt;Use the toolbar to format text.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Fast setup&lt;/li&gt;&lt;li&gt;Accessible controls&lt;/li&gt;&lt;/ul&gt;"
         minHeight="14rem"
         fluid
@@ -9678,9 +9935,10 @@ import { AERIS_EDITOR_ALL_FORMATS, AerisEditor } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field editor-comprehensive">
-      <label for="comprehensive-editor">Product brief</label>
+      <span id="comprehensive-editor-label">Product brief</span>
       <aeris-editor
         inputId="comprehensive-editor"
+        ariaLabelledBy="comprehensive-editor-label"
         [(value)]="comprehensiveContent"
         [formats]="allFormats"
         minHeight="20rem"
@@ -9752,9 +10010,10 @@ import { $getRoot } from 'lexical';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="extension-editor">Article draft</label>
+      <span id="extension-editor-label">Article draft</span>
       <aeris-editor
         inputId="extension-editor"
+        ariaLabelledBy="extension-editor-label"
         [(value)]="extensionContent"
         [extensions]="wordCountExtension"
         fluid
@@ -9835,9 +10094,10 @@ import { AerisEditor, type AerisEditorFormat } from '@aeris-ui/core/editor';
   imports: [AerisEditor],
   template: `
     <div class="field editor-field">
-      <label for="short-summary">Short summary</label>
+      <span id="short-summary-label">Short summary</span>
       <aeris-editor
         inputId="short-summary"
+        ariaLabelledBy="short-summary-label"
         [(value)]="compactContent"
         [formats]="inlineFormats"
         minHeight="8rem"
@@ -10044,9 +10304,10 @@ export class EditorValidationDemo {
 
 ```html
 <div class="field editor-field">
-  <label for="validated-editor">Article body</label>
+  <span id="validated-editor-label">Article body</span>
   <aeris-editor
     inputId="validated-editor"
+    ariaLabelledBy="validated-editor-label"
     [(value)]="validationContent"
     required
     [invalid]="validationInvalid()"
@@ -10140,18 +10401,20 @@ export class EditorFormsDemo {
 ```html
 <div class="field-grid editor-state-grid">
   <div class="field">
-    <label for="reactive-editor">Reactive Forms</label>
+    <span id="reactive-editor-label">Reactive Forms</span>
     <aeris-editor
       inputId="reactive-editor"
+      ariaLabelledBy="reactive-editor-label"
       [formControl]="reactiveContent"
       minHeight="8rem"
       fluid
     />
   </div>
   <div class="field">
-    <label for="template-editor">Template-driven forms</label>
+    <span id="template-editor-label">Template-driven forms</span>
     <aeris-editor
       inputId="template-editor"
+      ariaLabelledBy="template-editor-label"
       name="templateEditor"
       [(ngModel)]="templateContent"
       minHeight="8rem"
@@ -10215,7 +10478,7 @@ export class EditorFormsDemo {
 #### Accessibility
 
 - The editable area uses role="textbox" with aria-multiline="true".
-- Associate a visible label through inputId, or provide ariaLabel only when no visible label exists.
+- Use ariaLabelledBy to link to the ID of a visible label. The editable textbox is not a native input, so inputId alone does not link a label. Use ariaLabel when no visible label exists.
 - The toolbar uses native buttons inside a labeled role="toolbar"; active inline formats expose aria-pressed and a solid, contrasting active fill distinct from the hover state.
 - Checklist items expose Lexical's checkbox semantics and can be operated with a pointer or keyboard while editing.
 - Consumer extensions are responsible for the semantics, keyboard behavior, focus management, and announcements of any custom nodes or controls they register.
@@ -13118,9 +13381,9 @@ import { AerisInputMask } from '@aeris-ui/core/input-mask';
   imports: [AerisInputMask],
   template: `
     <div class="field">
-      <label for="mask-complete-code">Access code</label>
+      <label for="mask-access-code">Access code</label>
       <aeris-input-mask
-        inputId="mask-complete-code"
+        inputId="mask-access-code"
         mask="999-999"
         (completed)="completedValue.set($event)"
         fluid
@@ -13762,7 +14025,7 @@ import { AerisInputNumber } from '@aeris-ui/core/input-number';
 | `ariaLabel` | `string &#124; undefined` | `undefined` | Accessible name when a visible label cannot be associated. |
 | `ariaLabelledBy` | `string &#124; undefined` | `undefined` | IDs of elements that label the input. |
 | `ariaDescribedBy` | `string &#124; undefined` | `undefined` | IDs of help and validation messages. |
-| `locale` | `string` | `'en-US'` | BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols. |
+| `locale` | `string` | `Aeris locale` | BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols. Defaults to the Aeris locale, then Angular’s LOCALE_ID. |
 | `mode` | `'decimal' &#124; 'currency'` | `'decimal'` | Number formatting mode. |
 | `currency` | `string` | `'USD'` | ISO 4217 currency code used in currency mode. |
 | `currencyDisplay` | `AerisInputNumberCurrencyDisplay` | `'symbol'` | Currency label style. Options: 'symbol', 'narrowSymbol', 'code', 'name'. |
@@ -15999,7 +16262,7 @@ export class OtpFormsDemo {
 
 - The slots are native single-character inputs contained by one named group.
 - Use ariaLabelledBy to connect a visible label to the complete group. Each slot receives a localized position label.
-- Connect format help and errors through ariaDescribedBy. Required and invalid state are exposed on the group and slots.
+- Connect format help and errors through ariaDescribedBy. Each slot exposes its required state. Both the group and its slots expose the invalid state.
 - The first slot uses autocomplete="one-time-code" by default so supported browsers can offer received codes.
 - Numeric mode requests a numeric mobile keyboard without preventing paste or assistive input.
 - Masked mode hides visual characters but does not change storage or transport security.
@@ -18009,7 +18272,7 @@ export class ListboxTemplatesDemo {
         <svg [lucideIcon]="paletteIcon" aria-hidden="true"></svg>
         <span>{{ option.label }}</span>
         @if (selected) {
-          <small>Selected</small>
+          <small aria-hidden="true">Selected</small>
         }
       </span>
     </ng-template>
@@ -18449,7 +18712,7 @@ export class ListboxReactiveDemo {
 #### Accessibility
 
 - Use ariaLabelledBy for a visible label or ariaLabel for an accessible name. The list is one focus stop using aria-activedescendant. Arrow movement changes the active option, not selection. Selected and active styling are distinct. Disabled options are skipped. Group labels and descriptions are associated automatically.
-- Option templates must not contain interactive children: Listbox is a selection control, not a menu of actions. Loading is announced and blocks selection; empty content has a status region. Supply translated messages and filter labels as needed. Associate help and visible validation errors with ariaDescribedBy. Native form submission does not serialize this custom control: use Angular forms or your controlled value.
+- Include the option label in each custom template and hide decorative icons from screen readers. Option templates must not contain interactive children: Listbox is a selection control, not a menu of actions. Loading is announced and blocks selection; empty content has a status region. Supply translated messages and filter labels as needed. Associate help and visible validation errors with ariaDescribedBy. Native form submission does not serialize this custom control: use Angular forms or your controlled value.
 - In multiple mode, Shift range selection replaces enabled visible selections within the range while retaining hidden or disabled selections. Ctrl or Command + A toggles enabled filtered options only. Removing an option does not mutate the value; the application owns reconciliation. RTL preserves vertical Up/Down behavior. Motion respects reduced-motion preferences.
 
 ##### Keyboard support
@@ -18489,7 +18752,7 @@ import { AerisMultiSelect, type AerisSelectOption } from '@aeris-ui/core/multi-s
 | `viewportMargin` | `number &#124; AerisOverlayCollisionPadding` | `8` | Keeps the panel inside the visual viewport. Per-edge values reserve fixed interface regions. |
 | `options` | `readonly AerisSelectOption[]` | `required` | Available options in display order. |
 | `value` | `readonly string[] (model)` | `[]` | Selected option values with two-way binding and Forms support. |
-| `inputId` | `string` | `''` | Visible-label association. |
+| `inputId` | `string` | `''` | ID applied to the combobox. Use ariaLabelledBy to associate a visible label. |
 | `name` | `string` | `''` | Optional HTML form field name. |
 | `valueSeparator` | `string` | `','` | Separator used by the hidden HTML form value. |
 | `placeholder` | `string` | `'Select options'` | Text displayed when no option is selected. |
@@ -18512,7 +18775,7 @@ import { AerisMultiSelect, type AerisSelectOption } from '@aeris-ui/core/multi-s
 | `filterValue` | `string (model)` | `''` | Controlled filter query. |
 | `filterMatchMode` | `contains &#124; startsWith &#124; endsWith &#124; equals` | `'contains'` | Local matching strategy. |
 | `filterFields` | `readonly ('label' &#124; 'description' &#124; 'group')[]` | `['label']` | Option fields included in filtering. |
-| `filterLocale` | `string &#124; undefined` | `undefined` | Locale used for case normalization. |
+| `filterLocale` | `string &#124; undefined` | `undefined` | Locale for case-insensitive filtering. Defaults to the Aeris locale. |
 | `filterPlaceholder` | `string` | `'Search options'` | Visible filter placeholder. |
 | `filterAriaLabel` | `string` | `'Search options'` | Accessible name for the filter field. |
 | `filterClearAriaLabel` | `string` | `'Clear search'` | Accessible name for clearing the filter. |
@@ -18628,53 +18891,8 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
 @Component({
   selector: 'app-multi-select-basic-demo',
   imports: [AerisMultiSelect],
-  template: `
-    <div class="field">
-      <label for="skills-basic">Project skills</label>
-      <aeris-multi-select
-        inputId="skills-basic"
-        [options]="skillOptions"
-        [(value)]="skills"
-        clearable
-        fluid
-        (changed)="recordChange($event)"
-      />
-      <small aria-live="polite">
-        {{ lastChange() }}. Values: {{ skills().join(', ') || 'None' }}
-      </small>
-    </div>
-  `,
-  styles: `
-    .field {
-      min-width: 0;
-      display: grid;
-      align-content: start;
-      grid-auto-rows: max-content;
-      gap: 0.45rem;
-    }
-
-    .field > label,
-    .field > span:first-child {
-      color: var(--aeris-text);
-      font-size: 0.875rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .field small {
-      color: var(--aeris-text-2);
-      font-size: 0.8125rem;
-      line-height: 1.5;
-    }
-
-    .field small.error {
-      color: var(--aeris-danger);
-    }
-
-    .field {
-      width: min(100%, 34rem);
-    }
-  `
+  templateUrl: './multi-select-basic.demo.html',
+  styleUrl: './multi-select-basic.demo.scss'
 })
 export class MultiSelectBasicDemo {
   protected readonly lastChange = signal('No interaction');
@@ -18700,6 +18918,60 @@ export class MultiSelectBasicDemo {
 }
 ```
 
+###### HTML
+
+```html
+<div class="field">
+  <span id="skills-basic-label">Project skills</span>
+  <aeris-multi-select
+    inputId="skills-basic"
+    ariaLabelledBy="skills-basic-label"
+    [options]="skillOptions"
+    [(value)]="skills"
+    clearable
+    fluid
+    (changed)="recordChange($event)"
+  />
+  <small aria-live="polite">
+    {{ lastChange() }}. Values: {{ skills().join(', ') || 'None' }}
+  </small>
+</div>
+```
+
+###### CSS
+
+```css
+.field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  gap: 0.45rem;
+}
+
+.field > label,
+.field > span:first-child {
+  color: var(--aeris-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field small {
+  color: var(--aeris-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.field small.error {
+  color: var(--aeris-danger);
+}
+
+.field {
+  width: min(100%, 34rem);
+}
+```
+
 ##### Removable chips
 
 Chip display keeps selected values visible. Each remove action is a labeled native button.
@@ -18716,9 +18988,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-chips">Review skills</label>
+      <span id="skills-chips-label">Review skills</span>
       <aeris-multi-select
         inputId="skills-chips"
+        ariaLabelledBy="skills-chips-label"
         [options]="skillOptions"
         [(value)]="chipSkills"
         display="chips"
@@ -18789,9 +19062,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-filter">Skills</label>
+      <span id="skills-filter-label">Skills</span>
       <aeris-multi-select
         inputId="skills-filter"
+        ariaLabelledBy="skills-filter-label"
         [options]="skillOptions"
         [(value)]="skills"
         filter
@@ -18863,9 +19137,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="countries-grouped">Deployment countries</label>
+      <span id="countries-grouped-label">Deployment countries</span>
       <aeris-multi-select
         inputId="countries-grouped"
+        ariaLabelledBy="countries-grouped-label"
         [options]="countryOptions"
         [(value)]="countries"
         filter
@@ -18934,9 +19209,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="teams-rich">Teams</label>
+      <span id="teams-rich-label">Teams</span>
       <aeris-multi-select
         inputId="teams-rich"
+        ariaLabelledBy="teams-rich-label"
         [options]="richOptions"
         [(value)]="teams"
         filter
@@ -19026,9 +19302,10 @@ export class MultiSelectTemplatesDemo {
 
 ```html
 <div class="field">
-  <label for="teams-template">Assigned teams</label>
+  <span id="teams-template-label">Assigned teams</span>
   <aeris-multi-select
     inputId="teams-template"
+    ariaLabelledBy="teams-template-label"
     [options]="richOptions"
     [(value)]="teams"
     display="chips"
@@ -19112,9 +19389,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-all">Team capabilities</label>
+      <span id="skills-all-label">Team capabilities</span>
       <aeris-multi-select
         inputId="skills-all"
+        ariaLabelledBy="skills-all-label"
         [options]="skillOptions"
         [(value)]="skills"
         filter
@@ -19186,9 +19464,10 @@ import { type AerisSelectOption } from '@aeris-ui/core/select';
   imports: [AerisMultiSelect],
   template: `
     <div class="field">
-      <label for="skills-limit">Primary skills</label>
+      <span id="skills-limit-label">Primary skills</span>
       <aeris-multi-select
         inputId="skills-limit"
+        ariaLabelledBy="skills-limit-label"
         [options]="skillOptions"
         [(value)]="limitedSkills"
         [selectionLimit]="3"
@@ -19283,9 +19562,10 @@ export class MultiSelectVirtualDemo {
 
 ```html
 <div class="field">
-  <label for="workspaces-virtual">Workspaces</label>
+  <span id="workspaces-virtual-label">Workspaces</span>
   <aeris-multi-select
     inputId="workspaces-virtual"
+    ariaLabelledBy="workspaces-virtual-label"
     [options]="largeOptions"
     [(value)]="virtualValues"
     filter
@@ -19480,9 +19760,10 @@ export class MultiSelectStatesDemo {
     <small class="state-message" aria-hidden="true">&nbsp;</small>
   </div>
   <div class="field">
-    <label for="skills-invalid">Required</label>
+    <span id="skills-invalid-label">Required</span>
     <aeris-multi-select
       inputId="skills-invalid"
+      ariaLabelledBy="skills-invalid-label"
       [options]="skillOptions"
       [(value)]="invalidValues"
       required
@@ -19613,9 +19894,10 @@ export class MultiSelectFormsDemo {
 ```html
 <div class="field-grid">
   <div class="field">
-    <label for="skills-reactive">Reactive Forms</label>
+    <span id="skills-reactive-label">Reactive Forms</span>
     <aeris-multi-select
       inputId="skills-reactive"
+      ariaLabelledBy="skills-reactive-label"
       [options]="skillOptions"
       [formControl]="reactiveSkills"
       fluid
@@ -19623,9 +19905,10 @@ export class MultiSelectFormsDemo {
     <small>Values: {{ reactiveSkills.value?.join(', ') || 'None' }}</small>
   </div>
   <div class="field">
-    <label for="skills-template">Template-driven forms</label>
+    <span id="skills-template-label">Template-driven forms</span>
     <aeris-multi-select
       inputId="skills-template"
+      ariaLabelledBy="skills-template-label"
       name="templateSkills"
       [options]="skillOptions"
       [(ngModel)]="templateSkills"
@@ -19687,7 +19970,7 @@ export class MultiSelectFormsDemo {
 
 - The focusable trigger follows the ARIA combobox pattern and controls a separate multi-select listbox.
 - Options expose aria-selected; disabled options expose aria-disabled and are skipped during navigation.
-- Use inputId with a visible label, or provide ariaLabel when no visible label exists.
+- Use ariaLabelledBy to link to the ID of a visible label. The combobox is not a native input, so inputId alone does not link a label. Use ariaLabel when no visible label exists.
 - Connect help and validation text with ariaDescribedBy. Required and invalid state are synchronized with ARIA.
 - Chip remove and clear actions are native buttons with configurable accessible names.
 - Filtering uses a labeled search field. Loading, empty, and selection-limit messages use status semantics.
@@ -22383,7 +22666,7 @@ import { AerisSelect, type AerisSelectOption } from '@aeris-ui/core/select';
 | `filterValue` | `string (model)` | `''` | Controlled filter query with two-way binding. |
 | `filterMatchMode` | `AerisSelectFilterMatchMode` | `'contains'` | Matching strategy for local filtering. Options: 'contains', 'startsWith', 'endsWith', 'equals'. |
 | `filterFields` | `readonly ('label' &#124; 'description' &#124; 'group')[]` | `['label']` | Option fields included in local filtering. |
-| `filterLocale` | `string &#124; undefined` | `undefined` | Locale used for case normalization. |
+| `filterLocale` | `string &#124; undefined` | `undefined` | Locale for case-insensitive filtering. Defaults to the Aeris locale. |
 | `filterPlaceholder` | `string` | `'Search options'` | Visible filter placeholder. |
 | `filterAriaLabel` | `string` | `'Search options'` | Accessible name for the filter field. |
 | `showFilterClear` | `boolean` | `false` | Shows a button that clears the current filter query. |
@@ -31315,7 +31598,8 @@ svg:where([lucideIcon]) {
 
 | Key | Function |
 | --- | --- |
-| `Enter / Space` | Opens or closes the focused trigger and activates a focused action. |
+| `Tab / Shift + Tab` | Closes the menu and continues tab navigation. |
+| `Enter / Space` | Opens at the first enabled action, closes an open trigger, or activates a focused action. |
 | `Arrow Down / Arrow Right` | Opens from the trigger at the first enabled action, or moves to the next enabled action. |
 | `Arrow Up / Arrow Left` | Opens from the trigger at the last enabled action, or moves to the previous enabled action. |
 | `Home` | Moves focus to the first enabled action. |
@@ -33241,40 +33525,80 @@ Templates keep the reorder behavior while allowing richer item content.
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisOrderListModule } from '@aeris-ui/core/order-list';
+
+interface Product {
+  readonly id: string;
+  readonly label: string;
+  readonly category: string;
+  readonly stock: string;
+}
 
 @Component({
   selector: 'app-order-list-template-demo',
   imports: [AerisOrderListModule],
-  template: `
-    <aeris-order-list
-      header="Inventory"
-      ariaLabel="Inventory order"
-      multiple
-      [(items)]="products"
-      [(selectedKeys)]="selectedKeys"
-    >
-      <ng-template aerisOrderListItem let-product>
-        <span class="product-row">
-          <strong>{{ product.label }}</strong>
-          <small>{{ product.category }} - {{ product.stock }}</small>
-        </span>
-      </ng-template>
-    </aeris-order-list>
-  `,
-  styles: `
-    .product-row {
-      display: grid;
-      gap: 0.2rem;
-    }
-
-    .product-row small {
-      color: var(--aeris-text-3);
-    }
-  `
+  templateUrl: './order-list-template.demo.html',
+  styleUrl: './order-list-template.demo.scss'
 })
 export class OrderListTemplateDemo {
+  protected readonly templateProducts = signal<readonly Product[]>(this.createProducts());
+
+  protected readonly selectedTemplate = signal<readonly string[]>(['monitor', 'keyboard']);
+
+  private createProducts(): readonly Product[] {
+      return [
+        { id: 'monitor', label: 'Monitor', category: 'Hardware', stock: 'In stock' },
+        { id: 'keyboard', label: 'Keyboard', category: 'Hardware', stock: 'Low stock' },
+        { id: 'desk', label: 'Desk', category: 'Furniture', stock: 'In stock' },
+        { id: 'lamp', label: 'Desk lamp', category: 'Furniture', stock: 'In stock' },
+        { id: 'dock', label: 'Docking station', category: 'Hardware', stock: 'Backordered' },
+      ];
+    }
+}
+```
+
+###### HTML
+
+```html
+<div class="order-list-demo">
+  <aeris-order-list
+    header="Inventory"
+    ariaLabel="Inventory order"
+    multiple
+    [(items)]="templateProducts"
+    [(selectedKeys)]="selectedTemplate"
+  >
+    <ng-template aerisOrderListItem let-product>
+      <span class="product-row">
+        <strong>{{ $any(product).label }}</strong>
+        <small>{{ $any(product).category }} - {{ $any(product).stock }}</small>
+      </span>
+    </ng-template>
+  </aeris-order-list>
+</div>
+```
+
+###### CSS
+
+```css
+.order-list-demo,
+.order-list-states {
+  width: 100%;
+}
+
+.order-list-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
+.product-row {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.product-row small {
+  color: var(--aeris-text-3);
 }
 ```
 
@@ -33500,7 +33824,8 @@ export class OrderListEventsDemo {
 
 | Key | Function |
 | --- | --- |
-| `Tab` | Moves focus through reorder controls and list items. |
+| `Tab` | Moves through reorder controls and enters the list at its current option. |
+| `Up / Down / Home / End` | Moves to the previous, next, first or last option without changing selection. |
 | `Enter / Space` | Selects or clears an item button. |
 | `Alt + ArrowUp` | Moves selected items up when the listbox has focus. |
 | `Alt + ArrowDown` | Moves selected items down when the listbox has focus. |
@@ -34062,9 +34387,16 @@ Custom node content can show richer people cards while Aeris keeps connectors, s
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisAvatarModule } from '@aeris-ui/core/avatar';
-import { AerisOrganizationChartModule } from '@aeris-ui/core/organization-chart';
+import { AerisOrganizationChartModule, type AerisOrganizationChartNode } from '@aeris-ui/core/organization-chart';
+
+interface Person {
+  readonly name: string;
+  readonly role: string;
+  readonly team: string;
+  readonly tone: 'sage' | 'blue' | 'gold' | 'rose';
+}
 
 @Component({
   selector: 'app-organization-chart-template-demo',
@@ -34073,34 +34405,140 @@ import { AerisOrganizationChartModule } from '@aeris-ui/core/organization-chart'
   styleUrl: './organization-chart-template.demo.scss'
 })
 export class OrganizationChartTemplateDemo {
+  protected readonly chart = this.createChart();
+
+  protected readonly selectedSingle = signal<readonly string[]>(['product']);
+
+  protected initials(name: string | undefined): string {
+      if (!name) return '?';
+      return name
+        .split(' ')
+        .map((part) => part.charAt(0))
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+    }
+
+  private person(name: string, role: string, team: string, tone: Person['tone']): Person {
+      return { name, role, team, tone };
+    }
+
+  private createChart(): readonly AerisOrganizationChartNode<Person>[] {
+      return [
+        {
+          key: 'ceo',
+          label: 'Maya Chen',
+          type: 'Executive',
+          data: this.person('Maya Chen', 'Chief Executive Officer', 'Leadership', 'sage'),
+          children: [
+            {
+              key: 'product',
+              label: 'Noah Williams',
+              type: 'Product',
+              data: this.person('Noah Williams', 'VP Product', 'Product', 'blue'),
+              children: [
+                {
+                  key: 'design',
+                  label: 'Lena Park',
+                  type: 'Design',
+                  data: this.person('Lena Park', 'Design Lead', 'Experience', 'rose'),
+                },
+                {
+                  key: 'research',
+                  label: 'Iris Novak',
+                  type: 'Research',
+                  data: this.person('Iris Novak', 'Research Lead', 'Insights', 'gold'),
+                },
+              ],
+            },
+            {
+              key: 'engineering',
+              label: 'Sofia Rossi',
+              type: 'Engineering',
+              data: this.person('Sofia Rossi', 'VP Engineering', 'Engineering', 'sage'),
+              children: [
+                {
+                  key: 'platform',
+                  label: 'Eli Brooks',
+                  type: 'Platform',
+                  data: this.person('Eli Brooks', 'Platform Lead', 'Core', 'blue'),
+                },
+                {
+                  key: 'quality',
+                  label: 'Ava Patel',
+                  type: 'Quality',
+                  data: this.person('Ava Patel', 'Quality Lead', 'QA', 'gold'),
+                },
+              ],
+            },
+            {
+              key: 'ops',
+              label: 'Liam Novak',
+              type: 'Operations',
+              data: this.person('Liam Novak', 'Operations Director', 'Operations', 'rose'),
+              children: [
+                {
+                  key: 'finance',
+                  label: 'Mila Costa',
+                  type: 'Finance',
+                  data: this.person('Mila Costa', 'Finance Lead', 'Finance', 'sage'),
+                },
+                {
+                  key: 'people',
+                  label: 'Theo Stone',
+                  type: 'People',
+                  data: this.person('Theo Stone', 'People Lead', 'People', 'blue'),
+                },
+              ],
+            },
+          ],
+        },
+      ];
+    }
 }
 ```
 
 ###### HTML
 
 ```html
-<aeris-organization-chart
-  class="people-chart"
-  ariaLabel="Template organization chart"
-  selectionMode="single"
-  [value]="chart"
-  [(selectionKeys)]="selectedSingle"
->
-  <ng-template aerisOrganizationChartNode let-node>
-    <span class="person-card">
-      <aeris-avatar class="person-card__avatar" size="sm" [label]="initials(node.data?.name)" [ariaLabel]="node.data?.name ?? 'Team member'" />
-      <span>
-        <strong>{{ node.data?.name }}</strong>
-        <small>{{ node.data?.role }}</small>
+<div class="chart-demo">
+  <aeris-organization-chart
+    class="people-chart"
+    ariaLabel="Template organization chart"
+    selectionMode="single"
+    [value]="chart"
+    [(selectionKeys)]="selectedSingle"
+  >
+    <ng-template aerisOrganizationChartNode let-node>
+      <span class="person-card">
+        <aeris-avatar
+          class="person-card__avatar"
+          size="sm"
+          [label]="initials($any(node).data?.name)"
+          decorative
+        />
+        <span>
+          <strong>{{ $any(node).data?.name }}</strong>
+          <small>{{ $any(node).data?.role }}</small>
+        </span>
       </span>
-    </span>
-  </ng-template>
-</aeris-organization-chart>
+    </ng-template>
+  </aeris-organization-chart>
+</div>
 ```
 
 ###### CSS
 
 ```css
+.chart-demo {
+  width: 100%;
+}
+
+.chart-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
 .people-chart {
   --aeris-organization-chart-node-min-width: 11.5rem;
 }
@@ -34112,15 +34550,18 @@ export class OrganizationChartTemplateDemo {
   text-align: start;
 }
 
-.person-card__avatar { flex: 0 0 auto; }
+.person-card__avatar {
+  flex: 0 0 auto;
+}
 
 .person-card strong,
-.person-card small { display: block; }
+.person-card small {
+  display: block;
+}
 
 .person-card small {
   color: var(--aeris-text-3);
   font-size: 0.75rem;
-  font-weight: 600;
 }
 ```
 
@@ -34227,7 +34668,7 @@ export class OrganizationChartScrollingDemo {
 
 ### Paginator
 
-> Navigate large record sets with page links, row count selection, and controlled state.
+> Responsive page links, localized reports, row count selection, and controlled pagination.
 
 #### Import
 
@@ -34253,6 +34694,16 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
 | `rows` | `number (model)` | `10` | Number of records shown per page. |
 | `totalRecords` | `number` | `0` | Total number of records available for pagination. |
 | `pageLinkSize` | `number` | `5` | Maximum number of page number buttons shown at once. |
+| `responsive` | `boolean` | `true` | Fits page links to the available container width. Turn off to keep the configured link count and allow wrapping. |
+| `showFirstLastButtons` | `boolean` | `true` | Offer first and last controls when space permits. Previous and next remain available. |
+| `showCurrentPageReport` | `boolean` | `true` | Display the live record range. |
+| `currentPageReportTemplate` | `string` | `{first}–{last} of {totalRecords}` | Report placeholders: {first}, {last}, {totalRecords}, {currentPage} and {totalPages}. Page numbers start at 1. |
+| `rowsPerPageLabelVisibility` | `'auto' &#124; 'always' &#124; 'never'` | `'auto'` | Show the label when it fits, always show it or hide it visually. The accessible name remains. |
+| `firstAriaLabel` | `string` | `'First page'` | Accessible name of the first page button. |
+| `previousAriaLabel` | `string` | `'Previous page'` | Accessible name of the previous page button. |
+| `nextAriaLabel` | `string` | `'Next page'` | Accessible name of the next page button. |
+| `lastAriaLabel` | `string` | `'Last page'` | Accessible name of the last page button. |
+| `pageAriaLabel` | `string` | `'Page {page}'` | Accessible name for each page button. Include {page} for its one-based page number. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Rows-per-page options. When empty, the menu is hidden. |
 | `ariaLabel` | `string` | `'Pagination'` | Accessible name for the paginator navigation landmark. |
 | `rowsPerPageLabel` | `string` | `'Rows per page'` | Visible and accessible label for the rows menu. |
@@ -34261,6 +34712,8 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
+| `firstChange` | `number` | `-` | Emitted when the starting record index changes. |
+| `rowsChange` | `number` | `-` | Emitted when the selected page size changes. |
 | `page` | `AerisPaginatorPageEvent` | `-` | Emitted when the user changes page or row count. |
 
 #### Interfaces and types
@@ -34308,6 +34761,7 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -34322,7 +34776,7 @@ export class PaginatorBasicDemo {
 
 ##### Rows per page
 
-Rows-per-page options use the Aeris popup style instead of the browser default select menu.
+The selector fits the widest option and returns to the first page when the page size changes.
 
 ###### TS
 
@@ -34337,14 +34791,15 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
     <div class="paginator-demo">
       <aeris-paginator
         ariaLabel="Rows menu pagination"
-        [totalRecords]="92"
-        [rowsPerPageOptions]="[5, 10, 20, 50]"
+        [totalRecords]="2500"
+        [rowsPerPageOptions]="[10, 25, 50, 100, 1000]"
       />
     </div>
   `,
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -34386,10 +34841,12 @@ import { AerisPaginator, type AerisPaginatorPageEvent } from '@aeris-ui/core/pag
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo--stack {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.75rem;
     }
 
@@ -34412,7 +34869,7 @@ export class PaginatorControlledDemo {
 
 ##### Page link count
 
-pageLinkSize controls how many numbered page buttons remain visible around the current page.
+Set pageLinkSize to cap the number of links. The current page stays visible even when fewer links fit.
 
 ###### TS
 
@@ -34436,6 +34893,7 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -34448,11 +34906,133 @@ export class PaginatorLinksDemo {
 }
 ```
 
+##### Responsive layout
+
+Resize the container with the slider. Paginator hides the rows label, moves the report above the controls and reduces the link count as space runs out. The preview stops at the available width.
+
+###### TS
+
+```ts
+import { Component, signal } from '@angular/core';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+import { AerisSlider } from '@aeris-ui/core/slider';
+
+@Component({
+  selector: 'app-paginator-responsive-demo',
+  imports: [AerisPaginator, AerisSlider],
+  templateUrl: './paginator-responsive.demo.html',
+  styleUrl: './paginator-responsive.demo.scss'
+})
+export class PaginatorResponsiveDemo {
+  protected readonly width = signal(375);
+
+  protected resize(value: number | readonly [number, number]): void {
+    if (typeof value === 'number') this.width.set(value);
+  }
+}
+```
+
+###### HTML
+
+```html
+<div class="paginator-demo paginator-demo--stack">
+  <aeris-slider
+    ariaLabel="Container width in pixels"
+    [min]="280"
+    [max]="1024"
+    [step]="5"
+    [value]="width()"
+    (valueChange)="resize($event)"
+    showValue
+    fluid
+  />
+  <div class="paginator-frame" [style.width.px]="width()">
+    <aeris-paginator
+      ariaLabel="Responsive pagination"
+      [first]="735"
+      [rows]="15"
+      [totalRecords]="1500"
+      [rowsPerPageOptions]="[15, 30, 60]"
+    />
+  </div>
+</div>
+```
+
+###### CSS
+
+```css
+.paginator-demo {
+  width: 100%;
+  min-width: 0;
+}
+
+.paginator-demo--stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.paginator-frame {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.paginator-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+```
+
+##### Localization
+
+Translate the report, control labels and page numbers. The rows label still names the selector when the visible text is hidden.
+
+###### TS
+
+```ts
+import { Component } from '@angular/core';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+
+@Component({
+  selector: 'app-paginator-localization-demo',
+  imports: [AerisPaginator],
+  template: `
+    <div class="paginator-demo" lang="de">
+      <aeris-paginator
+        ariaLabel="Seitennavigation"
+        [totalRecords]="250"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        currentPageReportTemplate="Seite {currentPage} von {totalPages}"
+        firstAriaLabel="Erste Seite"
+        previousAriaLabel="Vorherige Seite"
+        pageAriaLabel="Seite {page}"
+        nextAriaLabel="Nächste Seite"
+        lastAriaLabel="Letzte Seite"
+        rowsPerPageLabel="Zeilen pro Seite"
+      />
+    </div>
+  `,
+  styles: `
+    .paginator-demo {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .paginator-demo small {
+      color: var(--aeris-text-2);
+      font-weight: 600;
+    }
+  `
+})
+export class PaginatorLocalizationDemo {
+}
+```
+
 #### Accessibility
 
 - Paginator is a native nav landmark with a configurable accessible label.
 - Page buttons are native buttons and the active page uses aria-current="page".
-- The current range is announced through polite live text.
+- When visible, the report announces changes through a polite live region.
 - The rows-per-page menu uses listbox semantics and closes when focus leaves the control.
 
 ##### Keyboard support
@@ -34460,9 +35040,10 @@ export class PaginatorLinksDemo {
 | Key | Function |
 | --- | --- |
 | `Tab` | Moves through page controls and the rows menu. |
-| `Enter / Space` | Activates a page button or opens the rows menu trigger. |
-| `ArrowDown` | Opens the rows menu from the trigger. |
-| `Escape` | Closes the rows menu. |
+| `Enter / Space` | Activates a page button, opens the selector or chooses the focused option. |
+| `ArrowDown / ArrowUp` | Opens the rows menu or moves between options. |
+| `Home / End` | Moves to the first or last row count. |
+| `Escape` | Closes the menu without changing the selection and restores trigger focus. |
 
 ### PickList
 
@@ -34699,7 +35280,7 @@ Each pane can filter across one or more item properties with independently contr
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
 
 interface Product {
@@ -34736,6 +35317,18 @@ interface Product {
   `
 })
 export class PickListFilteringDemo {
+  protected readonly filterSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly filterTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
@@ -34746,7 +35339,7 @@ Drag one selected item or an existing selection between panes. Drop within the s
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
 
 interface Product {
@@ -34783,6 +35376,18 @@ interface Product {
   `
 })
 export class PickListDragDropDemo {
+  protected readonly dragSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly dragTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
@@ -34793,8 +35398,15 @@ One typed template renders both panes and receives the current side, selected st
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
+
+interface Product {
+  readonly id: string;
+  readonly label: string;
+  readonly category: string;
+  readonly status: string;
+}
 
 @Component({
   selector: 'app-pick-list-template-demo',
@@ -34803,47 +35415,82 @@ import { AerisPickListModule } from '@aeris-ui/core/pick-list';
   styleUrl: './pick-list-template.demo.scss'
 })
 export class PickListTemplateDemo {
+  protected readonly templateSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly templateTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
 ###### HTML
 
 ```html
-<aeris-pick-list
-  showFilter
-  filterBy="label,category"
-  [(source)]="templateSource"
-  [(target)]="templateTarget"
->
-  <ng-template aerisPickListItem let-product let-side="side">
-    <span class="product-row">
-      <span class="product-row__marker" [attr.data-side]="side"></span>
-      <span>
-        <strong>{{ $any(product).label }}</strong>
-        <small>{{ $any(product).category }} - {{ $any(product).status }}</small>
+<div class="pick-list-demo">
+  <aeris-pick-list
+    showFilter
+    filterBy="label,category"
+    [(source)]="templateSource"
+    [(target)]="templateTarget"
+  >
+    <ng-template aerisPickListItem let-product let-side="side">
+      <span class="product-row">
+        <span class="product-row__marker" [attr.data-side]="side"></span>
+        <span>
+          <strong>{{ $any(product).label }}</strong>
+          <small>{{ $any(product).category }} - {{ $any(product).status }}</small>
+        </span>
       </span>
-    </span>
-  </ng-template>
-</aeris-pick-list>
+    </ng-template>
+  </aeris-pick-list>
+</div>
 ```
 
 ###### CSS
 
 ```css
+.pick-list-demo {
+  width: 100%;
+}
+
+.pick-list-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
 .product-row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
+.product-row > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 0.125rem;
+}
+
+.product-row small {
+  color: var(--aeris-text-3);
+  font-size: 0.75rem;
+}
+
 .product-row__marker {
   width: 0.625rem;
   height: 0.625rem;
+  flex: 0 0 auto;
   border-radius: 50%;
   background: var(--aeris-secondary);
 }
 
-.product-row__marker[data-side='target'] {
+.product-row__marker[data-side=target] {
   background: var(--aeris-primary);
 }
 ```
@@ -34855,7 +35502,7 @@ Limit target capacity while keeping source transfer controls and drag-and-drop b
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisPickListModule } from '@aeris-ui/core/pick-list';
 
 interface Product {
@@ -34891,6 +35538,18 @@ interface Product {
   `
 })
 export class PickListLimitDemo {
+  protected readonly limitedSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly limitedTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
 }
 ```
 
@@ -35032,8 +35691,8 @@ Typed outputs cover selection, filtering, transfer, reordering, and drag lifecyc
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
-import { AerisPickListModule } from '@aeris-ui/core/pick-list';
+import { Component, signal } from '@angular/core';
+import { AerisPickListModule, type AerisPickListFilterEvent, type AerisPickListReorderEvent, type AerisPickListSelectionEvent, type AerisPickListTransferEvent } from '@aeris-ui/core/pick-list';
 
 interface Product {
   readonly id: string;
@@ -35076,6 +35735,39 @@ interface Product {
   `
 })
 export class PickListEventsDemo {
+  protected readonly eventSource = signal<readonly Product[]>([
+    { id: 'monitor', label: 'Monitor', category: 'Hardware', status: 'Ready' },
+    { id: 'keyboard', label: 'Keyboard', category: 'Hardware', status: 'Ready' },
+    { id: 'lamp', label: 'Desk lamp', category: 'Furniture', status: 'Low stock' },
+    { id: 'chair', label: 'Task chair', category: 'Furniture', status: 'Ready' },
+    { id: 'dock', label: 'Docking station', category: 'Hardware', status: 'Backordered' },
+    { id: 'headset', label: 'Headset', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly eventTarget = signal<readonly Product[]>([
+    { id: 'desk', label: 'Standing desk', category: 'Furniture', status: 'Ready' },
+    { id: 'mouse', label: 'Wireless mouse', category: 'Accessories', status: 'Ready' },
+  ]);
+  protected readonly eventText = signal('No PickList event yet.');
+
+  protected handleTransfer(event: AerisPickListTransferEvent<Product>): void {
+    this.eventText.set(
+      `${event.items.length} item(s) moved ${event.direction}.`,
+    );
+  }
+
+  protected handleSelection(event: AerisPickListSelectionEvent<Product>): void {
+    this.eventText.set(
+      `${event.selectedItems.length} ${event.side} item(s) selected.`,
+    );
+  }
+
+  protected handleReorder(event: AerisPickListReorderEvent<Product>): void {
+    this.eventText.set(`${event.side} list reordered.`);
+  }
+
+  protected handleFilter(event: AerisPickListFilterEvent): void {
+    this.eventText.set(`${event.side} filter changed to ${event.value}.`);
+  }
 }
 ```
 
@@ -35154,7 +35846,8 @@ import { AerisTableModule } from '@aeris-ui/core/table';
 | `first` | `number (model)` | `0` | Index of the first visible row. |
 | `rows` | `number (model)` | `10` | Rows displayed per page. |
 | `lazy` | `boolean` | `false` | Emits lazyLoad request state on sort, filter, and page actions. Local processing of supplied data still applies; it does not select or represent unloaded server records. |
-| `pageLinkSize` | `number` | `5` | Paginator page button count. |
+| `paginatorOptions` | `AerisPaginatorOptions` | `{}` | Optional Paginator labels, report template, visibility, responsive layout and viewport margins. Omitted settings use the standalone Paginator defaults. |
+| `pageLinkSize` | `number` | `5` | Maximum page links. The built-in Paginator adapts to the table width. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Rows-per-page menu options. |
 | `selectionMode` | `single &#124; multiple &#124; null` | `null` | Enables single or multiple row selection. |
 | `selectionControl` | `row &#124; control` | `'control'` | Uses row clicks or rendered checkbox/radio controls. |
@@ -35286,6 +35979,21 @@ type AerisTableSelectionMode = 'single' | 'multiple';
 type AerisTableResponsiveMode = 'scroll' | 'stack';
 type AerisTableData = Record<string, unknown>;
 type AerisTableColumnPin = 'start' | 'end';
+interface AerisPaginatorOptions {
+  readonly viewportMargin?: number | AerisOverlayCollisionPadding;
+  readonly rowsPerPageLabel?: string;
+  readonly rowsPerPageLabelVisibility?: 'auto' | 'always' | 'never';
+  readonly showCurrentPageReport?: boolean;
+  readonly showFirstLastButtons?: boolean;
+  readonly responsive?: boolean;
+  readonly currentPageReportTemplate?: string;
+  readonly firstAriaLabel?: string;
+  readonly previousAriaLabel?: string;
+  readonly nextAriaLabel?: string;
+  readonly lastAriaLabel?: string;
+  readonly pageAriaLabel?: string;
+}
+
 interface AerisTablePinnedRows {
   readonly top: readonly string[];
   readonly bottom: readonly string[];
@@ -35755,7 +36463,7 @@ export class TableColumnFilterDemo {
 
 ##### Pagination
 
-Client-side pagination exposes page metadata and keeps the visible row range announced politely.
+Client-side pagination reports the current range. Set rowsPerPageLabel in paginatorOptions to describe the records.
 
 ###### TS
 
@@ -35775,6 +36483,7 @@ import { AerisTableModule, type AerisTableColumn, type AerisTableData } from '@a
         paginator
         [rows]="5"
         [rowsPerPageOptions]="[5, 10, 20]"
+        [paginatorOptions]="{ rowsPerPageLabel: 'Members per page' }"
       />
     </div>
   `
@@ -38618,13 +39327,14 @@ export class TimelineEmptyDemo {
 - ariaLabel gives each timeline a concise accessible name.
 - The active event uses aria-current="step"; status and progress must also remain available in visible event text when they convey essential meaning.
 - Markers and connectors are decorative. Links and controls projected into templates retain their native semantics and focus behavior.
-- Horizontal overflow stays within the component and does not remove or reorder content.
+- An overflowing horizontal timeline is a named scroll region that can be reached with the keyboard. Events that fit do not add an extra tab stop.
 
 ##### Keyboard support
 
 | Key | Function |
 | --- | --- |
-| `Tab / Shift + Tab` | Moves through links, buttons, and other interactive content projected into event templates. |
+| `Tab / Shift + Tab` | Reaches the horizontal region if it overflows, and moves through links and buttons projected into event templates. |
+| `Left / Right Arrow` | Scrolls the focused horizontal region using native browser behavior. |
 | `Enter` | Activates a focused native link or button inside event content. |
 | `Space` | Activates a focused native button inside event content. |
 
@@ -38875,7 +39585,7 @@ interface FileDetails {
   imports: [AerisButton, AerisTreeModule],
   template: `
     <div class="tree-demo tree-demo--stack">
-      <div class="tree-controls" aria-label="Tree expansion controls">
+      <div class="tree-controls" role="group" aria-label="Tree expansion controls">
         <button aerisButton type="button" (click)="expandControlled()">Expand all</button>
         <button aerisButton type="button" (click)="collapseControlled()">Collapse all</button>
       </div>
@@ -39699,7 +40409,7 @@ This documentation example supplies Lucide icons through node data. Any icon com
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { AerisTreeModule } from '@aeris-ui/core/tree';
+import { AerisTreeModule, type AerisTreeNode } from '@aeris-ui/core/tree';
 import { LucideDynamicIcon, LucideFileText, LucideFolder, LucideImage, type LucideIconInput } from '@lucide/angular';
 
 interface FileDetails {
@@ -39715,6 +40425,71 @@ interface FileDetails {
   styleUrl: './tree-template.demo.scss'
 })
 export class TreeTemplateDemo {
+  private createFiles(): readonly AerisTreeNode<FileDetails>[] {
+      return [
+        {
+          key: 'workspace',
+          label: 'Aeris workspace',
+          data: { type: 'folder', detail: 'Project root', icon: LucideFolder },
+          children: [
+            {
+              key: 'source',
+              label: 'Source',
+              data: { type: 'folder', detail: 'Application code', icon: LucideFolder },
+              children: [
+                {
+                  key: 'button',
+                  label: 'button.ts',
+                  leaf: true,
+                  data: { type: 'typescript', detail: '4 KB', icon: LucideFileText },
+                },
+                {
+                  key: 'tokens',
+                  label: 'tokens.scss',
+                  leaf: true,
+                  data: { type: 'document', detail: '8 KB', icon: LucideFileText },
+                },
+              ],
+            },
+            {
+              key: 'assets',
+              label: 'Assets',
+              data: { type: 'folder', detail: 'Brand media', icon: LucideFolder },
+              children: [
+                {
+                  key: 'logo',
+                  label: 'logo.svg',
+                  leaf: true,
+                  data: { type: 'image', detail: '12 KB', icon: LucideImage },
+                },
+                {
+                  key: 'cover',
+                  label: 'cover.webp',
+                  leaf: true,
+                  data: { type: 'image', detail: '84 KB', icon: LucideImage },
+                },
+              ],
+            },
+            {
+              key: 'readme',
+              label: 'README.md',
+              leaf: true,
+              data: { type: 'document', detail: '12 KB', icon: LucideFileText },
+            },
+          ],
+        },
+        {
+          key: 'archive',
+          label: 'Archive',
+          disabled: true,
+          leaf: true,
+          data: { type: 'folder', detail: 'Read only', icon: LucideFolder },
+        },
+      ];
+    }
+
+
+
   protected readonly files = this.createFiles();
   protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);
 }
@@ -39723,22 +40498,26 @@ export class TreeTemplateDemo {
 ###### HTML
 
 ```html
-<aeris-tree
-  ariaLabel="Project files with details"
-  [value]="files"
-  [(expandedKeys)]="basicExpanded"
->
-  <ng-template aerisTreeNode let-node let-leaf="leaf">
-    <span class="file-node">
-      <svg [lucideIcon]="$any(node).data.icon"></svg>
-      <span>
-        <strong>{{ $any(node).label }}</strong>
-        <small>{{ $any(node).data.detail }}</small>
+<div class="tree-demo">
+  <aeris-tree
+    ariaLabel="Project files with details"
+    [value]="files"
+    [(expandedKeys)]="basicExpanded"
+  >
+    <ng-template aerisTreeNode let-node let-leaf="leaf">
+      <span class="file-node">
+        <svg [lucideIcon]="$any(node).data.icon"></svg>
+        <span>
+          <strong>{{ $any(node).label }}</strong>
+          <small>{{ $any(node).data.detail }}</small>
+        </span>
+        @if (leaf) {
+          <span class="file-node__type">{{ $any(node).data.type }}</span>
+        }
       </span>
-      @if (leaf) { <span class="file-node__type">{{ $any(node).data.type }}</span> }
-    </span>
-  </ng-template>
-</aeris-tree>
+    </ng-template>
+  </aeris-tree>
+</div>
 ```
 
 ###### CSS
@@ -39749,6 +40528,17 @@ svg:where([lucideIcon]) {
   height: var(--aeris-icon-size, 1rem);
   flex-shrink: 0;
   stroke-width: 2;
+}
+
+.tree-demo {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.tree-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
 }
 
 .file-node {
@@ -40130,7 +40920,8 @@ import { AerisTreeTableModule } from '@aeris-ui/core/tree-table';
 | `globalFilterPlaceholder` | `string` | `'Search rows'` | Global filter placeholder. |
 | `columnFilterPlaceholder` | `string` | `''` | Shared column filter placeholder; column-specific text is generated when empty. |
 | `paginator` | `boolean` | `false` | Paginates root nodes using the Aeris paginator. |
-| `pageLinkSize` | `number` | `5` | Maximum visible page links. |
+| `paginatorOptions` | `AerisPaginatorOptions` | `{}` | Optional Paginator labels, report template, visibility, responsive layout and viewport margins. Omitted settings use the standalone Paginator defaults. |
+| `pageLinkSize` | `number` | `5` | Maximum page links. The built-in Paginator adapts to the table width. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Selectable root-row page sizes. |
 | `lazy` | `boolean` | `false` | Delegates sorting, filtering, and paging to lazyLoad. |
 | `totalRecords` | `number` | `0` | Logical root-row count in lazy mode. |
@@ -40247,6 +41038,21 @@ interface AerisTreeTableEditorContext<TData extends AerisTreeTableData> {
 ```ts
 type AerisTreeTableData = Readonly<Record<string, unknown>>;
 type AerisTableColumnPin = 'start' | 'end';
+interface AerisPaginatorOptions {
+  readonly viewportMargin?: number | AerisOverlayCollisionPadding;
+  readonly rowsPerPageLabel?: string;
+  readonly rowsPerPageLabelVisibility?: 'auto' | 'always' | 'never';
+  readonly showCurrentPageReport?: boolean;
+  readonly showFirstLastButtons?: boolean;
+  readonly responsive?: boolean;
+  readonly currentPageReportTemplate?: string;
+  readonly firstAriaLabel?: string;
+  readonly previousAriaLabel?: string;
+  readonly nextAriaLabel?: string;
+  readonly lastAriaLabel?: string;
+  readonly pageAriaLabel?: string;
+}
+
 interface AerisTablePinnedRows {
   readonly top: readonly string[];
   readonly bottom: readonly string[];
@@ -40459,9 +41265,26 @@ export class TreeTableBasicDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly statusSeverities: Readonly<
@@ -40499,7 +41322,7 @@ type FileRecord = AerisTreeTableData & {
   imports: [AerisButton, AerisTreeModule, AerisTreeTableModule],
   template: `
     <div class="tree-table-demo tree-table-demo--stack">
-      <div class="tree-table-controls" aria-label="TreeTable expansion controls">
+      <div class="tree-table-controls" role="group" aria-label="TreeTable expansion controls">
         <button aerisButton type="button" (click)="expandAll()">Expand all</button>
         <button aerisButton type="button" (click)="collapseAll()">Collapse all</button>
       </div>
@@ -40554,9 +41377,26 @@ export class TreeTableControlledDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly controlledExpanded = signal<readonly string[]>(['workspace']);
@@ -40637,9 +41477,26 @@ export class TreeTableSortingDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly sorts = signal<readonly AerisTreeTableSort[]>([]);
@@ -40723,9 +41580,26 @@ export class TreeTableFilteringDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly globalQuery = signal('');
@@ -40813,9 +41687,26 @@ export class TreeTableSingleSelectionDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly singleSelection = signal<readonly string[]>(['readme']);
@@ -40892,9 +41783,26 @@ export class TreeTableMultipleSelectionDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly multipleSelection = signal<readonly string[]>(['app', 'readme']);
@@ -40967,9 +41875,26 @@ export class TreeTableCheckboxSelectionDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly checkboxSelection = signal<readonly string[]>(['assets', 'logo', 'cover']);
@@ -41360,7 +42285,7 @@ export class TreeTableSelectionWorkflowDemo {
 
 ##### Pagination
 
-Pagination counts root nodes while descendants remain attached to their parent page.
+Pages count root folders and files, not expanded children. Use paginatorOptions to label the page size and customize the report.
 
 ###### TS
 
@@ -41380,29 +42305,8 @@ type FileRecord = AerisTreeTableData & {
 @Component({
   selector: 'app-tree-table-pagination-demo',
   imports: [AerisTreeModule, AerisTreeTableModule],
-  template: `
-    <div class="tree-table-demo">
-      <aeris-tree-table
-        paginator
-        ariaLabel="Paginated project files"
-        [rowsPerPageOptions]="[1, 2, 3]"
-        [value]="files"
-        [columns]="columns"
-        [(first)]="pageFirst"
-        [(rows)]="pageRows"
-      />
-    </div>
-  `,
-  styles: `
-    .tree-table-demo {
-      width: 100%;
-    }
-
-    .tree-table-demo small {
-      color: var(--aeris-text-2);
-      font-weight: 600;
-    }
-  `
+  templateUrl: './tree-table-pagination.demo.html',
+  styleUrl: './tree-table-pagination.demo.scss'
 })
 export class TreeTablePaginationDemo {
   protected readonly columns: readonly AerisTreeTableColumn[] = [
@@ -41425,13 +42329,63 @@ export class TreeTablePaginationDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly pageFirst = signal(0);
   protected readonly pageRows = signal(2);
+}
+```
+
+###### HTML
+
+```html
+<div class="tree-table-demo">
+  <aeris-tree-table
+    paginator
+    ariaLabel="Paginated project files"
+    [rowsPerPageOptions]="[1, 2, 3]"
+    [paginatorOptions]="{
+      rowsPerPageLabel: 'Roots per page',
+      currentPageReportTemplate: 'Roots {first}–{last} of {totalRecords}',
+    }"
+    [value]="files"
+    [columns]="columns"
+    [(first)]="pageFirst"
+    [(rows)]="pageRows"
+  />
+</div>
+```
+
+###### CSS
+
+```css
+.tree-table-demo {
+  width: 100%;
+}
+
+.tree-table-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
 }
 ```
 
@@ -41540,9 +42494,26 @@ export class TreeTableEditingDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly editableFiles = signal<readonly AerisTreeTableNode<FileRecord>[]>(this.files);
@@ -41837,9 +42808,26 @@ export class TreeTableColumnsDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly managedColumns = signal<readonly AerisTreeTableColumn[]>(
@@ -42329,9 +43317,26 @@ export class TreeTableScrollingDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);
@@ -42397,7 +43402,7 @@ export class TreeTableScrollingDemo {
 
 ##### Lazy loading
 
-Lazy mode reports paging, sorting, and filtering state while branch expansion requests children independently.
+Each page request replaces the loaded roots. Expand a workspace to load its children independently. This example simulates the server locally.
 
 ###### TS
 
@@ -42437,32 +43442,27 @@ export class TreeTableLazyDemo {
     { field: 'modified', header: 'Modified', sortable: true, filterable: true, width: '10rem' },
   ];
 
-  protected readonly files: readonly AerisTreeTableNode<FileRecord>[] = [
-    {
-      key: 'workspace',
-      data: { name: 'Aeris workspace', size: 48, type: 'folder', modified: 'Today', status: 'active' },
-      children: [
-        {
-          key: 'source',
-          data: { name: 'Source', size: 24, type: 'folder', modified: 'Today', status: 'active' },
-          children: [
-            { key: 'app', data: { name: 'app.ts', size: 6, type: 'typescript', modified: 'Today', status: 'active' }, leaf: true },
-            { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
-          ],
-        },
-        { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
-      ],
-    },
-  ];
-
-  protected readonly lazyRows = signal<readonly AerisTreeTableNode<FileRecord>[]>([
-    { key: 'remote-1', data: { name: 'Remote workspace 1', size: 0, type: 'folder', modified: 'Today', status: 'active' }, leaf: false },
-  ]);
+  protected readonly lazyRows = signal(this.remotePage(0, 5));
   protected readonly lazyLoadingKeys = signal<readonly string[]>([]);
 
+  private remotePage(first: number, rows: number): readonly AerisTreeTableNode<FileRecord>[] {
+    return Array.from({ length: Math.min(rows, 100 - first) }, (_, index) => {
+      const number = first + index + 1;
+      return {
+        key: 'remote-' + number,
+        data: { name: 'Remote workspace ' + number, size: 0, type: 'folder', modified: 'Today', status: 'active' },
+        leaf: false,
+      };
+    });
+  }
+
   protected handleLazyLoad(event: AerisTreeTableLazyLoadEvent): void {
+    const roots = this.remotePage(event.first, event.rows);
+    this.lazyRows.set(roots);
+    this.lazyExpanded.set([]);
+    this.lazyLoadingKeys.set([]);
     this.eventText.set(
-      'Requested roots ' + (event.first + 1) + '–' + (event.first + event.rows) + '.',
+      'Loaded roots ' + (event.first + 1) + '–' + (event.first + roots.length) + '.',
     );
   }
 
@@ -42499,6 +43499,7 @@ export class TreeTableLazyDemo {
     lazy
     paginator
     [totalRecords]="100"
+    [rowsPerPageOptions]="[5, 10, 20]"
     ariaLabel="Remote project files"
     [(value)]="lazyRows"
     [columns]="columns"
@@ -42538,8 +43539,8 @@ Typed templates customize content while Aeris retains treegrid structure, sortin
 ###### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
-import { AerisBadgeModule } from '@aeris-ui/core/badge';
+import { Component } from '@angular/core';
+import { AerisBadgeModule, type AerisBadgeSeverity } from '@aeris-ui/core/badge';
 import { AerisTreeModule } from '@aeris-ui/core/tree';
 import { AerisTreeTableModule, type AerisTreeTableColumn, type AerisTreeTableData, type AerisTreeTableNode } from '@aeris-ui/core/tree-table';
 
@@ -42578,47 +43579,84 @@ export class TreeTableTemplatesDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
-  protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);
+  protected readonly statusSeverities: Readonly<
+    Record<FileRecord['status'], AerisBadgeSeverity>
+  > = {
+    active: 'success',
+    review: 'warning',
+    archived: 'neutral',
+  };
 }
 ```
 
 ###### HTML
 
 ```html
-<aeris-tree-table
-  ariaLabel="Project review hierarchy"
-  [value]="files"
-  [columns]="columns"
-  [expandedKeys]="['workspace', 'source']"
->
-  <ng-template aerisTreeTableHeader let-column let-sort="sort">
-    <span class="column-heading" [attr.data-sorted]="sort || null">{{ column.header }}</span>
-  </ng-template>
-
-  <ng-template aerisTreeTableCell let-value let-data="data" let-column="column">
-    @if (column.field === 'type') {
-      <aeris-badge
-        [value]="$any(value)"
-        [severity]="$any(statusSeverities)[$any(data).status]"
-        size="sm"
-        variant="soft"
-      />
-    } @else {
-      {{ value }}
-    }
-  </ng-template>
-</aeris-tree-table>
+<div class="tree-table-demo">
+  <aeris-tree-table
+    ariaLabel="Project review hierarchy"
+    [value]="files"
+    [columns]="columns"
+    [expandedKeys]="['workspace', 'source']"
+  >
+    <ng-template aerisTreeTableHeader let-column let-sort="sort">
+      <span class="column-heading" [attr.data-sorted]="sort || null">
+        {{ column.header }}
+      </span>
+    </ng-template>
+    <ng-template aerisTreeTableCell let-value let-data="data" let-column="column">
+      @if (column.field === 'type') {
+        <aeris-badge
+          [value]="$any(value)"
+          [severity]="$any(statusSeverities)[$any(data).status]"
+          size="sm"
+          variant="soft"
+        />
+      } @else {
+        {{ value }}
+      }
+    </ng-template>
+  </aeris-tree-table>
+</div>
 ```
 
 ###### CSS
 
 ```css
-.column-heading[data-sorted] { color: var(--aeris-primary-text); }
+.tree-table-demo {
+  width: 100%;
+}
+
+.tree-table-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
+.column-heading[data-sorted] {
+  color: var(--aeris-primary-text);
+}
 ```
 
 ##### States
@@ -42667,9 +43705,26 @@ export class TreeTableStatesDemo {
             { key: 'tokens', data: { name: 'tokens.scss', size: 8, type: 'stylesheet', modified: 'Yesterday', status: 'review' }, leaf: true },
           ],
         },
+        {
+          key: 'assets',
+          data: { name: 'Assets', size: 14, type: 'folder', modified: 'Tuesday', status: 'active' },
+          children: [
+            { key: 'logo', data: { name: 'logo.svg', size: 4, type: 'image', modified: 'Tuesday', status: 'active' }, leaf: true },
+            { key: 'cover', data: { name: 'cover.webp', size: 10, type: 'image', modified: 'Tuesday', status: 'review' }, leaf: true },
+          ],
+        },
         { key: 'readme', data: { name: 'README.md', size: 10, type: 'document', modified: 'Monday', status: 'active' }, leaf: true },
       ],
     },
+    {
+      key: 'packages',
+      data: { name: 'Packages', size: 62, type: 'folder', modified: 'Friday', status: 'active' },
+      children: [
+        { key: 'core', data: { name: 'core', size: 36, type: 'package', modified: 'Friday', status: 'active' }, leaf: true },
+        { key: 'docs', data: { name: 'docs', size: 26, type: 'package', modified: 'Thursday', status: 'review' }, leaf: true },
+      ],
+    },
+    { key: 'archive', data: { name: 'Archive', size: 120, type: 'folder', modified: 'May 12', status: 'archived' }, leaf: true },
   ];
 
   protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);
@@ -42968,7 +44023,7 @@ export class AccordionControlledDemo {
 
 ```html
 <div>
-  <div class="accordion-controls" aria-label="Accordion controls">
+  <div class="accordion-controls" role="group" aria-label="Accordion controls">
     <button aerisButton type="button" (click)="expandAllSections()">Expand all</button>
     <button aerisButton type="button" (click)="closeAllSections()">Close all</button>
     <button aerisButton type="button" (click)="toggleControlledSection('profile')">
@@ -45827,7 +46882,7 @@ interface AerisSplitterResizeEvent {
 | `--aeris-splitter-panel-background` | `CSS custom property` | `transparent` | Panel surface. |
 | `--aeris-splitter-panel-color` | `CSS custom property` | `--aeris-text-2` | Panel text color. |
 | `--aeris-splitter-panel-padding` | `CSS custom property` | `1rem` | Panel padding. |
-| `--aeris-splitter-gutter-size` | `CSS custom property` | `0.75rem` | Default gutter thickness. |
+| `--aeris-splitter-gutter-size` | `CSS custom property` | `0.75rem` | Hit area thickness, with a 24px minimum. |
 | `--aeris-splitter-gutter-background` | `CSS custom property` | `transparent` | Idle gutter surface. |
 | `--aeris-splitter-gutter-hover-background` | `CSS custom property` | `primary mix` | Hover, focus, and drag gutter surface. |
 | `--aeris-splitter-divider-color` | `CSS custom property` | `border mix` | Full divider line color. |
@@ -46058,12 +47113,12 @@ export class SplitterDividerDemo {
 
 ##### Controlled
 
-Bind the sizes model and update it from application controls or resize events.
+Adjust either divider in five percentage point steps without dragging. Changes share the sizes model with pointer and keyboard resizing.
 
 ###### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisSplitterModule, type AerisSplitterResizeEvent } from '@aeris-ui/core/splitter';
 
@@ -46075,7 +47130,9 @@ import { AerisSplitterModule, type AerisSplitterResizeEvent } from '@aeris-ui/co
 })
 export class SplitterControlledDemo {
   protected controlledSizes = signal<readonly number[]>([30, 45, 25]);
-  protected lastResize = '30 / 45 / 25';
+  protected readonly lastResize = computed(() =>
+    this.controlledSizes().map(size => Math.round(size)).join(' / '),
+  );
 
   protected setBalancedLayout(): void {
     this.controlledSizes.set([33.333, 33.333, 33.334]);
@@ -46085,9 +47142,16 @@ export class SplitterControlledDemo {
     this.controlledSizes.set([20, 60, 20]);
   }
 
+  protected adjustPanel(index: 0 | 2, change: number): void {
+    const sizes = [...this.controlledSizes()];
+    const amount = Math.min(sizes[1] ?? 0, Math.max(-(sizes[index] ?? 0), change));
+    sizes[index] = (sizes[index] ?? 0) + amount;
+    sizes[1] = (sizes[1] ?? 0) - amount;
+    this.controlledSizes.set(sizes);
+  }
+
   protected recordResize(event: AerisSplitterResizeEvent): void {
     this.controlledSizes.set(event.sizes);
-    this.lastResize = event.sizes.map((size) => Math.round(size)).join(' / ');
   }
 }
 ```
@@ -46109,6 +47173,42 @@ export class SplitterControlledDemo {
       (click)="setFocusLayout()"
     >
       Focus content
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(0, -5)"
+    >
+      Narrow first
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(0, 5)"
+    >
+      Widen first
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(2, -5)"
+    >
+      Narrow last
+    </button>
+    <button
+      aerisButton
+      size="sm"
+      variant="outline"
+      type="button"
+      (click)="adjustPanel(2, 5)"
+    >
+      Widen last
     </button>
   </div>
   <aeris-splitter
@@ -46136,7 +47236,9 @@ export class SplitterControlledDemo {
       </div>
     </aeris-splitter-panel>
   </aeris-splitter>
-  <p class="splitter-status" role="status" aria-live="polite">Sizes: {{ lastResize }}</p>
+  <p class="splitter-status" role="status" aria-live="polite">
+    Sizes: {{ lastResize() }}
+  </p>
 </div>
 ```
 
@@ -46574,7 +47676,7 @@ export class SplitterTokensDemo {
 
 - Splitter renders each handle with role="separator", aria-orientation, aria-valuemin, aria-valuemax, and aria-valuenow.
 - Handles reference the adjacent panels with aria-controls.
-- Pointer resizing and keyboard resizing update the same controlled sizes model and emit the same resize event payload.
+- Provide step buttons like the Controlled example for people who cannot drag. Pointer and keyboard resizing update the same controlled sizes model and emit the same resize event payload.
 - Keyboard resizing uses a predictable percentage step instead of animation so each key press has a clear, announced value change. Adjust step for finer or larger increments.
 - Disabled splitters and non-resizable adjacent panels expose disabled separators and do not resize.
 - Use ariaLabel or ariaLabelledBy when the splitter is a meaningful region or group.
@@ -46584,7 +47686,7 @@ export class SplitterTokensDemo {
 
 | Key | Function |
 | --- | --- |
-| `Tab` | Moves focus to resize separators and projected interactive content. |
+| `Tab` | Moves through panel scroll areas, projected controls and resize separators. |
 | `Arrow Left` | Shrinks the panel before a horizontal separator by step. |
 | `Arrow Right` | Expands the panel before a horizontal separator by step. |
 | `Arrow Up` | Shrinks the panel before a vertical separator by step. |
@@ -48742,7 +49844,7 @@ export class ToolbarMenuDemo {
         aerisToolbarItem
         menu
         [expanded]="menuOpen()"
-        [ariaControls]="actionMenu.id()"
+        [ariaControls]="menuOpen() ? actionMenu.id() : ''"
         (click)="actionMenu.toggle($event)"
       >
         <svg [lucideIcon]="downloadIcon" aria-hidden="true"></svg>
@@ -49920,7 +51022,7 @@ export class CommandPaletteTemplatesDemo {
         <svg [lucideIcon]="searchIcon" aria-hidden="true"></svg>
         <span>{{ command.label }}</span>
         @if (active) {
-          <small>Enter</small>
+          <small aria-hidden="true">Enter</small>
         }
       </span>
     </ng-template>
@@ -50229,7 +51331,7 @@ export class CommandPaletteShortcutDemo {
 
 #### Accessibility
 
-- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Groups, descriptions, busy state and result-count announcements are associated automatically.
+- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Give each custom item a visible command name. Hide decorative icons from screen readers. Groups, descriptions, busy state and result-count announcements are associated automatically.
 - Modal presentation delegates focus trapping, Escape, focus restoration, backdrop dismissal, reduced motion and safe-area/viewport handling to Dialog. Inline presentation does not trap or automatically move focus. Keep item and group templates non-interactive; additional actions belong in the footer. Translate labels, messages, result wording and helpText for your application.
 - Launchers require a modifier and ignore editable targets, IME composition, repeated keys and prevented events. The first eligible registered palette claims a matching event; destroying or reconfiguring it cleans up its listener. Command shortcut text does not enable that shortcut. Nested navigation and remote-search cancellation belong to the application; replace command arrays atomically and reject stale responses there. Result replacement always repairs the active target before execution.
 
@@ -52989,7 +54091,7 @@ import { AerisDrawerModule } from '@aeris-ui/core/drawer';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `snapPoints` | `readonly AerisDrawerSnapPoint[]` | `[]` | Bottom-drawer heights: numbers in (0, 1] are fractions of available height; strings such as 320px are pixels. Sorted by resolved height, duplicates removed, invalid values ignored, pixels capped to the available viewport/container. Ignored for other edges, size full, maximized or mobileFullScreen. Snap sizing replaces height, mobileHeight and maxHeight; express the maximum through the largest point instead. An empty valid set retains ordinary sizing. |
+| `snapPoints` | `readonly AerisDrawerSnapPoint[]` | `[]` | Bottom-drawer heights: numbers in (0, 1] are fractions of available height; strings such as 320px are pixels. Short points grow to fit the standard header, footer and a scrollable body, capped at the available height. Stops are sorted by height, duplicates merged and invalid points ignored. Replaces height, mobileHeight and maxHeight. Ignored for other edges, size full, maximized, mobileFullScreen or no valid points. |
 | `snapAriaLabel` | `string` | `'Resize drawer'` | Accessible name for the optional snap-point slider shown by swipeHandle. |
 | `swipeToClose` | `boolean` | `false` | Allows swiping non-interactive drawer content toward its physical screen edge. Scrollable content keeps the gesture when it can scroll in that direction. Inputs, buttons, links and nested interactive controls do not start dismissal. Disabled while maximized. |
 | `swipeHandle` | `boolean` | `false` | Shows an optional handle with no reserved space when false. With snap points it is a keyboard-operable height slider, not a close button. Otherwise swipeToClose makes it a draggable close button that closes on tap, Enter or Space. Hidden while maximized. |
@@ -53094,7 +54196,7 @@ interface AerisDrawerTemplateContext {
 | Token | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--aeris-drawer-swipe-handle-color` | `CSS custom property` | — | Swipe handle color. |
-| `--aeris-drawer-swipe-handle-space` | `CSS custom property` | — | Reserved space at the draggable edge. |
+| `--aeris-drawer-swipe-handle-space` | `CSS custom property` | — | Space reserved for the handle. Its touch target stays at least 2rem deep. |
 | `--aeris-drawer-width` | `CSS custom property` | — | Side drawer width. |
 | `--aeris-drawer-height` | `CSS custom property` | — | Top and bottom drawer height. |
 | `--aeris-drawer-max-width` | `CSS custom property` | — | Maximum side drawer width. |
@@ -54149,7 +55251,7 @@ export class DrawerHeadlessDemo {
 - Use maximizable or bind maximized when the drawer should support full-screen workflows.
 - Set mobileFullScreen for complex workflows that need more space on narrow screens.
 - Drawer motion is disabled for users who request reduced motion.
-- For snap points, enable swipeHandle to expose the height slider, or provide buttons that call snapTo(point). The example provides both. Points use the available visual viewport, so the sheet stays above an on-screen keyboard; its body scrolls to keep a focused form field visible. The largest snap point defines the maximum height instead of maxHeight. Choose points that leave room for your header and footer. Nested overlays retain their own gestures; only the topmost drawer can be dragged.
+- For snap points, enable swipeHandle to expose the height slider, or provide buttons that call snapTo(point). The example provides both. Points use the available visual viewport, so the sheet stays above an on-screen keyboard; its body scrolls to keep a focused form field visible. A short snap point grows to fit the header, footer and a usable portion of the body, up to the available height. Points that resolve to the same height share one stop. Nested overlays retain their own gestures; only the topmost drawer can be dragged.
 
 ##### Keyboard support
 
@@ -57894,6 +58996,7 @@ export class ContextMenuProgrammaticDemo {
 - Each actionable item uses role="menuitem". Separators use role="separator".
 - Disabled items are removed from roving focus and expose disabled state through native disabled buttons or aria-disabled links.
 - Submenu triggers expose aria-haspopup, aria-expanded, and aria-controls.
+- Menu items take their accessible name from their visible content. For an icon-only template, set the item's ariaLabel to describe the action.
 - Provide a specific ariaLabel or ariaLabelledBy when several context menus appear on the same page.
 
 ##### Keyboard support
@@ -58438,6 +59541,7 @@ export class MegaMenuCommandDemo {
 - Root items and panel items use role="menuitem".
 - Root triggers with panels expose aria-haspopup, aria-expanded, and aria-controls.
 - Panels use role="menu". Disabled items use native disabled buttons or aria-disabled links.
+- Menu items take their accessible name from their visible content. For an icon-only template, set the item's ariaLabel to describe the action.
 - Use ariaLabel or ariaLabelledBy to provide a clear navigation name.
 
 ##### Keyboard support
@@ -60036,21 +61140,19 @@ export class MenubarSubmenusDemo {
 
   protected readonly nestedItems: readonly AerisMenubarItem[] = [
     {
-      id: 'workspace',
       label: 'Workspace',
       icon: 'Package',
       items: [
-        { id: 'home', label: 'Home', icon: 'Home' },
+        { label: 'Home', icon: 'Home' },
         {
-          id: 'recent',
           label: 'Open recent',
           icon: 'FolderOpen',
           items: [
-            { id: 'release-notes', label: 'release-notes.md', icon: 'FileText' },
-            { id: 'roadmap', label: 'roadmap.md', icon: 'FileText' },
+            { label: 'release-notes.md', icon: 'FileText' },
+            { label: 'roadmap.md', icon: 'FileText' },
           ],
         },
-        { id: 'settings', label: 'Settings', icon: 'Settings' },
+        { label: 'Settings', icon: 'Settings' },
       ],
     },
   ];
@@ -60217,12 +61319,11 @@ export class MenubarControlledDemo {
 
   protected readonly nestedItems: readonly AerisMenubarItem[] = [
     {
-      id: 'workspace',
       label: 'Workspace',
       icon: 'Package',
       items: [
-        { id: 'home', label: 'Home', icon: 'Home' },
-        { id: 'settings', label: 'Settings', icon: 'Settings' },
+        { label: 'Home', icon: 'Home' },
+        { label: 'Settings', icon: 'Settings' },
       ],
     },
   ];
@@ -62651,7 +63752,7 @@ export class SidebarBasicDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>{{ active() }}</strong>
       <p>The active item and content are controlled by this example.</p>
     </div>
@@ -62730,7 +63831,9 @@ export class SidebarCollapsedDemo {
 ```html
 <div>
   <div class="sidebar-tools">
-    <button aerisButton [aerisSidebarToggle]="compactSidebar">Toggle navigation</button>
+    <button aerisButton [aerisSidebarToggle]="compactSidebar">
+      {{ collapsed() ? 'Expand navigation' : 'Collapse navigation' }}
+    </button>
     <span>Collapsed: {{ collapsed() }}</span>
   </div>
   <div class="sidebar-frame">
@@ -62754,7 +63857,7 @@ export class SidebarCollapsedDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>Controlled collapse</strong>
       <p>The same model drives both the external toggle and built-in collapse button.</p>
     </div>
@@ -62871,7 +63974,7 @@ export class SidebarGroupsDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>Groups</strong>
       <p>Workspace expanded: {{ groupExpanded() }}</p>
     </div>
@@ -62997,7 +64100,7 @@ export class SidebarResponsiveDemo {
         {{ responsiveSidebar.mobile() ? 'Drawer navigation' : 'Persistent navigation' }}
       </span>
     </header>
-    <main class="sidebar-main">
+    <main class="sidebar-main" tabindex="0">
       <h4>{{ responsiveActive() }}</h4>
       @if (responsiveSidebar.mobile()) {
         <p>
@@ -63109,7 +64212,7 @@ export class SidebarMobileDemo {
 <div>
   <button aerisButton [aerisSidebarToggle]="mobileSidebar">
     <svg [lucideIcon]="menuIcon" aria-hidden="true"></svg>
-    Open navigation
+    Expand navigation
   </button>
   <aeris-sidebar
     #mobileSidebar
@@ -64245,7 +65348,7 @@ svg:where([lucideIcon]) {
 #### Import
 
 ```ts
-npm install chart.js
+npm install chart.js@4
 
 import { AerisChartModule } from '@aeris-ui/core/chart';
 ```
@@ -68038,7 +69141,7 @@ import {
   selector: 'app-controlled-compare-demo',
   imports: [AerisButton, AerisCompareModule],
   template: `
-    <div class="compare-demo-controls" aria-label="Comparison presets">
+    <div class="compare-demo-controls" role="group" aria-label="Comparison presets">
       <button aerisButton type="button" (click)="setControlledValue(25)">25%</button>
       <button aerisButton type="button" (click)="setControlledValue(50)">50%</button>
       <button aerisButton type="button" (click)="setControlledValue(75)">75%</button>
@@ -68704,7 +69807,7 @@ export class GalleriaPositionsDemo {
 
 ```html
 <div>
-  <div class="galleria-demo-controls" aria-label="Thumbnail position">
+  <div class="galleria-demo-controls" role="group" aria-label="Thumbnail position">
     <button
       aerisButton
       type="button"
@@ -71881,6 +72984,7 @@ import { AerisCodeBlockModule, type AerisCodeCopyEvent } from '@aeris-ui/core/co
         language="typescript"
         label="greeting.ts"
         copyLabel="Copy source"
+        copyAriaLabel="Copy source code"
         copiedLabel="Source copied"
         (copied)="onCopied($event)"
         (copyError)="onCopyError()"
@@ -72678,7 +73782,7 @@ export class InplaceInputDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="Edit profile name">
+  <aeris-inplace>
     <ng-template aerisInplaceDisplay>
       <span>
         Name:
@@ -72771,7 +73875,7 @@ export class InplaceMediaDemo {
 
 ```html
 <div>
-  <aeris-inplace ariaLabel="View Milo's profile" closable>
+  <aeris-inplace closable>
     <ng-template aerisInplaceDisplay>
       <span class="inplace-photo-trigger">
         <img ngSrc="/puppies/puppy1.jpg" width="120" height="80" alt="" />
@@ -73795,7 +74899,8 @@ interface AerisProgressBarStepContext {
 | `--aeris-progress-bar-track` | `CSS custom property` | `accent surface mix` | Track background. |
 | `--aeris-progress-bar-fill` | `CSS custom property` | `severity accent` | Filled progress color. |
 | `--aeris-progress-bar-radius` | `CSS custom property` | `999px` | Rounded track radius. |
-| `--aeris-progress-bar-value-text` | `CSS custom property` | `severity contrast` | Visible value text color. |
+| `--aeris-progress-bar-value-text` | `CSS custom property` | `--aeris-text` | Visible value text color. |
+| `--aeris-progress-bar-value-background` | `CSS custom property` | `--aeris-surface` | Background behind the value across the fill and track. |
 | `--aeris-progress-bar-value-font-size` | `CSS custom property` | `0.75rem` | Visible value text size. |
 | `--aeris-progress-bar-step-marker-size` | `CSS custom property` | `0.75rem` | Step marker size. |
 | `--aeris-progress-bar-step-text` | `CSS custom property` | `var(--aeris-text-3)` | Incomplete step text. |
@@ -75492,7 +76597,12 @@ export class AnimateOnScrollBasicDemo {
 
 ```html
 <div>
-  <div class="reveal-story" tabindex="0" aria-label="Scrollable animation showcase">
+  <div
+    class="reveal-story"
+    role="region"
+    tabindex="0"
+    aria-label="Scrollable animation showcase"
+  >
     <header class="story-hero">
       <span>Aeris motion</span>
       <h3>Interfaces with a sense of arrival.</h3>
@@ -75772,7 +76882,12 @@ export class AnimateOnScrollReplayDemo {
 ```html
 <div>
   <div class="replay-demo">
-    <div class="replay-viewport" tabindex="0" aria-label="Scrollable animation example">
+    <div
+      class="replay-viewport"
+      role="region"
+      tabindex="0"
+      aria-label="Scrollable animation example"
+    >
       <div class="replay-spacer">Scroll down</div>
       <article
         class="replay-card"
@@ -77437,9 +78552,9 @@ export class FilterServiceCustomDemo {
 
 ```html
 <div class="filter-demo">
-  <label for="filter-service-custom-code">Inventory code</label>
+  <label for="inventory-code-input">Inventory code</label>
   <aeris-input-text
-    inputId="filter-service-custom-code"
+    inputId="inventory-code-input"
     type="text"
     fluid
     [(value)]="customCode"
@@ -77644,12 +78759,12 @@ import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
 
 ##### Basic
 
-Tab through the form to see forward and backward focus wrap at its boundaries.
+Start the trap to see focus wrap. Press Escape or use Exit focus trap to leave.
 
 ###### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
 import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
@@ -77658,70 +78773,102 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
 @Component({
   selector: 'app-focus-trap-basic-demo',
   imports: [AerisButton, AerisCheckbox, AerisFocusTrapModule, AerisInputText],
-  template: `
-    <div>
-      <div class="focus-trap-flow">
-        <button aerisButton type="button" variant="outline">Before trapped region</button>
-        <section class="focus-trap-card" aerisFocusTrap aria-label="Profile preferences">
-          <label for="focus-trap-name">
-            Display name
-            <input id="focus-trap-name" aerisInputText autocomplete="name" />
-          </label>
-          <aeris-checkbox>Send product updates</aeris-checkbox>
-          <button aerisButton type="button">Save preferences</button>
-        </section>
-        <button aerisButton type="button" variant="outline">After trapped region</button>
-      </div>
-    </div>
-  `,
-  styles: `
-    .focus-trap-flow,
-    .controlled-trap-demo,
-    .focus-method-demo {
-      display: grid;
-      gap: 0.875rem;
-    }
-
-    .focus-trap-flow > button,
-    .controlled-trap-demo > button {
-      justify-self: start;
-    }
-
-    .focus-trap-card {
-      display: grid;
-      gap: 0.875rem;
-      width: min(100%, 32rem);
-      padding: 1rem;
-      border: 1px solid var(--aeris-border);
-      border-radius: var(--aeris-radius-lg);
-      background: var(--aeris-surface-2);
-    }
-
-    .focus-trap-card:focus-within {
-      border-color: var(--aeris-primary);
-      box-shadow: 0 0 0 1px var(--aeris-primary-soft);
-    }
-
-    .focus-trap-card label {
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    @media (max-width: 30rem) {
-      .focus-trap-card {
-          padding: 0.875rem;
-        }
-
-      .focus-trap-flow > button,
-        .controlled-trap-demo > button,
-        .dynamic-trap-actions > button,
-        .focus-method-actions > button {
-          width: 100%;
-        }
-    }
-  `
+  templateUrl: './focus-trap-basic.demo.html',
+  styleUrl: './focus-trap-basic.demo.scss'
 })
 export class FocusTrapBasicDemo {
+  protected readonly basicTrapEnabled = signal(false);
+  protected readonly basicStartButton = viewChild('basicStart', { read: ElementRef<HTMLButtonElement> });
+}
+```
+
+###### HTML
+
+```html
+<div>
+  <div class="focus-trap-flow">
+    <button
+      #basicStart
+      aerisButton
+      type="button"
+      variant="outline"
+      (click)="basicTrapEnabled.set(true); basicTrap.focusFirst()"
+    >
+      Start focus trap
+    </button>
+    <section
+      #basicTrap="aerisFocusTrap"
+      class="focus-trap-card"
+      [aerisFocusTrap]="basicTrapEnabled()"
+      aria-label="Profile preferences"
+      (keydown.escape)="
+        basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()
+      "
+    >
+      <label for="focus-trap-name">
+        Display name
+        <input id="focus-trap-name" aerisInputText autocomplete="name" />
+      </label>
+      <aeris-checkbox>Send product updates</aeris-checkbox>
+      <button
+        aerisButton
+        type="button"
+        (click)="basicTrapEnabled.set(false); basicStartButton()?.nativeElement.focus()"
+      >
+        Exit focus trap
+      </button>
+    </section>
+    <button aerisButton type="button" variant="outline">After trapped region</button>
+  </div>
+</div>
+```
+
+###### CSS
+
+```css
+.focus-trap-flow,
+.controlled-trap-demo,
+.focus-method-demo {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.focus-trap-flow > button,
+.controlled-trap-demo > button {
+  justify-self: start;
+}
+
+.focus-trap-card {
+  display: grid;
+  gap: 0.875rem;
+  width: min(100%, 32rem);
+  padding: 1rem;
+  border: 1px solid var(--aeris-border);
+  border-radius: var(--aeris-radius-lg);
+  background: var(--aeris-surface-2);
+}
+
+.focus-trap-card:focus-within {
+  border-color: var(--aeris-primary);
+  box-shadow: 0 0 0 1px var(--aeris-primary-soft);
+}
+
+.focus-trap-card label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (max-width: 30rem) {
+  .focus-trap-card {
+      padding: 0.875rem;
+    }
+
+  .focus-trap-flow > button,
+    .controlled-trap-demo > button,
+    .dynamic-trap-actions > button,
+    .focus-method-actions > button {
+      width: 100%;
+    }
 }
 ```
 
@@ -77732,7 +78879,7 @@ Disable the boundary when a workflow no longer needs to contain keyboard focus.
 ###### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
 import { AerisInputText } from '@aeris-ui/core/input-text';
@@ -77744,7 +78891,8 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
   styleUrl: './focus-trap-controlled.demo.scss'
 })
 export class FocusTrapControlledDemo {
-  protected readonly trapEnabled = signal(true);
+  protected readonly trapEnabled = signal(false);
+  protected readonly controlledStartButton = viewChild('controlledStart', { read: ElementRef<HTMLButtonElement> });
 
   protected toggleTrap(): void {
     this.trapEnabled.update((enabled) => !enabled);
@@ -77758,6 +78906,7 @@ export class FocusTrapControlledDemo {
 <div>
   <div class="controlled-trap-demo">
     <button
+      #controlledStart
       aerisButton
       type="button"
       variant="solid"
@@ -77770,6 +78919,9 @@ export class FocusTrapControlledDemo {
       class="focus-trap-card"
       [aerisFocusTrap]="trapEnabled()"
       aria-label="Controlled sign-in region"
+      (keydown.escape)="
+        trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()
+      "
     >
       <label for="controlled-trap-email">
         Email address
@@ -77780,7 +78932,13 @@ export class FocusTrapControlledDemo {
           autocomplete="email"
         />
       </label>
-      <button aerisButton type="button">Continue</button>
+      <button
+        aerisButton
+        type="button"
+        (click)="trapEnabled.set(false); controlledStartButton()?.nativeElement.focus()"
+      >
+        Exit focus region
+      </button>
     </section>
     <p class="controlled-trap-status" aria-live="polite">
       Focus containment is {{ trapEnabled() ? 'enabled' : 'disabled' }}.
@@ -77855,7 +79013,7 @@ Focusable descendants are discovered as content is added, removed, disabled, or 
 ###### TS
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { AerisButton } from '@aeris-ui/core/button';
 import { AerisFocusTrapModule } from '@aeris-ui/core/focus-trap';
 import { AerisInputText } from '@aeris-ui/core/input-text';
@@ -77867,6 +79025,8 @@ import { AerisInputText } from '@aeris-ui/core/input-text';
   styleUrl: './focus-trap-dynamic.demo.scss'
 })
 export class FocusTrapDynamicDemo {
+  protected readonly dynamicTrapEnabled = signal(false);
+  protected readonly dynamicStartButton = viewChild('dynamicStart', { read: ElementRef<HTMLButtonElement> });
   protected readonly secondaryFieldVisible = signal(false);
 
   protected toggleSecondaryField(): void {
@@ -77879,36 +79039,79 @@ export class FocusTrapDynamicDemo {
 
 ```html
 <div>
-  <section class="focus-trap-card" aerisFocusTrap aria-label="Team member form">
-    <label for="dynamic-trap-name">
-      Name
-      <input id="dynamic-trap-name" aerisInputText autocomplete="name" />
-    </label>
-    @if (secondaryFieldVisible()) {
-      <label for="dynamic-trap-role">
-        Role
-        <input id="dynamic-trap-role" aerisInputText autocomplete="organization-title" />
+  <div class="focus-trap-flow">
+    <button
+      #dynamicStart
+      aerisButton
+      type="button"
+      variant="outline"
+      (click)="dynamicTrapEnabled.set(true); dynamicTrap.focusFirst()"
+    >
+      Start dynamic focus trap
+    </button>
+    <section
+      #dynamicTrap="aerisFocusTrap"
+      class="focus-trap-card"
+      [aerisFocusTrap]="dynamicTrapEnabled()"
+      aria-label="Team member form"
+      (keydown.escape)="
+        dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+      "
+    >
+      <label for="dynamic-trap-name">
+        Name
+        <input id="dynamic-trap-name" aerisInputText autocomplete="name" />
       </label>
-    }
-    <div class="dynamic-trap-actions">
-      <button
-        aerisButton
-        type="button"
-        variant="solid"
-        severity="secondary"
-        (click)="toggleSecondaryField()"
-      >
-        {{ secondaryFieldVisible() ? 'Remove role field' : 'Add role field' }}
-      </button>
-      <button aerisButton type="button">Save member</button>
-    </div>
-  </section>
+      @if (secondaryFieldVisible()) {
+        <label for="dynamic-trap-role">
+          Role
+          <input
+            id="dynamic-trap-role"
+            aerisInputText
+            autocomplete="organization-title"
+          />
+        </label>
+      }
+      <div class="dynamic-trap-actions">
+        <button
+          aerisButton
+          type="button"
+          variant="solid"
+          severity="secondary"
+          (click)="toggleSecondaryField()"
+        >
+          {{ secondaryFieldVisible() ? 'Remove role field' : 'Add role field' }}
+        </button>
+        <button
+          aerisButton
+          type="button"
+          (click)="
+            dynamicTrapEnabled.set(false); dynamicStartButton()?.nativeElement.focus()
+          "
+        >
+          Exit focus trap
+        </button>
+      </div>
+    </section>
+  </div>
 </div>
 ```
 
 ###### CSS
 
 ```css
+.focus-trap-flow,
+.controlled-trap-demo,
+.focus-method-demo {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.focus-trap-flow > button,
+.controlled-trap-demo > button {
+  justify-self: start;
+}
+
 .focus-trap-card {
   display: grid;
   gap: 0.875rem;
@@ -77998,7 +79201,7 @@ export class FocusTrapMethodsDemo {
     <section
       #methodTrap="aerisFocusTrap"
       class="focus-trap-card"
-      aerisFocusTrap
+      [aerisFocusTrap]="false"
       aria-label="Method demonstration"
     >
       <label for="method-trap-project">
@@ -78070,7 +79273,7 @@ export class FocusTrapMethodsDemo {
 #### Accessibility
 
 - Use a focus trap only while users must complete or dismiss a contained interaction.
-- Provide a visible, clearly named way to close or deactivate modal workflows.
+- Provide a visible, keyboard-accessible way to close or deactivate a trap and return focus to its trigger. The interactive examples handle Escape in their own templates.
 - The directive preserves native DOM tab order and ignores disabled, hidden, inert, and negative-tabindex descendants.
 - Focusable descendants are recalculated on each boundary check, so dynamically rendered controls participate immediately.
 - Nested traps are supported; the closest enabled trap owns the keyboard event.

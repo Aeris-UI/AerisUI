@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -13,6 +13,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { pickListMessages } from './aeris-pick-list.messages';
 
 export type AerisPickListItem = object;
 export type AerisPickListSide = 'source' | 'target';
@@ -127,12 +128,13 @@ let nextPickListId = 0;
       <ng-template #reorderControls let-controlSide>
         <div
           class="aeris-pick-list__reorder-controls"
-          [attr.aria-label]="paneHeader(controlSide) + ' reorder controls'"
+          role="group"
+          [attr.aria-label]="i18n.format('reorderControls', { list: paneHeader(controlSide) })"
         >
           <button
             type="button"
             [disabled]="!canReorder(controlSide, 'top')"
-            [attr.aria-label]="'Move selected ' + paneHeader(controlSide) + ' items to top'"
+            [attr.aria-label]="i18n.format('moveTop', { list: paneHeader(controlSide) })"
             (click)="moveSelectedToTop(controlSide, $event)"
           >
             @if (moveTopIconTemplate(); as customIcon) {
@@ -153,7 +155,7 @@ let nextPickListId = 0;
           <button
             type="button"
             [disabled]="!canReorder(controlSide, 'up')"
-            [attr.aria-label]="'Move selected ' + paneHeader(controlSide) + ' items up'"
+            [attr.aria-label]="i18n.format('moveUp', { list: paneHeader(controlSide) })"
             (click)="moveSelectedUp(controlSide, $event)"
           >
             @if (moveUpIconTemplate(); as customIcon) {
@@ -173,7 +175,7 @@ let nextPickListId = 0;
           <button
             type="button"
             [disabled]="!canReorder(controlSide, 'down')"
-            [attr.aria-label]="'Move selected ' + paneHeader(controlSide) + ' items down'"
+            [attr.aria-label]="i18n.format('moveDown', { list: paneHeader(controlSide) })"
             (click)="moveSelectedDown(controlSide, $event)"
           >
             @if (moveDownIconTemplate(); as customIcon) {
@@ -193,7 +195,7 @@ let nextPickListId = 0;
           <button
             type="button"
             [disabled]="!canReorder(controlSide, 'bottom')"
-            [attr.aria-label]="'Move selected ' + paneHeader(controlSide) + ' items to bottom'"
+            [attr.aria-label]="i18n.format('moveBottom', { list: paneHeader(controlSide) })"
             (click)="moveSelectedToBottom(controlSide, $event)"
           >
             @if (moveBottomIconTemplate(); as customIcon) {
@@ -218,7 +220,7 @@ let nextPickListId = 0;
         <section class="aeris-pick-list__pane" [attr.aria-label]="paneHeader(side)">
           <header class="aeris-pick-list__header">
             <strong>{{ paneHeader(side) }}</strong>
-            <span>{{ collection(side).length }}</span>
+            <span>{{ i18n.number(collection(side).length) }}</span>
           </header>
 
           @if (showFilter()) {
@@ -259,6 +261,7 @@ let nextPickListId = 0;
               role="listbox"
               aria-multiselectable="true"
               [attr.aria-label]="paneAriaLabel(side)"
+              [attr.aria-disabled]="disabled() || null"
               [attr.aria-activedescendant]="activeDescendant(side)"
               [attr.tabindex]="disabled() ? null : 0"
               (keydown)="handleListKeydown(side, $event)"
@@ -299,7 +302,7 @@ let nextPickListId = 0;
                   }
                 </div>
               } @empty {
-                <div class="aeris-pick-list__empty" role="status">
+                <div class="aeris-pick-list__empty" role="option" aria-disabled="true" aria-live="polite">
                   @if (emptyTemplate(); as customEmpty) {
                     <ng-container
                       [ngTemplateOutlet]="customEmpty.template"
@@ -325,7 +328,11 @@ let nextPickListId = 0;
       <ng-container [ngTemplateOutlet]="pane" [ngTemplateOutletContext]="{ $implicit: 'source' }" />
 
       @if (showTransferControls()) {
-        <div class="aeris-pick-list__transfer-controls" aria-label="Transfer controls">
+        <div
+          class="aeris-pick-list__transfer-controls"
+          role="group"
+          [attr.aria-label]="i18n.get('transferControls')"
+        >
           <button
             type="button"
             [disabled]="!canTransfer('to-target', false)"
@@ -449,19 +456,69 @@ export class AerisPickList<TItem extends AerisPickListItem = AerisPickListItem> 
   readonly dataKey = input('id');
   readonly filterBy = input('label');
   readonly filterMatchMode = input<AerisPickListFilterMatchMode>('contains');
-  readonly sourceHeader = input('Available');
-  readonly targetHeader = input('Selected');
-  readonly sourceAriaLabel = input('Available items');
-  readonly targetAriaLabel = input('Selected items');
-  readonly ariaLabel = input('Item transfer');
-  readonly sourceFilterPlaceholder = input('Filter available items');
-  readonly targetFilterPlaceholder = input('Filter selected items');
-  readonly sourceFilterAriaLabel = input('Filter available items');
-  readonly targetFilterAriaLabel = input('Filter selected items');
-  readonly sourceEmptyMessage = input('No available items');
-  readonly targetEmptyMessage = input('No selected items');
-  readonly sourceFilterEmptyMessage = input('No available items match the filter');
-  readonly targetFilterEmptyMessage = input('No selected items match the filter');
+  protected readonly i18n = ɵaerisMessages('pickList', pickListMessages);
+  readonly sourceHeaderOverride = input<string>(undefined, { alias: 'sourceHeader' });
+  readonly sourceHeader = this.i18n.text('sourceHeader', this.sourceHeaderOverride);
+  readonly targetHeaderOverride = input<string>(undefined, { alias: 'targetHeader' });
+  readonly targetHeader = this.i18n.text('targetHeader', this.targetHeaderOverride);
+  readonly sourceAriaLabelOverride = input<string>(undefined, { alias: 'sourceAriaLabel' });
+  readonly sourceAriaLabel = this.i18n.text('sourceAriaLabel', this.sourceAriaLabelOverride);
+  readonly targetAriaLabelOverride = input<string>(undefined, { alias: 'targetAriaLabel' });
+  readonly targetAriaLabel = this.i18n.text('targetAriaLabel', this.targetAriaLabelOverride);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly sourceFilterPlaceholderOverride = input<string>(undefined, {
+    alias: 'sourceFilterPlaceholder',
+  });
+  readonly sourceFilterPlaceholder = this.i18n.text(
+    'sourceFilterPlaceholder',
+    this.sourceFilterPlaceholderOverride,
+  );
+  readonly targetFilterPlaceholderOverride = input<string>(undefined, {
+    alias: 'targetFilterPlaceholder',
+  });
+  readonly targetFilterPlaceholder = this.i18n.text(
+    'targetFilterPlaceholder',
+    this.targetFilterPlaceholderOverride,
+  );
+  readonly sourceFilterAriaLabelOverride = input<string>(undefined, {
+    alias: 'sourceFilterAriaLabel',
+  });
+  readonly sourceFilterAriaLabel = this.i18n.text(
+    'sourceFilterAriaLabel',
+    this.sourceFilterAriaLabelOverride,
+  );
+  readonly targetFilterAriaLabelOverride = input<string>(undefined, {
+    alias: 'targetFilterAriaLabel',
+  });
+  readonly targetFilterAriaLabel = this.i18n.text(
+    'targetFilterAriaLabel',
+    this.targetFilterAriaLabelOverride,
+  );
+  readonly sourceEmptyMessageOverride = input<string>(undefined, { alias: 'sourceEmptyMessage' });
+  readonly sourceEmptyMessage = this.i18n.text(
+    'sourceEmptyMessage',
+    this.sourceEmptyMessageOverride,
+  );
+  readonly targetEmptyMessageOverride = input<string>(undefined, { alias: 'targetEmptyMessage' });
+  readonly targetEmptyMessage = this.i18n.text(
+    'targetEmptyMessage',
+    this.targetEmptyMessageOverride,
+  );
+  readonly sourceFilterEmptyMessageOverride = input<string>(undefined, {
+    alias: 'sourceFilterEmptyMessage',
+  });
+  readonly sourceFilterEmptyMessage = this.i18n.text(
+    'sourceFilterEmptyMessage',
+    this.sourceFilterEmptyMessageOverride,
+  );
+  readonly targetFilterEmptyMessageOverride = input<string>(undefined, {
+    alias: 'targetFilterEmptyMessage',
+  });
+  readonly targetFilterEmptyMessage = this.i18n.text(
+    'targetFilterEmptyMessage',
+    this.targetFilterEmptyMessageOverride,
+  );
   readonly showFilter = input(false, { transform: booleanAttribute });
   readonly showSourceControls = input(true, { transform: booleanAttribute });
   readonly showTargetControls = input(true, { transform: booleanAttribute });
@@ -471,10 +528,34 @@ export class AerisPickList<TItem extends AerisPickListItem = AerisPickListItem> 
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly fluid = input(true, { transform: booleanAttribute });
   readonly targetLimit = input<number | null>(null);
-  readonly moveToTargetAriaLabel = input('Move selected items to selected list');
-  readonly moveAllToTargetAriaLabel = input('Move all items to selected list');
-  readonly moveToSourceAriaLabel = input('Move selected items to available list');
-  readonly moveAllToSourceAriaLabel = input('Move all items to available list');
+  readonly moveToTargetAriaLabelOverride = input<string>(undefined, {
+    alias: 'moveToTargetAriaLabel',
+  });
+  readonly moveToTargetAriaLabel = this.i18n.text(
+    'moveToTargetAriaLabel',
+    this.moveToTargetAriaLabelOverride,
+  );
+  readonly moveAllToTargetAriaLabelOverride = input<string>(undefined, {
+    alias: 'moveAllToTargetAriaLabel',
+  });
+  readonly moveAllToTargetAriaLabel = this.i18n.text(
+    'moveAllToTargetAriaLabel',
+    this.moveAllToTargetAriaLabelOverride,
+  );
+  readonly moveToSourceAriaLabelOverride = input<string>(undefined, {
+    alias: 'moveToSourceAriaLabel',
+  });
+  readonly moveToSourceAriaLabel = this.i18n.text(
+    'moveToSourceAriaLabel',
+    this.moveToSourceAriaLabelOverride,
+  );
+  readonly moveAllToSourceAriaLabelOverride = input<string>(undefined, {
+    alias: 'moveAllToSourceAriaLabel',
+  });
+  readonly moveAllToSourceAriaLabel = this.i18n.text(
+    'moveAllToSourceAriaLabel',
+    this.moveAllToSourceAriaLabelOverride,
+  );
 
   readonly selectionChanged = output<AerisPickListSelectionEvent<TItem>>();
   readonly transferred = output<AerisPickListTransferEvent<TItem>>();
@@ -845,14 +926,14 @@ export class AerisPickList<TItem extends AerisPickListItem = AerisPickListItem> 
     entries: readonly AerisPickListEntry<TItem>[],
     filter: string,
   ): readonly AerisPickListEntry<TItem>[] {
-    const query = filter.trim().toLocaleLowerCase();
+    const query = filter.trim().toLocaleLowerCase(this.i18n.locale());
     if (!query) return entries;
 
     return entries.filter((entry) =>
       this.filterProperties().some((property) => {
         const value = this.propertyValue(entry.item, property);
         if (value == null) return false;
-        const candidate = String(value).toLocaleLowerCase();
+        const candidate = String(value).toLocaleLowerCase(this.i18n.locale());
         return this.filterMatchMode() === 'startsWith'
           ? candidate.startsWith(query)
           : candidate.includes(query);
@@ -1006,7 +1087,10 @@ export class AerisPickList<TItem extends AerisPickListItem = AerisPickListItem> 
       this.movedToSource.emit(event);
     }
     this.announcement.set(
-      `${moved.length} item${moved.length === 1 ? '' : 's'} moved to ${direction === 'to-target' ? this.targetHeader() : this.sourceHeader()}.`,
+      this.i18n.format(moved.length === 1 ? 'movedOne' : 'moved', {
+        count: moved.length,
+        list: direction === 'to-target' ? this.targetHeader() : this.sourceHeader(),
+      }),
     );
   }
 
@@ -1111,7 +1195,7 @@ export class AerisPickList<TItem extends AerisPickListItem = AerisPickListItem> 
     } else {
       this.targetReordered.emit(event);
     }
-    this.announcement.set(`Selected ${this.paneHeader(side)} items reordered.`);
+    this.announcement.set(this.i18n.format('reordered', { list: this.paneHeader(side) }));
   }
 
   private emitSelection(side: AerisPickListSide, originalEvent: Event): void {

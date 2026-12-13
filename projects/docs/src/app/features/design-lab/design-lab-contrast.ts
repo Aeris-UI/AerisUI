@@ -54,7 +54,7 @@ export function labContrastColor(
     const key = property as Exclude<keyof AerisThemeScheme, 'tones'>;
     explicit = theme[mode][key];
     inherited = resolved[key];
-    token = key.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase();
+    token = key === 'controlBorder' ? 'control-border-standard' : key.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase();
   }
   return {
     role,

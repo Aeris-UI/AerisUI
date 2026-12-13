@@ -56,7 +56,7 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);

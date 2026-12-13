@@ -172,7 +172,7 @@
                       ><svg [lucideIcon]="searchIcon" aria-hidden="true"></svg
                       ><span>{{ command.label }}</span>
                       @if (active) {
-                        <small>Enter</small>
+                        <small aria-hidden="true">Enter</small>
                       }
                     </span></ng-template
                   >
@@ -190,7 +190,7 @@
         &lt;svg [lucideIcon]="searchIcon" aria-hidden="true"&gt;&lt;/svg&gt;
         &lt;span&gt;&#123;&#123; command.label &#125;&#125;&lt;/span&gt;
         &#64;if (active) &#123;
-          &lt;small&gt;Enter&lt;/small&gt;
+          &lt;small aria-hidden="true"&gt;Enter&lt;/small&gt;
         &#125;
       &lt;/span&gt;
     &lt;/ng-template&gt;
@@ -432,7 +432,8 @@
         <p>
           The search field is a combobox controlling a named listbox. Focus stays in the field while
           aria-activedescendant identifies the active command. Disabled commands are skipped. Active
-          means the current execution target, not persistent selection. Groups, descriptions, busy
+          means the current execution target, not persistent selection. Give each custom item a visible
+          command name. Hide decorative icons from screen readers. Groups, descriptions, busy
           state and result-count announcements are associated automatically.
         </p>
         <p>

@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
 import type { FormValueControl } from '@angular/forms/signals';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 import {
   AerisChip,
   type AerisChipRemovingEvent,
@@ -24,6 +24,7 @@ import {
   type AerisChipTone,
   type AerisChipVariant,
 } from './aeris-chip';
+import { chipMessages } from './aeris-chip.messages';
 
 export type AerisChipGroupSelectionMode = 'none' | 'single' | 'multiple';
 export type AerisChipGroupValue = string | readonly string[] | null;
@@ -83,10 +84,13 @@ export class AerisChipGroupComponent
   readonly removable = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
-  readonly ariaLabel = input('Chips');
+  protected readonly i18n = ɵaerisMessages('chip', chipMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly emptyMessage = input('No chips');
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
   readonly size = input<AerisChipSize>('md');
   readonly variant = input<AerisChipVariant>('soft');
   readonly tone = input<AerisChipTone>('neutral');

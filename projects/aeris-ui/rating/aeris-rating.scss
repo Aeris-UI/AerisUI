@@ -2,6 +2,7 @@
 
 :host {
   display: inline-block;
+  max-inline-size: 100%;
   color: var(--aeris-rating-text, var(--aeris-text, #111111));
   font: inherit;
 }
@@ -11,6 +12,8 @@
   --_gap: 0.25rem;
 
   display: inline-flex;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.625rem;
 }
@@ -32,10 +35,13 @@
 
 .aeris-rating__control {
   position: relative;
-  display: block;
+  display: grid;
+  align-items: center;
+  min-block-size: 24px;
   width: calc(
     var(--aeris-rating-max) * var(--_star-size) + (var(--aeris-rating-max) - 1) * var(--_gap)
   );
+  max-inline-size: 100%;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -64,14 +70,19 @@
 .aeris-rating__stars {
   position: relative;
   display: block;
-  color: var(--aeris-rating-empty, var(--aeris-surface-3, #e5e5df));
+  container-type: inline-size;
+  --_fitted-gap: min(var(--_gap), 100cqi / var(--aeris-rating-max) / 4);
+  --_fitted-star-size: calc(
+    (100cqi - (var(--aeris-rating-max) - 1) * var(--_fitted-gap)) / var(--aeris-rating-max)
+  );
+  color: var(--aeris-rating-empty, var(--aeris-choice-border, #999));
   transition: filter var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease);
 }
 
 .aeris-rating__layer,
 .aeris-rating__layer-inner {
   display: flex;
-  gap: var(--_gap);
+  gap: var(--_fitted-gap);
 }
 
 .aeris-rating__layer--empty {
@@ -91,18 +102,16 @@
 }
 
 .aeris-rating__layer-inner {
-  width: calc(
-    var(--aeris-rating-max) * var(--_star-size) + (var(--aeris-rating-max) - 1) * var(--_gap)
-  );
+  width: 100cqi;
 }
 
 .aeris-rating__star {
-  width: var(--_star-size);
-  height: var(--_star-size);
+  width: var(--_fitted-star-size);
+  height: var(--_fitted-star-size);
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  font-size: var(--_star-size);
+  font-size: var(--_fitted-star-size);
   line-height: 1;
 }
 

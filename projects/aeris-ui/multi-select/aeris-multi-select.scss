@@ -49,7 +49,7 @@
   align-items: center;
   padding: calc(var(--aeris-item-padding-y, 0.5rem) * 0.6) 3rem
     calc(var(--aeris-item-padding-y, 0.5rem) * 0.6) var(--_aeris-multi-select-padding-x);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   color: inherit;
@@ -67,7 +67,7 @@
   padding-right: 4.5rem;
 }
 .aeris-multi-select[data-appearance='filled'] .aeris-multi-select__trigger {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f3f3f3);
 }
 .aeris-multi-select[data-open] .aeris-multi-select__trigger {
@@ -133,8 +133,9 @@
   color: var(--aeris-text-2, #454545);
 }
 .aeris-multi-select__chip-remove {
-  width: 1rem;
-  height: 1rem;
+  inline-size: max(24px, 1.5rem);
+  block-size: max(24px, 1.5rem);
+  flex: none;
   display: grid;
   place-items: center;
   padding: 0;
@@ -270,7 +271,7 @@
   gap: var(--_aeris-multi-select-gap);
   margin: calc(var(--_aeris-multi-select-gap) * 0.5) 0;
   padding: 0 2.5rem 0 var(--aeris-item-padding-x, 0.75rem);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
 }
 .aeris-multi-select__filter-wrap:focus-within {
@@ -380,7 +381,7 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  border: 1.5px solid var(--aeris-border, #efefef);
+  border: 1.5px solid var(--aeris-choice-border, #efefef);
   border-radius: var(--aeris-checkbox-radius, 0.3125rem);
   background: var(--aeris-surface, #fff);
   color: var(--aeris-on-primary, #{aeris-fallbacks.$on-primary});

@@ -2,7 +2,7 @@
 
 > Stack related sections with controlled expansion, multiple mode, header templates, and accessible disclosure semantics.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/accordion`
 - Human-readable documentation: [https://aeris-ui.dev/components/accordion](https://aeris-ui.dev/components/accordion)
@@ -225,7 +225,7 @@ export class AccordionControlledDemo {
 
 ```html
 <div>
-  <div class="accordion-controls" aria-label="Accordion controls">
+  <div class="accordion-controls" role="group" aria-label="Accordion controls">
     <button aerisButton type="button" (click)="expandAllSections()">Expand all</button>
     <button aerisButton type="button" (click)="closeAllSections()">Close all</button>
     <button aerisButton type="button" (click)="toggleControlledSection('profile')">

@@ -82,6 +82,8 @@ export class ɵAerisAppendTo {
   readonly aerisInternalAppendToAlignment = input<AerisInternalOverlayAlignment | 'auto'>('auto');
   readonly aerisInternalAppendToCollisionPadding = input<number | AerisOverlayCollisionPadding>(8);
   readonly aerisInternalAppendToPositionSelf = input(true);
+  readonly aerisInternalAppendToFit =
+    input<(panel: HTMLElement, previousHeight: number, availableHeight: number) => void>();
   readonly aerisInternalAppendToDismiss = input<(() => boolean) | null>(null);
   readonly aerisInternalAppendToOutside = output<PointerEvent>();
   readonly aerisInternalAppendToFocusOut = output<FocusEvent>();
@@ -167,7 +169,7 @@ export class ɵAerisAppendTo {
         this.element.removeAttribute('data-aeris-auto-portaled');
       }
 
-      const reposition = () => this.schedulePosition(anchor, positioningTarget);
+      const reposition = () => this.schedulePosition();
       const pointerdown = (event: PointerEvent) => {
         const eventTarget = event.target;
         if (!isDomNode(eventTarget)) return;
@@ -224,8 +226,11 @@ export class ɵAerisAppendTo {
     return ɵisTopmostAerisOverlay(this.document, this.element);
   }
 
-  private schedulePosition(anchor: HTMLElement | null, target: HTMLElement): void {
-    if (!anchor || this.frame !== null) return;
+  /** Reposition when a layout change moves the anchor without resizing it. */
+  schedulePosition(): void {
+    const anchor = this.aerisInternalAppendToAnchor();
+    const target = this.element.parentElement;
+    if (!anchor || !target || this.frame !== null) return;
     const view = this.document.defaultView;
     if (!view) return;
     this.frame = view.requestAnimationFrame(() => {
@@ -244,19 +249,18 @@ export class ɵAerisAppendTo {
     this.element.style.right = 'auto';
     this.element.style.bottom = 'auto';
     const viewport = aerisInternalViewportBounds(view);
-    const viewportLeft = viewport.left;
-    const viewportTop = viewport.top;
+    const offset = this.aerisInternalAppendToOffset();
     const collisionPadding = this.collisionPadding(view);
     const availableWidth = Math.max(
       0,
-      viewport.width - (collisionPadding.left ?? 0) - (collisionPadding.right ?? 0),
+      viewport.width - collisionPadding.left - collisionPadding.right,
     );
     if (this.aerisInternalAppendToMatchWidth()) {
       this.element.style.minWidth = `${Math.min(anchorRect.width, availableWidth)}px`;
     }
     const availableHeight = Math.max(
       0,
-      viewport.height - (collisionPadding.top ?? 0) - (collisionPadding.bottom ?? 0),
+      viewport.height - collisionPadding.top - collisionPadding.bottom,
     );
     let panelRect = this.element.getBoundingClientRect();
     const wasWidthConstrained = this.element.hasAttribute('data-viewport-constrained-width');
@@ -296,34 +300,33 @@ export class ɵAerisAppendTo {
         height,
         placement: this.aerisInternalAppendToPlacement(),
         alignment,
-        offset: this.aerisInternalAppendToOffset(),
+        offset,
         margin: 8,
-        viewportWidth: viewport?.width ?? view.innerWidth,
-        viewportHeight: viewport?.height ?? view.innerHeight,
-        viewportLeft,
-        viewportTop,
+        viewportWidth: viewport.width,
+        viewportHeight: viewport.height,
+        viewportLeft: viewport.left,
+        viewportTop: viewport.top,
         collisionPadding,
         tetherToAnchor: true,
       });
     let point = position(naturalHeight);
-    const viewportBounds = {
-      top: viewportTop + (collisionPadding.top ?? 0),
-      bottom: viewportTop + (viewport?.height ?? view.innerHeight) - (collisionPadding.bottom ?? 0),
-    };
-    const anchorIntersectsViewport =
-      anchorRect.bottom > viewportBounds.top && anchorRect.top < viewportBounds.bottom;
+    const top = viewport.top + collisionPadding.top;
+    const bottom = top + availableHeight;
+    const anchorIntersectsViewport = anchorRect.bottom > top && anchorRect.top < bottom;
     const placementHeight =
       anchorIntersectsViewport && point.placement === 'bottom'
-        ? viewportBounds.bottom - anchorRect.bottom - this.aerisInternalAppendToOffset()
+        ? bottom - anchorRect.bottom - offset
         : anchorIntersectsViewport && point.placement === 'top'
-          ? anchorRect.top - viewportBounds.top - this.aerisInternalAppendToOffset()
+          ? anchorRect.top - top - offset
           : availableHeight;
     const constrainedHeight = Math.max(0, Math.min(availableHeight, placementHeight));
+    const fit = this.aerisInternalAppendToFit();
     if (naturalHeight > constrainedHeight && constrainedHeight > 0) {
       this.element.style.maxHeight = `${Math.floor(constrainedHeight)}px`;
       this.element.style.overflowY = 'auto';
       this.element.style.overscrollBehavior = 'contain';
       this.element.setAttribute('data-viewport-constrained', 'true');
+      fit?.(this.element, panelRect.height, availableHeight);
       panelRect = this.element.getBoundingClientRect();
     } else if (wasHeightConstrained) {
       this.element.style.removeProperty('max-height');
@@ -332,6 +335,10 @@ export class ɵAerisAppendTo {
       panelRect = this.element.getBoundingClientRect();
     }
     point = position();
+    const panelTop =
+      fit && anchorIntersectsViewport && panelRect.height > constrainedHeight
+        ? Math.max(top, Math.min(point.y, bottom - panelRect.height))
+        : point.y;
     if (
       !this.element.hasAttribute('data-viewport-constrained') &&
       !this.element.hasAttribute('data-viewport-constrained-width')
@@ -341,17 +348,17 @@ export class ɵAerisAppendTo {
 
     if (target === this.document.body) {
       this.element.style.left = `${point.x}px`;
-      this.element.style.top = `${point.y}px`;
+      this.element.style.top = `${panelTop}px`;
     } else {
       const targetRect = target.getBoundingClientRect();
       this.element.style.left = `${point.x - targetRect.left - target.clientLeft + target.scrollLeft}px`;
-      this.element.style.top = `${point.y - targetRect.top - target.clientTop + target.scrollTop}px`;
+      this.element.style.top = `${panelTop - targetRect.top - target.clientTop + target.scrollTop}px`;
     }
     this.element.setAttribute('data-placement', point.placement);
     this.element.setAttribute('data-positioned', 'true');
   }
 
-  private collisionPadding(view: Window): AerisOverlayCollisionPadding {
+  private collisionPadding(view: Window): Required<AerisOverlayCollisionPadding> {
     const configured = this.aerisInternalAppendToCollisionPadding();
     const padding =
       typeof configured === 'number'

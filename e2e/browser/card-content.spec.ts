@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
 
@@ -64,7 +64,7 @@ for (const direction of ['ltr', 'rtl']) {
     expect(positions[1]).toBeGreaterThan(positions[0]);
     await expect(card).not.toHaveAttribute('tabindex');
     expect(
-      (await new AxeBuilder({ page }).include('#card-basic .preview').analyze()).violations,
+      (await new AccessibilityScan({ page }).include('#card-basic .preview').analyze()).violations,
     ).toEqual([]);
   });
 }

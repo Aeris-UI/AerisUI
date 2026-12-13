@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -16,6 +17,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { splitterMessages } from './aeris-splitter.messages';
 
 export type AerisSplitterOrientation = 'horizontal' | 'vertical';
 export type AerisSplitterVariant = 'outlined' | 'filled' | 'plain';
@@ -58,6 +60,7 @@ interface ResizeSession {
   readonly index: number;
   readonly pointerId: number;
   readonly startCoordinate: number;
+  readonly direction: number;
   readonly containerSize: number;
   readonly startSizes: readonly number[];
   readonly previousSizes: readonly number[];
@@ -133,7 +136,11 @@ export class AerisSplitterPanel {
           [style.min-block-size.%]="orientation() === 'vertical' ? state.minSize : null"
           [style.max-block-size.%]="orientation() === 'vertical' ? state.maxSize : null"
         >
-          <div class="aeris-splitter__panel-content">
+          <div
+            class="aeris-splitter__panel-content"
+            [attr.tabindex]="state.size > 0 ? 0 : null"
+            [inert]="state.size === 0"
+          >
             <ng-container [ngTemplateOutlet]="state.content" />
           </div>
         </section>
@@ -207,10 +214,13 @@ export class AerisSplitter {
   readonly width = input('100%');
   readonly maxWidth = input('');
   readonly role = input<'group' | 'region' | null>('group');
-  readonly ariaLabel = input('Resizable panels');
+  protected readonly i18n = ɵaerisMessages('splitter', splitterMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly separatorLabel = input('Resize panels');
+  readonly separatorLabelOverride = input<string>(undefined, { alias: 'separatorLabel' });
+  readonly separatorLabel = this.i18n.text('separatorLabel', this.separatorLabelOverride);
 
   readonly resizeStart = output<AerisSplitterResizeEvent>();
   readonly resized = output<AerisSplitterResizeEvent>();
@@ -295,6 +305,7 @@ export class AerisSplitter {
       index,
       pointerId: event.pointerId,
       startCoordinate: this.pointerCoordinate(event),
+      direction: this.resizeDirection(),
       containerSize,
       startSizes,
       previousSizes: startSizes,
@@ -331,7 +342,9 @@ export class AerisSplitter {
     if (!session || event.pointerId !== session.pointerId) return;
     event.preventDefault();
     const delta =
-      ((this.pointerCoordinate(event) - session.startCoordinate) / session.containerSize) * 100;
+      ((this.pointerCoordinate(event) - session.startCoordinate) / session.containerSize) *
+      100 *
+      session.direction;
     const nextSizes = this.resizePair(session.startSizes, session.index, delta);
     this.commitSizes(nextSizes, session.previousSizes, session.index, event, this.resized);
   }
@@ -463,13 +476,20 @@ export class AerisSplitter {
     if (event.key === 'Home') return 'min';
     if (event.key === 'End') return 'max';
     if (this.orientation() === 'horizontal') {
-      if (event.key === 'ArrowLeft') return -step;
-      if (event.key === 'ArrowRight') return step;
+      if (event.key === 'ArrowLeft') return -step * this.resizeDirection();
+      if (event.key === 'ArrowRight') return step * this.resizeDirection();
     } else {
       if (event.key === 'ArrowUp') return -step;
       if (event.key === 'ArrowDown') return step;
     }
     return null;
+  }
+
+  private resizeDirection(): number {
+    return this.orientation() === 'horizontal' &&
+      this.document.defaultView?.getComputedStyle(this.hostElement).direction === 'rtl'
+      ? -1
+      : 1;
   }
 
   private pointerCoordinate(event: PointerEvent): number {

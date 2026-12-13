@@ -2,7 +2,7 @@
 
 > Responsive navigation with native links, collapsible groups, icon-only presentation, and an accessible mobile drawer.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/sidebar`
 - Human-readable documentation: [https://aeris-ui.dev/components/sidebar](https://aeris-ui.dev/components/sidebar)
@@ -194,7 +194,7 @@ export class SidebarBasicDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>{{ active() }}</strong>
       <p>The active item and content are controlled by this example.</p>
     </div>
@@ -273,7 +273,9 @@ export class SidebarCollapsedDemo {
 ```html
 <div>
   <div class="sidebar-tools">
-    <button aerisButton [aerisSidebarToggle]="compactSidebar">Toggle navigation</button>
+    <button aerisButton [aerisSidebarToggle]="compactSidebar">
+      {{ collapsed() ? 'Expand navigation' : 'Collapse navigation' }}
+    </button>
     <span>Collapsed: {{ collapsed() }}</span>
   </div>
   <div class="sidebar-frame">
@@ -297,7 +299,7 @@ export class SidebarCollapsedDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>Controlled collapse</strong>
       <p>The same model drives both the external toggle and built-in collapse button.</p>
     </div>
@@ -414,7 +416,7 @@ export class SidebarGroupsDemo {
         </button>
       </div>
     </aeris-sidebar>
-    <div class="sidebar-main">
+    <div class="sidebar-main" tabindex="0">
       <strong>Groups</strong>
       <p>Workspace expanded: {{ groupExpanded() }}</p>
     </div>
@@ -540,7 +542,7 @@ export class SidebarResponsiveDemo {
         {{ responsiveSidebar.mobile() ? 'Drawer navigation' : 'Persistent navigation' }}
       </span>
     </header>
-    <main class="sidebar-main">
+    <main class="sidebar-main" tabindex="0">
       <h4>{{ responsiveActive() }}</h4>
       @if (responsiveSidebar.mobile()) {
         <p>
@@ -652,7 +654,7 @@ export class SidebarMobileDemo {
 <div>
   <button aerisButton [aerisSidebarToggle]="mobileSidebar">
     <svg [lucideIcon]="menuIcon" aria-hidden="true"></svg>
-    Open navigation
+    Expand navigation
   </button>
   <aeris-sidebar
     #mobileSidebar

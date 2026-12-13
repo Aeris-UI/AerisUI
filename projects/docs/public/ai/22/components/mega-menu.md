@@ -2,7 +2,7 @@
 
 > Large navigation menu with grouped panels, horizontal or vertical orientation, templates, commands, and keyboard support.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/mega-menu`
 - Human-readable documentation: [https://aeris-ui.dev/components/mega-menu](https://aeris-ui.dev/components/mega-menu)
@@ -539,6 +539,7 @@ export class MegaMenuCommandDemo {
 - Root items and panel items use role="menuitem".
 - Root triggers with panels expose aria-haspopup, aria-expanded, and aria-controls.
 - Panels use role="menu". Disabled items use native disabled buttons or aria-disabled links.
+- Menu items take their accessible name from their visible content. For an icon-only template, set the item's ariaLabel to describe the action.
 - Use ariaLabel or ariaLabelledBy to provide a clear navigation name.
 
 ### Keyboard support

@@ -86,7 +86,7 @@
                       ><svg [lucideIcon]="paletteIcon" aria-hidden="true"></svg
                       ><span>{{ option.label }}</span>
                       @if (selected) {
-                        <small>Selected</small>
+                        <small aria-hidden="true">Selected</small>
                       }
                     </span>
                   </ng-template>
@@ -102,7 +102,7 @@
         &lt;svg [lucideIcon]="paletteIcon" aria-hidden="true"&gt;&lt;/svg&gt;
         &lt;span&gt;&#123;&#123; option.label &#125;&#125;&lt;/span&gt;
         &#64;if (selected) &#123;
-          &lt;small&gt;Selected&lt;/small&gt;
+          &lt;small aria-hidden="true"&gt;Selected&lt;/small&gt;
         &#125;
       &lt;/span&gt;
     &lt;/ng-template&gt;
@@ -430,7 +430,8 @@
           labels and descriptions are associated automatically.
         </p>
         <p>
-          Option templates must not contain interactive children: Listbox is a selection control,
+          Include the option label in each custom template and hide decorative icons from screen
+          readers. Option templates must not contain interactive children: Listbox is a selection control,
           not a menu of actions. Loading is announced and blocks selection; empty content has a
           status region. Supply translated messages and filter labels as needed. Associate help and
           visible validation errors with ariaDescribedBy. Native form submission does not serialize

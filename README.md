@@ -6,11 +6,11 @@ Level AA, while final conformance depends on the complete application. The repos
 library, tests, documentation application, design lab, and release tooling so implementation and
 guidance evolve together.
 
-> **Alpha software:** Aeris UI is under active development and is not production ready. The
-> current `22.0.0-alpha.15` version may introduce breaking API, styling, and behavior changes before
+> **Beta software:** Aeris UI is under active development and is not production ready. The
+> current `22.0.0-beta.0` version may introduce breaking API, styling, and behavior changes before
 > the first stable release. Pin prerelease versions exactly and review the changelog when updating.
 
-Explore the components, guides, and Design Lab at [aeris-ui.dev](https://www.aeris-ui.dev/).
+Explore the components, guides, and Design Lab at [aeris-ui.dev](https://aeris-ui.dev/).
 
 ## Principles
 
@@ -40,7 +40,7 @@ current Angular peer range is `>=22.0.6 <23.0.0`.
 - [`@aeris-ui/mcp`](https://www.npmjs.com/package/@aeris-ui/mcp) — the local, read-only
   documentation server for MCP-compatible AI tools
 
-Both packages are currently published under the `next` prerelease tag. During alpha, pin matching
+Both packages are currently published under the `next` prerelease tag. During beta, pin matching
 exact versions when reproducibility matters.
 
 ## Workspace
@@ -120,7 +120,7 @@ access at runtime.
   "mcpServers": {
     "aeris": {
       "command": "npx",
-      "args": ["-y", "@aeris-ui/mcp@22.0.0-alpha.15"]
+      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.0"]
     }
   }
 }
@@ -134,17 +134,18 @@ behavior.
 
 ## Package usage
 
-Install the exact prerelease version during alpha. A consumer application imports only the entry
+Install the exact prerelease version during beta. A consumer application imports only the entry
 points it needs:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-alpha.15
+ng add @aeris-ui/core@22.0.0-beta.0
 ```
 
-The Angular initializer supports interactive setup, a schema-backed `aeris.setup.json`, custom
-palette seeds, runtime or build-time theming, single- or dual-scheme output, built-in density and
-corner choices, multi-project workspaces, LTR/RTL initialization, and Tailwind or Bootstrap
-detection. Direct npm installation remains available for manual configuration.
+Use **Quick setup** for the defaults, customize the theme and optional dependencies, or import
+a JSON file from [Design Lab](https://aeris-ui.dev/design-lab). After installation, run
+`ng generate @aeris-ui/core:doctor` for a read-only check or `ng generate @aeris-ui/core:configure`
+to change generated settings. See the [installation guide](https://aeris-ui.dev/guides/installation)
+for non-interactive and manual setup.
 
 ```ts
 import { AerisButton } from '@aeris-ui/core/button';

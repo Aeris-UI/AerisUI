@@ -87,7 +87,7 @@
   gap: 0.45rem;
   margin: 0.875rem;
   padding: 1.5rem;
-  border: 1px dashed var(--aeris-file-upload-dropzone-border, var(--aeris-border, #efefef));
+  border: 1px dashed var(--aeris-file-upload-dropzone-border, var(--aeris-control-border, #efefef));
   border-radius: var(
     --aeris-file-upload-dropzone-radius,
     var(--aeris-radius-surface, var(--aeris-radius-lg, 0.75rem))

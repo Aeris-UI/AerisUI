@@ -272,16 +272,36 @@
               description="Four sizes align CascadeSelect with the Aeris form density scale."
             >
               <div preview class="field-stack cascade-field">
-                <aeris-cascade-select size="xs" placeholder="Extra small" [options]="locations" />
-                <aeris-cascade-select size="sm" placeholder="Small" [options]="locations" />
-                <aeris-cascade-select size="md" placeholder="Medium" [options]="locations" />
-                <aeris-cascade-select size="lg" placeholder="Large" [options]="locations" />
+                <aeris-cascade-select size="xs" placeholder="Extra small" ariaLabel="Extra small location" [options]="locations" />
+                <aeris-cascade-select size="sm" placeholder="Small" ariaLabel="Small location" [options]="locations" />
+                <aeris-cascade-select size="md" placeholder="Medium" ariaLabel="Medium location" [options]="locations" />
+                <aeris-cascade-select size="lg" placeholder="Large" ariaLabel="Large location" [options]="locations" />
               </div>
               <pre code><code ngNonBindable>&lt;div class="field-stack cascade-field"&gt;
-  &lt;aeris-cascade-select size="xs" placeholder="Extra small" [options]="locations" /&gt;
-  &lt;aeris-cascade-select size="sm" placeholder="Small" [options]="locations" /&gt;
-  &lt;aeris-cascade-select size="md" placeholder="Medium" [options]="locations" /&gt;
-  &lt;aeris-cascade-select size="lg" placeholder="Large" [options]="locations" /&gt;
+  &lt;aeris-cascade-select
+    size="xs"
+    placeholder="Extra small"
+    ariaLabel="Extra small location"
+    [options]="locations"
+  /&gt;
+  &lt;aeris-cascade-select
+    size="sm"
+    placeholder="Small"
+    ariaLabel="Small location"
+    [options]="locations"
+  /&gt;
+  &lt;aeris-cascade-select
+    size="md"
+    placeholder="Medium"
+    ariaLabel="Medium location"
+    [options]="locations"
+  /&gt;
+  &lt;aeris-cascade-select
+    size="lg"
+    placeholder="Large"
+    ariaLabel="Large location"
+    [options]="locations"
+  /&gt;
 &lt;/div&gt;</code></pre>
             </app-form-demo>
 

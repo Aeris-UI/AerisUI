@@ -6,6 +6,7 @@ export type GuideId =
   | 'theme-reference'
   | 'design-system'
   | 'icons'
+  | 'i18n'
   | 'rtl'
   | 'overlays'
   | 'mobile'
@@ -108,6 +109,13 @@ export const GUIDE_SUMMARIES: readonly GuideSummary[] = [
       'Use any Angular icon library, inline SVG, icon component, or icon font with Aeris.',
   },
   {
+    id: 'i18n',
+    path: '/guides/i18n',
+    group: 'Design foundations',
+    title: 'Internationalization',
+    description: 'Translate visible text and accessible names, format values and switch languages at runtime.',
+  },
+  {
     id: 'rtl',
     path: '/guides/rtl',
     group: 'Design foundations',
@@ -197,7 +205,7 @@ export const GUIDE_GROUPS: readonly GuideGroup[] = [
   {
     title: 'Design foundations',
     description: 'Shape the visual system, icon strategy, and reading direction.',
-    guideIds: ['theming', 'theme-reference', 'design-system', 'icons', 'rtl'],
+    guideIds: ['theming', 'theme-reference', 'design-system', 'icons', 'i18n', 'rtl'],
   },
   {
     title: 'Integration and quality',

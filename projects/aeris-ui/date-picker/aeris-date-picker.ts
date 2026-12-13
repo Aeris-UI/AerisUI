@@ -34,10 +34,12 @@ import { ɵAerisDatePickerInput } from './aeris-date-picker-input';
 import { ɵAerisDatePickerTimeControl } from './aeris-date-picker-time-control';
 import type { AerisDatePickerInputEditEvent } from './aeris-date-picker-input.utils';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   aerisInternalReadTime as timeFromDate,
   aerisInternalFormatTimeParts,
+  aerisInternalDayPeriods,
   aerisInternalLocaleFirstDay,
   aerisInternalToTwelveHour as toTwelveHour,
   aerisInternalFromTwelveHour as fromTwelveHour,
@@ -67,6 +69,7 @@ import {
   weekdayLabels,
   weekNumber,
 } from './aeris-date-picker.utils';
+import { datePickerMessages } from './aeris-date-picker.messages';
 
 export type AerisDatePickerSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisDatePickerAppearance = 'outline' | 'filled';
@@ -328,10 +331,10 @@ let datePickerId = 0;
                     {{ visibleMonthLabel() }}
                   </button>
                   <button type="button" (click)="showYearView()">
-                    {{ visibleYear() }}
+                    {{ digits().format(visibleYear()) }}
                   </button>
                 } @else if (panelView() === 'month') {
-                  <span>{{ visibleYear() }}</span>
+                  <span>{{ digits().format(visibleYear()) }}</span>
                 } @else {
                   <span>{{ yearRangeLabel() }}</span>
                 }
@@ -366,7 +369,7 @@ let datePickerId = 0;
                     }
                     <div class="aeris-date-picker__weekdays" aria-hidden="true">
                       @if (showWeekNumbers()) {
-                        <span class="aeris-date-picker__week-label">Wk</span>
+                        <span class="aeris-date-picker__week-label">{{ weekLabel() }}</span>
                       }
                       @for (weekday of weekdays(); track $index) {
                         <span>{{ weekday }}</span>
@@ -377,7 +380,7 @@ let datePickerId = 0;
                         <div class="aeris-date-picker__week" role="row">
                           @if (showWeekNumbers()) {
                             <span class="aeris-date-picker__week-number" role="rowheader">
-                              {{ month.weeks[week] }}
+                              {{ digits().format(month.weeks[week]) }}
                             </span>
                           }
                           @for (day of month.days.slice(week * 7, week * 7 + 7); track day.key) {
@@ -402,7 +405,7 @@ let datePickerId = 0;
                               (focus)="activeDate.set(day.date)"
                               (keydown)="handleDayKeydown($event, day.date)"
                             >
-                              {{ day.day }}
+                              {{ digits().format(day.day) }}
                             </button>
                           }
                         </div>
@@ -412,7 +415,11 @@ let datePickerId = 0;
                 }
               </div>
             } @else if (panelView() === 'month') {
-              <div class="aeris-date-picker__choice-grid" role="listbox" aria-label="Choose month">
+              <div
+                class="aeris-date-picker__choice-grid"
+                role="listbox"
+                [attr.aria-label]="chooseMonthLabel()"
+              >
                 @for (month of monthChoices(); track month.value; let index = $index) {
                   <button
                     #choiceButton
@@ -430,7 +437,11 @@ let datePickerId = 0;
                 }
               </div>
             } @else {
-              <div class="aeris-date-picker__choice-grid" role="listbox" aria-label="Choose year">
+              <div
+                class="aeris-date-picker__choice-grid"
+                role="listbox"
+                [attr.aria-label]="chooseYearLabel()"
+              >
                 @for (year of yearChoices(); track year.value; let index = $index) {
                   <button
                     #choiceButton
@@ -443,7 +454,7 @@ let datePickerId = 0;
                     (click)="selectYear(year.value, $event)"
                     (keydown)="handleChoiceKeydown($event, index)"
                   >
-                    {{ year.value }}
+                    {{ digits().format(year.value) }}
                   </button>
                 }
               </div>
@@ -462,6 +473,7 @@ let datePickerId = 0;
                 #hourControl
                 [label]="hourLabel()"
                 [labelId]="panelId + '-hour'"
+                [digits]="clockDigits()"
                 [min]="hourMinimum()"
                 [max]="hourMaximum()"
                 [value]="displayHour()"
@@ -474,6 +486,7 @@ let datePickerId = 0;
               <aeris-internal-date-picker-time-control
                 [label]="minuteLabel()"
                 [labelId]="panelId + '-minute'"
+                [digits]="clockDigits()"
                 [step]="normalizedMinuteStep()"
                 [value]="timeValue().minutes"
                 [disabled]="effectiveDisabled()"
@@ -486,6 +499,7 @@ let datePickerId = 0;
                 <aeris-internal-date-picker-time-control
                   [label]="secondLabel()"
                   [labelId]="panelId + '-second'"
+                  [digits]="clockDigits()"
                   [step]="normalizedSecondStep()"
                   [value]="timeValue().seconds"
                   [disabled]="effectiveDisabled()"
@@ -504,7 +518,7 @@ let datePickerId = 0;
                     [disabled]="effectiveDisabled()"
                     (click)="togglePeriod($event)"
                   >
-                    <span [id]="panelId + '-period-value'">{{ timePeriod() }}</span>
+                    <span [id]="panelId + '-period-value'">{{ periods()[timePeriod()] }}</span>
                   </button>
                 </div>
               }
@@ -564,15 +578,30 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
   readonly mode = input<AerisDatePickerMode>('date');
   readonly inputId = input('');
   readonly name = input('');
-  readonly placeholder = input('Choose a date');
+  protected readonly i18n = ɵaerisMessages('datePicker', datePickerMessages);
+  protected readonly weekLabel = this.i18n.text('week');
+  protected readonly chooseMonthLabel = this.i18n.text('chooseMonth');
+  protected readonly chooseYearLabel = this.i18n.text('chooseYear');
+  protected readonly clockDigits = computed(
+    () => new Intl.NumberFormat(this.locale(), { minimumIntegerDigits: 2, useGrouping: false }),
+  );
+  protected readonly periods = computed(() => aerisInternalDayPeriods(this.locale()));
+  protected readonly digits = computed(
+    () => new Intl.NumberFormat(this.locale(), { useGrouping: false }),
+  );
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly calendarAriaLabel = input('Choose a date');
-  readonly timeAriaLabel = input('Choose a time');
+  readonly calendarAriaLabelOverride = input<string>(undefined, { alias: 'calendarAriaLabel' });
+  readonly calendarAriaLabel = this.i18n.text('calendarAriaLabel', this.calendarAriaLabelOverride);
+  readonly timeAriaLabelOverride = input<string>(undefined, { alias: 'timeAriaLabel' });
+  readonly timeAriaLabel = this.i18n.text('timeAriaLabel', this.timeAriaLabelOverride);
   readonly size = input<AerisDatePickerSize>('md');
   readonly appearance = input<AerisDatePickerAppearance>('outline');
-  readonly locale = input('en-US');
+  readonly localeOverride = input<string>(undefined, { alias: 'locale' });
+  readonly locale = computed(() => this.localeOverride() ?? this.i18n.locale());
   readonly dateStyle = input<AerisDatePickerDateStyle>('medium');
   readonly hourCycle = input<AerisDatePickerHourCycle>('24');
   readonly showSeconds = input(false, { transform: booleanAttribute });
@@ -605,15 +634,38 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
   );
   readonly fluid = input(false, { transform: booleanAttribute });
   readonly closeOnSelect = input(true, { transform: booleanAttribute });
-  readonly todayLabel = input('Today');
-  readonly clearLabel = input('Clear');
-  readonly hourLabel = input('Hour');
-  readonly minuteLabel = input('Minute');
-  readonly secondLabel = input('Second');
-  readonly periodLabel = input('Period');
-  readonly clearButtonAriaLabel = input('Clear date');
-  readonly previousButtonAriaLabel = input('Previous period');
-  readonly nextButtonAriaLabel = input('Next period');
+  readonly todayLabelOverride = input<string>(undefined, { alias: 'todayLabel' });
+  readonly todayLabel = this.i18n.text('todayLabel', this.todayLabelOverride);
+  readonly clearLabelOverride = input<string>(undefined, { alias: 'clearLabel' });
+  readonly clearLabel = this.i18n.text('clearLabel', this.clearLabelOverride, 'clear');
+  readonly hourLabelOverride = input<string>(undefined, { alias: 'hourLabel' });
+  readonly hourLabel = this.i18n.text('hourLabel', this.hourLabelOverride);
+  readonly minuteLabelOverride = input<string>(undefined, { alias: 'minuteLabel' });
+  readonly minuteLabel = this.i18n.text('minuteLabel', this.minuteLabelOverride);
+  readonly secondLabelOverride = input<string>(undefined, { alias: 'secondLabel' });
+  readonly secondLabel = this.i18n.text('secondLabel', this.secondLabelOverride);
+  readonly periodLabelOverride = input<string>(undefined, { alias: 'periodLabel' });
+  readonly periodLabel = this.i18n.text('periodLabel', this.periodLabelOverride);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
+  readonly previousButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'previousButtonAriaLabel',
+  });
+  readonly previousButtonAriaLabel = this.i18n.text(
+    'previousButtonAriaLabel',
+    this.previousButtonAriaLabelOverride,
+  );
+  readonly nextButtonAriaLabelOverride = input<string>(undefined, { alias: 'nextButtonAriaLabel' });
+  readonly nextButtonAriaLabel = this.i18n.text(
+    'nextButtonAriaLabel',
+    this.nextButtonAriaLabelOverride,
+  );
 
   readonly changed = output<AerisDatePickerChangeEvent>();
   readonly opened = output<void>();
@@ -732,6 +784,7 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
       return {
         key: `${monthDate.getFullYear()}-${monthDate.getMonth()}`,
         label: new Intl.DateTimeFormat(this.locale(), {
+          calendar: 'gregory',
           month: 'long',
           year: 'numeric',
         }).format(monthDate),
@@ -743,15 +796,21 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
     }),
   );
   protected readonly visibleMonthLabel = computed(() =>
-    new Intl.DateTimeFormat(this.locale(), { month: 'long' }).format(this.visibleDate()),
+    new Intl.DateTimeFormat(this.locale(), { calendar: 'gregory', month: 'long' }).format(
+      this.visibleDate(),
+    ),
   );
   protected readonly visibleYear = computed(() => this.visibleDate().getFullYear());
   protected readonly yearRangeStart = computed(() => Math.floor(this.visibleYear() / 12) * 12);
   protected readonly yearRangeLabel = computed(
-    () => `${this.yearRangeStart()}–${this.yearRangeStart() + 11}`,
+    () =>
+      `${this.digits().format(this.yearRangeStart())}–${this.digits().format(this.yearRangeStart() + 11)}`,
   );
   protected readonly monthChoices = computed(() => {
-    const formatter = new Intl.DateTimeFormat(this.locale(), { month: 'short' });
+    const formatter = new Intl.DateTimeFormat(this.locale(), {
+      calendar: 'gregory',
+      month: 'short',
+    });
     return Array.from({ length: 12 }, (_, month) => {
       const date = localDate(this.visibleYear(), month, 1);
       return {
@@ -1335,7 +1394,10 @@ export class AerisDatePicker implements ControlValueAccessor, Validator {
         : this.view() === 'month'
           ? { year: 'numeric', month: 'long' }
           : { dateStyle: this.dateStyle() };
-    const dateFormatter = new Intl.DateTimeFormat(this.locale(), dateOptions);
+    const dateFormatter = new Intl.DateTimeFormat(this.locale(), {
+      calendar: 'gregory',
+      ...dateOptions,
+    });
     const timeFormatter = new Intl.DateTimeFormat(this.locale(), {
       hour: '2-digit',
       minute: '2-digit',

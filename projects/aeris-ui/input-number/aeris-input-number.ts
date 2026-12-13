@@ -9,12 +9,14 @@ import {
   model,
   numberAttribute,
   output,
+  linkedSignal,
   signal,
   viewChild,
   TemplateRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { inputNumberMessages } from './aeris-input-number.messages';
 
 export type AerisInputNumberSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisInputNumberAppearance = 'outline' | 'filled';
@@ -216,7 +218,6 @@ export class AerisInputNumber implements ControlValueAccessor {
   private readonly inputElement = viewChild<ElementRef<HTMLInputElement>>('numberInput');
   private readonly generatedId = `aeris-input-number-${++inputNumberId}`;
   private readonly editing = signal(false);
-  private readonly editValue = signal('');
   private readonly formDisabled = signal(false);
   private onChange: (value: number | null) => void = () => undefined;
   private onTouched: () => void = () => undefined;
@@ -229,7 +230,8 @@ export class AerisInputNumber implements ControlValueAccessor {
   readonly ariaLabel = input<string>();
   readonly ariaLabelledBy = input<string>();
   readonly ariaDescribedBy = input<string>();
-  readonly locale = input('en-US');
+  readonly localeOverride = input<string>(undefined, { alias: 'locale' });
+  readonly locale = computed(() => this.localeOverride() ?? this.i18n.locale());
   readonly mode = input<AerisInputNumberMode>('decimal');
   readonly currency = input('USD');
   readonly currencyDisplay = input<AerisInputNumberCurrencyDisplay>('symbol');
@@ -247,12 +249,32 @@ export class AerisInputNumber implements ControlValueAccessor {
   readonly useGrouping = input(true, { transform: booleanAttribute });
   readonly allowEmpty = input(true, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear value');
+  protected readonly i18n = ɵaerisMessages('inputNumber', inputNumberMessages);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
   readonly showButtons = input(false, { transform: booleanAttribute });
   readonly buttonLayout = input<AerisInputNumberButtonLayout>('stacked');
   readonly buttonTabIndex = input(-1, { transform: numberAttribute });
-  readonly incrementButtonAriaLabel = input('Increase value');
-  readonly decrementButtonAriaLabel = input('Decrease value');
+  readonly incrementButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'incrementButtonAriaLabel',
+  });
+  readonly incrementButtonAriaLabel = this.i18n.text(
+    'incrementButtonAriaLabel',
+    this.incrementButtonAriaLabelOverride,
+  );
+  readonly decrementButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'decrementButtonAriaLabel',
+  });
+  readonly decrementButtonAriaLabel = this.i18n.text(
+    'decrementButtonAriaLabel',
+    this.decrementButtonAriaLabelOverride,
+  );
   readonly size = input<AerisInputNumberSize>('md');
   readonly appearance = input<AerisInputNumberAppearance>('outline');
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -304,6 +326,16 @@ export class AerisInputNumber implements ControlValueAccessor {
         ]),
       ),
     };
+  });
+  // Preserve incomplete drafts (including a trailing decimal) across locale changes.
+  private readonly editValue = linkedSignal<AerisInputNumberSymbols, string>({
+    source: this.numberSymbols,
+    computation: (symbols, previous) =>
+      previous
+        ? previous.value
+            .replace(previous.source.decimal, symbols.decimal)
+            .replace(previous.source.minus, symbols.minus)
+        : '',
   });
   protected readonly formattedValue = computed(() => {
     const value = this.value();
@@ -445,8 +477,8 @@ export class AerisInputNumber implements ControlValueAccessor {
   private editableValue(): string {
     const value = this.value();
     if (value === null) return '';
-    const decimal = this.decimalSeparator();
-    return String(value).replace('.', decimal);
+    const { decimal, minus } = this.numberSymbols();
+    return String(value).replace('.', decimal).replace('-', minus);
   }
 
   private parse(rawValue: string): number | null | undefined {
@@ -503,10 +535,6 @@ export class AerisInputNumber implements ControlValueAccessor {
       max ?? Number.POSITIVE_INFINITY,
       Math.max(min ?? Number.NEGATIVE_INFINITY, value),
     );
-  }
-
-  private decimalSeparator(): string {
-    return this.numberSymbols().decimal;
   }
 }
 

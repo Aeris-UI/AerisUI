@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -171,13 +171,13 @@ for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
       await expect(group.getByRole('button', { name: 'Third', exact: true })).toBeFocused();
       expect(
         (
-          await new AxeBuilder({ page })
+          await new AccessibilityScan({ page })
             .include('#chip-group-single .preview')
             .include('#chip-group-multiple .preview')
             .include('#chip-group-removal .preview')
             .include('#chip-group-forms .preview')
             .include('#chip-group-reactive .preview')
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+            .wcag()
             .analyze()
         ).violations,
       ).toEqual([]);

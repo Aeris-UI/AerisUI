@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 
 test('CodeBlock highlights, switches tabs by keyboard, and changes syntax colors with the theme', async ({
   page,
@@ -43,9 +43,9 @@ test('CodeBlock highlights, switches tabs by keyboard, and changes syntax colors
   await expect(tabs.nth(2)).toBeFocused();
   await tabs.nth(2).press('Home');
   await expect(tabs.first()).toBeFocused();
-  const accessibility = await new AxeBuilder({ page })
+  const accessibility = await new AccessibilityScan({ page })
     .include('#code-block-sources [preview]')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(accessibility.violations).toEqual([]);
 });

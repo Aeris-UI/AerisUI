@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   padding: 0 2.75rem 0 var(--aeris-tree-select-padding);
-  border: 1px solid var(--aeris-tree-select-border, var(--aeris-border, #efefef));
+  border: 1px solid var(--aeris-tree-select-border, var(--aeris-control-border, #efefef));
   border-radius: var(
     --aeris-tree-select-radius,
     var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem))
@@ -85,7 +85,7 @@
 }
 
 .aeris-tree-select[data-appearance='filled'] .aeris-tree-select__trigger {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-tree-select-filled-background, var(--aeris-surface-2, #f3f3f3));
 }
 
@@ -258,7 +258,7 @@
   gap: var(--aeris-tree-select-density-gap);
   margin-bottom: calc(var(--aeris-tree-select-density-gap) * 0.5);
   padding: 0 var(--aeris-item-padding-x, 0.75rem);
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: calc(
     var(
         --aeris-tree-select-panel-radius,
@@ -428,7 +428,7 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  border: 1.5px solid var(--aeris-border, #efefef);
+  border: 1.5px solid var(--aeris-choice-border, #efefef);
   border-radius: var(--aeris-checkbox-radius, 0.3125rem);
   background: var(--aeris-surface, #fff);
   color: var(--aeris-on-primary, #{aeris-fallbacks.$on-primary});

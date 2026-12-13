@@ -2,7 +2,7 @@
 
 > Display syntax-highlighted code with source tabs, line numbers, focused lines, and accessible copy actions.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/code-block`
 - Human-readable documentation: [https://aeris-ui.dev/components/code-block](https://aeris-ui.dev/components/code-block)
@@ -280,6 +280,7 @@ import { AerisCodeBlockModule, type AerisCodeCopyEvent } from '@aeris-ui/core/co
         language="typescript"
         label="greeting.ts"
         copyLabel="Copy source"
+        copyAriaLabel="Copy source code"
         copiedLabel="Source copied"
         (copied)="onCopied($event)"
         (copyError)="onCopyError()"

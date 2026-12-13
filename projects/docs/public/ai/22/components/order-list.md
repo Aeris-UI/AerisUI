@@ -2,7 +2,7 @@
 
 > Reorder a single item collection with accessible selection and templates.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/order-list`
 - Human-readable documentation: [https://aeris-ui.dev/components/order-list](https://aeris-ui.dev/components/order-list)
@@ -245,40 +245,80 @@ Templates keep the reorder behavior while allowing richer item content.
 #### TS
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AerisOrderListModule } from '@aeris-ui/core/order-list';
+
+interface Product {
+  readonly id: string;
+  readonly label: string;
+  readonly category: string;
+  readonly stock: string;
+}
 
 @Component({
   selector: 'app-order-list-template-demo',
   imports: [AerisOrderListModule],
-  template: `
-    <aeris-order-list
-      header="Inventory"
-      ariaLabel="Inventory order"
-      multiple
-      [(items)]="products"
-      [(selectedKeys)]="selectedKeys"
-    >
-      <ng-template aerisOrderListItem let-product>
-        <span class="product-row">
-          <strong>{{ product.label }}</strong>
-          <small>{{ product.category }} - {{ product.stock }}</small>
-        </span>
-      </ng-template>
-    </aeris-order-list>
-  `,
-  styles: `
-    .product-row {
-      display: grid;
-      gap: 0.2rem;
-    }
-
-    .product-row small {
-      color: var(--aeris-text-3);
-    }
-  `
+  templateUrl: './order-list-template.demo.html',
+  styleUrl: './order-list-template.demo.scss'
 })
 export class OrderListTemplateDemo {
+  protected readonly templateProducts = signal<readonly Product[]>(this.createProducts());
+
+  protected readonly selectedTemplate = signal<readonly string[]>(['monitor', 'keyboard']);
+
+  private createProducts(): readonly Product[] {
+      return [
+        { id: 'monitor', label: 'Monitor', category: 'Hardware', stock: 'In stock' },
+        { id: 'keyboard', label: 'Keyboard', category: 'Hardware', stock: 'Low stock' },
+        { id: 'desk', label: 'Desk', category: 'Furniture', stock: 'In stock' },
+        { id: 'lamp', label: 'Desk lamp', category: 'Furniture', stock: 'In stock' },
+        { id: 'dock', label: 'Docking station', category: 'Hardware', stock: 'Backordered' },
+      ];
+    }
+}
+```
+
+#### HTML
+
+```html
+<div class="order-list-demo">
+  <aeris-order-list
+    header="Inventory"
+    ariaLabel="Inventory order"
+    multiple
+    [(items)]="templateProducts"
+    [(selectedKeys)]="selectedTemplate"
+  >
+    <ng-template aerisOrderListItem let-product>
+      <span class="product-row">
+        <strong>{{ $any(product).label }}</strong>
+        <small>{{ $any(product).category }} - {{ $any(product).stock }}</small>
+      </span>
+    </ng-template>
+  </aeris-order-list>
+</div>
+```
+
+#### CSS
+
+```css
+.order-list-demo,
+.order-list-states {
+  width: 100%;
+}
+
+.order-list-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+
+.product-row {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.product-row small {
+  color: var(--aeris-text-3);
 }
 ```
 
@@ -504,7 +544,8 @@ export class OrderListEventsDemo {
 
 | Key | Function |
 | --- | --- |
-| `Tab` | Moves focus through reorder controls and list items. |
+| `Tab` | Moves through reorder controls and enters the list at its current option. |
+| `Up / Down / Home / End` | Moves to the previous, next, first or last option without changing selection. |
 | `Enter / Space` | Selects or clears an item button. |
 | `Alt + ArrowUp` | Moves selected items up when the listbox has focus. |
 | `Alt + ArrowDown` | Moves selected items down when the listbox has focus. |

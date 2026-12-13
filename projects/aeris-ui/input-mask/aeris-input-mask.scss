@@ -24,7 +24,7 @@
   max-width: 100%;
   min-height: var(--_height);
   padding: 0 0.75rem;
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   outline: 0;
   background: var(--aeris-surface, #fff);
@@ -62,7 +62,7 @@
 }
 
 .aeris-input-mask[data-appearance='filled'] .aeris-input-mask__input {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f3f3f3);
 }
 
@@ -87,8 +87,7 @@
     var(--aeris-control-invalid-focus-ring-color, transparent);
 }
 
-.aeris-input-mask[data-disabled],
-.aeris-input-mask[data-readonly] {
+.aeris-input-mask[data-disabled] {
   opacity: 0.54;
 }
 

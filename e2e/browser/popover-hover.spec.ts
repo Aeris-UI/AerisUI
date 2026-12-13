@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
 
@@ -47,7 +47,7 @@ test('popover keyboard entry is non-trapping and Escape does not reopen it', asy
   await trigger.focus();
   await expect(panel).toBeVisible();
   await expect(trigger).toBeFocused();
-  const accessibility = await new AxeBuilder({ page }).include('.aeris-popover__panel').analyze();
+  const accessibility = await new AccessibilityScan({ page }).include('.aeris-popover__panel').analyze();
   expect(accessibility.violations).toEqual([]);
   await page.keyboard.press('Tab');
   await expect(panel.getByRole('button', { name: 'Close popover' })).toBeFocused();

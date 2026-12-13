@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { type Locator } from '@playwright/test';
 import { expect, test } from './fixtures';
 
@@ -49,7 +49,7 @@ for (const component of ['table', 'tree-table']) {
       .poll(async () => Math.abs((await bounds(header)).top - (await bounds(viewport)).top))
       .toBeLessThan(2);
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-sticky-headers`).analyze()).violations,
+      (await new AccessibilityScan({ page }).include(`#${component}-sticky-headers`).analyze()).violations,
     ).toEqual([]);
     await viewport.evaluate((element) => {
       element.style.maxHeight = '100px';
@@ -138,7 +138,7 @@ for (const component of ['table', 'tree-table']) {
       .poll(async () => Math.abs((await bounds(name)).left - (await bounds(viewport)).left))
       .toBeLessThan(2);
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-combined-pinning`).analyze())
+      (await new AccessibilityScan({ page }).include(`#${component}-combined-pinning`).analyze())
         .violations,
     ).toEqual([]);
   });
@@ -233,7 +233,7 @@ for (const component of ['table', 'tree-table']) {
       )
       .toBeLessThan(2);
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-combined-pinning`).analyze())
+      (await new AccessibilityScan({ page }).include(`#${component}-combined-pinning`).analyze())
         .violations,
     ).toEqual([]);
   });
@@ -273,7 +273,7 @@ for (const component of ['table', 'tree-table']) {
     }
     await viewport.screenshot({ path: testInfo.outputPath('pinning-dark-rtl.png') });
     expect(
-      (await new AxeBuilder({ page }).include(`#${component}-combined-pinning`).analyze())
+      (await new AccessibilityScan({ page }).include(`#${component}-combined-pinning`).analyze())
         .violations,
     ).toEqual([]);
   });
@@ -307,5 +307,23 @@ for (const component of ['table', 'tree-table']) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,
     );
+  });
+}
+
+for (const component of ['table', 'tree-table']) {
+  test(`${component} reveals partially clipped editable cells on Tab`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 840 });
+    await page.goto('/components/' + component);
+    const example = page.locator('#' + component + '-combined-pinning');
+    const viewport = example.locator('[data-sticky-header]');
+    const fields = viewport.locator('td[data-editable]');
+    await fields.first().focus();
+    await page.keyboard.press('Tab');
+    await expect(fields.nth(1)).toBeFocused();
+    await expect.poll(() => fields.nth(1).evaluate(cell => {
+      const rect = cell.getBoundingClientRect();
+      const middle = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return cell.contains(middle);
+    })).toBe(true);
   });
 }

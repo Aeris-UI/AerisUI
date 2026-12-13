@@ -61,28 +61,24 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
     description:
       'Install Aeris, load its styles, configure the provider, and render your first component.',
     summary:
-      'Aeris is currently alpha software for evaluation in Angular 22 test projects. It is not production ready.',
+      'Aeris is in beta for Angular 22. Use it to evaluate real application workflows before adopting it in production.',
     sections: [
       {
-        id: 'alpha-status',
-        title: 'Alpha status',
+        id: 'release-status',
+        title: 'Beta status',
         paragraphs: [
-          `Aeris ${AERIS_CURRENT_VERSION} is an active-development alpha release. It is not production ready and should not be used for critical or production applications yet.`,
-          'Public APIs, styling contracts, component behavior, and migration requirements may change before the first stable release as consumer testing uncovers improvements.',
+          `Aeris ${AERIS_CURRENT_VERSION} is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version.`,
         ],
         bullets: [
-          'Evaluate Aeris in prototypes, internal test applications, and disposable branches.',
-          'Pin the exact alpha version instead of depending on an unrestricted prerelease range.',
-          'Read the changelog and updating guide before moving between alpha versions.',
-          'Do not treat alpha compatibility entries as a production support commitment.',
+          'Pin the exact version and keep the lockfile in version control.',
+          'Review the changelog and updating guide before each upgrade.',
         ],
-        note: 'The first stable release will be announced explicitly in the changelog and compatibility matrix. Until then, Aeris remains not production ready.',
       },
       {
         id: 'requirements',
         title: 'Requirements',
         paragraphs: [
-          'Aeris is built for Angular 22 applications using standalone APIs. The core package declares Angular Common, Core, and Forms as peer dependencies so your application keeps control of Angular versions.',
+          'Aeris is built for Angular 22 applications using standalone APIs. The core package declares Angular Common, Core, Forms, and Platform Browser as peer dependencies so your application keeps control of Angular versions.',
         ],
         bullets: [
           'Angular 22.0.6 or newer within the supported Angular 22 range',
@@ -94,24 +90,24 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         id: 'install',
         title: 'Install and configure Aeris',
         paragraphs: [
-          'Use the Angular initializer for the recommended guided installation. It selects the target application in a multi-project workspace and configures the package, global styles, theme, density, corners, color schemes, persistence, and initial direction.',
-          'The initializer detects Tailwind CSS and Bootstrap, keeps their styles before Aeris, and never installs an icon library. Ordinary package installation remains silent for teams that prefer the manual steps below.',
-          'Aeris is available from the public npm registry. Pin the exact alpha version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.',
+          'Run the command from your Angular workspace. After the Angular CLI installs the package, press Enter on Quick setup to use the defaults. In a workspace with multiple apps, choose the one to configure.',
+          'Choose Customize to change the defaults, or Import to load JSON. Use the arrow keys to move, Space to select optional components, Enter to confirm and Esc to go back. Review the files before applying. Cancelling stops configuration but does not uninstall the package.',
+          'Aeris is available from the public npm registry. Pin the exact version shown below for reproducible installs, or use the next tag when intentionally evaluating the newest prerelease.',
           'Schemes decide which light and dark token sets are available. Mode decides which available scheme is active when the application starts.',
         ],
         code: [
           source(
-            'Pinned alpha (recommended)',
+            'Pinned beta (recommended)',
             'Shell',
             `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
           ),
-          source('Newest alpha', 'Shell', 'ng add @aeris-ui/core@next'),
+          source('Newest prerelease', 'Shell', 'ng add @aeris-ui/core@next'),
         ],
         table: {
           caption: 'Initializer decisions',
           columns: ['Decision', 'Choices', 'Recommended starting point'],
           rows: [
-            ['Theme', 'Monochrome, Earth, Coastal, Orchid, or five custom seeds', 'Monochrome'],
+            ['Theme', 'Monochrome, Earth, Coastal, Orchid, a brand color or five seeds', 'Monochrome'],
             ['Density', 'Compact, Medium, Comfortable', 'Medium for most applications'],
             ['Corners', 'Soft, Rounded, Pill', 'Rounded'],
             ['Schemes', 'Light and dark, light only, dark only', 'Light and dark'],
@@ -121,7 +117,9 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
               'Runtime or generated build-time CSS',
               'Runtime unless the design is fixed and never changes in the browser',
             ],
-            ['Direction', 'LTR or RTL', 'LTR unless the primary language reads right to left'],
+            ['Direction', 'Inherit, LTR or RTL', 'Keep the direction set by your app'],
+            ['Control contrast', 'System, standard or enhanced', 'Follow system preferences'],
+            ['Optional components', 'Chart, Editor and CodeBlock', 'None unless your app needs them'],
           ],
         },
         note: 'Pill applies only where fully rounded geometry is appropriate. Structural surfaces such as tables, editors, textareas, and large panels retain suitable corners.',
@@ -143,8 +141,8 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           'Adds the two Aeris global styles after application frameworks and resets.',
           'Creates aeris.config.ts and registers provideAeris for runtime theming.',
           'Alternatively creates aeris.theme.json, generated CSS, and package scripts for build-time theming.',
-          'Sets the initial document direction without installing an icon package.',
-          'Leaves an existing unmanaged Aeris provider in place instead of silently replacing it.',
+          'Preserves the document direction unless you choose LTR or RTL. No icon library is installed.',
+          'Installs the peers for selected components only: Chart.js for Chart, Lexical for Editor and Shiki for CodeBlock. Existing dependency ranges are preserved.',
         ],
       },
       {
@@ -173,12 +171,25 @@ export class App {}`,
         links: [{ label: 'Explore all components', href: '/components' }],
       },
       {
+        id: 'check-setup',
+        title: 'Check or change an installation',
+        paragraphs: [
+          'Run doctor to check Angular compatibility, global style order, providers, generated CSS and missing optional dependencies. It reads the workspace without executing your application or changing any files.',
+          'Run configure without flags to choose a setting, or specify only what should change. Add --project=web to target one app. If you have edited the generated files, keep managing them directly instead of overwriting your changes.',
+        ],
+        code: [
+          source('Check setup', 'Shell', 'ng generate @aeris-ui/core:doctor'),
+          source('Change density', 'Shell', 'ng generate @aeris-ui/core:configure --density=compact'),
+          source('Add chart support', 'Shell', 'ng generate @aeris-ui/core:configure --features=chart'),
+        ],
+      },
+      {
         id: 'setup-file',
         title: 'Use a reproducible setup file',
         advanced: true,
         paragraphs: [
-          'Choose a setup file in the interactive wizard or pass it directly. CLI flags override values from the file, and missing values use the same guided prompts or safe defaults in non-interactive environments.',
-          'The setup file controls installation. Build-time projects also receive aeris.theme.json, which remains the source for subsequent CSS generation.',
+          'In Design Lab, choose Download setup file. Save aeris.setup.json beside angular.json and select Import, or use the command below. Existing aeris-theme.json exports also work. A Design Lab export includes advanced overrides, so use it instead of preset or seed flags.',
+          'Alternatively, write a setup file like this one. Replace web with your application name. In CI, pass --config explicitly; omitted settings use defaults. Build-time setup also creates aeris.theme.json for subsequent CSS generation.',
         ],
         code: [
           source(
@@ -196,7 +207,9 @@ export class App {}`,
   "defaultMode": "system",
   "strategy": "runtime",
   "persistMode": true,
-  "direction": "ltr"
+  "direction": "inherit",
+  "controlContrast": "system",
+  "features": ["chart"]
 }`,
           ),
           source(
@@ -208,14 +221,19 @@ export class App {}`,
       },
       {
         id: 'custom-seeds',
-        title: 'Provide palette seeds',
+        title: 'Use your brand colors',
         advanced: true,
         paragraphs: [
-          'Select Custom in the wizard to enter surface, primary, secondary, accent, and contrast colors. For automation, provide all five values as flags or place them under theme.seeds in the setup file. Aeris validates the colors and complete theme before changing the workspace.',
+          'Choose Brand to replace just the primary seed. Choose Custom to enter all five colors. Use opaque HEX, RGB or HSL. Invalid colors stop setup. Contrast warnings are advisory; review the results in Design Lab.',
         ],
         code: [
           source(
-            'Terminal',
+            'One brand color',
+            'Shell',
+            `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION} --brand="#2d63a8" --skip-prompts`,
+          ),
+          source(
+            'All five seeds',
             'Shell',
             `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION} --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts`,
           ),
@@ -367,21 +385,21 @@ export const appConfig: ApplicationConfig = {
         title: 'Optional peer dependencies',
         advanced: true,
         paragraphs: [
-          'The core library has no required runtime package beyond Angular and tslib. Install feature-specific peers only when using the corresponding entry point.',
+          'Aeris uses Angular, RxJS and tslib. Install only the peers for features you import. Keep the Lexical packages on the same version.',
         ],
         table: {
           caption: 'Optional feature dependencies',
           columns: ['Feature', 'Install', 'Required when'],
           rows: [
-            ['Chart', 'npm install chart.js', 'Importing @aeris-ui/core/chart'],
+            ['Chart', 'npm install chart.js@4', 'Importing @aeris-ui/core/chart'],
             [
               'CodeBlock',
-              'npm install shiki',
+              'npm install shiki@4',
               'Importing @aeris-ui/core/code-block; highlighting loads lazily',
             ],
             [
               'Editor',
-              'npm install lexical @lexical/history @lexical/html @lexical/list @lexical/rich-text @lexical/selection',
+              'npm install lexical@0.49 @lexical/history@0.49 @lexical/html@0.49 @lexical/list@0.49 @lexical/rich-text@0.49 @lexical/selection@0.49',
               'Importing @aeris-ui/core/editor',
             ],
           ],
@@ -432,7 +450,7 @@ export const appConfig: ApplicationConfig = {
     title: 'Configuration',
     description: 'Configure Aeris at application startup and update supported settings at runtime.',
     summary:
-      'Aeris keeps global configuration intentionally small: theme, color mode, persistence, direction, and overlay mounting are managed through one provider and service.',
+      'Configure theme, color mode, persistence, direction and overlay mounting with provideAeris. To change built-in text and locale, add provideAerisI18n separately. It works with runtime and build-time themes.',
     sections: [
       {
         id: 'choose-strategy',
@@ -477,6 +495,12 @@ export const appConfig: ApplicationConfig = {
           columns: ['Option', 'Type', 'Default', 'Purpose'],
           rows: [
             ['mode', "'light' | 'dark' | 'system'", "'system'", 'Initial color-mode preference'],
+            [
+              'controlContrast',
+              "'system' | 'standard' | 'enhanced'",
+              "'system'",
+              'Control boundaries, independent of palette and light or dark mode. System follows prefers-contrast: more.',
+            ],
             [
               'theme',
               'AerisThemeOverride',
@@ -554,6 +578,7 @@ export const appConfig: ApplicationConfig = {
         title: 'Runtime configuration',
         paragraphs: [
           'Inject AerisThemeService when a user can change appearance or reading direction. Its public state is signal-based, so templates and computed values update without subscriptions.',
+          "Set provideAeris({ controlContrast: 'enhanced' }) for stronger controls, or call themeService.controlContrast.set('enhanced') at runtime. Save the preference in your app if it should survive a reload.",
           'Aeris persists only the requested color mode when themeModeStorageKey is enabled. Persist a selected theme, density, corner style, or direction in application storage and reapply it during startup when those choices must survive a reload.',
         ],
         code: [
@@ -635,7 +660,7 @@ export class AppearanceSettings {
         ],
       },
     ],
-    related: ['installation', 'forms', 'theming'],
+    related: ['installation', 'forms', 'theming', 'i18n'],
   },
   {
     id: 'forms',
@@ -1388,6 +1413,7 @@ aeris-card.billing-summary {
         id: 'contrast-audit',
         title: 'Audit theme contrast',
         paragraphs: [
+          'In Design Lab, switch Control contrast to compare Standard and Enhanced field edges. Override controlBorder and controlBorderEnhanced in the light or dark scheme to change these colors independently of decorative borders. The active CSS token is --aeris-control-border. The static audit accepts a third argument, standard or enhanced, to include field edges.',
           'The Design Lab recalculates a WCAG 2.2 AA contrast report as the palette or semantic tones change. Review light and dark independently and filter to issues. Expand Trace colors on any check to see its exact configuration paths, CSS tokens, and whether each color is overridden, inherited from the starter, derived, or explicitly automatic. Edit foreground or Edit background opens the matching scheme and focuses its color picker. No colors are changed until you edit them; Inherit restores the starter behavior.',
           'The same deterministic audit is public for build scripts, tests, and custom theme tooling. It checks foundation text, every semantic interaction state, focus indicators, borders, and solid control boundaries without reading the document or depending on the active color mode.',
         ],
@@ -1737,6 +1763,7 @@ export const appConfig: ApplicationConfig = {
         title: 'Generate theme CSS at build time',
         paragraphs: [
           'For applications with a fixed theme, the Aeris theme compiler can resolve the complete light and dark token set during the build instead of calculating and applying variables at runtime. The generated stylesheet uses the same color, foundation, semantic tone, density, radius, and contrast logic as AerisThemeService.',
+          'For CSS-only theming, set data-aeris-control-contrast="enhanced" or "standard" on the theme root, or leave it unset for the system preference. On a scoped theme container, set the attribute to "system" to resolve its local colors.',
           'Create one JSON configuration, generate the CSS before the application build, and load it after the Aeris base styles. The default output follows the operating-system preference, supports explicit light and dark data attributes, and fails generation when a contrast check is unresolved or below its WCAG target.',
         ],
         code: [
@@ -1873,7 +1900,7 @@ console.log(result.css);`,
             ],
           ],
         },
-        note: 'The contract covers derived color tokens. Density, radii, component layout, and newly introduced token names follow the normal Aeris release and changelog policy. During alpha, pin exact package versions as well as the derivation version.',
+        note: 'The contract covers derived color tokens. Density, radii, component layout, and newly introduced token names follow the normal Aeris release and changelog policy. During beta, pin exact package versions as well as the derivation version.',
       },
       {
         id: 'troubleshooting',
@@ -2302,6 +2329,144 @@ export class DateField {
     related: ['installation', 'accessibility', 'theming'],
   },
   {
+    id: 'i18n',
+    path: '/guides/i18n',
+    group: 'Design foundations',
+    kicker: 'Language and locale',
+    title: 'Internationalization',
+    description: 'Translate visible text and accessible names, format values and switch languages at runtime.',
+    summary: 'Aeris ships English only. Supply just the messages you want to change. No translation package, network request or extra setup is needed for English.',
+    sections: [
+      {
+        id: 'defaults',
+        title: 'Change the defaults',
+        paragraphs: [
+          'Add provideAerisI18n alongside your existing application providers. A locale controls formatting; it does not translate text. This example changes the wording in an English app.',
+        ],
+        code: [source('TS', 'TypeScript', `import type { ApplicationConfig } from '@angular/core';
+import { provideAerisI18n, type AerisMessages } from '@aeris-ui/core';
+
+const messages = {
+  common: { search: 'Find', cancel: 'Go back' },
+  select: { placeholder: 'Choose an option', emptyMessage: 'Nothing available' },
+} satisfies AerisMessages;
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideAerisI18n({ locale: 'en-GB', messages })],
+};`)],
+        note: 'An explicit component input wins, even an empty string. Next comes a component translation, then a shared message where supported, then the built-in English text. Keep accessible names meaningful.',
+      },
+      {
+        id: 'switch-language',
+        title: 'Switch languages',
+        paragraphs: [
+          'Use the paginator to move to page 2, then switch languages. The current page stays selected. The report and accessible names change together.',
+          'This example provides a separate service for the preview. For an app-wide switch, inject the root service without adding component providers. setLanguage replaces all overrides, so an omitted message never comes from the previous language. reset returns to the configured source.',
+        ],
+        code: [source('TS', 'TypeScript', `import { Component, inject } from '@angular/core';
+import { AerisI18nService, provideAerisI18n } from '@aeris-ui/core';
+import { AerisButton } from '@aeris-ui/core/button';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+
+@Component({
+  selector: 'app-language-example',
+  imports: [AerisButton, AerisPaginator],
+  providers: [AerisI18nService, provideAerisI18n({ locale: 'en' })],
+  styles: ':host { display: grid; gap: 1rem; min-width: 0; justify-items: start; }',
+  template: \`
+    <button aerisButton type="button" (click)="switchLanguage()">
+      {{ i18n.locale() === 'en' ? 'Switch to German' : 'Switch to English' }}
+    </button>
+    <aeris-paginator
+      [attr.lang]="i18n.locale()"
+      [totalRecords]="80"
+      [showCurrentPageReport]="true"
+    />
+  \`,
+})
+export class LanguageExample {
+  protected readonly i18n = inject(AerisI18nService);
+
+  protected switchLanguage(): void {
+    if (this.i18n.locale() === 'de') {
+      this.i18n.reset();
+      return;
+    }
+    this.i18n.setLanguage({
+      locale: 'de',
+      messages: {
+        paginator: {
+          ariaLabel: 'Seitennavigation',
+          currentPageReportTemplate: 'Seite {currentPage} von {totalPages}',
+          pageAriaLabel: 'Seite {page}',
+          firstAriaLabel: 'Erste Seite',
+          previousAriaLabel: 'Vorherige Seite',
+          nextAriaLabel: 'Nächste Seite',
+          lastAriaLabel: 'Letzte Seite',
+        },
+      },
+    });
+  }
+}`)],
+      },
+      {
+        id: 'catalog',
+        title: 'Translate the catalog',
+        paragraphs: [
+          'Copy the English JSON into your translation system. The file lists every component key, including screen-reader text. Keep the keys and placeholders unchanged. Remove unused entries so shared overrides can take effect. Pass the resulting object as messages, not as the whole language.',
+          'The optional common group provides shortcuts: close, cancel, clear, search, loading, optional, confirm, remove, noOptions, noMatches, expand and collapse. Use component keys for more specific wording.',
+          'Translate application data, column headers, templates and your own errors separately. Set the document language and direction in your application. A locale input takes priority over the Aeris locale, which falls back to Angular’s LOCALE_ID.',
+          'DatePicker localizes labels, digits and the first day of the week while keeping the Gregorian calendar. Changing the locale does not change the selected date.',
+        ],
+        links: [
+          { label: 'English messages (JSON)', href: '/aeris-messages.en.json', external: true },
+          { label: 'Right-to-left layouts', href: '/guides/rtl' },
+        ],
+      },
+      {
+        id: 'formatters',
+        title: 'Handle plurals and placeholders',
+        paragraphs: [
+          'Use named placeholders like {count} to reorder values. Numbers in message strings use the active locale. For plural rules or richer wording, supply a formatter instead of a string. Its arguments are typed and numeric counts are passed as numbers. Return plain text, not HTML.',
+        ],
+        code: [source('TS', 'TypeScript', `import type { AerisMessages } from '@aeris-ui/core';
+
+const numbers = new Intl.NumberFormat('en');
+const plurals = new Intl.PluralRules('en');
+
+export const messages = {
+  multiSelect: {
+    selectedItemsLabel: ({ count }) => {
+      const noun = plurals.select(count) === 'one' ? 'item' : 'items';
+      return numbers.format(count) + ' ' + noun + ' selected';
+    },
+  },
+} satisfies AerisMessages;`)],
+      },
+      {
+        id: 'language-source',
+        title: 'Connect an existing translation system',
+        paragraphs: [
+          'Pass a signal or a function that reads signals to provideAerisI18n. Load messages in the app and update the locale and messages together. Use a new object on each switch. If you call setLanguage, that override stays active until reset.',
+        ],
+        code: [source('TS', 'TypeScript', `import { signal, type ApplicationConfig } from '@angular/core';
+import { provideAerisI18n, type AerisLanguage } from '@aeris-ui/core';
+
+export const language = signal<AerisLanguage>({ locale: 'en' });
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideAerisI18n(language)],
+};
+
+export function applyLanguage(next: AerisLanguage): void {
+  language.set(next);
+}`)],
+        note: 'For server rendering, keep the active language in a request-scoped provider instead of a module-level writable signal.',
+      },
+    ],
+    related: ['rtl', 'configuration', 'accessibility'],
+  },
+  {
     id: 'rtl',
     path: '/guides/rtl',
     group: 'Design foundations',
@@ -2384,7 +2549,7 @@ export class DirectionControls {
         ],
       },
     ],
-    related: ['configuration', 'accessibility', 'browser-support'],
+    related: ['i18n', 'configuration', 'accessibility', 'browser-support'],
   },
   {
     id: 'overlays',
@@ -2540,14 +2705,14 @@ export class ProjectDetails {
       },
       {
         id: 'requirements',
-        title: 'Requirements and alpha status',
+        title: 'Requirements and versions',
         bullets: [
           'Node.js 20 or newer for the local MCP process.',
           'An AI editor, CLI, or desktop application that supports local stdio MCP servers.',
           `Use @aeris-ui/mcp ${AERIS_CURRENT_VERSION} with @aeris-ui/core ${AERIS_CURRENT_VERSION}.`,
           'Restart or reload the AI client after changing its MCP configuration.',
         ],
-        note: 'Pin the MCP and core packages to the same exact alpha version.',
+        note: 'Pin the MCP and core packages to the same exact version.',
       },
       {
         id: 'published-setup',
@@ -2555,7 +2720,7 @@ export class ProjectDetails {
         paragraphs: [
           'The published @aeris-ui/mcp package is available from the public npm registry. The recommended setup uses npx, which downloads and runs the pinned package for the MCP client, so there is no separate installation step and nothing is added to the Angular application.',
           'Add an Aeris server entry to the MCP configuration used by the chosen client. The configuration file location and outer property name differ between clients, but the command and arguments remain the same.',
-          'Pin the exact version during alpha so the MCP documentation cannot move independently from the Aeris package being evaluated.',
+          'Pin the exact version during beta so the MCP documentation cannot move independently from the Aeris package being evaluated.',
         ],
         code: [
           source(
@@ -2695,7 +2860,7 @@ export class ProjectDetails {
         title: 'Versioning and updates',
         paragraphs: [
           'The MCP major follows the Aeris and Angular major. Each published MCP package bundles the documentation corpus generated for that package version, so it remains usable offline and cannot silently change when the website is updated.',
-          'After updating Aeris, update the MCP version in the client configuration and restart the client. Read the compatibility and updating guides before moving between alpha releases.',
+          'After updating Aeris, update the MCP version in the client configuration and restart the client. Read the compatibility and updating guides before moving between prereleases.',
         ],
         links: [
           { label: 'Version compatibility', href: '/guides/version-compatibility' },
@@ -2792,7 +2957,7 @@ export class ProjectDetails {
           'Focus is managed for dialogs, drawers, menus, popovers, and other composite widgets.',
           'Disabled, selected, expanded, invalid, and busy states are exposed programmatically.',
           'Animations respect prefers-reduced-motion.',
-          'Theme defaults target AA contrast in both color modes.',
+          'Theme presets include contrast-aware text and an enhanced setting for identifying controls.',
         ],
       },
       {
@@ -2805,6 +2970,9 @@ export class ProjectDetails {
           'Give icon-only controls and unnamed regions an accessible name.',
           'Associate form labels, descriptions, and error messages with their controls.',
           'Preserve sufficient contrast when overriding palette or component tokens.',
+          'Give custom menu and list templates visible labels. Keep descriptions separate from the name, and avoid announcing decorative initials or icons twice.',
+          'Pair drag actions with an equivalent click or tap action. For example, the controlled Splitter uses buttons to adjust either divider.',
+          'For charts, provide meaningful labels, units and a text or table alternative. Include the values when a summary alone would lose information.',
           'Write concise announcements and avoid duplicate live regions.',
           'Return focus to a meaningful place after application-driven removal or navigation.',
           'Keep pointer targets at least 24 by 24 CSS pixels or provide sufficient spacing around smaller targets.',
@@ -2815,11 +2983,15 @@ export class ProjectDetails {
         id: 'component-guidance',
         title: 'Use component accessibility tables',
         paragraphs: [
+          'When a boundary is the only way to recognize an empty field, it needs 3:1 contrast against adjacent colors. Standard uses subtle borders that may fall below this target. Enhanced increases field contrast without changing decorative borders. System follows the device preference and otherwise uses Standard. Check custom surfaces in their final context.',
           'Every component page includes an Accessibility tab with semantics, naming requirements, keyboard support, and implementation notes. Treat those requirements as part of the public API.',
         ],
         links: [
           { label: 'Browse component documentation', href: '/components' },
           { label: 'Build accessible forms', href: '/guides/forms' },
+          { label: 'Control contrast', href: '/guides/configuration' },
+          { label: 'Controlled resizing', href: '/components/splitter' },
+          { label: 'Chart data tables', href: '/components/chart' },
         ],
       },
       {
@@ -2850,12 +3022,13 @@ export class ProjectDetails {
         id: 'verification-scope',
         title: 'What Aeris verifies',
         paragraphs: [
-          'Aeris runs automated WCAG A and AA scans against representative controls and open overlays across every shipped palette in light and dark mode. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.',
+          'Aeris runs automated WCAG A and AA scans against representative controls across every shipped palette in light and dark mode. Separate scans cover open Select, Menu, Dialog and Toast states. Its browser suite also checks keyboard operation, focus restoration, validation relationships, reduced motion, 320 CSS pixel reflow, target geometry, direction, density, and corner presets.',
+          'The catalog checks rendered examples at narrow and desktop widths. Some combinations need manual review, including text over imagery, custom templates and the announcements made by assistive technology.',
           'Automated coverage does not replace testing the finished application. Aeris does not claim that every component and assistive-technology combination has been certified. Application teams should test their content and workflows with current browser and screen-reader combinations before release.',
         ],
       },
     ],
-    related: ['icons', 'rtl', 'theming'],
+    related: ['icons', 'i18n', 'rtl', 'theming'],
   },
   {
     id: 'security',
@@ -2933,7 +3106,7 @@ export class ProjectDetails {
         id: 'matrix',
         title: 'Supported browsers',
         paragraphs: [
-          'The table describes the Aeris browser support policy. During alpha, browser coverage is still limited; it is not a certification of every component and browser combination. Application CSS, content, and third-party integrations have their own compatibility requirements.',
+          'The table describes the Aeris browser support policy. During beta, browser coverage is still limited; it is not a certification of every component and browser combination. Application CSS, content, and third-party integrations have their own compatibility requirements.',
         ],
         table: {
           caption: 'Aeris browser policy',
@@ -2960,10 +3133,10 @@ export class ProjectDetails {
         id: 'ssr-hydration',
         title: 'Server rendering and hydration',
         paragraphs: [
-          'Aeris guards browser-dependent observers and animation work. Automated SSR coverage includes deferred Tabs and body-targeted overlay controls, but does not establish SSR and hydration support for every component during alpha.',
+          'Aeris guards browser-dependent observers and animation work. Automated SSR coverage includes deferred Tabs and body-targeted overlay controls, but does not establish SSR and hydration support for every component during beta.',
           'Keep application browser-only code behind platform guards and open overlays only after the browser is ready. A browser build does not validate server rendering; use your Angular SSR build and hydration diagnostics for the components rendered on the initial route.',
         ],
-        note: 'SSR and hydration support remain limited during alpha; do not assume every component is supported in server-rendered routes.',
+        note: 'SSR and hydration support remain limited during beta; do not assume every component is supported in server-rendered routes.',
       },
       {
         id: 'application-testing',
@@ -2990,13 +3163,13 @@ export class ProjectDetails {
     title: 'Version compatibility',
     description:
       'Choose an Aeris release line that is verified for the Angular version used by your application.',
-    summary: `The current package is Aeris ${AERIS_CURRENT_VERSION}, an alpha that is not production ready. Its Angular peer dependencies use ${AERIS_ANGULAR_PEER_RANGE}, keeping the evaluated range within Angular 22.`,
+    summary: `The current package is Aeris ${AERIS_CURRENT_VERSION}, a beta that is not production ready. Its Angular peer dependencies use ${AERIS_ANGULAR_PEER_RANGE}, keeping the evaluated range within Angular 22.`,
     sections: [
       {
         id: 'matrix',
         title: 'Angular compatibility matrix',
         paragraphs: [
-          'Use this matrix before installing or upgrading Aeris. During alpha, a listed combination records the versions currently exercised by the project; it is not a production support commitment. Angular majors that are not listed have not been verified.',
+          'Use this matrix before installing or upgrading Aeris. During beta, a listed combination records the versions currently exercised by the project; it is not a production support commitment. Angular majors that are not listed have not been verified.',
         ],
         table: {
           caption: 'Aeris and Angular version compatibility',
@@ -3030,8 +3203,8 @@ export class ProjectDetails {
         title: 'How Aeris versions are managed',
         bullets: [
           'The Aeris major version matches the Angular major version supported by that release line.',
-          'Before the first stable release, alpha versions may introduce breaking API, styling, token, markup, and behavior changes without a deprecation cycle.',
-          'Alpha consumers should pin exact versions and review every changelog entry before updating.',
+          'Before the first stable release, prereleases may introduce breaking API, styling, token, markup, and behavior changes without a deprecation cycle.',
+          'During beta, pin exact versions and review every changelog entry before updating.',
           'Patch releases contain compatible fixes and documentation improvements for the same release line.',
           'Minor releases may add components, inputs, outputs, tokens, and other backward-compatible capabilities.',
           'After the first stable release, public Aeris APIs will not be intentionally broken within an Angular-aligned major release line.',
@@ -3039,7 +3212,7 @@ export class ProjectDetails {
           'Angular support is expanded only after the complete library tests and documentation build pass against that Angular line.',
           'The package peer dependency and this matrix are updated together for every compatibility change.',
         ],
-        note: 'A compatible Angular range does not make an alpha Aeris release production ready. Do not suppress peer-dependency warnings or skip application-level verification.',
+        note: 'A compatible Angular range does not make an Aeris prerelease production ready. Do not suppress peer-dependency warnings or skip application-level verification.',
       },
       {
         id: 'choosing-a-version',
@@ -3085,7 +3258,7 @@ export class ProjectDetails {
           source(
             'Shell',
             'Shell',
-            'npm ls @aeris-ui/core @angular/core @angular/common @angular/forms chart.js lexical',
+            'npm ls @aeris-ui/core @angular/core @angular/common @angular/forms chart.js shiki lexical',
           ),
         ],
       },
@@ -3117,12 +3290,13 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
         id: 'optional-peers',
         title: 'Keep optional feature peers aligned',
         paragraphs: [
-          'Chart and Editor entry points rely on optional peer packages. Update them only when their Aeris entry point is used, and keep their versions within the ranges declared by the target package.',
+          'Chart, CodeBlock and Editor entry points rely on optional peer packages. Update them only when their Aeris entry point is used, and keep their versions within the ranges declared by the target package.',
         ],
         table: {
           caption: 'Feature-specific update checks',
           columns: ['Aeris feature', 'Peer packages', 'What to verify'],
           rows: [
+            ['CodeBlock', 'shiki', 'Highlighting, language loading, and copy actions'],
             ['Chart', 'chart.js', 'Rendering, dynamic updates, themes, plugins, and exports'],
             [
               'Editor',
@@ -3133,8 +3307,22 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
         },
       },
       {
+        id: 'beta-0',
+        title: 'From alpha.15 to beta.0',
+        paragraphs: [
+          'Keep existing template bindings. English remains the default. To translate built-in text, register provideAerisI18n; a label set on an individual control still wins.',
+          'If you typed a reference to a localized label as InputSignal<string>, use Signal<string> instead. Reads such as select.placeholder() still return the resolved text.',
+          'Regenerate build-time theme CSS for the new control border tokens. The default system setting follows the user’s contrast preference. Check custom field colors in Design Lab.',
+          'Verify small table layouts: pagination now adapts to the space available. Use paginatorOptions on Table or TreeTable to customize it.',
+        ],
+        links: [
+          { label: 'Internationalization', href: '/guides/i18n' },
+          { label: 'Changelog', href: '/guides/changelog' },
+        ],
+      },
+      {
         id: 'release-specific',
-        title: 'Release-specific migration notes',
+        title: 'Deferred Tabs after alpha.4',
         paragraphs: [
           `Aeris ${AERIS_CURRENT_VERSION} renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.`,
           'Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes.',

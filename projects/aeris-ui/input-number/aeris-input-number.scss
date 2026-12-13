@@ -39,7 +39,7 @@
   flex: 1 1 auto;
   gap: 0.375rem;
   padding-inline: var(--_padding, var(--aeris-control-padding-x, 0.75rem));
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   transition:
@@ -65,7 +65,7 @@
 }
 
 .aeris-input-number[data-appearance='filled'] .aeris-input-number__field {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f3f3f3);
 }
 
@@ -90,8 +90,7 @@
     var(--aeris-control-invalid-focus-ring-color, transparent);
 }
 
-.aeris-input-number[data-disabled],
-.aeris-input-number[data-readonly] {
+.aeris-input-number[data-disabled] {
   opacity: 0.54;
 }
 
@@ -104,7 +103,7 @@
   min-width: 0;
   width: 100%;
   height: 1.35em;
-  min-height: 0;
+  min-height: 24px;
   align-self: center;
   padding: 0;
   border: 0;
@@ -178,13 +177,13 @@
 }
 
 .aeris-input-number__button {
-  width: var(--_button-width);
-  min-height: var(--_height);
+  width: max(24px, var(--_button-width));
+  min-height: max(24px, var(--_height));
   display: grid;
   place-items: center;
   flex: 0 0 auto;
   padding: 0;
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   background: var(--aeris-surface-2, #f3f3f3);
   color: var(--aeris-text, #111111);
   cursor: pointer;
@@ -266,14 +265,15 @@
 }
 
 .aeris-input-number__stack {
-  width: calc(var(--_button-width) * 0.8);
+  width: max(24px, calc(var(--_button-width) * 0.8));
+  flex-shrink: 0;
   display: grid;
   grid-template-rows: 1fr 1fr;
 }
 
 .aeris-input-number__stack .aeris-input-number__button {
   width: 100%;
-  min-height: 0;
+  min-height: 24px;
 }
 
 .aeris-input-number__stack .aeris-input-number__button:first-child {
@@ -281,7 +281,7 @@
 }
 
 .aeris-input-number__stack .aeris-input-number__button:last-child {
-  margin-top: -1px;
+  border-top: 0;
   border-radius: 0 0 var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem)) 0;
 }
 
@@ -310,7 +310,7 @@
 
 .aeris-input-number[data-button-layout='vertical'] .aeris-input-number__button {
   width: 100%;
-  min-height: calc(var(--_height) * 0.75);
+  min-height: max(24px, calc(var(--_height) * 0.75));
 }
 
 .aeris-input-number[data-button-layout='vertical'] .aeris-input-number__button--increment {
@@ -368,6 +368,12 @@
 }
 
 @include aeris-mobile.input-font('input');
+
+@media (pointer: coarse) {
+  .aeris-input-number__stack {
+    min-inline-size: var(--aeris-touch-target-size, 2.75rem);
+  }
+}
 
 // Compact desktop controls retain comfortable, connected stepper targets on touch screens.
 @include aeris-mobile.targets(

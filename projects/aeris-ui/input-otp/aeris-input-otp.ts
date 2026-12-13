@@ -18,7 +18,8 @@ import {
   viewChildren,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { inputOtpMessages } from './aeris-input-otp.messages';
 
 export type AerisInputOtpSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisInputOtpAppearance = 'outline' | 'filled';
@@ -69,7 +70,6 @@ let inputOtpId = 0;
       [attr.aria-labelledby]="ariaLabelledBy() || null"
       [attr.aria-describedby]="ariaDescribedBy() || null"
       [attr.aria-invalid]="displayInvalid() || null"
-      [attr.aria-required]="required() || null"
       (focusout)="handleFocusOut($event)"
     >
       @if (name()) {
@@ -94,6 +94,7 @@ let inputOtpId = 0;
           [disabled]="effectiveDisabled()"
           [readOnly]="readonly()"
           [attr.aria-label]="slot.ariaLabel"
+          [attr.aria-required]="required() || null"
           [attr.aria-invalid]="displayInvalid() || null"
           (beforeinput)="handleBeforeInput($event, slot.index)"
           (input)="handleInput($event, slot.index)"
@@ -143,7 +144,9 @@ export class AerisInputOtpComponent implements ControlValueAccessor {
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly slotAriaLabel = input('Character {0} of {1}');
+  protected readonly i18n = ɵaerisMessages('inputOtp', inputOtpMessages);
+  readonly slotAriaLabelOverride = input<string>(undefined, { alias: 'slotAriaLabel' });
+  readonly slotAriaLabel = this.i18n.text('slotAriaLabel', this.slotAriaLabelOverride);
   readonly size = input<AerisInputOtpSize>('md');
   readonly appearance = input<AerisInputOtpAppearance>('outline');
   readonly mask = input(false, { transform: booleanAttribute });
@@ -176,9 +179,11 @@ export class AerisInputOtpComponent implements ControlValueAccessor {
       position: index + 1,
       id: index === 0 && this.inputId() ? this.inputId() : `${this.generatedId}-${index + 1}`,
       value: value[index] ?? '',
-      ariaLabel: this.slotAriaLabel()
-        .replace('{0}', String(index + 1))
-        .replace('{1}', String(this.length())),
+      ariaLabel: this.i18n.format(
+        'slotAriaLabel',
+        { index: index + 1, length: this.length() },
+        this.slotAriaLabelOverride(),
+      ),
     }));
   });
   protected readonly normalizedValue = computed(() =>

@@ -19,6 +19,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   aerisInternalClampOverlayPoint,
@@ -26,6 +27,7 @@ import {
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { menuMessages } from './aeris-menu.messages';
 
 export type AerisMenuSize = 'sm' | 'md' | 'lg';
 export type AerisMenuCloseReason = 'api' | 'escape' | 'outside' | 'select';
@@ -230,7 +232,7 @@ let nextMenuId = 0;
                     entry.item.rel ||
                     (entry.item.target === '_blank' ? 'noopener noreferrer' : null)
                   "
-                  [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
+                  [attr.aria-label]="entry.item.ariaLabel ?? null"
                   [attr.aria-disabled]="entry.disabled || null"
                   [attr.aria-haspopup]="entry.children.length ? 'menu' : null"
                   [attr.aria-expanded]="entry.children.length ? entry.expanded : null"
@@ -257,7 +259,7 @@ let nextMenuId = 0;
                   role="menuitem"
                   [id]="entry.id"
                   [disabled]="entry.disabled"
-                  [attr.aria-label]="entry.item.ariaLabel ?? entry.item.label"
+                  [attr.aria-label]="entry.item.ariaLabel ?? null"
                   [attr.aria-haspopup]="entry.children.length ? 'menu' : null"
                   [attr.aria-expanded]="entry.children.length ? entry.expanded : null"
                   [attr.aria-controls]="
@@ -394,7 +396,9 @@ export class AerisMenu<T = unknown> {
   readonly closeOnSelect = input(true, { transform: booleanAttribute });
   readonly autoFocus = input(true, { transform: booleanAttribute });
   readonly restoreFocus = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Menu');
+  protected readonly i18n = ɵaerisMessages('menu', menuMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly panelStyleClass = input('');
   readonly navigationHandler = input<AerisMenuNavigationHandler>();

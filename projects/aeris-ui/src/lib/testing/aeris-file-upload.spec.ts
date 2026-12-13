@@ -252,13 +252,16 @@ describe('AerisFileUpload', () => {
 
     expect(fixture.nativeElement.querySelector('.custom-choose')?.textContent).toContain('Add 0');
     expect(fixture.nativeElement.querySelector('.custom-empty')?.textContent).toContain('Nothing queued.');
+    expect(fixture.nativeElement.querySelector('[role="list"]')).toBeNull();
 
     const input = fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement;
     setInputFiles(input, [file('custom.pdf', 100, 'application/pdf')]);
     input.dispatchEvent(new Event('change'));
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.custom-file')?.textContent).toContain('custom.pdf');
+    const list = fixture.nativeElement.querySelector('[role="list"]') as HTMLElement;
+    expect(list.getAttribute('aria-label')).toBe('Selected files');
+    expect(list.querySelector('[role="listitem"].custom-file')?.textContent).toContain('custom.pdf');
   });
 
   it('does not create previews for active or oversized image formats', () => {

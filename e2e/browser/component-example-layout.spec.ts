@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
 
@@ -20,12 +20,17 @@ test('composed card, avatar and table examples use Aeris components and contain 
     const example = page.locator(`#${id} .preview`);
     await example.scrollIntoViewIfNeeded();
     await expect(example.locator(selector).first()).toBeVisible();
+    if (route === 'organization-chart') {
+      const root = example.getByRole('treeitem').first();
+      await expect(root).toHaveAccessibleName(/^Maya Chen Chief Executive Officer( Collapse node)?$/);
+      await expect(root.getByRole('button').first()).toHaveAccessibleName('Collapse node');
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       391,
     );
-    const accessibility = await new AxeBuilder({ page })
+    const accessibility = await new AccessibilityScan({ page })
       .include(`#${id} .preview`)
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(accessibility.violations, JSON.stringify(accessibility.violations, null, 2)).toEqual([]);
   }
@@ -59,7 +64,7 @@ test('InputText icon composition uses the real clearable field and preserves foc
     await expect(icon).toHaveCSS('width', '16px');
     await expect(icon).toHaveCSS('height', '16px');
   }
-  expect((await new AxeBuilder({ page }).include('#input-affixes').analyze()).violations).toEqual(
+  expect((await new AccessibilityScan({ page }).include('#input-affixes').analyze()).violations).toEqual(
     [],
   );
 });
@@ -81,7 +86,7 @@ test('choice-card validation shows both outcomes and resets the example', async 
     example.getByRole('checkbox', { name: 'Weekly report', exact: true }),
   ).not.toBeChecked();
   await expect(example.locator('[aria-invalid="true"]')).toHaveCount(0);
-  expect((await new AxeBuilder({ page }).include('#checkbox-cards').analyze()).violations).toEqual(
+  expect((await new AccessibilityScan({ page }).include('#checkbox-cards').analyze()).violations).toEqual(
     [],
   );
 });
@@ -117,7 +122,7 @@ test('example code disclosure preserves the live preview and focus', async ({ pa
   await expect(example.getByRole('button', { name: /Show code for/ })).toBeFocused();
   await example.getByRole('button', { name: /Show code for/ }).press('Space');
   await expect(code).toBeVisible();
-  const result = await new AxeBuilder({ page }).include('app-example-toolbar').analyze();
+  const result = await new AccessibilityScan({ page }).include('app-example-toolbar').analyze();
   expect(result.violations).toEqual([]);
 });
 

@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 for (const width of [390, 1280]) {
@@ -60,9 +60,9 @@ test('catalog controls and inert preview scenes have accessible navigation', asy
     await expect(scene).toHaveAttribute('inert', '');
     await expect(scene).toHaveAttribute('aria-hidden', 'true');
   }
-  const results = await new AxeBuilder({ page })
+  const results = await new AccessibilityScan({ page })
     .include('.reference-page')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   const link = page.locator('.catalog-preview-title a').first();

@@ -20,13 +20,14 @@ import {
   DestroyRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 import {
   AERIS_OVERLAY_APPEND_TO,
   ɵAerisAppendTo,
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { cascadeSelectMessages } from './aeris-cascade-select.messages';
 
 export type AerisCascadeSelectSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisCascadeSelectAppearance = 'outline' | 'filled';
@@ -89,7 +90,7 @@ let nextCascadeSelectId = 0;
               class="aeris-cascade-select__option"
               [id]="optionId(level, option.value)"
               [disabled]="option.disabled"
-              [attr.aria-label]="option.label"
+              [attr.aria-label]="hasChildren(option) || optionTemplate() ? option.label : null"
               [attr.aria-level]="level + 1"
               [attr.aria-posinset]="index + 1"
               [attr.aria-setsize]="items.length"
@@ -263,7 +264,7 @@ let nextCascadeSelectId = 0;
           (aerisInternalAppendToOutside)="handleOutside($event)"
           [id]="panelId"
           role="tree"
-          [attr.aria-label]="ariaLabel() || 'Options'"
+          [attr.aria-label]="ariaLabel() || optionsLabel()"
           [style.max-height]="panelMaxHeight()"
         >
           @if (options().length === 0) {
@@ -357,12 +358,23 @@ export class AerisCascadeSelect implements ControlValueAccessor {
   readonly options = input<readonly AerisCascadeSelectOption[]>([]);
   readonly inputId = input('');
   readonly name = input('');
-  readonly placeholder = input('Select an option');
+  protected readonly i18n = ɵaerisMessages('cascadeSelect', cascadeSelectMessages);
+  protected readonly optionsLabel = this.i18n.text('options');
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input<string>();
   readonly ariaLabelledBy = input<string>();
   readonly ariaDescribedBy = input<string>();
-  readonly clearButtonAriaLabel = input('Clear value');
-  readonly emptyMessage = input('No options available');
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride, 'noOptions');
   readonly size = input<AerisCascadeSelectSize>('md');
   readonly appearance = input<AerisCascadeSelectAppearance>('outline');
   readonly separator = input(' / ');

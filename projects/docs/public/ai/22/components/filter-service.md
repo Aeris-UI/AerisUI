@@ -2,7 +2,7 @@
 
 > Filter values and typed collections with locale-aware built-ins, nested fields, and custom match constraints.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/filter-service`
 - Human-readable documentation: [https://aeris-ui.dev/components/filter-service](https://aeris-ui.dev/components/filter-service)
@@ -731,9 +731,9 @@ export class FilterServiceCustomDemo {
 
 ```html
 <div class="filter-demo">
-  <label for="filter-service-custom-code">Inventory code</label>
+  <label for="inventory-code-input">Inventory code</label>
   <aeris-input-text
-    inputId="filter-service-custom-code"
+    inputId="inventory-code-input"
     type="text"
     fluid
     [(value)]="customCode"

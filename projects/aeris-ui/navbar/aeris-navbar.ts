@@ -22,11 +22,13 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   type AerisAppendTo,
   aerisInternalFocusableElements,
 } from '@aeris-ui/core';
+import { navbarMessages } from './aeris-navbar.messages';
 
 export type AerisNavbarMode = 'auto' | 'desktop' | 'mobile';
 export type AerisNavbarVariant = 'standard' | 'floating' | 'transparent';
@@ -164,10 +166,14 @@ export class AerisNavbar {
   readonly sticky = input(false, { transform: booleanAttribute });
   readonly closeOnNavigate = input(true, { transform: booleanAttribute });
   readonly closeOnOutsideClick = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Primary navigation');
+  protected readonly i18n = ɵaerisMessages('navbar', navbarMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
-  readonly openAriaLabel = input('Open navigation');
-  readonly closeAriaLabel = input('Close navigation');
+  readonly openAriaLabelOverride = input<string>(undefined, { alias: 'openAriaLabel' });
+  readonly openAriaLabel = this.i18n.text('openAriaLabel', this.openAriaLabelOverride);
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly navigationId = `aeris-navbar-${nextNavbarId++}`;
   readonly mobile = computed(
     () => this.mode() === 'mobile' || (this.mode() === 'auto' && this.compact()),

@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -189,7 +189,7 @@ test('viewport toolbars escape transformed ancestors, follow scrolling, and rest
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include('aeris-toolbar[aria-label="Viewport actions"]')
     .analyze();
   expect(result.violations).toEqual([]);
@@ -484,7 +484,7 @@ for (const mode of ['light', 'dark']) {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       );
     });
-    const result = await new AxeBuilder({ page }).include('.toolbar-docs [preview]').analyze();
+    const result = await new AccessibilityScan({ page }).include('.toolbar-docs [preview]').analyze();
     expect(
       result.violations.map(({ id, nodes }) => ({
         id,

@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import {
   aerisContrastRatio,
   parseAerisColor,
@@ -18,7 +18,7 @@ for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
       await picker.scrollIntoViewIfNeeded();
       await picker.locator('[data-segment="hour"]').press('Alt+ArrowDown');
       const panel = page.getByRole('dialog', { name: 'Choose a time', exact: true });
-      const period = panel.getByRole('button', { name: 'Period AM', exact: true });
+      const period = panel.getByRole('button', { name: 'Period ص', exact: true });
       const hoverColor = await panel.evaluate((element) =>
         getComputedStyle(element).getPropertyValue('--aeris-interactive-hover').trim(),
       );
@@ -52,7 +52,7 @@ for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
         );
         expect(aerisContrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5);
         await period.tap();
-        await expect(panel.getByRole('button', { name: 'Period PM', exact: true })).toBeVisible();
+        await expect(panel.getByRole('button', { name: 'Period م', exact: true })).toBeVisible();
       }
     });
   }
@@ -78,26 +78,28 @@ test('popup time controls use styled steppers and toggle AM/PM without closing',
     await expect(hour).toHaveValue('11');
   } else {
     await expect(hour).toHaveAttribute('aria-valuenow', '10');
+    const localizedHour = await page.evaluate(() => new Intl.NumberFormat('ar-EG').format(10));
+    await expect(hour.locator('[data-selected]')).toHaveText(localizedHour);
     for (const input of await panel.locator('input[type="number"]').all())
       await expect(input).toBeHidden();
   }
-  const period = panel.getByRole('button', { name: 'Period AM', exact: true });
+  const period = panel.getByRole('button', { name: 'Period ص', exact: true });
   if (hasTouch) await period.tap();
   else await period.click();
-  const pm = panel.getByRole('button', { name: 'Period PM', exact: true });
+  const pm = panel.getByRole('button', { name: 'Period م', exact: true });
   await expect(pm).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('input[name="typedArabicTime"]')).toHaveValue(
     hasTouch ? '22:15' : '23:15',
   );
   await pm.press('Space');
-  await expect(panel.getByRole('button', { name: 'Period AM', exact: true })).toHaveAttribute(
+  await expect(panel.getByRole('button', { name: 'Period ص', exact: true })).toHaveAttribute(
     'aria-pressed',
     'false',
   );
   await expect(panel).toBeVisible();
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include(`#${await panel.getAttribute('id')}`)
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(result.violations).toEqual([]);
 });
@@ -194,9 +196,9 @@ for (const mode of ['light', 'dark']) {
     await expect(form.getByRole('status', { name: 'Clock submissions' })).toHaveText('1');
     await picker.locator('[data-segment="minute"]').fill('');
     await expect(page.locator('input[name="typedClock"]')).toHaveValue('');
-    const result = await new AxeBuilder({ page })
+    const result = await new AccessibilityScan({ page })
       .include('[data-fixture="date-entry"]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(result.violations).toEqual([]);
   });

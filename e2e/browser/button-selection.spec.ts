@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -107,9 +107,9 @@ test('Signal Forms delays errors and clears them after selection', async ({ page
   await expect(group).toHaveAccessibleDescription('Choose one option.');
   expect(
     (
-      await new AxeBuilder({ page })
+      await new AccessibilityScan({ page })
         .include('#group-signal-forms .preview')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze()
     ).violations,
   ).toEqual([]);
@@ -135,10 +135,10 @@ test('selection content stays within narrow layouts and respects theme contrast'
       )
       .toBe(true);
   }
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include('#group-single .preview')
     .include('#group-multiple .preview')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(result.violations).toEqual([]);
 });
@@ -168,10 +168,10 @@ for (const [index, palette] of ['earth', 'coastal', 'orchid', 'monochrome'].entr
         index % 2 ? 'compact' : 'comfortable',
       );
       expect(await page.evaluate(() => localStorage.getItem('aeris-docs-palette'))).toBe(palette);
-      const result = await new AxeBuilder({ page })
+      const result = await new AccessibilityScan({ page })
         .include('#group-single .preview')
         .include('#group-multiple .preview')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(result.violations).toEqual([]);
     });

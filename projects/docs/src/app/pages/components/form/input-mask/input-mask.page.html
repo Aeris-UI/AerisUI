@@ -57,7 +57,7 @@
               description="Combine digit, letter, alphanumeric, and escaped literal tokens into original application-specific patterns."
             >
               <div preview class="field-stack">
-                <div class="mask-token-list" aria-label="InputMask token reference">
+                <div class="mask-token-list" role="group" aria-label="InputMask token reference">
                   <div><code>9</code><span>Unicode digit</span></div>
                   <div><code>a</code><span>Unicode letter</span></div>
                   <div><code>*</code><span>Letter or digit</span></div>
@@ -80,7 +80,7 @@
                 </div>
               </div>
               <pre code><code ngNonBindable>&lt;div class="field-stack"&gt;
-  &lt;div class="mask-token-list" aria-label="InputMask token reference"&gt;
+  &lt;div class="mask-token-list" role="group" aria-label="InputMask token reference"&gt;
     &lt;div&gt;
       &lt;code&gt;9&lt;/code&gt;
       &lt;span&gt;Unicode digit&lt;/span&gt;
@@ -202,9 +202,9 @@
               [tsCode]="completeCode"
             >
               <div preview class="field">
-                <label for="mask-complete-code">Access code</label>
+                <label for="mask-access-code">Access code</label>
                 <aeris-input-mask
-                  inputId="mask-complete-code"
+                  inputId="mask-access-code"
                   mask="999-999"
                   (completed)="completedValue.set($event)"
                   fluid
@@ -214,9 +214,9 @@
                 >
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="mask-complete-code"&gt;Access code&lt;/label&gt;
+  &lt;label for="mask-access-code"&gt;Access code&lt;/label&gt;
   &lt;aeris-input-mask
-    inputId="mask-complete-code"
+    inputId="mask-access-code"
     mask="999-999"
     (completed)="completedValue.set($event)"
     fluid

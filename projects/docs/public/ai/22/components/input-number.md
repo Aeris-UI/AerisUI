@@ -2,7 +2,7 @@
 
 > Accessible inputnumber component for Angular.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/input-number`
 - Human-readable documentation: [https://aeris-ui.dev/components/input-number](https://aeris-ui.dev/components/input-number)
@@ -40,7 +40,7 @@ import { AerisInputNumber } from '@aeris-ui/core/input-number';
 | `ariaLabel` | `string &#124; undefined` | `undefined` | Accessible name when a visible label cannot be associated. |
 | `ariaLabelledBy` | `string &#124; undefined` | `undefined` | IDs of elements that label the input. |
 | `ariaDescribedBy` | `string &#124; undefined` | `undefined` | IDs of help and validation messages. |
-| `locale` | `string` | `'en-US'` | BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols. |
+| `locale` | `string` | `Aeris locale` | BCP 47 locale used for formatting and accepted decimal, grouping, minus, and digit symbols. Defaults to the Aeris locale, then Angular’s LOCALE_ID. |
 | `mode` | `'decimal' &#124; 'currency'` | `'decimal'` | Number formatting mode. |
 | `currency` | `string` | `'USD'` | ISO 4217 currency code used in currency mode. |
 | `currencyDisplay` | `AerisInputNumberCurrencyDisplay` | `'symbol'` | Currency label style. Options: 'symbol', 'narrowSymbol', 'code', 'name'. |

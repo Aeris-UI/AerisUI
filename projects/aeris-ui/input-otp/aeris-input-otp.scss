@@ -29,7 +29,7 @@
   height: var(--_slot-size);
   min-width: 0;
   padding: 0;
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   outline: 0;
   background: var(--aeris-surface, #fff);
@@ -64,7 +64,7 @@
 }
 
 .aeris-input-otp[data-appearance='filled'] .aeris-input-otp__slot {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f3f3f3);
 }
 
@@ -82,8 +82,7 @@
     var(--aeris-control-invalid-focus-ring-color, transparent);
 }
 
-.aeris-input-otp[data-disabled],
-.aeris-input-otp[data-readonly] {
+.aeris-input-otp[data-disabled] {
   opacity: var(--aeris-disabled-opacity, 0.54);
 }
 

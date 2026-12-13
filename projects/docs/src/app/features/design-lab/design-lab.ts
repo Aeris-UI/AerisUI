@@ -55,6 +55,7 @@ import {
   parseLabThemeDocument,
 } from './design-lab-theme';
 
+import { AERIS_CURRENT_VERSION } from '../../data/aeris-version';
 import { DOCS_PALETTES, type DocsPalette } from '../../data/docs-palettes';
 import { DocsAppearanceService } from '../../shared/appearance/docs-appearance.service';
 import { CodeBlockComponent } from '../../shared/code-block.component';
@@ -158,8 +159,12 @@ function contrastStatusLabel(status: AerisContrastStatus): string {
   }
 }
 
-function createContrastReport(theme: AerisTheme, mode: LabScheme): LabContrastReport {
-  const report = auditAerisThemeContrast(theme, mode);
+function createContrastReport(
+  theme: AerisTheme,
+  mode: LabScheme,
+  contrast: 'standard' | 'enhanced',
+): LabContrastReport {
+  const report = auditAerisThemeContrast(theme, mode, contrast);
   const resolved = resolveAerisThemeScheme(theme, mode);
   const checks: readonly LabContrastCheck[] = report.checks.map((check) => ({
     ...check,
@@ -230,6 +235,7 @@ function createContrastReport(theme: AerisTheme, mode: LabScheme): LabContrastRe
   styleUrl: './design-lab.scss',
 })
 export class DesignLab {
+  protected readonly setupCommand = `ng add @aeris-ui/core@${AERIS_CURRENT_VERSION} --config=aeris.setup.json`;
   protected readonly foundationsExpanded = signal<AerisAccordionValue>('');
   protected readonly tonesExpanded = signal<AerisAccordionValue>('');
   protected readonly expandedContrastGroups = signal<AerisAccordionValue>([]);
@@ -265,6 +271,13 @@ export class DesignLab {
   protected readonly radii: readonly LabRadius[] = ['soft', 'rounded', 'pill'];
   protected readonly modes: readonly AerisThemeMode[] = ['system', 'light', 'dark'];
   protected readonly mode = this.aerisTheme.mode;
+  protected readonly controlContrast = this.aerisTheme.controlContrast;
+  private readonly systemContrast = signal(false);
+  protected readonly previewContrast = computed(() => {
+    const preference = this.controlContrast();
+    return preference === 'system' ? (this.systemContrast() ? 'enhanced' : 'standard') : preference;
+  });
+  protected readonly contrastOptions = this.docsAppearance.contrastOptions;
   protected readonly density = computed(() => this.aerisTheme.theme().density);
   protected readonly radius = computed(() => this.aerisTheme.theme().radius);
   protected readonly resolvedMode = this.aerisTheme.resolvedMode;
@@ -306,8 +319,8 @@ export class DesignLab {
     () => {
       const theme = this.aerisTheme.theme();
       return {
-        light: createContrastReport(theme, 'light'),
-        dark: createContrastReport(theme, 'dark'),
+        light: createContrastReport(theme, 'light', this.previewContrast()),
+        dark: createContrastReport(theme, 'dark', this.previewContrast()),
       };
     },
   );
@@ -350,7 +363,7 @@ export class DesignLab {
   protected readonly themeOverride = computed(() => labThemeOverride(this.aerisTheme.theme()));
   protected readonly themeCode = computed(() => labThemeCode(this.themeOverride()));
   protected readonly exportJson = computed(() =>
-    JSON.stringify(labThemeDocument(this.aerisTheme.theme(), this.mode()), null, 2),
+    JSON.stringify(labThemeDocument(this.aerisTheme.theme(), this.mode(), this.controlContrast()), null, 2),
   );
   protected readonly schemeFields = computed<
     readonly LabColorField<Exclude<keyof AerisThemeScheme, 'tones'>>[]
@@ -362,7 +375,7 @@ export class DesignLab {
       key,
       id: 'lab-' + mode + '-' + key,
       label: key,
-      value: tokens[`--aeris-${key.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()}`] ?? '',
+      value: key === 'controlBorder' ? tokens['--aeris-control-border-standard'] : tokens[`--aeris-${key.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()}`] ?? '',
       state: explicit[key] === undefined ? 'Inherited' : 'Override',
     }));
   });
@@ -384,6 +397,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideAeris({
       mode: '${this.mode()}',
+      controlContrast: '${this.controlContrast()}',
       themeModeStorageKey: 'app-color-mode',
       theme: aerisTheme,
     }),
@@ -395,6 +409,13 @@ export const appConfig: ApplicationConfig = {
 @import '@aeris-ui/core/styles/controls.css';`;
 
   constructor() {
+    const query = globalThis.matchMedia?.('(prefers-contrast: more)');
+    if (query) {
+      const sync = () => this.systemContrast.set(query.matches);
+      sync();
+      query.addEventListener('change', sync);
+      this.destroyRef.onDestroy(() => query.removeEventListener('change', sync));
+    }
     try {
       const saved = globalThis.localStorage?.getItem(LAB_DRAFT_KEY);
       if (saved) {
@@ -443,6 +464,7 @@ export const appConfig: ApplicationConfig = {
       const document = parseLabThemeDocument(this.importText());
       this.aerisTheme.setTheme(document.theme);
       this.aerisTheme.setMode(document.mode);
+      this.controlContrast.set(document.controlContrast);
       this.editError.set(null);
       this.importError.set(false);
       this.transferMessage.set(
@@ -481,11 +503,11 @@ export const appConfig: ApplicationConfig = {
     }
   }
 
-  protected downloadTheme(): void {
+  protected downloadTheme(filename = 'aeris-theme.json'): void {
     const url = URL.createObjectURL(new Blob([this.exportJson()], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'aeris-theme.json';
+    link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -585,6 +607,7 @@ export const appConfig: ApplicationConfig = {
 
   protected resetTheme(): void {
     this.aerisTheme.setMode('system');
+    this.controlContrast.set('system');
     this.aerisTheme.setTheme({
       ...AERIS_DEFAULT_THEME,
       density: 'medium',

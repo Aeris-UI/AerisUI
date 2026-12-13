@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import type { Locator } from '@playwright/test';
 import { expect, test } from './fixtures';
 
@@ -12,6 +12,15 @@ async function expectActiveOptionInView(controller: Locator, label: string): Pro
         const top = listbox.getBoundingClientRect().top + listbox.clientTop;
         const bounds = option.getBoundingClientRect();
         if (bounds.top < top - 1 || bounds.bottom > top + listbox.clientHeight + 1) return null;
+        const panel = listbox.closest('[data-viewport-constrained]');
+        const viewport = window.visualViewport;
+        const edge = viewport?.offsetTop ?? 0;
+        const limit = edge + (viewport?.height ?? innerHeight);
+        if (bounds.top < edge - 1 || bounds.bottom > limit + 1) return null;
+        if (panel) {
+          const frame = panel.getBoundingClientRect();
+          if (bounds.top < frame.top - 1 || bounds.bottom > frame.bottom + 1) return null;
+        }
         return option.textContent?.trim();
       }),
     )
@@ -45,7 +54,7 @@ test('a long portaled Select scrolls the active option without moving focus or t
   await expectActiveOptionInView(trigger, 'Section 40');
   expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
 
-  const results = await new AxeBuilder({ page })
+  const results = await new AccessibilityScan({ page })
     .include('.aeris-select__list')
     .withRules(['scrollable-region-focusable'])
     .analyze();
@@ -94,7 +103,9 @@ test('virtual Select keyboard navigation renders distant options and Escape rest
 for (const name of ['Find a section', 'Choose several sections']) {
   test(`${name}: a queued scroll cannot discard the keyboard destination`, async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('combobox', { name, exact: true }).press('ArrowDown');
+    const trigger = page.getByRole('combobox', { name, exact: true });
+    await trigger.scrollIntoViewIfNeeded();
+    await trigger.press('ArrowDown');
     const controller = page.getByRole('searchbox');
     await expect(controller).toBeFocused();
     await controller.press('End');
@@ -128,6 +139,7 @@ for (const [name, role, filter] of [
     await page.goto('/');
     const trigger = page.getByRole('combobox', { name, exact: true });
     await expect(trigger).not.toHaveAttribute('aria-controls');
+    await trigger.scrollIntoViewIfNeeded();
     await trigger.press('ArrowDown');
     const popup = page.getByRole(role, role === 'tree' ? { name: 'Tree options' } : {});
     await expect(popup).toBeVisible();
@@ -146,3 +158,52 @@ for (const [name, role, filter] of [
     await expect(popup).toHaveCount(0);
   });
 }
+
+for (const [name, filtered] of [
+  ['On this page', false],
+  ['Find a section', true],
+  ['Choose several sections', true],
+  ['Browse section tree', false],
+] as const) {
+  test(`${name}: the last option stays inside a short popup`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 216 });
+    await page.goto('/');
+    const trigger = page.getByRole('combobox', { name, exact: true });
+    await trigger.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await trigger.press('ArrowDown');
+    const controller = filtered ? page.getByRole('searchbox') : trigger;
+    await expect(controller).toBeFocused();
+    await controller.press('End');
+    await expectActiveOptionInView(controller, 'Section 40');
+    await controller.press('Home');
+    await expectActiveOptionInView(controller, 'Section 1');
+    await controller.press('Escape');
+    await expect(trigger).toBeFocused();
+  });
+}
+
+test('a Select in a short dialog reveals the keyboard destination', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 216 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open dialog', exact: true }).press('Enter');
+  const trigger = page.getByRole('combobox', { name: 'Owner role' });
+  await trigger.press('ArrowDown');
+  await trigger.press('End');
+  await expectActiveOptionInView(trigger, 'Researcher');
+});
+
+test('an open MultiSelect keeps the active option visible when the viewport shrinks', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 384, height: 900 });
+  await page.goto('/');
+  const trigger = page.getByRole('combobox', { name: 'Choose several sections' });
+  await trigger.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await trigger.press('ArrowDown');
+  const filter = page.getByRole('searchbox');
+  await filter.press('End');
+  await expectActiveOptionInView(filter, 'Section 40');
+  await page.setViewportSize({ width: 384, height: 310 });
+  await expectActiveOptionInView(filter, 'Section 40');
+  await expect(filter).toBeInViewport({ ratio: 1 });
+});

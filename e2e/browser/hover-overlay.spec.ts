@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 import { expectInsideViewport } from './helpers';
 
@@ -50,10 +50,10 @@ test('hover transit, focus ownership, cancellation and anchored scrolling remain
   await trigger.focus();
   await expect(preview).toBeVisible();
   await expect(trigger).toBeFocused();
-  const axe = await new AxeBuilder({ page })
+  const axe = await new AccessibilityScan({ page })
     .include('[data-fixture="hover-overlay"]')
     .include('#foundation-preview')
-    .withTags(['wcag2a', 'wcag2aa'])
+    .wcag()
     .analyze();
   expect(axe.violations).toEqual([]);
 });

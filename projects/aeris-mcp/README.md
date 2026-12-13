@@ -3,10 +3,10 @@
 Local, read-only Model Context Protocol server for Aeris UI documentation, APIs, examples, design
 tokens, and accessibility guidance.
 
-> Aeris UI and this MCP package are alpha software and are not production ready.
+> Aeris UI and this MCP package are beta software and are not production ready.
 
 The package is available on npm as [`@aeris-ui/mcp`](https://www.npmjs.com/package/@aeris-ui/mcp).
-Use the same exact version as `@aeris-ui/core` during alpha.
+Use the same exact version as `@aeris-ui/core` during beta.
 
 The package runs locally over `stdio`. It does not start an HTTP server, inspect application files,
 modify a workspace, collect telemetry, or require network access at runtime. The matching canonical
@@ -22,7 +22,7 @@ pinned package with `npx`:
   "mcpServers": {
     "aeris": {
       "command": "npx",
-      "args": ["-y", "@aeris-ui/mcp@22.0.0-alpha.15"]
+      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.0"]
     }
   }
 }
@@ -36,7 +36,7 @@ launched by the MCP client and is not part of the application runtime or bundle.
 If the client cannot use `npx`, install the executable globally:
 
 ```bash
-npm install --global @aeris-ui/mcp@22.0.0-alpha.15
+npm install --global @aeris-ui/mcp@22.0.0-beta.0
 ```
 
 Then configure the client to launch the installed executable:

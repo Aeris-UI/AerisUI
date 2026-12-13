@@ -2,7 +2,6 @@
 
 :host {
   --_accent: var(--aeris-primary, #{aeris-fallbacks.$primary});
-  --_on-accent: var(--aeris-on-primary, #{aeris-fallbacks.$on-primary});
   --_height: var(--aeris-progress-bar-height, 0.875rem);
 
   display: grid;
@@ -21,37 +20,30 @@
 
 :host([data-severity='secondary']) {
   --_accent: var(--aeris-surface-3, var(--aeris-border, #efefef));
-  --_on-accent: var(--aeris-text, #111111);
 }
 
 :host([data-severity='success']) {
   --_accent: var(--aeris-success, #6f8a68);
-  --_on-accent: #fff;
 }
 
 :host([data-severity='info']) {
   --_accent: var(--aeris-info, #6b8793);
-  --_on-accent: #fff;
 }
 
 :host([data-severity='warning']) {
   --_accent: var(--aeris-warning, #c38600);
-  --_on-accent: var(--aeris-on-warning, #211600);
 }
 
 :host([data-severity='danger']) {
   --_accent: var(--aeris-danger, #c81e2a);
-  --_on-accent: #fff;
 }
 
 :host([data-severity='neutral']) {
   --_accent: var(--aeris-text-3, #6f7667);
-  --_on-accent: #fff;
 }
 
 :host([data-severity='contrast']) {
   --_accent: var(--aeris-text, #111111);
-  --_on-accent: var(--aeris-surface, #fff);
 }
 
 .aeris-progress-bar__track {
@@ -65,7 +57,7 @@
     color-mix(in srgb, var(--_accent) 14%, var(--aeris-surface-2, #f3f3f3))
   );
   box-shadow: inset 0 0 0 1px
-    var(--aeris-progress-bar-track-border, color-mix(in srgb, var(--_accent) 12%, transparent));
+    var(--aeris-progress-bar-track-border, var(--aeris-track-border, color-mix(in srgb, var(--_accent) 12%, transparent)));
 }
 
 :host([data-rounded='false']) .aeris-progress-bar__track {
@@ -153,11 +145,14 @@
   display: inline-grid;
   place-items: center;
   padding-inline: 0.5rem;
-  color: var(--aeris-progress-bar-value-text, var(--_on-accent));
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  background: var(--aeris-progress-bar-value-background, var(--aeris-surface, #fff));
+  color: var(--aeris-progress-bar-value-text, var(--aeris-text, #111111));
   font-size: var(--aeris-progress-bar-value-font-size, 0.75rem);
   font-weight: var(--aeris-font-weight-bold, 700);
   line-height: 1;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 14%);
 }
 
 :host([data-size='sm']) .aeris-progress-bar__value {

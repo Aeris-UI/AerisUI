@@ -1,8 +1,8 @@
 # Paginator
 
-> Navigate large record sets with page links, row count selection, and controlled state.
+> Responsive page links, localized reports, row count selection, and controlled pagination.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/paginator`
 - Human-readable documentation: [https://aeris-ui.dev/components/paginator](https://aeris-ui.dev/components/paginator)
@@ -41,6 +41,16 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
 | `rows` | `number (model)` | `10` | Number of records shown per page. |
 | `totalRecords` | `number` | `0` | Total number of records available for pagination. |
 | `pageLinkSize` | `number` | `5` | Maximum number of page number buttons shown at once. |
+| `responsive` | `boolean` | `true` | Fits page links to the available container width. Turn off to keep the configured link count and allow wrapping. |
+| `showFirstLastButtons` | `boolean` | `true` | Offer first and last controls when space permits. Previous and next remain available. |
+| `showCurrentPageReport` | `boolean` | `true` | Display the live record range. |
+| `currentPageReportTemplate` | `string` | `{first}–{last} of {totalRecords}` | Report placeholders: {first}, {last}, {totalRecords}, {currentPage} and {totalPages}. Page numbers start at 1. |
+| `rowsPerPageLabelVisibility` | `'auto' &#124; 'always' &#124; 'never'` | `'auto'` | Show the label when it fits, always show it or hide it visually. The accessible name remains. |
+| `firstAriaLabel` | `string` | `'First page'` | Accessible name of the first page button. |
+| `previousAriaLabel` | `string` | `'Previous page'` | Accessible name of the previous page button. |
+| `nextAriaLabel` | `string` | `'Next page'` | Accessible name of the next page button. |
+| `lastAriaLabel` | `string` | `'Last page'` | Accessible name of the last page button. |
+| `pageAriaLabel` | `string` | `'Page {page}'` | Accessible name for each page button. Include {page} for its one-based page number. |
 | `rowsPerPageOptions` | `readonly number[]` | `[]` | Rows-per-page options. When empty, the menu is hidden. |
 | `ariaLabel` | `string` | `'Pagination'` | Accessible name for the paginator navigation landmark. |
 | `rowsPerPageLabel` | `string` | `'Rows per page'` | Visible and accessible label for the rows menu. |
@@ -49,6 +59,8 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
+| `firstChange` | `number` | `-` | Emitted when the starting record index changes. |
+| `rowsChange` | `number` | `-` | Emitted when the selected page size changes. |
 | `page` | `AerisPaginatorPageEvent` | `-` | Emitted when the user changes page or row count. |
 
 ## Interfaces and types
@@ -96,6 +108,7 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -110,7 +123,7 @@ export class PaginatorBasicDemo {
 
 ### Rows per page
 
-Rows-per-page options use the Aeris popup style instead of the browser default select menu.
+The selector fits the widest option and returns to the first page when the page size changes.
 
 #### TS
 
@@ -125,14 +138,15 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
     <div class="paginator-demo">
       <aeris-paginator
         ariaLabel="Rows menu pagination"
-        [totalRecords]="92"
-        [rowsPerPageOptions]="[5, 10, 20, 50]"
+        [totalRecords]="2500"
+        [rowsPerPageOptions]="[10, 25, 50, 100, 1000]"
       />
     </div>
   `,
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -174,10 +188,12 @@ import { AerisPaginator, type AerisPaginatorPageEvent } from '@aeris-ui/core/pag
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo--stack {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.75rem;
     }
 
@@ -200,7 +216,7 @@ export class PaginatorControlledDemo {
 
 ### Page link count
 
-pageLinkSize controls how many numbered page buttons remain visible around the current page.
+Set pageLinkSize to cap the number of links. The current page stays visible even when fewer links fit.
 
 #### TS
 
@@ -224,6 +240,7 @@ import { AerisPaginator } from '@aeris-ui/core/paginator';
   styles: `
     .paginator-demo {
       width: 100%;
+      min-width: 0;
     }
 
     .paginator-demo small {
@@ -236,11 +253,133 @@ export class PaginatorLinksDemo {
 }
 ```
 
+### Responsive layout
+
+Resize the container with the slider. Paginator hides the rows label, moves the report above the controls and reduces the link count as space runs out. The preview stops at the available width.
+
+#### TS
+
+```ts
+import { Component, signal } from '@angular/core';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+import { AerisSlider } from '@aeris-ui/core/slider';
+
+@Component({
+  selector: 'app-paginator-responsive-demo',
+  imports: [AerisPaginator, AerisSlider],
+  templateUrl: './paginator-responsive.demo.html',
+  styleUrl: './paginator-responsive.demo.scss'
+})
+export class PaginatorResponsiveDemo {
+  protected readonly width = signal(375);
+
+  protected resize(value: number | readonly [number, number]): void {
+    if (typeof value === 'number') this.width.set(value);
+  }
+}
+```
+
+#### HTML
+
+```html
+<div class="paginator-demo paginator-demo--stack">
+  <aeris-slider
+    ariaLabel="Container width in pixels"
+    [min]="280"
+    [max]="1024"
+    [step]="5"
+    [value]="width()"
+    (valueChange)="resize($event)"
+    showValue
+    fluid
+  />
+  <div class="paginator-frame" [style.width.px]="width()">
+    <aeris-paginator
+      ariaLabel="Responsive pagination"
+      [first]="735"
+      [rows]="15"
+      [totalRecords]="1500"
+      [rowsPerPageOptions]="[15, 30, 60]"
+    />
+  </div>
+</div>
+```
+
+#### CSS
+
+```css
+.paginator-demo {
+  width: 100%;
+  min-width: 0;
+}
+
+.paginator-demo--stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.paginator-frame {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.paginator-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
+}
+```
+
+### Localization
+
+Translate the report, control labels and page numbers. The rows label still names the selector when the visible text is hidden.
+
+#### TS
+
+```ts
+import { Component } from '@angular/core';
+import { AerisPaginator } from '@aeris-ui/core/paginator';
+
+@Component({
+  selector: 'app-paginator-localization-demo',
+  imports: [AerisPaginator],
+  template: `
+    <div class="paginator-demo" lang="de">
+      <aeris-paginator
+        ariaLabel="Seitennavigation"
+        [totalRecords]="250"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        currentPageReportTemplate="Seite {currentPage} von {totalPages}"
+        firstAriaLabel="Erste Seite"
+        previousAriaLabel="Vorherige Seite"
+        pageAriaLabel="Seite {page}"
+        nextAriaLabel="Nächste Seite"
+        lastAriaLabel="Letzte Seite"
+        rowsPerPageLabel="Zeilen pro Seite"
+      />
+    </div>
+  `,
+  styles: `
+    .paginator-demo {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .paginator-demo small {
+      color: var(--aeris-text-2);
+      font-weight: 600;
+    }
+  `
+})
+export class PaginatorLocalizationDemo {
+}
+```
+
 ## Accessibility
 
 - Paginator is a native nav landmark with a configurable accessible label.
 - Page buttons are native buttons and the active page uses aria-current="page".
-- The current range is announced through polite live text.
+- When visible, the report announces changes through a polite live region.
 - The rows-per-page menu uses listbox semantics and closes when focus leaves the control.
 
 ### Keyboard support
@@ -248,6 +387,7 @@ export class PaginatorLinksDemo {
 | Key | Function |
 | --- | --- |
 | `Tab` | Moves through page controls and the rows menu. |
-| `Enter / Space` | Activates a page button or opens the rows menu trigger. |
-| `ArrowDown` | Opens the rows menu from the trigger. |
-| `Escape` | Closes the rows menu. |
+| `Enter / Space` | Activates a page button, opens the selector or chooses the focused option. |
+| `ArrowDown / ArrowUp` | Opens the rows menu or moves between options. |
+| `Home / End` | Moves to the first or last row count. |
+| `Escape` | Closes the menu without changing the selection and restores trigger focus. |

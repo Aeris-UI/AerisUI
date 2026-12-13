@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { COMPONENT_CATALOG } from '../../projects/docs/src/app/data/component-catalog';
 
 test('ScrollPanel tracks logical horizontal overflow in RTL', async ({ page }) => {
@@ -65,7 +65,7 @@ test('the chart data table works by keyboard on a narrow viewport', async ({ pag
   await expect(
     example.getByRole('region', { name: 'Monthly revenue and target (USD thousands)' }),
   ).toBeFocused();
-  const results = await new AxeBuilder({ page }).include('#chart-data-table details').analyze();
+  const results = await new AccessibilityScan({ page }).include('#chart-data-table details').analyze();
   expect(results.violations).toEqual([]);
   await disclosure.press('Space');
   await expect(table).toHaveCount(0);

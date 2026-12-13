@@ -18,11 +18,18 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { AerisPaginator, type AerisPaginatorPageEvent } from '@aeris-ui/core/paginator';
+import {
+  AerisPaginator,
+  aerisInternalPageStart,
+  aerisInternalPaginatorDefaults,
+  type AerisPaginatorOptions,
+  type AerisPaginatorPageEvent,
+} from '@aeris-ui/core/paginator';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
 import { AerisContextMenu, AerisContextMenuItemTemplate } from '@aeris-ui/core/context-menu';
 import { AerisTooltip } from '@aeris-ui/core/tooltip';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisCellEditor,
   ɵAerisTablePinning,
@@ -45,6 +52,7 @@ import {
   aerisInternalCreateFrameScheduler,
   type AerisAppendTo,
 } from '@aeris-ui/core';
+import { tableMessages } from './aeris-table.messages';
 
 export type AerisTableSize = 'sm' | 'md' | 'lg';
 export type AerisTableSortDirection = 'asc' | 'desc';
@@ -323,8 +331,15 @@ export class AerisTable {
   readonly fluid = input(true, { transform: booleanAttribute });
   readonly responsiveMode = input<AerisTableResponsiveMode>('scroll');
   readonly loading = input(false, { transform: booleanAttribute });
-  readonly loadingMessage = input('Loading data');
-  readonly emptyMessage = input('No records found');
+  protected readonly i18n = ɵaerisMessages('table', tableMessages);
+  readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
+  readonly loadingMessage = this.i18n.text(
+    'loadingMessage',
+    this.loadingMessageOverride,
+    'loading',
+  );
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
   readonly paginator = input(false, { transform: booleanAttribute });
   readonly lazy = input(false, { transform: booleanAttribute });
   readonly rows = model(10);
@@ -332,12 +347,23 @@ export class AerisTable {
   readonly pageLinkSize = input(5);
   readonly rowsPerPageOptions = input<readonly number[]>([]);
   readonly paginatorDropdownAppendTo = input<AerisAppendTo>();
+  readonly paginatorOptions = input<AerisPaginatorOptions>({});
+  protected readonly paginatorSettings = computed(() => ({
+    ...aerisInternalPaginatorDefaults,
+    ...this.paginatorOptions(),
+  }));
   readonly globalFilter = input(false, { transform: booleanAttribute });
   readonly filterValue = model('');
   readonly columnFilter = input(false, { transform: booleanAttribute });
   readonly columnFilters = model<Readonly<Record<string, string>>>({});
-  readonly filterLabel = input('Search');
-  readonly filterPlaceholder = input('Search records');
+  readonly filterLabelOverride = input<string>(undefined, { alias: 'filterLabel' });
+  readonly filterLabel = this.i18n.text('filterLabel', this.filterLabelOverride, 'search');
+  readonly filterPlaceholderOverride = input<string>(undefined, { alias: 'filterPlaceholder' });
+  readonly filterPlaceholder = this.i18n.text(
+    'filterPlaceholder',
+    this.filterPlaceholderOverride,
+    'search',
+  );
   readonly columnFilterPlaceholder = input<AerisTableColumnFilterPlaceholder>('');
   readonly sort = model<AerisTableSort | null>(null);
   readonly selectionMode = input<AerisTableSelectionMode | null>(null);
@@ -354,9 +380,17 @@ export class AerisTable {
   readonly reorderableRows = input(false, { transform: booleanAttribute });
   readonly showRowReorderHandle = input(true, { transform: booleanAttribute });
   readonly rowReorderDisabled = input<AerisTableRowReorderDisabled>(false);
-  readonly rowReorderAriaLabel = input('Reorder row');
-  readonly rowReorderInstructions = input(
-    'Drag, or activate this handle and then a destination handle. Alt plus Arrow Up or Arrow Down also moves the row. Escape cancels.',
+  readonly rowReorderAriaLabelOverride = input<string>(undefined, { alias: 'rowReorderAriaLabel' });
+  readonly rowReorderAriaLabel = this.i18n.text(
+    'rowReorderAriaLabel',
+    this.rowReorderAriaLabelOverride,
+  );
+  readonly rowReorderInstructionsOverride = input<string>(undefined, {
+    alias: 'rowReorderInstructions',
+  });
+  readonly rowReorderInstructions = this.i18n.text(
+    'rowReorderInstructions',
+    this.rowReorderInstructionsOverride,
   );
   readonly minColumnWidth = input(96);
   readonly showOverflowTooltip = input(false, { transform: booleanAttribute });
@@ -367,11 +401,37 @@ export class AerisTable {
   readonly expandableRows = input(false, { transform: booleanAttribute });
   readonly expandedKeys = model<readonly string[]>([]);
   readonly rowNavigation = input(true, { transform: booleanAttribute });
-  readonly selectAllAriaLabel = input('Select all visible rows');
-  readonly rowSelectionAriaLabel = input('Select row');
-  readonly expandRowAriaLabel = input('Expand row');
-  readonly collapseRowAriaLabel = input('Collapse row');
-  readonly paginatorAriaLabel = input('Table pagination');
+  readonly selectAllAriaLabelOverride = input<string>(undefined, { alias: 'selectAllAriaLabel' });
+  readonly selectAllAriaLabel = this.i18n.text(
+    'selectAllAriaLabel',
+    this.selectAllAriaLabelOverride,
+  );
+  readonly rowSelectionAriaLabelOverride = input<string>(undefined, {
+    alias: 'rowSelectionAriaLabel',
+  });
+  readonly rowSelectionAriaLabel = this.i18n.text(
+    'rowSelectionAriaLabel',
+    this.rowSelectionAriaLabelOverride,
+  );
+  readonly expandRowAriaLabelOverride = input<string>(undefined, { alias: 'expandRowAriaLabel' });
+  readonly expandRowAriaLabel = this.i18n.text(
+    'expandRowAriaLabel',
+    this.expandRowAriaLabelOverride,
+    'expand',
+  );
+  readonly collapseRowAriaLabelOverride = input<string>(undefined, {
+    alias: 'collapseRowAriaLabel',
+  });
+  readonly collapseRowAriaLabel = this.i18n.text(
+    'collapseRowAriaLabel',
+    this.collapseRowAriaLabelOverride,
+    'collapse',
+  );
+  readonly paginatorAriaLabelOverride = input<string>(undefined, { alias: 'paginatorAriaLabel' });
+  readonly paginatorAriaLabel = this.i18n.text(
+    'paginatorAriaLabel',
+    this.paginatorAriaLabelOverride,
+  );
   readonly csvSeparator = input(',');
   readonly exportFilename = input('aeris-table.csv');
 
@@ -427,7 +487,7 @@ export class AerisTable {
     const key = context.row[this.rowKeyField()];
     const row =
       key == null
-        ? rows[context.rowIndex - this.first()]
+        ? rows[context.rowIndex - this.pageStart()]
         : rows.find((candidate) => candidate[this.rowKeyField()] === key);
     if (row && this.editableCells().get(this.rowKey(row))?.has(context.column.field)) {
       if (row !== context.row) untracked(() => this.editorContext.set({ ...context, row }));
@@ -435,7 +495,7 @@ export class AerisTable {
     }
     untracked(() => {
       const value = context.editor.value();
-      this.finishCellEdit(false);
+      this.finishCellEdit();
       this.editCancelled.emit({
         originalEvent: new Event('editcancel'),
         row: context.row,
@@ -447,14 +507,6 @@ export class AerisTable {
   protected readonly expansionTemplate = contentChild(AerisTableExpansionTemplate);
   protected readonly emptyTemplate = contentChild(AerisTableEmptyTemplate);
   protected readonly loadingTemplate = contentChild(AerisTableLoadingTemplate);
-  protected readonly editingCell = computed(() => {
-    const context = this.editorContext();
-    return context ? `${this.rowKey(context.row)}:${context.column.field}` : '';
-  });
-  protected readonly editValue = computed(() => {
-    const context = this.editorContext();
-    return context ? context.editor.value() : '';
-  });
   protected readonly draggedRowIndex = signal<number | null>(null);
   protected readonly rowDropIndex = signal<number | null>(null);
   protected readonly rowReorderAnnouncement = signal('');
@@ -478,7 +530,7 @@ export class AerisTable {
       this.rowPinSides().size ||
       this.sort() ||
       this.filterValue().trim() ||
-      this.editingCell() ||
+      this.editorContext() ||
       Object.values(this.columnFilters()).some((value) => value.trim())
     )
       return false;
@@ -524,8 +576,10 @@ export class AerisTable {
       this.compareValues(left[sort.field], right[sort.field], sort.direction),
     );
   });
-  protected readonly pageCount = computed(() =>
-    Math.max(1, Math.ceil(this.filteredSortedRows().length / Math.max(1, this.rows()))),
+  protected readonly pageStart = computed(() =>
+    this.paginator()
+      ? aerisInternalPageStart(this.first(), this.rows(), this.filteredSortedRows().length)
+      : 0,
   );
   protected readonly renderedColumns = computed(() =>
     aerisInternalOrderPinnedColumns(this.columns()),
@@ -546,7 +600,10 @@ export class AerisTable {
   });
   protected readonly pageRows = computed(() => {
     const rows = this.paginator()
-      ? this.filteredSortedRows().slice(this.first(), this.first() + this.rows())
+      ? this.filteredSortedRows().slice(
+          this.pageStart(),
+          this.pageStart() + Math.max(1, this.rows()),
+        )
       : this.filteredSortedRows();
     return aerisInternalOrderPinnedRows(rows, this.rowPinSides(), (row) => this.rowKey(row));
   });
@@ -567,13 +624,6 @@ export class AerisTable {
       !this.allVisibleRowsSelected() &&
       this.pageRows().some((row) => this.selectedKeySet().has(this.rowKey(row))),
   );
-  protected readonly pageReport = computed(() => {
-    const total = this.filteredSortedRows().length;
-    if (total === 0) return '0 of 0';
-    const start = Math.min(this.first() + 1, total);
-    const end = Math.min(this.first() + this.rows(), total);
-    return `${start}-${end} of ${total}`;
-  });
 
   constructor() {
     this.destroyRef.onDestroy(() => {
@@ -601,15 +651,15 @@ export class AerisTable {
         : null;
     this.pickedRow.set(null);
     this.data.set(data);
-    if (restoreFocus) this.restoreRowReorderFocus(restoreFocus);
+    if (restoreFocus) this.restoreFocusAfterRender(restoreFocus);
     this.rowReorderAnnouncement.set(
-      `Row ${fromIndex + 1} moved to position ${toIndex + 1} of ${data.length}.`,
+      this.i18n.format('moved', { from: fromIndex + 1, to: toIndex + 1, total: data.length }),
     );
     this.rowReordered.emit({ originalEvent, row, key, fromIndex, toIndex, data });
     return true;
   }
 
-  private restoreRowReorderFocus(target: HTMLElement): void {
+  private restoreFocusAfterRender(target: HTMLElement): void {
     afterNextRender(
       () => {
         if (target.isConnected) target.focus({ preventScroll: true });
@@ -647,7 +697,7 @@ export class AerisTable {
     event.stopPropagation();
     if (event.key === 'Escape') {
       this.pickedRow.set(null);
-      this.rowReorderAnnouncement.set('Row move cancelled.');
+      this.rowReorderAnnouncement.set(this.i18n.get('moveCancelled'));
       return;
     }
     if (!event.altKey || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
@@ -667,18 +717,16 @@ export class AerisTable {
     if (picked && this.pickedRowKey() !== null) {
       const source = this.data().findIndex((item) => this.rowKey(item) === picked.key);
       this.pickedRow.set(null);
-      if (source === index) this.rowReorderAnnouncement.set('Row move cancelled.');
-      else if (this.moveRow(source, index, event)) this.restoreRowReorderFocus(picked.handle);
-      else this.rowReorderAnnouncement.set('This row cannot move across a fixed row.');
+      if (source === index) this.rowReorderAnnouncement.set(this.i18n.get('moveCancelled'));
+      else if (this.moveRow(source, index, event)) this.restoreFocusAfterRender(picked.handle);
+      else this.rowReorderAnnouncement.set(this.i18n.get('moveBlocked'));
     } else {
       this.pickedRow.set({
         key: this.rowKey(row),
         data: this.data(),
         handle: event.currentTarget as HTMLButtonElement,
       });
-      this.rowReorderAnnouncement.set(
-        `Row ${index + 1} selected to move. Activate a destination row handle, or press Escape to cancel.`,
-      );
+      this.rowReorderAnnouncement.set(this.i18n.format('moveStart', { number: index + 1 }));
     }
   }
 
@@ -752,7 +800,7 @@ export class AerisTable {
       if (next.key !== 'Escape') return;
       next.preventDefault();
       next.stopPropagation();
-      this.rowReorderAnnouncement.set('Row move cancelled.');
+      this.rowReorderAnnouncement.set(this.i18n.get('moveCancelled'));
       cleanup();
     };
     const cleanup = () => {
@@ -787,7 +835,7 @@ export class AerisTable {
   protected displayValue(row: AerisTableData, field: string): string {
     const value = row[field];
     if (value == null) return '';
-    if (value instanceof Date) return value.toLocaleDateString();
+    if (value instanceof Date) return value.toLocaleDateString(this.i18n.locale());
     return String(value);
   }
 
@@ -934,10 +982,6 @@ export class AerisTable {
     return this.expandedKeySet().has(this.rowKey(row));
   }
 
-  protected isContextMenuRow(row: AerisTableData): boolean {
-    return this.contextMenuRowKey() === this.rowKey(row);
-  }
-
   protected contextMenuRowDisabled(row: AerisTableData, rowIndex: number): boolean {
     const disabled = this.contextMenuDisabled();
     return typeof disabled === 'function' ? disabled(row, rowIndex) : disabled;
@@ -965,23 +1009,23 @@ export class AerisTable {
 
   protected sortLabel(column: AerisTableColumn): string {
     const sort = this.sort();
-    if (sort?.field !== column.field) return `Sort by ${column.header}`;
+    if (sort?.field !== column.field) return this.i18n.format('sortBy', { column: column.header });
     return sort.direction === 'asc'
-      ? `Sort ${column.header} descending`
-      : `Clear ${column.header} sorting`;
+      ? this.i18n.format('sortDescending', { column: column.header })
+      : this.i18n.format('clearSort', { column: column.header });
   }
 
   protected toggleRow(row: AerisTableData, originalEvent: Event): void {
     const key = this.rowKey(row);
+    const wasSelected = this.selectedKeySet().has(key);
     const next =
       this.selectionMode() === 'single'
-        ? this.isSelected(row)
+        ? wasSelected
           ? []
           : [key]
-        : this.isSelected(row)
+        : wasSelected
           ? this.selectedKeys().filter((item) => item !== key)
           : [...this.selectedKeys(), key];
-    const wasSelected = this.isSelected(row);
     this.selectedKeys.set(next);
     const event = { originalEvent, keys: next, row };
     this.selectionChanged.emit(event);
@@ -1250,9 +1294,9 @@ export class AerisTable {
   }
 
   private applyFilter(rows: readonly AerisTableData[]): readonly AerisTableData[] {
-    const query = this.filterValue().trim().toLocaleLowerCase();
+    const query = this.filterValue().trim().toLocaleLowerCase(this.i18n.locale());
     const columnFilters = Object.entries(this.columnFilters())
-      .map(([field, value]) => [field, value.trim().toLocaleLowerCase()] as const)
+      .map(([field, value]) => [field, value.trim().toLocaleLowerCase(this.i18n.locale())] as const)
       .filter(([, value]) => value);
     const fields = this.columns()
       .filter((column) => column.filterable !== false)
@@ -1263,12 +1307,12 @@ export class AerisTable {
         !query ||
         fields.some((field) =>
           String(row[field] ?? '')
-            .toLocaleLowerCase()
+            .toLocaleLowerCase(this.i18n.locale())
             .includes(query),
         );
       const matchesColumns = columnFilters.every(([field, value]) =>
         String(row[field] ?? '')
-          .toLocaleLowerCase()
+          .toLocaleLowerCase(this.i18n.locale())
           .includes(value),
       );
       return matchesGlobal && matchesColumns;
@@ -1302,7 +1346,7 @@ export class AerisTable {
     const editor: AerisCellEditor = {
       valid: signal(true),
       originalValue: row[column.field],
-      ariaLabel: 'Edit ' + column.header,
+      ariaLabel: this.i18n.format('editColumn', { column: column.header }),
       value: signal(
         this.editorTemplate() ? row[column.field] : this.displayValue(row, column.field),
       ),
@@ -1320,27 +1364,19 @@ export class AerisTable {
       editor,
       row,
       column,
-      rowIndex: this.first() + this.pageRows().indexOf(row),
+      rowIndex: this.pageStart() + this.pageRows().indexOf(row),
     });
     this.editStarted.emit({
       originalEvent,
       row,
       field: column.field,
-      value: this.editValue(),
+      value: editor.value(),
     });
   }
 
   protected isEditing(row: AerisTableData, field: string): boolean {
-    return this.editingCell() === `${this.rowKey(row)}:${field}`;
-  }
-
-  protected handleEditKeydown(event: KeyboardEvent, row: AerisTableData, field: string): void {
-    if (event.defaultPrevented || event.isComposing) return;
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      event.stopPropagation();
-      this.commitCellEdit(event, row, field);
-    }
+    const context = this.editorContext();
+    return context?.column.field === field && this.rowKey(context.row) === this.rowKey(row);
   }
 
   protected handleCellKeydown(
@@ -1357,24 +1393,18 @@ export class AerisTable {
 
   protected cancelCellEdit(originalEvent: Event, row: AerisTableData, field: string): void {
     if (!this.isEditing(row, field)) return;
-    const value = this.editValue();
-    this.finishCellEdit(
-      !['blur', 'focusout', 'focusin', 'pointerdown', 'dblclick'].includes(originalEvent.type),
-    );
+    const value = this.editorContext()?.editor.value();
+    this.finishCellEdit(originalEvent);
     this.editCancelled.emit({ originalEvent, row, field, value });
   }
 
-  private finishCellEdit(restoreFocus = true): void {
+  private finishCellEdit(event?: Event): void {
+    const restoreFocus =
+      event && !['blur', 'focusout', 'focusin', 'pointerdown', 'dblclick'].includes(event.type);
     const cell = this.returnCell;
     this.returnCell = null;
     this.editorContext.set(null);
-    if (restoreFocus)
-      afterNextRender(
-        () => {
-          if (cell?.isConnected) cell.focus({ preventScroll: true });
-        },
-        { injector: this.injector },
-      );
+    if (restoreFocus && cell) this.restoreFocusAfterRender(cell);
   }
 
   protected commitCellEdit(originalEvent: Event, row: AerisTableData, field: string): void {
@@ -1388,11 +1418,9 @@ export class AerisTable {
       originalEvent,
       row,
       field,
-      value: this.editValue(),
+      value: this.editorContext()?.editor.value(),
     };
-    this.finishCellEdit(
-      !['blur', 'focusout', 'focusin', 'pointerdown', 'dblclick'].includes(originalEvent.type),
-    );
+    this.finishCellEdit(originalEvent);
     this.cellEdited.emit(event);
     this.editCompleted.emit(event);
   }
@@ -1408,7 +1436,7 @@ export class AerisTable {
     if (typeof left === 'number' && typeof right === 'number') {
       return (left - right) * modifier;
     }
-    return String(left ?? '').localeCompare(String(right ?? '')) * modifier;
+    return String(left ?? '').localeCompare(String(right ?? ''), this.i18n.locale()) * modifier;
   }
 
   private emitFilterEvent(originalEvent: Event | null): void {

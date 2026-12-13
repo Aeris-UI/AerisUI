@@ -1,6 +1,6 @@
 # Aeris UI
 
-> Aeris UI 22.0.0-alpha.15 is an accessible, responsive, themeable Angular 22 component library using standalone and signal-based APIs. It is currently alpha software and is not production ready.
+> Aeris UI 22.0.0-beta.0 is an accessible, responsive, themeable Angular 22 component library using standalone and signal-based APIs. It is currently beta software and is not production ready.
 
 Use component secondary entry points and load both global Aeris styles once. Aeris has no required icon library; the documentation uses Lucide only to demonstrate consumer-provided icons. Components are designed and tested to support WCAG 2.2 Level AA, mobile layouts, light and dark themes, RTL, Tailwind CSS, and Bootstrap coexistence; final accessibility conformance depends on the complete application.
 
@@ -27,6 +27,7 @@ Prefer the component Markdown files for focused implementation context, `llms-fu
 - [Theme reference](https://aeris-ui.dev/guides/theme-reference): Look up inheritance, exact colors, tokens, custom scales, and build-time generation.
 - [Design system workflow](https://aeris-ui.dev/guides/design-system): Turn brand decisions into a maintainable Aeris theme and verify them across real components.
 - [Icons](https://aeris-ui.dev/guides/icons): Use any Angular icon library, inline SVG, icon component, or icon font with Aeris.
+- [Internationalization](https://aeris-ui.dev/guides/i18n): Translate visible text and accessible names, format values and switch languages at runtime.
 - [Right-to-left layouts](https://aeris-ui.dev/guides/rtl): Enable RTL globally and keep application styles, overlays, and projected content direction-aware.
 - [Overlay integration](https://aeris-ui.dev/guides/overlays): Choose, position, size, and test dialogs, drawers, menus, popovers, and service-created overlays.
 - [Local MCP server](https://aeris-ui.dev/guides/mcp): Connect AI coding tools to focused, version-matched Aeris documentation through a local read-only server.
@@ -76,7 +77,7 @@ Prefer the component Markdown files for focused implementation context, `llms-fu
 
 - [OrderList](https://aeris-ui.dev/ai/22/components/order-list.md): Reorder a single item collection with accessible selection and templates.
 - [OrganizationChart](https://aeris-ui.dev/ai/22/components/organization-chart.md): Hierarchical team chart with templates, selection, and collapsible branches.
-- [Paginator](https://aeris-ui.dev/ai/22/components/paginator.md): Navigate large record sets with page links, row count selection, and controlled state.
+- [Paginator](https://aeris-ui.dev/ai/22/components/paginator.md): Responsive page links, localized reports, row count selection, and controlled pagination.
 - [PickList](https://aeris-ui.dev/ai/22/components/pick-list.md): Transfer and reorder items across two collections with filtering and drag-and-drop.
 - [Table](https://aeris-ui.dev/ai/22/components/table.md): Tabular data with sorting, filtering, pagination, custom cell editors, row reordering, and row and column pinning.
 - [Timeline](https://aeris-ui.dev/ai/22/components/timeline.md): Chronological event display with responsive orientation, progress, alignment, and templates.
@@ -166,4 +167,4 @@ Prefer the component Markdown files for focused implementation context, `llms-fu
 
 - [JSON Schema](https://aeris-ui.dev/ai/schema/aeris-docs.schema.v1.json): Schema version 1 for the canonical JSON corpus.
 - [Repository](https://github.com/Aeris-UI/AerisUI): Aeris source, tests, documentation, and contribution guidance.
-- [Changelog](https://aeris-ui.dev/guides/changelog): Consumer-visible release history and current alpha work.
+- [Changelog](https://aeris-ui.dev/guides/changelog): Consumer-visible release history and upgrade notes.

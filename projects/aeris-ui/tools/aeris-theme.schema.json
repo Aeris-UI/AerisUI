@@ -112,6 +112,8 @@
         "text3": { "$ref": "#/$defs/cssValue" },
         "border": { "$ref": "#/$defs/cssValue" },
         "borderStrong": { "$ref": "#/$defs/cssValue" },
+        "controlBorder": { "$ref": "#/$defs/cssValue" },
+        "controlBorderEnhanced": { "$ref": "#/$defs/cssValue" },
         "focus": { "$ref": "#/$defs/cssValue" },
         "shadowXs": { "$ref": "#/$defs/cssValue" },
         "shadowSm": { "$ref": "#/$defs/cssValue" },

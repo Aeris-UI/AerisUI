@@ -1,4 +1,12 @@
-export const AERIS_UI_VERSION = '22.0.0-alpha.15';
+export const AERIS_UI_VERSION = '22.0.0-beta.0';
+
+export {
+  AerisI18nService,
+  provideAerisI18n,
+  ɵaerisMessages,
+  type AerisLanguage,
+} from './lib/aeris-i18n';
+export type { AerisMessages, AerisMessageTemplate } from './lib/aeris-messages';
 
 export {
   provideAerisIcons,
@@ -30,6 +38,7 @@ export {
 } from './lib/aeris-select-model';
 
 export {
+  aerisInternalFitOptionPanel as ɵaerisFitOptionPanel,
   aerisInternalOptionPointerMoved as ɵaerisOptionPointerMoved,
   aerisInternalRevealOption as ɵaerisRevealOption,
 } from './lib/aeris-option-visibility';
@@ -56,6 +65,7 @@ export {
   aerisInternalToTwelveHour,
   aerisInternalFromTwelveHour,
   aerisInternalCalendarDayIndex,
+  aerisInternalDayPeriods,
   aerisInternalLocaleFirstDay,
   aerisInternalDaysInMonth,
   aerisInternalResolveDateDraft,

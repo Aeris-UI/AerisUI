@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -161,7 +161,7 @@ test('Sidebar controls collapse, retain group state and expose focused icon labe
   expect(await body.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
   await body.evaluate((element) => (element.scrollTop = element.scrollHeight));
   await expect(groups.getByRole('button', { name: 'Settings' })).toBeVisible();
-  const accessibility = await new AxeBuilder({ page })
+  const accessibility = await new AccessibilityScan({ page })
     .include('#sidebar-groups .preview')
     .analyze();
   expect(accessibility.violations).toEqual([]);
@@ -256,7 +256,7 @@ test('Sidebar uses a single mobile Drawer with trapped focus and restores its to
     .poll(() => closeGlyph.evaluate((element) => getComputedStyle(element).maskImage))
     .toContain('data:image/svg+xml');
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  const accessibility = await new AxeBuilder({ page })
+  const accessibility = await new AccessibilityScan({ page })
     .include(['#sidebar-responsive iframe', '.aeris-drawer__panel'])
     .analyze();
   expect(accessibility.violations).toEqual([]);

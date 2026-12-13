@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test('landing page form validates, saves, and supports keyboard selection', async ({ page }) => {
@@ -70,18 +70,18 @@ test('Design Lab seed edits, explicit tones, automatic resets, and exports share
   const token = (name: string) =>
     root.evaluate((element, property) => element.style.getPropertyValue(property), name);
 
-  await page.getByRole('button', { name: 'Choose Primary seed', exact: true }).click();
+  await page.getByRole('button', { name: /^Choose Primary seed #[a-f0-9]{6}$/i }).click();
   await page.getByRole('textbox', { name: 'HEX value', exact: true }).fill('#2563eb');
   await page.getByRole('button', { name: 'Close color picker', exact: true }).click();
   await expect.poll(() => token('--aeris-primary')).toBe('#2563eb');
 
   await page.getByText('Advanced interaction colors', { exact: true }).click();
-  await primaryRow.getByRole('button', { name: 'Choose Primary Hover color', exact: true }).click();
+  await primaryRow.getByRole('button', { name: /^Choose Primary Hover color #[\da-f]{6}$/i }).click();
   await page.getByRole('textbox', { name: 'HEX value', exact: true }).fill('#1d4ed8');
   await page.getByRole('button', { name: 'Close color picker', exact: true }).click();
   await expect.poll(() => token('--aeris-primary-hover')).toBe('#1d4ed8');
 
-  await page.getByRole('button', { name: 'Choose Primary seed', exact: true }).click();
+  await page.getByRole('button', { name: /^Choose Primary seed #[a-f0-9]{6}$/i }).click();
   await page.getByRole('textbox', { name: 'HEX value', exact: true }).fill('#345678');
   await page.getByRole('button', { name: 'Close color picker', exact: true }).click();
   await expect.poll(() => token('--aeris-primary')).toBe('#345678');
@@ -122,9 +122,9 @@ for (const width of [320, 390, 1280]) {
       expect(
         await viewport.evaluate((element) => element.scrollWidth - element.clientWidth),
       ).toBeLessThanOrEqual(1);
-      const accessibility = await new AxeBuilder({ page })
+      const accessibility = await new AccessibilityScan({ page })
         .include('app-aeris-showcase-gallery')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(accessibility.violations, JSON.stringify(accessibility.violations, null, 2)).toEqual(
         [],
@@ -172,9 +172,9 @@ for (const width of [390, 768, 1280]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       );
-      const results = await new AxeBuilder({ page })
+      const results = await new AccessibilityScan({ page })
         .include('.home-page')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
       await page

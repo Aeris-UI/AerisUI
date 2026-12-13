@@ -168,6 +168,20 @@ export function aerisInternalLocaleFirstDay(locale: string): number {
   }
 }
 
+/** Localized period labels shared by the time controls and the deferred date input. */
+export function aerisInternalDayPeriods(locale: string): Readonly<Record<'AM' | 'PM', string>> {
+  const format = new Intl.DateTimeFormat(locale, {
+    hour: 'numeric',
+    hourCycle: 'h12',
+    timeZone: 'UTC',
+  });
+  const label = (hour: number) =>
+    format
+      .formatToParts(new Date(Date.UTC(2006, 10, 22, hour)))
+      .find((part) => part.type === 'dayPeriod')?.value;
+  return { AM: label(0) ?? 'AM', PM: label(12) ?? 'PM' };
+}
+
 /** Layout metadata only. No Date values, UTC conversion, localized parsing or UI state is inferred. */
 export function aerisInternalDateTimeLayout(
   locale: string,

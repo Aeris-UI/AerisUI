@@ -23,6 +23,90 @@ class PaginatorTestHost {
 }
 
 describe('AerisPaginator', () => {
+  it('localizes visible and accessible text and handles a shrinking record set', async () => {
+    const fixture = TestBed.createComponent(AerisPaginator);
+    const nav = fixture.nativeElement as HTMLElement;
+    const report = () => nav.querySelector('.aeris-paginator__report')?.textContent?.trim();
+    const current = () => nav.querySelector('[aria-current="page"]')?.getAttribute('aria-label');
+    fixture.componentRef.setInput('totalRecords', 10000);
+    fixture.componentRef.setInput('first', 5000);
+    fixture.componentRef.setInput(
+      'currentPageReportTemplate',
+      '{first}–{last} von {totalRecords} · {currentPage}/{totalPages}',
+    );
+    fixture.componentRef.setInput('pageAriaLabel', 'Seite {page}');
+    fixture.componentRef.setInput('firstAriaLabel', 'Erste Seite');
+    fixture.componentRef.setInput('previousAriaLabel', 'Zurück');
+    fixture.componentRef.setInput('nextAriaLabel', 'Weiter');
+    fixture.componentRef.setInput('lastAriaLabel', 'Letzte Seite');
+    await fixture.whenStable();
+    expect(report()).toBe('5001–5010 von 10000 · 501/1000');
+    expect(current()).toBe('Seite 501');
+    expect(
+      Array.from(nav.querySelectorAll('button:not([data-page])'), (button) =>
+        button.getAttribute('aria-label'),
+      ),
+    ).toEqual(['Erste Seite', 'Zurück', 'Weiter', 'Letzte Seite']);
+
+    fixture.componentRef.setInput('totalRecords', 13);
+    await fixture.whenStable();
+    expect(report()).toBe('11–13 von 13 · 2/2');
+    expect(current()).toBe('Seite 2');
+    fixture.componentRef.setInput('totalRecords', 0);
+    await fixture.whenStable();
+    expect(report()).toBe('0–0 von 0 · 1/1');
+    expect(current()).toBe('Seite 1');
+    expect(nav.querySelectorAll('button:disabled')).toHaveLength(4);
+  });
+
+  it('allows a fixed page window without a report, outside arrows or visible rows label', async () => {
+    const fixture = TestBed.createComponent(AerisPaginator);
+    const root = fixture.nativeElement as HTMLElement;
+    for (const option of ['showFirstLastButtons', 'showCurrentPageReport', 'responsive']) {
+      fixture.componentRef.setInput(option, false);
+    }
+    fixture.componentRef.setInput('rowsPerPageLabelVisibility', 'never');
+    fixture.componentRef.setInput('rowsPerPageOptions', [10, 1000]);
+    fixture.componentRef.setInput('pageLinkSize', 4);
+    fixture.componentRef.setInput('totalRecords', 200);
+    await fixture.whenStable();
+    expect(root.querySelectorAll('[data-page]')).toHaveLength(4);
+    expect(root.querySelectorAll('.aeris-paginator__page-icon')).toHaveLength(2);
+    expect(root.querySelector('.aeris-paginator__report')).toBeNull();
+    expect(root.querySelector('.aeris-paginator__label--hidden')?.textContent).toContain(
+      'Rows per page',
+    );
+    expect(
+      root.querySelector('.aeris-paginator__rows-trigger span')?.getAttribute('style'),
+    ).toContain('4ch');
+  });
+
+  it('moves through row options with the keyboard and restores focus on Escape', async () => {
+    const fixture = TestBed.createComponent(PaginatorTestHost);
+    const root = fixture.nativeElement as HTMLElement;
+    await fixture.whenStable();
+    const trigger = root.querySelector<HTMLButtonElement>('.aeris-paginator__rows-trigger');
+    const press = (key: string) =>
+      document.activeElement?.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      );
+    trigger?.focus();
+    press('ArrowDown');
+    await fixture.whenStable();
+    expect(document.activeElement?.getAttribute('aria-selected')).toBe('true');
+    press('End');
+    expect(document.activeElement?.textContent?.trim()).toBe('20');
+    press('ArrowUp');
+    expect(document.activeElement?.textContent?.trim()).toBe('10');
+    press('Home');
+    expect(document.activeElement?.textContent?.trim()).toBe('5');
+    press('Escape');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(trigger);
+    expect(root.querySelector('[role=listbox]')).toBeNull();
+    expect(fixture.componentInstance.lastPage()).toBeNull();
+  });
+
   it('renders first, previous, page links, next, last, and rows menu', async () => {
     const fixture = TestBed.createComponent(PaginatorTestHost);
     await fixture.whenStable();

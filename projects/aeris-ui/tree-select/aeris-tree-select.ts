@@ -20,9 +20,11 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵaerisDisplayInvalid,
   ɵaerisOptionPointerMoved,
+  ɵaerisFitOptionPanel,
   ɵaerisRevealOption,
 } from '@aeris-ui/core';
 import {
@@ -30,6 +32,7 @@ import {
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { treeSelectMessages } from './aeris-tree-select.messages';
 
 export type AerisTreeSelectSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisTreeSelectAppearance = 'outline' | 'filled';
@@ -210,7 +213,9 @@ let treeSelectId = 0;
           (pointercancel)="endPanelPointerInteraction()"
           (click)="endPanelPointerInteraction()"
           class="aeris-tree-select__panel"
+          data-aeris-option-panel
           [aerisInternalAppendTo]="appendTo()"
+          [aerisInternalAppendToFit]="fitOptionPanel"
           [aerisInternalAppendToDismiss]="dismissOverlay"
           [aerisInternalAppendToAnchor]="this.control()?.nativeElement ?? null"
           [aerisInternalAppendToMatchWidth]="true"
@@ -321,8 +326,8 @@ let treeSelectId = 0;
                     type="button"
                     [attr.aria-label]="
                       isExpanded(item.node)
-                        ? 'Collapse ' + item.node.label
-                        : 'Expand ' + item.node.label
+                        ? i18n.format('collapseNode', { label: item.node.label })
+                        : i18n.format('expandNode', { label: item.node.label })
                     "
                     [attr.aria-hidden]="hasChildren(item.node) ? null : true"
                     [attr.tabindex]="-1"
@@ -411,6 +416,7 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
   readonly toggleIconTemplate = input<TemplateRef<void>>();
 
   private panelPointerInteraction = false;
+  protected readonly fitOptionPanel = ɵaerisFitOptionPanel;
   protected readonly dismissOverlay = (): boolean => {
     this.closePanel(true);
     return true;
@@ -421,11 +427,14 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
   readonly inputId = input('');
   readonly name = input('');
   readonly valueSeparator = input(',');
-  readonly placeholder = input('Select item');
+  protected readonly i18n = ɵaerisMessages('treeSelect', treeSelectMessages);
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = this.i18n.text('placeholder', this.placeholderOverride);
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly treeAriaLabel = input('Tree options');
+  readonly treeAriaLabelOverride = input<string>(undefined, { alias: 'treeAriaLabel' });
+  readonly treeAriaLabel = this.i18n.text('treeAriaLabel', this.treeAriaLabelOverride);
   readonly size = input<AerisTreeSelectSize>('md');
   readonly appearance = input<AerisTreeSelectAppearance>('outline');
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -437,16 +446,46 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
   );
   readonly fluid = input(false, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
-  readonly clearButtonAriaLabel = input('Clear selection');
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
   readonly filter = input(false, { transform: booleanAttribute });
   readonly filterValue = model('');
-  readonly filterPlaceholder = input('Search tree');
-  readonly filterAriaLabel = input('Search tree');
-  readonly filterClearAriaLabel = input('Clear search');
+  readonly filterPlaceholderOverride = input<string>(undefined, { alias: 'filterPlaceholder' });
+  readonly filterPlaceholder = this.i18n.text(
+    'filterPlaceholder',
+    this.filterPlaceholderOverride,
+    'search',
+  );
+  readonly filterAriaLabelOverride = input<string>(undefined, { alias: 'filterAriaLabel' });
+  readonly filterAriaLabel = this.i18n.text(
+    'filterAriaLabel',
+    this.filterAriaLabelOverride,
+    'search',
+  );
+  readonly filterClearAriaLabelOverride = input<string>(undefined, {
+    alias: 'filterClearAriaLabel',
+  });
+  readonly filterClearAriaLabel = this.i18n.text(
+    'filterClearAriaLabel',
+    this.filterClearAriaLabelOverride,
+    'clear',
+  );
   readonly resetFilterOnClose = input(true, { transform: booleanAttribute });
   readonly autofocusFilter = input(true, { transform: booleanAttribute });
-  readonly emptyMessage = input('No items available');
-  readonly emptyFilterMessage = input('No matching items');
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly emptyFilterMessageOverride = input<string>(undefined, { alias: 'emptyFilterMessage' });
+  readonly emptyFilterMessage = this.i18n.text(
+    'emptyFilterMessage',
+    this.emptyFilterMessageOverride,
+    'noMatches',
+  );
   readonly panelMaxHeight = input('18rem');
   readonly appendTo = input<AerisAppendTo>();
   readonly viewportMargin = input<number | AerisOverlayCollisionPadding>(8);
@@ -495,7 +534,7 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     if (!selected.length) return '';
     if (this.selectionMode() === 'single') return selected[0]?.label ?? '';
     if (selected.length <= 2) return selected.map((node) => node.label).join(', ');
-    return `${selected.length} items selected`;
+    return this.i18n.format('selectedItemsLabel', { count: selected.length });
   });
   protected readonly serializedValue = computed(() => {
     const value = this.value();
@@ -503,9 +542,9 @@ export class AerisTreeSelectComponent implements ControlValueAccessor {
     return value ?? '';
   });
   protected readonly visibleNodes = computed(() => {
-    const query = this.filterValue().trim().toLocaleLowerCase();
+    const query = this.filterValue().trim().toLocaleLowerCase(this.i18n.locale());
     if (query) {
-      return flattenFiltered(this.nodes(), query);
+      return flattenFiltered(this.nodes(), query, this.i18n.locale());
     }
     return flattenVisible(this.nodes(), this.expandedValues());
   });
@@ -978,13 +1017,14 @@ function flattenVisible(
 function flattenFiltered(
   nodes: readonly AerisTreeNode[],
   query: string,
+  locale: string,
   level = 0,
   parent: AerisTreeNode | null = null,
 ): readonly FlatTreeNode[] {
   const result: FlatTreeNode[] = [];
   for (const node of nodes) {
-    const children = flattenFiltered(node.children ?? [], query, level + 1, node);
-    if (node.label.toLocaleLowerCase().includes(query) || children.length) {
+    const children = flattenFiltered(node.children ?? [], query, locale, level + 1, node);
+    if (node.label.toLocaleLowerCase(locale).includes(query) || children.length) {
       result.push({ node, level, parent }, ...children);
     }
   }

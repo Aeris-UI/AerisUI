@@ -113,7 +113,6 @@
               id="organization-chart-template"
               title="Template"
               description="Custom node content can show richer people cards while Aeris keeps connectors, selection, and collapse behavior."
-              [htmlCode]="templateHtmlCode"
               [cssCode]="templateCssCode"
             >
               <div preview class="chart-demo">
@@ -130,7 +129,7 @@
                         class="person-card__avatar"
                         size="sm"
                         [label]="initials($any(node).data?.name)"
-                        [ariaLabel]="$any(node).data?.name ?? 'Team member'"
+                        decorative
                       />
                       <span>
                         <strong>{{ $any(node).data?.name }}</strong>
@@ -140,6 +139,30 @@
                   </ng-template>
                 </aeris-organization-chart>
               </div>
+              <pre code><code ngNonBindable>&lt;div class="chart-demo"&gt;
+  &lt;aeris-organization-chart
+    class="people-chart"
+    ariaLabel="Template organization chart"
+    selectionMode="single"
+    [value]="chart"
+    [(selectionKeys)]="selectedSingle"
+  &gt;
+    &lt;ng-template aerisOrganizationChartNode let-node&gt;
+      &lt;span class="person-card"&gt;
+        &lt;aeris-avatar
+          class="person-card__avatar"
+          size="sm"
+          [label]="initials($any(node).data?.name)"
+          decorative
+        /&gt;
+        &lt;span&gt;
+          &lt;strong&gt;&#123;&#123; $any(node).data?.name &#125;&#125;&lt;/strong&gt;
+          &lt;small&gt;&#123;&#123; $any(node).data?.role &#125;&#125;&lt;/small&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/ng-template&gt;
+  &lt;/aeris-organization-chart&gt;
+&lt;/div&gt;</code></pre>
             </app-form-demo>
 
             <app-form-demo

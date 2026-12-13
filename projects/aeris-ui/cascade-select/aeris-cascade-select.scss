@@ -58,7 +58,7 @@
   align-items: center;
   gap: calc(var(--aeris-cascade-select-density-gap) + 0.25rem);
   padding: 0 2.75rem 0 var(--aeris-cascade-select-padding);
-  border: 1px solid var(--aeris-cascade-select-border, var(--aeris-border, #efefef));
+  border: 1px solid var(--aeris-cascade-select-border, var(--aeris-control-border, #efefef));
   border-radius: var(
     --aeris-cascade-select-radius,
     var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem))
@@ -81,7 +81,7 @@
 }
 
 .aeris-cascade-select[data-appearance='filled'] .aeris-cascade-select__trigger {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-cascade-select-filled-background, var(--aeris-surface-2, #f3f3f3));
 }
 

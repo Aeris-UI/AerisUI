@@ -868,11 +868,16 @@
           <ng-template appReferenceHeader="Key" />
           <ng-template appReferenceHeader="Function" />
           <ng-container appReferenceRow>
+            <ng-template appReferenceCell><kbd>Tab</kbd> / <kbd>Shift + Tab</kbd></ng-template>
+            <ng-template appReferenceCell>Closes the menu and continues tab navigation.</ng-template>
+          </ng-container>
+          <ng-container appReferenceRow>
             <ng-template appReferenceCell
               ><span><kbd>Enter</kbd> / <kbd>Space</kbd></span></ng-template
             ><ng-template appReferenceCell
               ><span
-                >Opens or closes the focused trigger and activates a focused action.</span
+                >Opens at the first enabled action, closes an open trigger, or activates a focused
+                action.</span
               ></ng-template
             >
           </ng-container>

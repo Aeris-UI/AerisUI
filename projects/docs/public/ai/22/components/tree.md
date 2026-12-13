@@ -2,7 +2,7 @@
 
 > Hierarchical data navigation with controlled expansion, selection, filtering, lazy loading, and drag-drop reordering.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/tree`
 - Human-readable documentation: [https://aeris-ui.dev/components/tree](https://aeris-ui.dev/components/tree)
@@ -260,7 +260,7 @@ interface FileDetails {
   imports: [AerisButton, AerisTreeModule],
   template: `
     <div class="tree-demo tree-demo--stack">
-      <div class="tree-controls" aria-label="Tree expansion controls">
+      <div class="tree-controls" role="group" aria-label="Tree expansion controls">
         <button aerisButton type="button" (click)="expandControlled()">Expand all</button>
         <button aerisButton type="button" (click)="collapseControlled()">Collapse all</button>
       </div>
@@ -1084,7 +1084,7 @@ This documentation example supplies Lucide icons through node data. Any icon com
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { AerisTreeModule } from '@aeris-ui/core/tree';
+import { AerisTreeModule, type AerisTreeNode } from '@aeris-ui/core/tree';
 import { LucideDynamicIcon, LucideFileText, LucideFolder, LucideImage, type LucideIconInput } from '@lucide/angular';
 
 interface FileDetails {
@@ -1100,6 +1100,71 @@ interface FileDetails {
   styleUrl: './tree-template.demo.scss'
 })
 export class TreeTemplateDemo {
+  private createFiles(): readonly AerisTreeNode<FileDetails>[] {
+      return [
+        {
+          key: 'workspace',
+          label: 'Aeris workspace',
+          data: { type: 'folder', detail: 'Project root', icon: LucideFolder },
+          children: [
+            {
+              key: 'source',
+              label: 'Source',
+              data: { type: 'folder', detail: 'Application code', icon: LucideFolder },
+              children: [
+                {
+                  key: 'button',
+                  label: 'button.ts',
+                  leaf: true,
+                  data: { type: 'typescript', detail: '4 KB', icon: LucideFileText },
+                },
+                {
+                  key: 'tokens',
+                  label: 'tokens.scss',
+                  leaf: true,
+                  data: { type: 'document', detail: '8 KB', icon: LucideFileText },
+                },
+              ],
+            },
+            {
+              key: 'assets',
+              label: 'Assets',
+              data: { type: 'folder', detail: 'Brand media', icon: LucideFolder },
+              children: [
+                {
+                  key: 'logo',
+                  label: 'logo.svg',
+                  leaf: true,
+                  data: { type: 'image', detail: '12 KB', icon: LucideImage },
+                },
+                {
+                  key: 'cover',
+                  label: 'cover.webp',
+                  leaf: true,
+                  data: { type: 'image', detail: '84 KB', icon: LucideImage },
+                },
+              ],
+            },
+            {
+              key: 'readme',
+              label: 'README.md',
+              leaf: true,
+              data: { type: 'document', detail: '12 KB', icon: LucideFileText },
+            },
+          ],
+        },
+        {
+          key: 'archive',
+          label: 'Archive',
+          disabled: true,
+          leaf: true,
+          data: { type: 'folder', detail: 'Read only', icon: LucideFolder },
+        },
+      ];
+    }
+
+
+
   protected readonly files = this.createFiles();
   protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);
 }
@@ -1108,22 +1173,26 @@ export class TreeTemplateDemo {
 #### HTML
 
 ```html
-<aeris-tree
-  ariaLabel="Project files with details"
-  [value]="files"
-  [(expandedKeys)]="basicExpanded"
->
-  <ng-template aerisTreeNode let-node let-leaf="leaf">
-    <span class="file-node">
-      <svg [lucideIcon]="$any(node).data.icon"></svg>
-      <span>
-        <strong>{{ $any(node).label }}</strong>
-        <small>{{ $any(node).data.detail }}</small>
+<div class="tree-demo">
+  <aeris-tree
+    ariaLabel="Project files with details"
+    [value]="files"
+    [(expandedKeys)]="basicExpanded"
+  >
+    <ng-template aerisTreeNode let-node let-leaf="leaf">
+      <span class="file-node">
+        <svg [lucideIcon]="$any(node).data.icon"></svg>
+        <span>
+          <strong>{{ $any(node).label }}</strong>
+          <small>{{ $any(node).data.detail }}</small>
+        </span>
+        @if (leaf) {
+          <span class="file-node__type">{{ $any(node).data.type }}</span>
+        }
       </span>
-      @if (leaf) { <span class="file-node__type">{{ $any(node).data.type }}</span> }
-    </span>
-  </ng-template>
-</aeris-tree>
+    </ng-template>
+  </aeris-tree>
+</div>
 ```
 
 #### CSS
@@ -1134,6 +1203,17 @@ svg:where([lucideIcon]) {
   height: var(--aeris-icon-size, 1rem);
   flex-shrink: 0;
   stroke-width: 2;
+}
+
+.tree-demo {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.tree-demo small {
+  color: var(--aeris-text-2);
+  font-weight: 600;
 }
 
 .file-node {

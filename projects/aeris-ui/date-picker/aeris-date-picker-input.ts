@@ -15,7 +15,9 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import {
+  ɵaerisMessages,
   ɵaerisDisplayInvalid,
+  aerisInternalDayPeriods,
   aerisInternalDaysInMonth,
   aerisInternalFromTwelveHour,
   aerisInternalToTwelveHour,
@@ -27,7 +29,6 @@ import {
   datePickerInputLayout,
   datePickerInputPaste,
   datePickerInputPeriod,
-  datePickerInputPeriods,
   resolveDatePickerInput,
   type DatePickerInputRules,
 } from './aeris-date-picker-input.utils';
@@ -36,6 +37,7 @@ import type {
   AerisDatePickerInputGranularity,
   AerisDatePickerInputSegment,
 } from './aeris-date-picker-input.utils';
+import { datePickerInputMessages } from './aeris-date-picker-input.messages';
 
 let fieldId = 0;
 @Component({
@@ -52,7 +54,8 @@ let fieldId = 0;
 export class ɵAerisDatePickerInput {
   readonly value = model<string | null>(null);
   readonly inputId = input('');
-  readonly locale = input('en-US');
+  readonly localeOverride = input<string>(undefined, { alias: 'locale' });
+  readonly locale = computed(() => this.localeOverride() ?? this.i18n.locale());
   readonly granularity = input<AerisDatePickerInputGranularity>('day');
   readonly mode = input<'date' | 'time' | 'dateTime'>('date');
   readonly hourCycle = input<'12' | '24'>('24');
@@ -70,7 +73,9 @@ export class ɵAerisDatePickerInput {
   readonly required = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly touched = input<boolean | null>(null);
-  readonly ariaLabel = input('Date');
+  protected readonly i18n = ɵaerisMessages('datePickerInput', datePickerInputMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
   readonly edited = output<AerisDatePickerInputEditEvent>();
@@ -141,7 +146,7 @@ export class ɵAerisDatePickerInput {
       Boolean(this.validationError() && (this.touched() ?? this.interacted())),
   );
   private readonly digits = computed(() => datePickerInputDigits(this.locale()));
-  private readonly periods = computed(() => datePickerInputPeriods(this.locale()));
+  private readonly periods = computed(() => aerisInternalDayPeriods(this.locale()));
   private readonly layout = computed(() =>
     datePickerInputLayout(this.locale(), this.granularity(), {
       mode: this.mode(),
@@ -241,7 +246,7 @@ export class ɵAerisDatePickerInput {
       if (this.browser)
         inputs.forEach((element, index) =>
           element.nativeElement.setCustomValidity(
-            index === 0 && error && !this.effectiveDisabled() ? `Date ${error}.` : '',
+            index === 0 && error && !this.effectiveDisabled() ? this.i18n.get(error) : '',
           ),
         );
     });

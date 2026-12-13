@@ -9,6 +9,7 @@ export type AerisInstallStrategy = 'runtime' | 'build-time';
 export interface AerisNgAddSchema {
   readonly project?: string;
   readonly config?: string;
+  readonly features?: string;
   readonly preset?: AerisThemePresetName;
   readonly surface?: string;
   readonly primary?: string;
@@ -21,7 +22,9 @@ export interface AerisNgAddSchema {
   readonly defaultMode?: AerisGeneratedThemeMode;
   readonly strategy?: AerisInstallStrategy;
   readonly persistMode?: boolean;
-  readonly direction?: 'ltr' | 'rtl';
+  readonly direction?: 'inherit' | 'ltr' | 'rtl';
+  readonly controlContrast?: 'system' | 'standard' | 'enhanced';
+  readonly brand?: string;
   readonly skipPrompts?: boolean;
   readonly force?: boolean;
 }

@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   PLATFORM_ID,
@@ -23,6 +23,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { tabsMessages } from './aeris-tabs.messages';
 
 export type AerisTabsOrientation = 'horizontal' | 'vertical';
 export type AerisTabsActivationMode = 'automatic' | 'manual';
@@ -140,7 +141,7 @@ export class AerisTabPanel {
         <button
           class="aeris-tabs__scroll aeris-tabs__scroll--previous"
           type="button"
-          aria-label="Scroll tabs backward"
+          [attr.aria-label]="i18n.get('backward')"
           [disabled]="!canScrollPrevious()"
           (click)="scrollTabs(-1)"
         >
@@ -207,7 +208,7 @@ export class AerisTabPanel {
         <button
           class="aeris-tabs__scroll aeris-tabs__scroll--next"
           type="button"
-          aria-label="Scroll tabs forward"
+          [attr.aria-label]="i18n.get('forward')"
           [disabled]="!canScrollNext()"
           (click)="scrollTabs(1)"
         >
@@ -248,6 +249,7 @@ export class AerisTabPanel {
   },
 })
 export class AerisTabs {
+  protected readonly i18n = ɵaerisMessages('tabs', tabsMessages);
   readonly previousIconTemplate = input<TemplateRef<void>>();
   readonly nextIconTemplate = input<TemplateRef<void>>();
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

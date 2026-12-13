@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ApplicationRef,
@@ -34,6 +35,7 @@ import {
 } from '@aeris-ui/core/dialog';
 import { AerisButtonDirective, type AerisButtonSeverity } from '@aeris-ui/core/button';
 import type { AerisAppendTo } from '@aeris-ui/core';
+import { confirmDialogMessages } from './aeris-confirm-dialog.messages';
 
 export type AerisConfirmDialogSeverity =
   'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral';
@@ -293,6 +295,7 @@ export class AerisConfirmDialogRef<TData = unknown> {
 
 @Service()
 export class AerisConfirmDialogService {
+  private readonly i18n = ɵaerisMessages('confirmDialog', confirmDialogMessages);
   private readonly appRef = inject(ApplicationRef);
   private readonly document = inject(DOCUMENT);
   private readonly environmentInjector = inject(EnvironmentInjector);
@@ -415,22 +418,33 @@ export class AerisConfirmDialogService {
   private resolveConfig<TData>(
     config: AerisConfirmDialogConfig<TData>,
   ): AerisConfirmDialogResolvedConfig<TData> {
+    const i18n = this.i18n;
     return {
       key: config.key ?? '',
       appendTo: config.appendTo,
-      header: config.header ?? 'Confirm action',
+      get header() {
+        return config.header ?? i18n.get('header');
+      },
       message: config.message ?? '',
       data: config.data,
       icon: config.icon ?? 'question',
       severity: config.severity ?? 'primary',
-      acceptLabel: config.acceptLabel ?? 'Confirm',
-      rejectLabel: config.rejectLabel ?? 'Cancel',
+      get acceptLabel() {
+        return config.acceptLabel ?? i18n.get('acceptLabel', 'confirm');
+      },
+      get rejectLabel() {
+        return config.rejectLabel ?? i18n.get('rejectLabel', 'cancel');
+      },
       acceptVisible: config.acceptVisible ?? true,
       rejectVisible: config.rejectVisible ?? true,
       acceptDisabled: config.acceptDisabled ?? false,
       rejectDisabled: config.rejectDisabled ?? false,
-      acceptAriaLabel: config.acceptAriaLabel ?? config.acceptLabel ?? 'Confirm',
-      rejectAriaLabel: config.rejectAriaLabel ?? config.rejectLabel ?? 'Cancel',
+      get acceptAriaLabel() {
+        return config.acceptAriaLabel ?? this.acceptLabel;
+      },
+      get rejectAriaLabel() {
+        return config.rejectAriaLabel ?? this.rejectLabel;
+      },
       defaultFocus: config.defaultFocus ?? 'accept',
       modal: config.modal ?? true,
       backdrop: config.backdrop ?? true,
@@ -450,7 +464,9 @@ export class AerisConfirmDialogService {
       maxWidth: config.maxWidth ?? '',
       mobileWidth: config.mobileWidth ?? '',
       closeIconTemplate: config.closeIconTemplate,
-      closeAriaLabel: config.closeAriaLabel ?? 'Close confirmation dialog',
+      get closeAriaLabel() {
+        return config.closeAriaLabel ?? i18n.get('closeAriaLabel', 'close');
+      },
       ariaLabel: config.ariaLabel ?? '',
       ariaLabelledBy: config.ariaLabelledBy ?? '',
       ariaDescribedBy: config.ariaDescribedBy ?? '',
@@ -716,13 +732,17 @@ export class AerisConfirmDialog {
 
   readonly key = input('');
   readonly appendTo = input<AerisAppendTo>();
-  readonly header = input('Confirm action');
+  protected readonly i18n = ɵaerisMessages('confirmDialog', confirmDialogMessages);
+  readonly headerOverride = input<string>(undefined, { alias: 'header' });
+  readonly header = this.i18n.text('header', this.headerOverride);
   readonly message = input('');
   readonly data = input<unknown>();
   readonly icon = input<AerisConfirmDialogIcon>('question');
   readonly severity = input<AerisConfirmDialogSeverity>('primary');
-  readonly acceptLabel = input('Confirm');
-  readonly rejectLabel = input('Cancel');
+  readonly acceptLabelOverride = input<string>(undefined, { alias: 'acceptLabel' });
+  readonly acceptLabel = this.i18n.text('acceptLabel', this.acceptLabelOverride, 'confirm');
+  readonly rejectLabelOverride = input<string>(undefined, { alias: 'rejectLabel' });
+  readonly rejectLabel = this.i18n.text('rejectLabel', this.rejectLabelOverride, 'cancel');
   readonly acceptVisible = input(true, { transform: booleanAttribute });
   readonly rejectVisible = input(true, { transform: booleanAttribute });
   readonly acceptDisabled = input(false, { transform: booleanAttribute });
@@ -748,7 +768,8 @@ export class AerisConfirmDialog {
   readonly maxWidth = input('');
   readonly mobileWidth = input('');
   readonly closeIconTemplate = input<TemplateRef<AerisDialogTemplateContext>>();
-  readonly closeAriaLabel = input('Close confirmation dialog');
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
   readonly ariaLabel = input('');
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');

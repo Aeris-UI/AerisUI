@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -123,7 +123,7 @@ for (const direction of ['ltr', 'rtl']) {
         await expect(input).toHaveValue('日本語\nLine two\nLine three');
       }
       expect(
-        (await new AxeBuilder({ page }).include(`${field.demo} .preview`).analyze()).violations,
+        (await new AccessibilityScan({ page }).include(`${field.demo} .preview`).analyze()).violations,
       ).toEqual([]);
     });
   }

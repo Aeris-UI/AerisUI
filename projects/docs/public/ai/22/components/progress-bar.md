@@ -2,7 +2,7 @@
 
 > Process indicator with determinate, indeterminate, formatted, severity, and stepped progress states.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/progress-bar`
 - Human-readable documentation: [https://aeris-ui.dev/components/progress-bar](https://aeris-ui.dev/components/progress-bar)
@@ -111,7 +111,8 @@ interface AerisProgressBarStepContext {
 | `--aeris-progress-bar-track` | `CSS custom property` | `accent surface mix` | Track background. |
 | `--aeris-progress-bar-fill` | `CSS custom property` | `severity accent` | Filled progress color. |
 | `--aeris-progress-bar-radius` | `CSS custom property` | `999px` | Rounded track radius. |
-| `--aeris-progress-bar-value-text` | `CSS custom property` | `severity contrast` | Visible value text color. |
+| `--aeris-progress-bar-value-text` | `CSS custom property` | `--aeris-text` | Visible value text color. |
+| `--aeris-progress-bar-value-background` | `CSS custom property` | `--aeris-surface` | Background behind the value across the fill and track. |
 | `--aeris-progress-bar-value-font-size` | `CSS custom property` | `0.75rem` | Visible value text size. |
 | `--aeris-progress-bar-step-marker-size` | `CSS custom property` | `0.75rem` | Step marker size. |
 | `--aeris-progress-bar-step-text` | `CSS custom property` | `var(--aeris-text-3)` | Incomplete step text. |

@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -15,6 +15,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { chipMessages } from './aeris-chip.messages';
 
 export type AerisChipSize = 'sm' | 'md' | 'lg';
 export type AerisChipVariant = 'soft' | 'outline';
@@ -92,7 +93,7 @@ export class AerisChipRemoveIconTemplate {
           (keydown)="handleRemoveKeydown($event)"
         >
           @if (resolvedRemoveLabelledBy()) {
-            <span [id]="removeLabelId" hidden>Remove</span>
+            <span [id]="removeLabelId" hidden>{{ removeText() }}</span>
           }
           @if (removeIconTemplate(); as template) {
             <ng-container
@@ -128,6 +129,8 @@ export class AerisChipRemoveIconTemplate {
   },
 })
 export class AerisChip {
+  private readonly i18n = ɵaerisMessages('chip', chipMessages);
+  protected readonly removeText = this.i18n.text('remove', undefined, 'remove');
   readonly label = input('');
   readonly imageSrc = input('');
   readonly imageAlt = input('');
@@ -160,7 +163,12 @@ export class AerisChip {
   );
   protected readonly resolvedRemoveAriaLabel = computed(() => {
     const name = this.label().trim() || this.ariaLabel().trim();
-    return this.removeAriaLabel().trim() || (name ? `Remove ${name}` : 'Remove chip');
+    return (
+      this.removeAriaLabel().trim() ||
+      (name
+        ? this.i18n.format('removeItem', { action: this.removeText(), name })
+        : this.i18n.get('removeChip', 'remove'))
+    );
   });
   protected readonly resolvedRemoveLabelledBy = computed(() =>
     !this.removeAriaLabel().trim() &&

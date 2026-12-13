@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import {
   Component,
   DestroyRef,
@@ -21,6 +21,7 @@ import {
   plainAerisCode,
   supportsAerisCodeLanguage,
 } from './aeris-code-highlight';
+import { codeBlockMessages } from './aeris-code-block.messages';
 
 export type AerisCodeLanguage =
   'html' | 'typescript' | 'javascript' | 'css' | 'scss' | 'json' | 'shell' | 'text';
@@ -64,15 +65,25 @@ export class AerisCodeBlock {
   readonly maxHeight = input<string | null>(null);
   readonly tabSize = input(2);
   readonly copyable = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Code example');
-  readonly copyLabel = input('Copy');
-  readonly copiedLabel = input('Copied');
-  readonly copyAriaLabel = input('Copy code');
-  readonly copiedMessage = input('Code copied to clipboard.');
-  readonly copyErrorMessage = input('Unable to copy code. Select the code and copy it manually.');
-  readonly sourceTabsLabel = input('Code source');
-  readonly scrollHint = input('Swipe sideways for long lines');
-  readonly scrollDescription = input('Scroll horizontally to view long lines.');
+  protected readonly i18n = ɵaerisMessages('codeBlock', codeBlockMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly copyLabelOverride = input<string>(undefined, { alias: 'copyLabel' });
+  readonly copyLabel = this.i18n.text('copyLabel', this.copyLabelOverride);
+  readonly copiedLabelOverride = input<string>(undefined, { alias: 'copiedLabel' });
+  readonly copiedLabel = this.i18n.text('copiedLabel', this.copiedLabelOverride);
+  readonly copyAriaLabelOverride = input<string>(undefined, { alias: 'copyAriaLabel' });
+  readonly copyAriaLabel = this.i18n.text('copyAriaLabel', this.copyAriaLabelOverride);
+  readonly copiedMessageOverride = input<string>(undefined, { alias: 'copiedMessage' });
+  readonly copiedMessage = this.i18n.text('copiedMessage', this.copiedMessageOverride);
+  readonly copyErrorMessageOverride = input<string>(undefined, { alias: 'copyErrorMessage' });
+  readonly copyErrorMessage = this.i18n.text('copyErrorMessage', this.copyErrorMessageOverride);
+  readonly sourceTabsLabelOverride = input<string>(undefined, { alias: 'sourceTabsLabel' });
+  readonly sourceTabsLabel = this.i18n.text('sourceTabsLabel', this.sourceTabsLabelOverride);
+  readonly scrollHintOverride = input<string>(undefined, { alias: 'scrollHint' });
+  readonly scrollHint = this.i18n.text('scrollHint', this.scrollHintOverride);
+  readonly scrollDescriptionOverride = input<string>(undefined, { alias: 'scrollDescription' });
+  readonly scrollDescription = this.i18n.text('scrollDescription', this.scrollDescriptionOverride);
   readonly copied = output<AerisCodeCopyEvent>();
   readonly copyError = output<unknown>();
   readonly highlightError = output<unknown>();

@@ -12,9 +12,10 @@ import {
   viewChildren,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵaerisDisplayInvalid } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵaerisDisplayInvalid } from '@aeris-ui/core';
 
 import { alignSliderValue, normalizeSliderRange, sliderPercentage } from './aeris-slider.utils';
+import { sliderMessages } from './aeris-slider.messages';
 
 export type AerisSliderSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisSliderOrientation = 'horizontal' | 'vertical';
@@ -220,11 +221,15 @@ export class AerisSlider implements ControlValueAccessor {
   readonly size = input<AerisSliderSize>('md');
   readonly name = input('');
   readonly inputId = input('');
-  readonly ariaLabel = input('Value');
+  protected readonly i18n = ɵaerisMessages('slider', sliderMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
-  readonly lowerAriaLabel = input('Minimum value');
-  readonly upperAriaLabel = input('Maximum value');
+  readonly lowerAriaLabelOverride = input<string>(undefined, { alias: 'lowerAriaLabel' });
+  readonly lowerAriaLabel = this.i18n.text('lowerAriaLabel', this.lowerAriaLabelOverride);
+  readonly upperAriaLabelOverride = input<string>(undefined, { alias: 'upperAriaLabel' });
+  readonly upperAriaLabel = this.i18n.text('upperAriaLabel', this.upperAriaLabelOverride);
   readonly lowerAriaLabelledby = input('');
   readonly upperAriaLabelledby = input('');
   readonly valueText = input<((value: number) => string) | null>(null);
@@ -370,7 +375,7 @@ export class AerisSlider implements ControlValueAccessor {
   }
 
   protected formatValue(value: number): string {
-    return this.valueText()?.(value) ?? String(value);
+    return this.valueText()?.(value) ?? this.i18n.number(value);
   }
 
   protected handleTrackPointerDown(event: PointerEvent): void {

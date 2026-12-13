@@ -21,6 +21,7 @@
   color: var(--aeris-text, #111);
 }
 .aeris-chip-group__choice {
+  min-block-size: 24px;
   display: block;
   max-inline-size: 100%;
   padding: 0;

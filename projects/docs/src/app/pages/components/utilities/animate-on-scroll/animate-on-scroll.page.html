@@ -30,7 +30,7 @@
               [cssCode]="basicCssCode"
             >
               <div preview>
-                <div class="reveal-story" tabindex="0" aria-label="Scrollable animation showcase">
+                <div class="reveal-story" role="region" tabindex="0" aria-label="Scrollable animation showcase">
                   <header class="story-hero">
                     <span>Aeris motion</span>
                     <h3>Interfaces with a sense of arrival.</h3>
@@ -112,7 +112,12 @@
                 </div>
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
-  &lt;div class="reveal-story" tabindex="0" aria-label="Scrollable animation showcase"&gt;
+  &lt;div
+    class="reveal-story"
+    role="region"
+    tabindex="0"
+    aria-label="Scrollable animation showcase"
+  &gt;
     &lt;header class="story-hero"&gt;
       &lt;span&gt;Aeris motion&lt;/span&gt;
       &lt;h3&gt;Interfaces with a sense of arrival.&lt;/h3&gt;
@@ -253,6 +258,7 @@
                 <div class="replay-demo">
                   <div
                     class="replay-viewport"
+                    role="region"
                     tabindex="0"
                     aria-label="Scrollable animation example"
                   >
@@ -273,7 +279,12 @@
               </div>
               <pre code><code ngNonBindable>&lt;div&gt;
   &lt;div class="replay-demo"&gt;
-    &lt;div class="replay-viewport" tabindex="0" aria-label="Scrollable animation example"&gt;
+    &lt;div
+      class="replay-viewport"
+      role="region"
+      tabindex="0"
+      aria-label="Scrollable animation example"
+    &gt;
       &lt;div class="replay-spacer"&gt;Scroll down&lt;/div&gt;
       &lt;article
         class="replay-card"

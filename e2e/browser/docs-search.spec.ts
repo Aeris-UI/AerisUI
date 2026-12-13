@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -96,9 +96,9 @@ for (const mode of ['light', 'dark']) {
     await expect(dialog.locator('.docs-command__result-icon svg')).toHaveCSS('width', '16px');
     expect(
       (
-        await new AxeBuilder({ page })
+        await new AccessibilityScan({ page })
           .include('[role="dialog"]')
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+          .wcag()
           .analyze()
       ).violations,
     ).toEqual([]);

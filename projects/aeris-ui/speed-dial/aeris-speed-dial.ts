@@ -2,7 +2,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ElementRef,
+  Injector,
   TemplateRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -14,7 +16,13 @@ import {
   output,
   viewChildren,
 } from '@angular/core';
-import { ɵAerisIcon, ɵregisterAerisOverlay, ɵunregisterAerisOverlay } from '@aeris-ui/core';
+import {
+  ɵaerisMessages,
+  ɵAerisIcon,
+  ɵregisterAerisOverlay,
+  ɵunregisterAerisOverlay,
+} from '@aeris-ui/core';
+import { speedDialMessages } from './aeris-speed-dial.messages';
 
 export type AerisSpeedDialDirection =
   'up' | 'down' | 'left' | 'right' | 'up-left' | 'up-right' | 'down-left' | 'down-right';
@@ -95,7 +103,7 @@ let speedDialId = 0;
         [attr.data-backdrop-blur]="backdropBlur() || null"
         [style.--aeris-speed-dial-backdrop-blur]="backdropBlurAmount() || null"
         tabindex="-1"
-        aria-label="Close action menu"
+        [attr.aria-label]="i18n.get('close', 'close')"
         (click)="hide($event)"
       ></button>
     }
@@ -114,6 +122,7 @@ let speedDialId = 0;
         @for (positioned of positionedItems(); track positioned.id) {
           <li
             class="aeris-speed-dial__item"
+            role="none"
             [attr.data-visible]="visible() || null"
             [style.--aeris-speed-dial-delay]="positioned.delay"
             [style.--aeris-speed-dial-index]="positioned.index"
@@ -267,9 +276,11 @@ export class AerisSpeedDial<T = unknown> {
     });
   }
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
   private readonly generatedId = `aeris-speed-dial-${++speedDialId}`;
   private readonly actions = viewChildren<ElementRef<HTMLElement>>('action');
   private readonly trigger = viewChildren<ElementRef<HTMLButtonElement>>('trigger');
+  private customTrigger?: HTMLElement;
 
   readonly id = input(this.generatedId);
   readonly model = input<readonly AerisSpeedDialItem<T>[]>([]);
@@ -289,7 +300,9 @@ export class AerisSpeedDial<T = unknown> {
   readonly showIcon = input('+');
   readonly hideIcon = input('');
   readonly rotateAnimation = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Open actions');
+  protected readonly i18n = ɵaerisMessages('speedDial', speedDialMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input<string>();
   readonly buttonProps = input<AerisSpeedDialButtonProps>();
   readonly buttonTemplate = input<TemplateRef<AerisSpeedDialIconTemplateContext>>();
@@ -367,7 +380,15 @@ export class AerisSpeedDial<T = unknown> {
 
   protected toggle(event: MouseEvent): void {
     this.clicked.emit(event);
-    this.visible() ? this.hide(event) : this.show(event);
+    if (this.visible()) {
+      this.hide(event);
+      return;
+    }
+    if (this.buttonContentTemplate() && event.currentTarget instanceof HTMLElement) {
+      this.customTrigger = event.currentTarget;
+    }
+    this.show(event);
+    if (event.detail === 0) this.focusAfterOpen();
   }
 
   protected show(event: Event): void {
@@ -382,9 +403,13 @@ export class AerisSpeedDial<T = unknown> {
     if (!this.visible()) return;
     this.visible.set(false);
     this.focusedIndex.set(-1);
+    const trigger = this.trigger().at(0)?.nativeElement ?? this.customTrigger;
+    this.customTrigger = undefined;
     this.closed.emit(event);
     if (restoreFocus) {
-      queueMicrotask(() => this.trigger().at(0)?.nativeElement.focus());
+      queueMicrotask(() => {
+        if (!this.visible()) trigger?.focus();
+      });
     }
   }
 
@@ -407,6 +432,13 @@ export class AerisSpeedDial<T = unknown> {
   }
 
   protected onTriggerKeydown(event: KeyboardEvent): void {
+    if (this.visible() && event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.hide(event, true);
+      return;
+    }
+    if (event.key === 'Tab' && this.visible()) this.hide(event);
     if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       return;
     }
@@ -414,11 +446,27 @@ export class AerisSpeedDial<T = unknown> {
     this.show(event);
     const useLast = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
     this.focusedIndex.set(useLast ? this.lastEnabledIndex() : this.firstEnabledIndex());
-    this.focusActiveItem();
+    this.focusAfterOpen();
+  }
+
+  // Angular removes inert from the menu during render, after the keyboard event.
+  private focusAfterOpen(): void {
+    afterNextRender(() => {
+      if (this.visible()) this.focusActiveItem();
+    }, { injector: this.injector });
   }
 
   protected onMenuKeydown(event: KeyboardEvent): void {
     switch (event.key) {
+      case 'Tab':
+        this.hide(event);
+        break;
+      case ' ':
+        if (event.target instanceof HTMLAnchorElement) {
+          event.preventDefault();
+          event.target.click();
+        }
+        break;
       case 'ArrowDown':
       case 'ArrowRight':
         event.preventDefault();
@@ -441,6 +489,7 @@ export class AerisSpeedDial<T = unknown> {
         break;
       case 'Escape':
         event.preventDefault();
+        event.stopPropagation();
         this.hide(event, true);
         break;
     }
@@ -475,7 +524,10 @@ export class AerisSpeedDial<T = unknown> {
   }
 
   private focusActiveItem(): void {
-    queueMicrotask(() => this.actions().at(this.focusedIndex())?.nativeElement.focus());
+    queueMicrotask(() => {
+      const index = this.focusedIndex();
+      if (this.visible() && index >= 0) this.actions().at(index)?.nativeElement.focus();
+    });
   }
 
   private enabledIndexes(): number[] {

@@ -2,7 +2,7 @@
 
 > Reveal differences between images or custom content with controlled, touch, hover, vertical, and keyboard interaction.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/compare`
 - Human-readable documentation: [https://aeris-ui.dev/components/compare](https://aeris-ui.dev/components/compare)
@@ -200,7 +200,7 @@ import {
   selector: 'app-controlled-compare-demo',
   imports: [AerisButton, AerisCompareModule],
   template: `
-    <div class="compare-demo-controls" aria-label="Comparison presets">
+    <div class="compare-demo-controls" role="group" aria-label="Comparison presets">
       <button aerisButton type="button" (click)="setControlledValue(25)">25%</button>
       <button aerisButton type="button" (click)="setControlledValue(50)">50%</button>
       <button aerisButton type="button" (click)="setControlledValue(75)">75%</button>

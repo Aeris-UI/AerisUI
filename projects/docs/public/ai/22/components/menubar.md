@@ -2,7 +2,7 @@
 
 > Horizontal application menu with cascading submenus, templates, commands, links, and responsive collapse.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/menubar`
 - Human-readable documentation: [https://aeris-ui.dev/components/menubar](https://aeris-ui.dev/components/menubar)
@@ -586,21 +586,19 @@ export class MenubarSubmenusDemo {
 
   protected readonly nestedItems: readonly AerisMenubarItem[] = [
     {
-      id: 'workspace',
       label: 'Workspace',
       icon: 'Package',
       items: [
-        { id: 'home', label: 'Home', icon: 'Home' },
+        { label: 'Home', icon: 'Home' },
         {
-          id: 'recent',
           label: 'Open recent',
           icon: 'FolderOpen',
           items: [
-            { id: 'release-notes', label: 'release-notes.md', icon: 'FileText' },
-            { id: 'roadmap', label: 'roadmap.md', icon: 'FileText' },
+            { label: 'release-notes.md', icon: 'FileText' },
+            { label: 'roadmap.md', icon: 'FileText' },
           ],
         },
-        { id: 'settings', label: 'Settings', icon: 'Settings' },
+        { label: 'Settings', icon: 'Settings' },
       ],
     },
   ];
@@ -767,12 +765,11 @@ export class MenubarControlledDemo {
 
   protected readonly nestedItems: readonly AerisMenubarItem[] = [
     {
-      id: 'workspace',
       label: 'Workspace',
       icon: 'Package',
       items: [
-        { id: 'home', label: 'Home', icon: 'Home' },
-        { id: 'settings', label: 'Settings', icon: 'Settings' },
+        { label: 'Home', icon: 'Home' },
+        { label: 'Settings', icon: 'Settings' },
       ],
     },
   ];

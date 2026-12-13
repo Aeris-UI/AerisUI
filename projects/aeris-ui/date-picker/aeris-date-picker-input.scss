@@ -37,7 +37,7 @@
     --aeris-date-picker-input-padding-end,
     var(--aeris-date-picker-input-padding)
   );
-  border: 1px solid var(--aeris-date-picker-input-border, var(--aeris-border, #efefef));
+  border: 1px solid var(--aeris-date-picker-input-border, var(--aeris-control-border, #efefef));
   border-radius: var(--aeris-date-picker-input-radius, var(--aeris-radius-control, 0.4375rem));
   background: var(--aeris-date-picker-input-background, var(--aeris-surface, #fff));
   font-size: var(--aeris-date-picker-input-font-size);
@@ -47,7 +47,7 @@
 }
 :host([data-appearance='filled']) .aeris-date-picker-input {
   background: var(--aeris-surface-2, #f3f3f3);
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
 }
 .aeris-date-picker-input:focus-within {
   border-color: var(--aeris-control-focus-border, var(--aeris-focus, #{aeris-fallbacks.$focus}));

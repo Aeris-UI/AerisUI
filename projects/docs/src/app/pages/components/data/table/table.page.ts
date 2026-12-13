@@ -546,6 +546,21 @@ type AerisTableSelectionMode = 'single' | 'multiple';
 type AerisTableResponsiveMode = 'scroll' | 'stack';
 type AerisTableData = Record<string, unknown>;
 type AerisTableColumnPin = 'start' | 'end';
+interface AerisPaginatorOptions {
+  readonly viewportMargin?: number | AerisOverlayCollisionPadding;
+  readonly rowsPerPageLabel?: string;
+  readonly rowsPerPageLabelVisibility?: 'auto' | 'always' | 'never';
+  readonly showCurrentPageReport?: boolean;
+  readonly showFirstLastButtons?: boolean;
+  readonly responsive?: boolean;
+  readonly currentPageReportTemplate?: string;
+  readonly firstAriaLabel?: string;
+  readonly previousAriaLabel?: string;
+  readonly nextAriaLabel?: string;
+  readonly lastAriaLabel?: string;
+  readonly pageAriaLabel?: string;
+}
+
 interface AerisTablePinnedRows {
   readonly top: readonly string[];
   readonly bottom: readonly string[];
@@ -888,10 +903,17 @@ interface AerisTableCsvExportOptions {
         'Emits lazyLoad request state on sort, filter, and page actions. Local processing of supplied data still applies; it does not select or represent unloaded server records.',
     },
     {
+      name: 'paginatorOptions',
+      type: 'AerisPaginatorOptions',
+      defaultValue: '{}',
+      description:
+        'Optional Paginator labels, report template, visibility, responsive layout and viewport margins. Omitted settings use the standalone Paginator defaults.',
+    },
+    {
       name: 'pageLinkSize',
       type: 'number',
       defaultValue: '5',
-      description: 'Paginator page button count.',
+      description: 'Maximum page links. The built-in Paginator adapts to the table width.',
     },
     {
       name: 'rowsPerPageOptions',

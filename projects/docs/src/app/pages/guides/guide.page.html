@@ -83,6 +83,12 @@
             </div>
           }
 
+          @if (article().id === 'i18n' && section.id === 'switch-language') {
+            @defer (on immediate) {
+              <app-language-example />
+            }
+          }
+
           @if (section.code?.length) {
             <app-code-block [sources]="section.code" />
           }

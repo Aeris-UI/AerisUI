@@ -11,44 +11,66 @@
     },
     "config": {
       "type": "string",
-      "description": "Path to an aeris.setup.json file."
+      "description": "Workspace path to aeris.setup.json or a Design Lab theme export."
     },
     "preset": {
       "enum": ["earth", "coastal", "orchid", "monochrome"],
-      "description": "Official Aeris starter theme. Defaults to Monochrome when omitted."
+      "description": "Official Aeris starter theme. Defaults to Monochrome when omitted.",
+      "type": "string"
     },
-    "surface": { "type": "string", "description": "Custom surface palette seed." },
-    "primary": { "type": "string", "description": "Custom primary palette seed." },
-    "secondary": { "type": "string", "description": "Custom secondary palette seed." },
-    "accent": { "type": "string", "description": "Custom accent palette seed." },
-    "contrast": { "type": "string", "description": "Custom contrast palette seed." },
+    "surface": {
+      "type": "string",
+      "description": "Custom surface palette seed."
+    },
+    "primary": {
+      "type": "string",
+      "description": "Custom primary palette seed."
+    },
+    "secondary": {
+      "type": "string",
+      "description": "Custom secondary palette seed."
+    },
+    "accent": {
+      "type": "string",
+      "description": "Custom accent palette seed."
+    },
+    "contrast": {
+      "type": "string",
+      "description": "Custom contrast palette seed."
+    },
     "density": {
       "enum": ["compact", "medium", "comfortable"],
-      "description": "Built-in Aeris density."
+      "description": "Built-in Aeris density.",
+      "type": "string"
     },
     "corners": {
       "enum": ["soft", "rounded", "pill"],
-      "description": "Built-in Aeris corner style."
+      "description": "Built-in Aeris corner style.",
+      "type": "string"
     },
     "schemes": {
       "enum": ["both", "light", "dark"],
-      "description": "Color schemes included in the installation."
+      "description": "Color schemes included in the installation.",
+      "type": "string"
     },
     "defaultMode": {
       "enum": ["system", "light", "dark"],
-      "description": "Initial color mode."
+      "description": "Initial color mode.",
+      "type": "string"
     },
     "strategy": {
       "enum": ["runtime", "build-time"],
-      "description": "Runtime token management or generated theme CSS."
+      "description": "Runtime token management or generated theme CSS.",
+      "type": "string"
     },
     "persistMode": {
       "type": "boolean",
       "description": "Persist runtime color-mode changes."
     },
     "direction": {
-      "enum": ["ltr", "rtl"],
-      "description": "Initial document direction."
+      "enum": ["inherit", "ltr", "rtl"],
+      "description": "Initial document direction.",
+      "type": "string"
     },
     "skipPrompts": {
       "type": "boolean",
@@ -59,6 +81,19 @@
       "type": "boolean",
       "default": false,
       "description": "Replace an unmanaged Aeris configuration file."
+    },
+    "controlContrast": {
+      "enum": ["system", "standard", "enhanced"],
+      "description": "Control boundary contrast. Defaults to system.",
+      "type": "string"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Primary color for the starter palette."
+    },
+    "features": {
+      "type": "string",
+      "description": "Optional peers to install: chart,editor,code-block (comma-separated)."
     }
   }
 }

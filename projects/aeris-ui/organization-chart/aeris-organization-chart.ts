@@ -1,4 +1,4 @@
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -16,6 +16,7 @@ import {
   output,
   viewChildren,
 } from '@angular/core';
+import { organizationChartMessages } from './aeris-organization-chart.messages';
 
 export type AerisOrganizationChartSelectionMode = 'single' | 'multiple';
 
@@ -88,7 +89,11 @@ export class AerisOrganizationChartEmptyTemplate {
               class="aeris-organization-chart__branch"
               role="treeitem"
               [tabIndex]="activeKey() === key ? 0 : -1"
-              [attr.aria-label]="nodeAriaLabel(node)"
+              [attr.aria-label]="
+                !node.label || (hasChildren(node) && !nodeTemplateDirective())
+                  ? nodeAriaLabel(node)
+                  : null
+              "
               [attr.aria-selected]="selectionMode() ? isSelected(key) : null"
               [attr.aria-expanded]="hasChildren(node) ? !isCollapsed(key) : null"
               [attr.data-aeris-key]="key"
@@ -211,10 +216,23 @@ export class AerisOrganizationChart<TData = unknown> {
   readonly selectionMode = input<AerisOrganizationChartSelectionMode | null>(null);
   readonly collapsible = input(true, { transform: booleanAttribute });
   readonly fluid = input(true, { transform: booleanAttribute });
-  readonly ariaLabel = input('Organization chart');
-  readonly emptyMessage = input('No organization chart data available');
-  readonly expandAriaLabel = input('Expand node');
-  readonly collapseAriaLabel = input('Collapse node');
+  protected readonly i18n = ɵaerisMessages('organizationChart', organizationChartMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly expandAriaLabelOverride = input<string>(undefined, { alias: 'expandAriaLabel' });
+  readonly expandAriaLabel = this.i18n.text(
+    'expandAriaLabel',
+    this.expandAriaLabelOverride,
+    'expand',
+  );
+  readonly collapseAriaLabelOverride = input<string>(undefined, { alias: 'collapseAriaLabel' });
+  readonly collapseAriaLabel = this.i18n.text(
+    'collapseAriaLabel',
+    this.collapseAriaLabelOverride,
+    'collapse',
+  );
 
   readonly nodeSelected = output<AerisOrganizationChartSelectionEvent<TData>>();
   readonly nodeUnselected = output<AerisOrganizationChartSelectionEvent<TData>>();
@@ -275,7 +293,11 @@ export class AerisOrganizationChart<TData = unknown> {
   }
 
   protected nodeAriaLabel(node: AerisOrganizationChartNode<TData>): string {
-    return this.nodeLabel(node) || node.type || 'Organization chart node';
+    // Default branches use their own label and type. Projected cards supply their own text.
+    if (node.label && node.type && !this.nodeTemplateDirective()) {
+      return node.label + ' ' + node.type;
+    }
+    return this.nodeLabel(node) || node.type || this.i18n.get('node');
   }
 
   protected hasChildren(node: AerisOrganizationChartNode<TData>): boolean {
@@ -387,10 +409,10 @@ export class AerisOrganizationChart<TData = unknown> {
       event.preventDefault();
       this.focusRenderedKey(entries.at(-1)?.key);
     } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      const query = event.key.toLocaleLowerCase();
+      const query = event.key.toLocaleLowerCase(this.i18n.locale());
       const ordered = [...entries.slice(index + 1), ...entries.slice(0, index + 1)];
       const match = ordered.find((entry) =>
-        this.nodeAriaLabel(entry.node).toLocaleLowerCase().startsWith(query),
+        this.nodeAriaLabel(entry.node).toLocaleLowerCase(this.i18n.locale()).startsWith(query),
       );
       if (match) {
         event.preventDefault();

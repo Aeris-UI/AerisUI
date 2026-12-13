@@ -331,6 +331,7 @@ export class AerisShowcaseContentComponent {
   });
   protected readonly crmSelectedKeys = signal<readonly string[]>(['1']);
   protected readonly crmFirst = signal(0);
+  protected readonly crmRows = signal(5);
   protected readonly financePeriod = signal<string | null>('month');
   protected readonly showAllTransactions = signal(false);
   protected readonly budgetThreshold = signal(88);
@@ -976,7 +977,8 @@ export class AerisShowcaseContentComponent {
     this.resetCrmView();
     this.crmSelectedKeys.set([id]);
     this.crmSort.set(null);
-    this.crmFirst.set(Math.floor((this.crmData().length - 1) / 5) * 5);
+    const rows = this.crmRows();
+    this.crmFirst.set(Math.floor((this.crmData().length - 1) / rows) * rows);
     this.leadFormOpen.set(false);
     this.crmFeedback.set(`${company} added to the pipeline.`);
   }

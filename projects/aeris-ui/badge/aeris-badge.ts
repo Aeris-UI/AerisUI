@@ -1,5 +1,5 @@
-import { Component, booleanAttribute, computed, input } from '@angular/core';
-import type { AerisSeverity } from '@aeris-ui/core';
+import { Component, booleanAttribute, computed, inject, input } from '@angular/core';
+import { AerisI18nService, type AerisSeverity } from '@aeris-ui/core';
 
 export type AerisBadgeSeverity = AerisSeverity;
 
@@ -20,11 +20,13 @@ const nullableNumberAttribute = (value: unknown): number | null => {
   selector: 'aeris-badge',
   template: `
     @if (!dot()) {
-      @if (hasInputValue()) {
-        {{ displayValue() }}
-      } @else {
-        <ng-content />
-      }
+      <span class="aeris-badge__label">
+        @if (hasInputValue()) {
+          {{ displayValue() }}
+        } @else {
+          <ng-content />
+        }
+      </span>
     }
   `,
   styleUrl: './aeris-badge.scss',
@@ -43,6 +45,7 @@ const nullableNumberAttribute = (value: unknown): number | null => {
   },
 })
 export class AerisBadge {
+  private readonly i18n = inject(AerisI18nService);
   readonly value = input<string | number | null | undefined>(undefined);
   readonly severity = input<AerisBadgeSeverity>('primary');
   readonly size = input<AerisBadgeSize>('md');
@@ -66,11 +69,8 @@ export class AerisBadge {
     const value = this.value();
     const max = this.max();
 
-    if (typeof value === 'number' && max !== null && value > max) {
-      return `${max}+`;
-    }
-
-    return `${value ?? ''}`;
+    if (typeof value !== 'number') return value ?? '';
+    return max !== null && value > max ? this.i18n.number(max) + '+' : this.i18n.number(value);
   });
 
   protected readonly resolvedHidden = computed(() => {

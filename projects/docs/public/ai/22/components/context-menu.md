@@ -2,7 +2,7 @@
 
 > Right-click action menu with target or global triggers, nested submenus, templates, commands, and keyboard navigation.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/context-menu`
 - Human-readable documentation: [https://aeris-ui.dev/components/context-menu](https://aeris-ui.dev/components/context-menu)
@@ -635,6 +635,7 @@ export class ContextMenuProgrammaticDemo {
 - Each actionable item uses role="menuitem". Separators use role="separator".
 - Disabled items are removed from roving focus and expose disabled state through native disabled buttons or aria-disabled links.
 - Submenu triggers expose aria-haspopup, aria-expanded, and aria-controls.
+- Menu items take their accessible name from their visible content. For an icon-only template, set the item's ariaLabel to describe the action.
 - Provide a specific ariaLabel or ariaLabelledBy when several context menus appear on the same page.
 
 ### Keyboard support

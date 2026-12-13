@@ -57,6 +57,15 @@ representative open Select, Menu, Dialog, and Toast states. Visual-consistency t
 screenshots in the Playwright report and assert shared radius, target-size, hover, clipping, zoom,
 reflow, focus, validation, and reduced-motion invariants.
 
+Run `npm run test:e2e:catalog-a11y` after building the library to scan rendered Features previews
+on all catalog routes at 320px in light mode and 1280px in dark mode. This broader Chromium
+matrix runs weekly and on demand. The Playwright report retains axe's incomplete results
+(`axe-manual-review`) and contextual findings (`axe-context-review`). Check the affected
+elements against their actual content, scroll position and interaction state; these attachments
+are not passes from axe. Tree items are checked against their own label, not their whole
+subtree. Partly clipped editable cells must pass target sizing after focus and scrolling.
+A resting preview scan does not exercise every popup, nested interaction or consumer template.
+
 Automation is evidence, not a universal WCAG-conformance claim. Before a release, manually verify
 keyboard order and visible focus at 100% and 200% zoom, high-contrast/forced-colors presentation,
 and representative workflows with current VoiceOver/Safari and NVDA/Firefox. Record the assistive

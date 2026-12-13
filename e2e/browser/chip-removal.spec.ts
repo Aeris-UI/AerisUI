@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test('cancelled chip removal retains focus and controlled removal emits without hiding', async ({
@@ -66,9 +66,9 @@ test('projected and long chip labels retain accessible names at narrow widths', 
     ),
   ).toBe(true);
   await expect(area.locator('aeris-chip[tabindex]')).toHaveCount(0);
-  const results = await new AxeBuilder({ page })
+  const results = await new AccessibilityScan({ page })
     .include('[data-fixture="chip-removal"]')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .wcag()
     .analyze();
   expect(results.violations).toEqual([]);
 });

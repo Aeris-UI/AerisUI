@@ -254,23 +254,6 @@ interface FileDetails {
 protected readonly files = this.createFiles();
 protected readonly basicExpanded = signal<readonly string[]>(['workspace', 'source']);`;
 
-  protected readonly templateHtmlCode = `<aeris-tree
-  ariaLabel="Project files with details"
-  [value]="files"
-  [(expandedKeys)]="basicExpanded"
->
-  <ng-template aerisTreeNode let-node let-leaf="leaf">
-    <span class="file-node">
-      <svg [lucideIcon]="$any(node).data.icon"></svg>
-      <span>
-        <strong>{{ $any(node).label }}</strong>
-        <small>{{ $any(node).data.detail }}</small>
-      </span>
-      @if (leaf) { <span class="file-node__type">{{ $any(node).data.type }}</span> }
-    </span>
-  </ng-template>
-</aeris-tree>`;
-
   protected readonly templateCssCode = `.file-node {
   min-width: 0;
   display: flex;

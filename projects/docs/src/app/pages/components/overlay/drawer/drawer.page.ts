@@ -356,7 +356,7 @@ interface AerisDrawerTemplateContext {
       type: 'readonly AerisDrawerSnapPoint[]',
       defaultValue: '[]',
       description:
-        'Bottom-drawer heights: numbers in (0, 1] are fractions of available height; strings such as 320px are pixels. Sorted by resolved height, duplicates removed, invalid values ignored, pixels capped to the available viewport/container. Ignored for other edges, size full, maximized or mobileFullScreen. Snap sizing replaces height, mobileHeight and maxHeight; express the maximum through the largest point instead. An empty valid set retains ordinary sizing.',
+        'Bottom-drawer heights: numbers in (0, 1] are fractions of available height; strings such as 320px are pixels. Short points grow to fit the standard header, footer and a scrollable body, capped at the available height. Stops are sorted by height, duplicates merged and invalid points ignored. Replaces height, mobileHeight and maxHeight. Ignored for other edges, size full, maximized, mobileFullScreen or no valid points.',
     },
     {
       name: 'snapAriaLabel',

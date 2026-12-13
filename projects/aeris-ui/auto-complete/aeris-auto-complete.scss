@@ -55,7 +55,7 @@
   width: 100%;
   min-height: var(--aeris-auto-complete-height);
   padding: 0 var(--aeris-auto-complete-padding);
-  border: 1px solid var(--aeris-auto-complete-border, var(--aeris-border, #efefef));
+  border: 1px solid var(--aeris-auto-complete-border, var(--aeris-control-border, #efefef));
   border-radius: var(
     --aeris-auto-complete-radius,
     var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem))
@@ -91,7 +91,7 @@
 }
 
 .aeris-auto-complete[data-appearance='filled'] .aeris-auto-complete__input {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-auto-complete-filled-background, var(--aeris-surface-2, #f3f3f3));
 }
 

@@ -471,7 +471,7 @@ interface AerisSelectLazyLoadEvent {
       name: 'filterLocale',
       type: 'string | undefined',
       defaultValue: 'undefined',
-      description: 'Locale used for case normalization.',
+      description: 'Locale for case-insensitive filtering. Defaults to the Aeris locale.',
     },
     {
       name: 'filterPlaceholder',

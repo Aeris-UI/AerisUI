@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import {
   Component,
   ElementRef,
@@ -10,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { scrollPanelMessages } from './aeris-scroll-panel.messages';
 
 export type AerisScrollPanelOrientation = 'vertical' | 'horizontal' | 'both';
 export type AerisScrollPanelVariant = 'auto' | 'hover' | 'always' | 'hidden';
@@ -108,7 +110,9 @@ export class AerisScrollPanel {
   readonly width = input('100%');
   readonly maxWidth = input('');
   readonly role = input<AerisScrollPanelRole>('region');
-  readonly ariaLabel = input('Scrollable content');
+  protected readonly i18n = ɵaerisMessages('scrollPanel', scrollPanelMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
 

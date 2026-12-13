@@ -2,7 +2,7 @@
 
 > Visual color editing with format selection, opacity, presets, inline palettes, and forms support.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/color-picker`
 - Human-readable documentation: [https://aeris-ui.dev/components/color-picker](https://aeris-ui.dev/components/color-picker)
@@ -73,7 +73,8 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 | `clearable` | `boolean` | `false` | Shows a clear action while a value exists. |
 | `disabled` | `boolean` | `false` | Disables interaction and form submission. |
 | `readonly` | `boolean` | `false` | Allows the value to be read without editing. |
-| `required` | `boolean` | `false` | Sets required semantics on the picker text input. For palette presentation, configure a required validator in your Angular form; the palette has no native text input. |
+| `required` | `boolean` | `false` | Marks the picker text input as required and describes the requirement on the popup trigger. For palette presentation, configure a required validator in your Angular form. |
+| `requiredDescription` | `string` | `'Required field.'` | Accessible description appended to the popup trigger when required. Override it to translate the message, or use an empty string if your own description already explains the requirement. |
 | `invalid` | `boolean` | `false` | Applies invalid styling and synchronizes aria-invalid. |
 | `touched` | `boolean &#124; null` | `null` | Controls when invalid presentation is shown. Null preserves immediate manual invalid state; false defers it; true displays it. |
 | `fluid` | `boolean` | `false` | Fills the available inline space. |
@@ -1701,13 +1702,14 @@ export class ColorPickerValidationDemo {
 
 ```html
 <div class="field">
-  <label for="color-validation">Required color</label>
+  <label id="color-validation-label" for="color-validation">Required color</label>
   <aeris-color-picker
     inputId="color-validation"
     [(value)]="invalidColor"
     [invalid]="invalid()"
     required
     clearable
+    ariaLabelledBy="color-validation-label"
     ariaDescribedBy="color-validation-message"
     (blurred)="touched.set(true)"
   />
@@ -1717,7 +1719,7 @@ export class ColorPickerValidationDemo {
     [class.error]="invalid()"
     aria-live="polite"
   >
-    {{ invalid() ? 'Select a color.' : 'Required.' }}
+    {{ invalid() ? 'Select a color.' : 'Choose a color for this field.' }}
   </small>
 </div>
 ```

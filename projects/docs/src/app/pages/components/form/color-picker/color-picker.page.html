@@ -608,13 +608,14 @@
               [tsCode]="validationCode"
             >
               <div preview class="field">
-                <label for="color-validation">Required color</label>
+                <label id="color-validation-label" for="color-validation">Required color</label>
                 <aeris-color-picker
                   inputId="color-validation"
                   [(value)]="invalidColor"
                   [invalid]="invalid()"
                   required
                   clearable
+                  ariaLabelledBy="color-validation-label"
                   ariaDescribedBy="color-validation-message"
                   (blurred)="touched.set(true)"
                 />
@@ -623,17 +624,18 @@
                   class="validation-message"
                   [class.error]="invalid()"
                   aria-live="polite"
-                  >{{ invalid() ? 'Select a color.' : 'Required.' }}</small
+                  >{{ invalid() ? 'Select a color.' : 'Choose a color for this field.' }}</small
                 >
               </div>
               <pre code><code ngNonBindable>&lt;div class="field"&gt;
-  &lt;label for="color-validation"&gt;Required color&lt;/label&gt;
+  &lt;label id="color-validation-label" for="color-validation"&gt;Required color&lt;/label&gt;
   &lt;aeris-color-picker
     inputId="color-validation"
     [(value)]="invalidColor"
     [invalid]="invalid()"
     required
     clearable
+    ariaLabelledBy="color-validation-label"
     ariaDescribedBy="color-validation-message"
     (blurred)="touched.set(true)"
   /&gt;
@@ -643,7 +645,7 @@
     [class.error]="invalid()"
     aria-live="polite"
   &gt;
-    &#123;&#123; invalid() ? 'Select a color.' : 'Required.' &#125;&#125;
+    &#123;&#123; invalid() ? 'Select a color.' : 'Choose a color for this field.' &#125;&#125;
   &lt;/small&gt;
 &lt;/div&gt;</code></pre>
             </app-form-demo>

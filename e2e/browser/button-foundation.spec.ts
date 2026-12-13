@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test('multiline action variants size consistently on buttons and links', async ({ page }) => {
@@ -94,9 +94,9 @@ for (const palette of ['monochrome', 'earth', 'coastal', 'orchid']) {
           expect(dimensions[0].width).toBe(dimensions[0].expected);
         }
       }
-      const results = await new AxeBuilder({ page })
+      const results = await new AccessibilityScan({ page })
         .include('[data-fixture="button-foundation"]')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(results.violations).toEqual([]);
     });

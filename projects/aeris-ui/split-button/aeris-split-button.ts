@@ -16,6 +16,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisAppendTo,
   type AerisAppendTo,
@@ -27,6 +28,7 @@ import {
   type AerisButtonSize,
   type AerisButtonVariant,
 } from '@aeris-ui/core/button';
+import { splitButtonMessages } from './aeris-split-button.messages';
 
 export type AerisSplitButtonVariant = AerisButtonVariant;
 export type AerisSplitButtonSize = AerisButtonSize;
@@ -173,7 +175,7 @@ class AerisSplitButtonToggleAnchor {
         [attr.data-raised]="raised() || null"
         [attr.data-rounded]="rounded() || null"
         [disabled]="effectiveDisabled()"
-        [attr.aria-label]="menuButtonProps()?.ariaLabel ?? 'More actions'"
+        [attr.aria-label]="menuButtonProps()?.ariaLabel ?? i18n.get('moreActions')"
         [attr.title]="menuButtonProps()?.title"
         [attr.tabindex]="menuButtonProps()?.tabIndex"
         [attr.aria-controls]="open() ? menuId() : null"
@@ -315,7 +317,9 @@ export class AerisSplitButton<T = unknown> {
   readonly showSpinner = input(true, { transform: booleanAttribute });
   readonly fluid = input(false, { transform: booleanAttribute });
   readonly closeOnOutsideClick = input(true, { transform: booleanAttribute });
-  readonly menuAriaLabel = input('Additional actions');
+  protected readonly i18n = ɵaerisMessages('splitButton', splitButtonMessages);
+  readonly menuAriaLabelOverride = input<string>(undefined, { alias: 'menuAriaLabel' });
+  readonly menuAriaLabel = this.i18n.text('menuAriaLabel', this.menuAriaLabelOverride);
   readonly menuStyleClass = input('');
   readonly buttonProps = input<AerisSplitButtonProps>();
   readonly menuButtonProps = input<AerisSplitButtonProps>();

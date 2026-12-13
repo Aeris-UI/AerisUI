@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -21,7 +21,7 @@ test('native Select examples remain accessible across palettes and light/dark mo
       await page.reload();
       await expect(page.locator('html')).toHaveAttribute('data-aeris-theme', mode);
       expect(
-        (await new AxeBuilder({ page }).include('#select-native-sizes').analyze()).violations,
+        (await new AccessibilityScan({ page }).include('#select-native-sizes').analyze()).violations,
       ).toEqual([]);
       if (palette === 'monochrome') {
         await page.locator('#select-native-sizes').screenshot({
@@ -56,7 +56,7 @@ test('native Select preserves options, listbox sizing and Signal Forms validatio
   await expect(required).not.toHaveAttribute('aria-invalid', 'true');
   await form.getByRole('button', { name: 'Validate', exact: true }).click();
   await expect(form.locator('small')).toHaveText('Validation successful.');
-  const result = await new AxeBuilder({ page })
+  const result = await new AccessibilityScan({ page })
     .include('#select-native')
     .include('#select-native-multiple')
     .include('#select-native-forms')
@@ -136,7 +136,7 @@ test('search composition submits on Enter, buffers IME and clears without submit
   await expect(search).toHaveValue('');
   await expect(search).toBeFocused();
   await expect(status).toHaveText('Submitted: 検索');
-  expect((await new AxeBuilder({ page }).include('#input-search').analyze()).violations).toEqual(
+  expect((await new AccessibilityScan({ page }).include('#input-search').analyze()).violations).toEqual(
     [],
   );
 });

@@ -1,3 +1,4 @@
+import { ɵaerisMessages } from '@aeris-ui/core';
 import {
   Component,
   ElementRef,
@@ -15,6 +16,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ratingMessages } from './aeris-rating.messages';
 
 export type AerisRatingSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -34,7 +36,6 @@ let ratingId = 0;
       [attr.data-size]="size()"
       [attr.data-disabled]="effectiveDisabled() || null"
       [attr.data-focused]="focusedState() || null"
-      [style.--aeris-rating-progress]="visualFillWidth()"
       [style.--aeris-rating-max]="maxStars()"
     >
       @if (name()) {
@@ -68,7 +69,11 @@ let ratingId = 0;
         (focus)="handleFocus($event)"
         (blur)="handleBlur($event)"
       >
-        <span class="aeris-rating__stars" aria-hidden="true">
+        <span
+          class="aeris-rating__stars"
+          aria-hidden="true"
+          [style.--aeris-rating-progress]="visualFillWidth()"
+        >
           <span class="aeris-rating__layer aeris-rating__layer--empty">
             @for (item of stars(); track item) {
               <span class="aeris-rating__star">
@@ -139,7 +144,9 @@ export class AerisRating implements ControlValueAccessor {
   readonly showValue = input(false, { transform: booleanAttribute });
   readonly name = input('');
   readonly inputId = input('');
-  readonly ariaLabel = input('Rating');
+  protected readonly i18n = ɵaerisMessages('rating', ratingMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly ariaLabelledBy = input('');
   readonly ariaDescribedBy = input('');
   readonly valueText = input<((value: number, max: number) => string) | null>(null);
@@ -161,7 +168,7 @@ export class AerisRating implements ControlValueAccessor {
   protected readonly formattedValue = computed(
     () =>
       this.valueText()?.(this.normalizedValue(), this.maxStars()) ??
-      `${this.normalizedValue()} of ${this.maxStars()}`,
+      this.i18n.format('valueText', { value: this.normalizedValue(), max: this.maxStars() }),
   );
   protected readonly stars = computed(() =>
     Array.from({ length: this.maxStars() }, (_, index) => index + 1),
@@ -302,7 +309,7 @@ export class AerisRating implements ControlValueAccessor {
     const starUnits = partialStar > 0 ? fullStars + partialStar : fullStars;
     const gapUnits = partialStar > 0 ? fullStars : Math.max(0, fullStars - 1);
 
-    return `calc(${starUnits} * var(--_star-size) + ${gapUnits} * var(--_gap))`;
+    return `calc(${starUnits} * var(--_fitted-star-size) + ${gapUnits} * var(--_fitted-gap))`;
   }
 
   private normalizeValue(value: number): number {

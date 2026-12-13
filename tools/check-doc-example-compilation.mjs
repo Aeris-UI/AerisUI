@@ -26,7 +26,9 @@ try {
   const htmlPaths = (await findFiles(DOCS_ROOT)).filter((path) => extname(path) === '.html');
   const rootNames = [];
   const diagnostics = [];
+  const liveSources = new Map();
   let exampleCount = 0;
+  let corpusOnlyCount = 0;
   let guideExampleCount = 0;
 
   for (const htmlPath of htmlPaths) {
@@ -50,7 +52,7 @@ try {
         (node) => node.name === 'pre' && hasAttribute(node, 'code'),
       );
       const codeElement = code && findDescendant(code, (node) => node.name === 'code');
-      if (!preview || !codeElement) continue;
+      if (!preview || (!codeElement && !attributeValue(demo, '[htmlCode]'))) continue;
 
       const anchor = attributeValue(demo, 'id');
       const title = attributeValue(demo, 'title');
@@ -73,28 +75,9 @@ try {
         classCode: [generatedCode[anchor], classCode].filter(Boolean).join('\n\n'),
         cssCode: combinedCss,
       });
-      const typeScript = sources.find((item) => item.language === 'TypeScript')?.code;
-      if (!typeScript) {
-        diagnostics.push(`${relative('.', htmlPath)}: ${anchor} generated no TypeScript source.`);
-        continue;
-      }
-
       const exampleDirectory = join(temporaryRoot, relative(DOCS_ROOT, dirname(htmlPath)), anchor);
-      await mkdir(exampleDirectory, { recursive: true });
-      const typeScriptPath = join(exampleDirectory, 'example.ts');
-      await writeFile(typeScriptPath, typeScript, 'utf8');
-      rootNames.push(typeScriptPath);
-
-      const templateUrl = /templateUrl:\s*['"]\.\/([^'"]+)['"]/.exec(typeScript)?.[1];
-      const styleUrl = /styleUrl:\s*['"]\.\/([^'"]+)['"]/.exec(typeScript)?.[1];
-      const html = sources.find((item) => item.language === 'HTML')?.code;
-      const css = sources.find((item) => item.language === 'CSS')?.code;
-      if (templateUrl && html !== undefined) {
-        await writeFile(join(exampleDirectory, templateUrl), html, 'utf8');
-      }
-      if (styleUrl && css !== undefined) {
-        await writeFile(join(exampleDirectory, styleUrl), css, 'utf8');
-      }
+      rootNames.push(await writeComponentExample(exampleDirectory, sources));
+      liveSources.set(anchor, JSON.stringify(sources));
       exampleCount += 1;
     }
   }
@@ -106,6 +89,14 @@ try {
   const corpus = JSON.parse(
     await readFile(`projects/docs/public/ai/${major}/aeris-docs.json`, 'utf8'),
   );
+  for (const component of corpus.components) {
+    for (const example of component.examples) {
+      if (liveSources.get(example.id) === JSON.stringify(example.sources)) continue;
+      const directory = join(temporaryRoot, 'published', component.slug, example.id);
+      rootNames.push(await writeComponentExample(directory, example.sources));
+      corpusOnlyCount += 1;
+    }
+  }
   const themeGuides = corpus.guides.filter((guide) =>
     ['theming', 'theme-reference', 'icons'].includes(guide.id),
   );
@@ -203,7 +194,7 @@ try {
     process.exitCode = 1;
   } else {
     process.stdout.write(
-      `Strictly compiled ${exampleCount} component examples and ${guideExampleCount} guide examples.\n`,
+      `Strictly compiled ${exampleCount} docs examples, ${corpusOnlyCount} additional published versions, and ${guideExampleCount} guide examples.\n`,
     );
   }
 } finally {
@@ -214,6 +205,21 @@ try {
   ) {
     await rm(resolvedTemporaryRoot, { recursive: true, force: true });
   }
+}
+
+async function writeComponentExample(directory, sources) {
+  const typeScript = sources.find((item) => item.language === 'TypeScript')?.code;
+  if (!typeScript) throw new Error(`${directory} has no TypeScript example.`);
+  await mkdir(directory, { recursive: true });
+  const path = join(directory, 'example.ts');
+  await writeFile(path, typeScript, 'utf8');
+  const templateUrl = /templateUrl:\s*['"]\.\/([^'"]+)['"]/.exec(typeScript)?.[1];
+  const styleUrl = /styleUrl:\s*['"]\.\/([^'"]+)['"]/.exec(typeScript)?.[1];
+  const html = sources.find((item) => item.language === 'HTML')?.code;
+  const css = sources.find((item) => item.language === 'CSS')?.code;
+  if (templateUrl && html !== undefined) await writeFile(join(directory, templateUrl), html, 'utf8');
+  if (styleUrl && css !== undefined) await writeFile(join(directory, styleUrl), css, 'utf8');
+  return path;
 }
 
 async function loadExport(path, name) {

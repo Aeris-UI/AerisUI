@@ -505,7 +505,7 @@ export class ChartPage {
     { id: 'chart-a11y-keyboard', label: 'Keyboard' },
   ];
 
-  protected readonly importCode = `npm install chart.js
+  protected readonly importCode = `npm install chart.js@4
 
 import { AerisChartModule } from '@aeris-ui/core/chart';`;
 

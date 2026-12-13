@@ -45,7 +45,7 @@
           responsiveSidebar.mobile() ? 'Drawer navigation' : 'Persistent navigation'
         }}</span>
       </header>
-      <main class="sidebar-main">
+      <main class="sidebar-main" tabindex="0">
         <h4>{{ responsiveActive() }}</h4>
         @if (responsiveSidebar.mobile()) {
           <p>
@@ -129,7 +129,7 @@
                         </button>
                       </div>
                     </aeris-sidebar>
-                    <div class="sidebar-main">
+                    <div class="sidebar-main" tabindex="0">
                       <strong>{{ active() }}</strong>
                       <p>The active item and content are controlled by this example.</p>
                     </div>
@@ -175,7 +175,7 @@
         &lt;/button&gt;
       &lt;/div&gt;
     &lt;/aeris-sidebar&gt;
-    &lt;div class="sidebar-main"&gt;
+    &lt;div class="sidebar-main" tabindex="0"&gt;
       &lt;strong&gt;&#123;&#123; active() &#125;&#125;&lt;/strong&gt;
       &lt;p&gt;The active item and content are controlled by this example.&lt;/p&gt;
     &lt;/div&gt;
@@ -190,7 +190,7 @@
                 <div preview>
                   <div class="sidebar-tools">
                     <button aerisButton [aerisSidebarToggle]="compactSidebar">
-                      Toggle navigation</button
+                      {{ collapsed() ? 'Expand navigation' : 'Collapse navigation' }}</button
                     ><span>Collapsed: {{ collapsed() }}</span>
                   </div>
                   <div class="sidebar-frame">
@@ -214,7 +214,7 @@
                         </button>
                       </div>
                     </aeris-sidebar>
-                    <div class="sidebar-main">
+                    <div class="sidebar-main" tabindex="0">
                       <strong>Controlled collapse</strong>
                       <p>
                         The same model drives both the external toggle and built-in collapse button.
@@ -224,7 +224,9 @@
                 </div>
                 <pre code><code ngNonBindable>&lt;div&gt;
   &lt;div class="sidebar-tools"&gt;
-    &lt;button aerisButton [aerisSidebarToggle]="compactSidebar"&gt;Toggle navigation&lt;/button&gt;
+    &lt;button aerisButton [aerisSidebarToggle]="compactSidebar"&gt;
+      &#123;&#123; collapsed() ? 'Expand navigation' : 'Collapse navigation' &#125;&#125;
+    &lt;/button&gt;
     &lt;span&gt;Collapsed: &#123;&#123; collapsed() &#125;&#125;&lt;/span&gt;
   &lt;/div&gt;
   &lt;div class="sidebar-frame"&gt;
@@ -248,7 +250,7 @@
         &lt;/button&gt;
       &lt;/div&gt;
     &lt;/aeris-sidebar&gt;
-    &lt;div class="sidebar-main"&gt;
+    &lt;div class="sidebar-main" tabindex="0"&gt;
       &lt;strong&gt;Controlled collapse&lt;/strong&gt;
       &lt;p&gt;The same model drives both the external toggle and built-in collapse button.&lt;/p&gt;
     &lt;/div&gt;
@@ -294,7 +296,7 @@
                         </button>
                       </div>
                     </aeris-sidebar>
-                    <div class="sidebar-main">
+                    <div class="sidebar-main" tabindex="0">
                       <strong>Groups</strong>
                       <p>Workspace expanded: {{ groupExpanded() }}</p>
                     </div>
@@ -335,7 +337,7 @@
         &lt;/button&gt;
       &lt;/div&gt;
     &lt;/aeris-sidebar&gt;
-    &lt;div class="sidebar-main"&gt;
+    &lt;div class="sidebar-main" tabindex="0"&gt;
       &lt;strong&gt;Groups&lt;/strong&gt;
       &lt;p&gt;Workspace expanded: &#123;&#123; groupExpanded() &#125;&#125;&lt;/p&gt;
     &lt;/div&gt;
@@ -431,7 +433,7 @@
         &#123;&#123; responsiveSidebar.mobile() ? 'Drawer navigation' : 'Persistent navigation' &#125;&#125;
       &lt;/span&gt;
     &lt;/header&gt;
-    &lt;main class="sidebar-main"&gt;
+    &lt;main class="sidebar-main" tabindex="0"&gt;
       &lt;h4&gt;&#123;&#123; responsiveActive() &#125;&#125;&lt;/h4&gt;
       &#64;if (responsiveSidebar.mobile()) &#123;
         &lt;p&gt;
@@ -455,7 +457,7 @@
               >
                 <div preview>
                   <button aerisButton [aerisSidebarToggle]="mobileSidebar">
-                    <svg [lucideIcon]="menuIcon" aria-hidden="true"></svg>Open navigation
+                    <svg [lucideIcon]="menuIcon" aria-hidden="true"></svg>Expand navigation
                   </button>
                   <aeris-sidebar
                     #mobileSidebar
@@ -482,7 +484,7 @@
                 <pre code><code ngNonBindable>&lt;div&gt;
   &lt;button aerisButton [aerisSidebarToggle]="mobileSidebar"&gt;
     &lt;svg [lucideIcon]="menuIcon" aria-hidden="true"&gt;&lt;/svg&gt;
-    Open navigation
+    Expand navigation
   &lt;/button&gt;
   &lt;aeris-sidebar
     #mobileSidebar

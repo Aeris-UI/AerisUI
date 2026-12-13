@@ -41,6 +41,9 @@ describe('AerisOrderList', () => {
   it('renders listbox options from items', () => {
     const fixture = setup();
     const options = fixture.nativeElement.querySelectorAll('[role="option"]');
+    const controls = fixture.nativeElement.querySelector('.aeris-order-list__controls') as HTMLElement;
+    expect(controls.getAttribute('role')).toBe('group');
+    expect(controls.getAttribute('aria-label')).toBe('Reorder controls');
     const controlIcons = Array.from(
       fixture.nativeElement.querySelectorAll(
         '.aeris-order-list__controls [data-icon]',
@@ -68,6 +71,27 @@ describe('AerisOrderList', () => {
       'm7 6 5 5 5-5',
       'm7 13 5 5 5-5',
     ]);
+  });
+
+  it('keeps one tab stop while navigating options without changing selection', () => {
+    const fixture = setup();
+    const list: HTMLElement = fixture.nativeElement.querySelector('[role="listbox"]');
+    const options = Array.from(list.querySelectorAll<HTMLButtonElement>('button'));
+    expect(list.tabIndex).toBe(-1);
+    expect(options.map((item) => item.tabIndex)).toEqual([-1, 0, -1]);
+    options[1]?.focus();
+    for (const [key, index] of [
+      ['End', 2],
+      ['Home', 0],
+      ['ArrowDown', 1],
+      ['ArrowUp', 0],
+    ] as const) {
+      document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+      expect(document.activeElement).toBe(options[index]);
+      expect(options.filter((item) => item.tabIndex === 0)).toEqual([options[index]]);
+    }
+    expect(fixture.componentInstance.selectedKeys).toEqual(['b']);
   });
 
   it('moves selected items up', () => {

@@ -1,5 +1,22 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
+
+test('language example updates accessible names and preserves pagination', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/guides/i18n');
+  const example = page.locator('app-language-example');
+  await example.getByRole('button', { name: 'Next page' }).click();
+  await example.getByRole('button', { name: 'Switch to German' }).click();
+  const nav = example.getByRole('navigation', { name: 'Seitennavigation' });
+  await expect(nav).toContainText('Seite 2 von 8');
+  await expect(nav.locator('[aria-current="page"]')).toHaveAccessibleName('Seite 2');
+  await expect(nav.getByRole('button', { name: 'Nächste Seite' })).toBeVisible();
+  const audit = await new AccessibilityScan({ page }).include('app-language-example').analyze();
+  expect(audit.violations).toEqual([]);
+  await example.getByRole('button', { name: 'Switch to English' }).click();
+  await expect(example.locator('[aria-current="page"]')).toHaveAccessibleName('Page 2');
+  await expect(page.getByRole('heading', { name: 'Internationalization', level: 1 })).toBeVisible();
+});
 
 test('component API references render through Aeris Table without page overflow', async ({
   page,
@@ -260,7 +277,9 @@ test('documentation uses one Sidebar and preserves native routes, categories and
   await form.click();
   await expect(input).toHaveAttribute('aria-current', 'page');
   await expect(navigation.getByRole('link', { name: /^All components/ })).toBeVisible();
-  const accessibility = await new AxeBuilder({ page }).include('app-docs-navigation').analyze();
+  const accessibility = await new AccessibilityScan({ page })
+    .include('app-docs-navigation')
+    .analyze();
   expect(accessibility.violations).toEqual([]);
 });
 
@@ -272,12 +291,18 @@ test('documentation mobile navigation keeps disclosures open, closes on navigati
   await page.goto('/components/button');
   const launcher = page.getByRole('button', { name: 'Open documentation navigation', exact: true });
   await expect(page.getByRole('navigation', { name: 'Documentation', exact: true })).toHaveCount(0);
+  await expect(launcher).not.toHaveAttribute('aria-controls');
   if (isMobile) await launcher.tap();
   else await launcher.click();
   const dialog = page.getByRole('dialog', { name: 'Documentation', exact: true });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('navigation', { name: 'Documentation', exact: true })).toHaveCount(
-    1,
+  const navigation = dialog.getByRole('navigation', { name: 'Documentation', exact: true });
+  await expect(navigation).toHaveCount(1);
+  const navigationId = await navigation.getAttribute('id');
+  expect(navigationId).toBeTruthy();
+  await expect(page.locator('[data-docs-menu]')).toHaveAttribute(
+    'aria-controls',
+    navigationId ?? '',
   );
   const group = dialog.getByRole('button', { name: /^Getting started \(/ });
   await group.click();
@@ -287,13 +312,14 @@ test('documentation mobile navigation keeps disclosures open, closes on navigati
   await expect(page).toHaveURL(/\/guides\/installation$/);
   await expect(dialog).not.toBeVisible();
   await expect(launcher).toBeFocused();
+  await expect(launcher).not.toHaveAttribute('aria-controls');
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
   await launcher.click();
   await expect(dialog.getByRole('link', { name: 'Installation', exact: true })).toHaveAttribute(
     'aria-current',
     'page',
   );
-  const accessibility = await new AxeBuilder({ page })
+  const accessibility = await new AccessibilityScan({ page })
     .include('.aeris-drawer__panel[aria-label="Documentation"]')
     .analyze();
   expect(accessibility.violations).toEqual([]);

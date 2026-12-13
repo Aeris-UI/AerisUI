@@ -19,10 +19,17 @@ import {
   untracked,
   viewChildren,
 } from '@angular/core';
-import { AerisPaginator, type AerisPaginatorPageEvent } from '@aeris-ui/core/paginator';
+import {
+  AerisPaginator,
+  aerisInternalPageStart,
+  aerisInternalPaginatorDefaults,
+  type AerisPaginatorOptions,
+  type AerisPaginatorPageEvent,
+} from '@aeris-ui/core/paginator';
 import { AerisCheckbox } from '@aeris-ui/core/checkbox';
 import { AerisTooltip } from '@aeris-ui/core/tooltip';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵAerisCellEditor,
   ɵAerisTablePinning,
@@ -44,6 +51,7 @@ import {
   aerisInternalSetColumnPairWidths,
   type AerisAppendTo,
 } from '@aeris-ui/core';
+import { treeTableMessages } from './aeris-tree-table.messages';
 
 export type AerisTreeTableData = Readonly<Record<string, unknown>>;
 export type AerisTreeTableSize = 'sm' | 'md' | 'lg';
@@ -303,7 +311,9 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
 
   readonly treeColumn = input('');
   readonly caption = input('');
-  readonly ariaLabel = input('Tree table');
+  protected readonly i18n = ɵaerisMessages('treeTable', treeTableMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
   readonly size = input<AerisTreeTableSize>('md');
   readonly striped = input(false, { transform: booleanAttribute });
   readonly gridlines = input(false, { transform: booleanAttribute });
@@ -322,30 +332,76 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   readonly globalFilter = input(false, { transform: booleanAttribute });
   readonly columnFilter = input(false, { transform: booleanAttribute });
   readonly filterStrategy = input<AerisTreeTableFilterStrategy>('path');
-  readonly globalFilterLabel = input('Search');
-  readonly globalFilterPlaceholder = input('Search rows');
+  readonly globalFilterLabelOverride = input<string>(undefined, { alias: 'globalFilterLabel' });
+  readonly globalFilterLabel = this.i18n.text(
+    'globalFilterLabel',
+    this.globalFilterLabelOverride,
+    'search',
+  );
+  readonly globalFilterPlaceholderOverride = input<string>(undefined, {
+    alias: 'globalFilterPlaceholder',
+  });
+  readonly globalFilterPlaceholder = this.i18n.text(
+    'globalFilterPlaceholder',
+    this.globalFilterPlaceholderOverride,
+    'search',
+  );
   readonly columnFilterPlaceholder = input('');
   readonly paginator = input(false, { transform: booleanAttribute });
   readonly pageLinkSize = input(5);
   readonly rowsPerPageOptions = input<readonly number[]>([]);
   readonly paginatorDropdownAppendTo = input<AerisAppendTo>();
+  readonly paginatorOptions = input<AerisPaginatorOptions>({});
+  protected readonly paginatorSettings = computed(() => ({
+    ...aerisInternalPaginatorDefaults,
+    ...this.paginatorOptions(),
+  }));
   readonly lazy = input(false, { transform: booleanAttribute });
   readonly totalRecords = input(0);
   readonly loading = input(false, { transform: booleanAttribute });
   readonly loadingKeys = input<readonly string[]>([]);
-  readonly loadingMessage = input('Loading rows');
-  readonly emptyMessage = input('No rows available');
-  readonly emptyFilterMessage = input('No matching rows');
+  readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
+  readonly loadingMessage = this.i18n.text(
+    'loadingMessage',
+    this.loadingMessageOverride,
+    'loading',
+  );
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly emptyFilterMessageOverride = input<string>(undefined, { alias: 'emptyFilterMessage' });
+  readonly emptyFilterMessage = this.i18n.text(
+    'emptyFilterMessage',
+    this.emptyFilterMessageOverride,
+    'noMatches',
+  );
   readonly editable = input(false, { transform: booleanAttribute });
   readonly cellEditable = input<AerisTreeTableCellEditable<TData>>();
   readonly resizableColumns = input(false, { transform: booleanAttribute });
   readonly reorderableColumns = input(false, { transform: booleanAttribute });
   readonly minColumnWidth = input(96);
   readonly showOverflowTooltip = input(false, { transform: booleanAttribute });
-  readonly expandAriaLabel = input('Expand row');
-  readonly collapseAriaLabel = input('Collapse row');
-  readonly selectRowAriaLabel = input('Select row');
-  readonly paginatorAriaLabel = input('Tree table pagination');
+  readonly expandAriaLabelOverride = input<string>(undefined, { alias: 'expandAriaLabel' });
+  readonly expandAriaLabel = this.i18n.text(
+    'expandAriaLabel',
+    this.expandAriaLabelOverride,
+    'expand',
+  );
+  readonly collapseAriaLabelOverride = input<string>(undefined, { alias: 'collapseAriaLabel' });
+  readonly collapseAriaLabel = this.i18n.text(
+    'collapseAriaLabel',
+    this.collapseAriaLabelOverride,
+    'collapse',
+  );
+  readonly selectRowAriaLabelOverride = input<string>(undefined, { alias: 'selectRowAriaLabel' });
+  readonly selectRowAriaLabel = this.i18n.text(
+    'selectRowAriaLabel',
+    this.selectRowAriaLabelOverride,
+  );
+  readonly paginatorAriaLabelOverride = input<string>(undefined, { alias: 'paginatorAriaLabel' });
+  readonly paginatorAriaLabel = this.i18n.text(
+    'paginatorAriaLabel',
+    this.paginatorAriaLabelOverride,
+  );
 
   readonly nodeExpanded = output<AerisTreeTableNodeEvent<TData>>();
   readonly nodeCollapsed = output<AerisTreeTableNodeEvent<TData>>();
@@ -437,10 +493,11 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     );
   });
   private readonly pageRoots = computed(() => {
-    const roots =
-      !this.paginator() || this.lazy()
-        ? this.sortedRoots()
-        : this.sortedRoots().slice(this.first(), this.first() + this.rows());
+    let roots = this.sortedRoots();
+    if (this.paginator() && !this.lazy()) {
+      const start = aerisInternalPageStart(this.first(), this.rows(), roots.length);
+      roots = roots.slice(start, start + Math.max(1, this.rows()));
+    }
     return aerisInternalOrderPinnedRows(roots, this.rowPinSides(), (node) => node.key);
   });
   private readonly structure = computed(() =>
@@ -530,8 +587,10 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   protected sortAriaLabel(column: AerisTreeTableColumn): string {
     const direction = this.sortDirection(column.field);
     return direction
-      ? `${column.header}, sorted ${direction === 'asc' ? 'ascending' : 'descending'}`
-      : `Sort by ${column.header}`;
+      ? this.i18n.format(direction === 'asc' ? 'sortedAscending' : 'sortedDescending', {
+          column: column.header,
+        })
+      : this.i18n.format('sortBy', { column: column.header });
   }
 
   protected toggleSort(column: AerisTreeTableColumn, originalEvent: Event): void {
@@ -562,7 +621,9 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   }
 
   protected columnFilterPlaceholderText(column: AerisTreeTableColumn): string {
-    return this.columnFilterPlaceholder() || `Filter ${column.header}`;
+    return (
+      this.columnFilterPlaceholder() || this.i18n.format('filterColumn', { column: column.header })
+    );
   }
 
   protected handleColumnFilter(field: string, originalEvent: Event): void {
@@ -684,7 +745,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
 
   protected displayValue(value: unknown): string {
     if (value == null) return '';
-    if (value instanceof Date) return value.toLocaleDateString();
+    if (value instanceof Date) return value.toLocaleDateString(this.i18n.locale());
     return typeof value === 'object' ? JSON.stringify(value) : String(value);
   }
 
@@ -742,19 +803,6 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   ): void {
     if ((originalEvent.target as HTMLElement).closest('button,input,a,select,textarea')) return;
     this.beginEdit(entry, column, originalEvent);
-  }
-
-  protected handleEditKeydown(
-    entry: TreeTableRenderedEntry<TData>,
-    column: AerisTreeTableColumn,
-    originalEvent: KeyboardEvent,
-  ): void {
-    if (originalEvent.defaultPrevented || originalEvent.isComposing) return;
-    if (originalEvent.key === 'Enter') {
-      originalEvent.preventDefault();
-      originalEvent.stopPropagation();
-      this.commitEdit(entry, column, originalEvent);
-    }
   }
 
   protected handleCellKeydown(
@@ -960,7 +1008,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
       valid: signal(true),
       value: signal(this.editorTemplate() ? previousValue : this.displayValue(previousValue)),
       originalValue: previousValue,
-      ariaLabel: 'Edit ' + column.header,
+      ariaLabel: this.i18n.format('editColumn', { column: column.header }),
       commit: (event = originalEvent) => {
         if (this.editorContext()?.editor === editor) this.commitEdit(entry, column, event);
       },
@@ -1040,20 +1088,25 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
   }
 
   private nodeMatches(node: AerisTreeTableNode<TData>): boolean {
-    const global = this.globalFilterValue().trim().toLocaleLowerCase();
+    const global = this.globalFilterValue().trim().toLocaleLowerCase(this.i18n.locale());
     if (global) {
       const searchable = this.columns().filter((column) => column.filterable !== false);
       if (
         !searchable.some((column) =>
-          this.displayValue(node.data[column.field]).toLocaleLowerCase().includes(global),
+          this.displayValue(node.data[column.field])
+            .toLocaleLowerCase(this.i18n.locale())
+            .includes(global),
         )
       ) {
         return false;
       }
     }
     for (const [field, rawValue] of Object.entries(this.columnFilters())) {
-      const query = rawValue.trim().toLocaleLowerCase();
-      if (query && !this.displayValue(node.data[field]).toLocaleLowerCase().includes(query))
+      const query = rawValue.trim().toLocaleLowerCase(this.i18n.locale());
+      if (
+        query &&
+        !this.displayValue(node.data[field]).toLocaleLowerCase(this.i18n.locale()).includes(query)
+      )
         return false;
     }
     return true;
@@ -1082,7 +1135,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     if (left == null) return -1;
     if (right == null) return 1;
     if (typeof left === 'number' && typeof right === 'number') return left - right;
-    return String(left).localeCompare(String(right), undefined, {
+    return String(left).localeCompare(String(right), this.i18n.locale(), {
       numeric: true,
       sensitivity: 'base',
     });
@@ -1189,7 +1242,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
       originalEvent.key.length !== 1
     )
       return;
-    this.typeahead += originalEvent.key.toLocaleLowerCase();
+    this.typeahead += originalEvent.key.toLocaleLowerCase(this.i18n.locale());
     if (this.typeaheadTimer) clearTimeout(this.typeaheadTimer);
     this.typeaheadTimer = setTimeout(() => {
       this.typeahead = '';
@@ -1198,7 +1251,7 @@ export class AerisTreeTable<TData extends AerisTreeTableData = AerisTreeTableDat
     const ordered = [...rows.slice(currentIndex + 1), ...rows.slice(0, currentIndex + 1)];
     const match = ordered.find((row) =>
       this.displayValue(row.node.data[this.treeField()])
-        .toLocaleLowerCase()
+        .toLocaleLowerCase(this.i18n.locale())
         .startsWith(this.typeahead),
     );
     if (match) {

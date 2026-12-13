@@ -1,8 +1,10 @@
 import { Tree, SchematicsException, type SchematicContext } from '@angular-devkit/schematics';
-import { createInterface, type Interface } from 'node:readline/promises';
+import { AerisPrompter, swatch } from './terminal';
 
 import {
   AERIS_THEME_PRESETS,
+  AERIS_SEMANTIC_TONE_NAMES,
+  validateAerisTheme,
   AerisThemeGenerationError,
   compileAerisTheme,
   parseAerisColor,
@@ -14,8 +16,11 @@ import {
 } from '../../theme-builder/public-api';
 import type { AerisInstallStrategy, AerisNgAddSchema } from './schema';
 
+import { parseFeatures, type Feature } from './features';
+
 export interface AerisResolvedSetup {
   readonly project: string;
+  readonly features: readonly Feature[];
   readonly preset?: AerisThemePresetName;
   readonly seeds?: AerisPaletteConfig;
   readonly density: 'compact' | 'medium' | 'comfortable';
@@ -24,11 +29,18 @@ export interface AerisResolvedSetup {
   readonly defaultMode: AerisGeneratedThemeMode;
   readonly strategy: AerisInstallStrategy;
   readonly persistMode: boolean;
-  readonly direction: 'ltr' | 'rtl';
+  readonly direction: NonNullable<AerisNgAddSchema['direction']>;
+  readonly controlContrast: NonNullable<AerisNgAddSchema['controlContrast']>;
+  readonly overrides?: AerisThemeOverride;
   readonly force: boolean;
+  readonly validateContrast?: boolean;
 }
 
-interface AerisSetupFile {
+export interface AerisSetupFile {
+  readonly features?: readonly Feature[];
+  readonly brand?: string;
+  readonly overrides?: AerisThemeOverride;
+  readonly controlContrast?: AerisResolvedSetup['controlContrast'];
   readonly project?: string;
   readonly theme?:
     { readonly preset: AerisThemePresetName } | { readonly seeds: AerisPaletteConfig };
@@ -47,7 +59,8 @@ const CORNERS = ['soft', 'rounded', 'pill'] as const;
 const SCHEMES = ['both', 'light', 'dark'] as const;
 const MODES = ['system', 'light', 'dark'] as const;
 const STRATEGIES = ['runtime', 'build-time'] as const;
-const DIRECTIONS = ['ltr', 'rtl'] as const;
+const DIRECTIONS = ['inherit', 'ltr', 'rtl'] as const;
+const CONTRASTS = ['system', 'standard', 'enhanced'] as const;
 const SETUP_KEYS = [
   '$schema',
   'project',
@@ -59,136 +72,148 @@ const SETUP_KEYS = [
   'strategy',
   'persistMode',
   'direction',
+  'brand',
+  'features',
+  'controlContrast',
 ] as const;
 const SEED_NAMES = ['surface', 'primary', 'secondary', 'accent', 'contrast'] as const;
 
 export async function resolveAerisSetup(
-  tree: Tree,
   context: SchematicContext,
   input: AerisNgAddSchema,
-  applicationNames: readonly string[],
+  project: string,
+  file: AerisSetupFile,
+  prompt?: AerisPrompter,
 ): Promise<AerisResolvedSetup> {
-  const interactive =
-    context.interactive &&
-    input.skipPrompts !== true &&
-    Boolean(process.stdin.isTTY && process.stdout.isTTY);
-  const prompt = interactive ? new AerisPrompter() : undefined;
+  const palette = await resolvePalette(input, file, prompt);
+  const density = await resolveChoice(
+    input.density ?? file.density,
+    DENSITIES,
+    prompt,
+    'Density',
+    [
+      ['compact', 'Compact — more information in less space'],
+      ['medium', 'Medium — balanced spacing'],
+      ['comfortable', 'Comfortable — larger controls and more space'],
+    ],
+    'medium',
+  );
+  const corners = await resolveChoice(
+    input.corners ?? file.corners,
+    CORNERS,
+    prompt,
+    'Corners',
+    [
+      ['soft', 'Soft — subtle rounding'],
+      ['rounded', 'Rounded — balanced curves'],
+      ['pill', 'Pill — fully rounded controls'],
+    ],
+    'rounded',
+  );
+  const schemes = await resolveChoice(
+    input.schemes ?? file.schemes,
+    SCHEMES,
+    prompt,
+    'Color schemes',
+    [
+      ['both', 'Light and dark'],
+      ['light', 'Light only'],
+      ['dark', 'Dark only'],
+    ],
+    'both',
+  );
+  const defaultMode = await resolveDefaultMode(
+    input.defaultMode ?? (file.overrides && schemes !== 'both' ? undefined : file.defaultMode),
+    schemes,
+    prompt,
+  );
+  const strategy = await resolveChoice(
+    input.strategy ?? file.strategy,
+    STRATEGIES,
+    prompt,
+    'Theme delivery',
+    [
+      ['runtime', 'Runtime — switch themes in the running app'],
+      ['build-time', 'Build-time — generate CSS before start and build'],
+    ],
+    'runtime',
+  );
+  const persistMode =
+    strategy === 'runtime' && schemes === 'both'
+      ? (input.persistMode ??
+        file.persistMode ??
+        (prompt ? await prompt.confirm("Remember the user's selected color mode?", true) : true))
+      : false;
+  const direction = await resolveChoice(
+    input.direction ?? file.direction,
+    DIRECTIONS,
+    prompt,
+    'Text direction',
+    [
+      ['inherit', 'Inherit from the application'],
+      ['ltr', 'Left to right'],
+      ['rtl', 'Right to left'],
+    ],
+    'inherit',
+  );
+  const controlContrast = await resolveChoice(
+    input.controlContrast ?? file.controlContrast,
+    CONTRASTS,
+    prompt,
+    'Control borders',
+    [
+      ['system', 'System — respect contrast preferences'],
+      ['standard', 'Standard contrast'],
+      ['enhanced', 'Enhanced — more distinct boundaries'],
+    ],
+    'system',
+  );
 
-  try {
-    let configPath = input.config;
-    if (!configPath && prompt) {
-      const useConfig = await prompt.confirm('Use an aeris.setup.json configuration file?', false);
-      if (useConfig) {
-        configPath = await prompt.input('Setup configuration path', 'aeris.setup.json');
-      }
-    }
+  const resolved = {
+    project,
+    features:
+      input.features !== undefined
+        ? parseFeatures(input.features.split(',').map((name) => name.trim()))
+        : (file.features ??
+          (prompt
+            ? await prompt.multiple('Optional components', [
+                ['chart', 'Chart — Chart.js'],
+                ['editor', 'Editor — Lexical and its extensions'],
+                ['code-block', 'CodeBlock — Shiki'],
+              ] as const)
+            : [])),
+    ...palette,
+    density,
+    corners,
+    schemes,
+    defaultMode,
+    strategy,
+    persistMode,
+    direction,
+    controlContrast,
+    overrides: file.overrides,
+    force: input.force ?? false,
+  } satisfies AerisResolvedSetup;
 
-    const file = configPath ? readSetupFile(tree, configPath) : {};
-    const project = await resolveProject(input.project ?? file.project, applicationNames, prompt);
-    const palette = await resolvePalette(input, file, prompt);
-    const density = await resolveChoice(
-      input.density ?? file.density,
-      DENSITIES,
-      prompt,
-      'Choose the interface density',
-      [
-        ['compact', 'More information in less space'],
-        ['medium', 'Balanced for most applications'],
-        ['comfortable', 'Larger controls and more whitespace'],
-      ],
-      'medium',
-    );
-    const corners = await resolveChoice(
-      input.corners ?? file.corners,
-      CORNERS,
-      prompt,
-      'Choose the corner style',
-      [
-        ['soft', 'Subtle rounding'],
-        ['rounded', 'Balanced Aeris default'],
-        ['pill', 'Fully rounded controls where appropriate'],
-      ],
-      'rounded',
-    );
-    const schemes = await resolveChoice(
-      input.schemes ?? file.schemes,
-      SCHEMES,
-      prompt,
-      'Choose the supported color schemes',
-      [
-        ['both', 'Light and dark'],
-        ['light', 'Light only'],
-        ['dark', 'Dark only'],
-      ],
-      'both',
-    );
-    const defaultMode = await resolveDefaultMode(
-      input.defaultMode ?? file.defaultMode,
-      schemes,
-      prompt,
-    );
-    const strategy = await resolveChoice(
-      input.strategy ?? file.strategy,
-      STRATEGIES,
-      prompt,
-      'Choose how Aeris should deliver the theme',
-      [
-        ['runtime', 'Runtime switching and optional persistence'],
-        ['build-time', 'Validated CSS generated before start and build'],
-      ],
-      'runtime',
-    );
-    const persistMode =
-      strategy === 'runtime'
-        ? (input.persistMode ??
-          file.persistMode ??
-          (prompt ? await prompt.confirm("Remember the user's selected color mode?", true) : true))
-        : false;
-    const direction = await resolveChoice(
-      input.direction ?? file.direction,
-      DIRECTIONS,
-      prompt,
-      'Choose the initial text direction',
-      [
-        ['ltr', 'Left to right'],
-        ['rtl', 'Right to left'],
-      ],
-      'ltr',
-    );
-
-    const resolved = {
-      project,
-      ...palette,
-      density,
-      corners,
-      schemes,
-      defaultMode,
-      strategy,
-      persistMode,
-      direction,
-      force: input.force ?? false,
-    } satisfies AerisResolvedSetup;
-
-    validateResolvedTheme(resolved);
-    context.logger.info(
-      `Aeris setup: ${palette.preset ?? 'custom palette'}, ${density}, ${corners}, ${schemes}, ${strategy}.`,
-    );
-    return resolved;
-  } finally {
-    prompt?.close();
-  }
+  const validateContrast = validateResolvedTheme(resolved, context);
+  return { ...resolved, validateContrast };
 }
 
 export function createThemeOverride(setup: AerisResolvedSetup): AerisThemeOverride {
   return {
-    ...(setup.preset ? AERIS_THEME_PRESETS[setup.preset] : { palette: setup.seeds }),
+    ...(setup.preset
+      ? AERIS_THEME_PRESETS[setup.preset]
+      : setup.seeds
+        ? { palette: setup.seeds }
+        : {}),
+    ...setup.overrides,
     density: setup.density,
     radius: setup.corners,
-    direction: setup.direction,
+    ...(setup.direction === 'inherit' ? {} : { direction: setup.direction }),
   };
 }
 
-async function resolveProject(
+export async function resolveProject(
   value: string | undefined,
   applicationNames: readonly string[],
   prompt: AerisPrompter | undefined,
@@ -213,7 +238,7 @@ async function resolveProject(
 
   return prompt.select(
     'Choose the Angular application to configure',
-    applicationNames.map((name) => [name, name] as const),
+    applicationNames.map((name) => [name, name.replace(/[\x00-\x1f]/g, ' ')] as const),
     applicationNames[0],
   );
 }
@@ -223,8 +248,21 @@ async function resolvePalette(
   file: AerisSetupFile,
   prompt: AerisPrompter | undefined,
 ): Promise<Pick<AerisResolvedSetup, 'preset' | 'seeds'>> {
+  if (file.overrides) {
+    if (input.brand || input.preset || SEED_NAMES.some((key) => input[key] !== undefined)) {
+      throw new SchematicsException('Choose either a Design Lab export or starter palette flags.');
+    }
+    return {};
+  }
+  const brand = input.brand ?? file.brand;
+  if (brand !== undefined) {
+    if (input.primary !== undefined)
+      throw new SchematicsException('Choose --brand or --primary, not both.');
+    assertColor(brand, 'brand');
+    input = { ...input, primary: brand };
+  }
   const inputSeeds = Object.fromEntries(
-    SEED_NAMES.flatMap((name) => (input[name] ? [[name, input[name]]] : [])),
+    SEED_NAMES.flatMap((name) => (input[name] !== undefined ? [[name, input[name]]] : [])),
   ) as Partial<AerisPaletteConfig>;
   const hasInputSeeds = Object.keys(inputSeeds).length > 0;
   for (const [name, value] of Object.entries(inputSeeds)) {
@@ -232,22 +270,32 @@ async function resolvePalette(
   }
   const filePreset = file.theme && 'preset' in file.theme ? file.theme.preset : undefined;
   const fileSeeds = file.theme && 'seeds' in file.theme ? file.theme.seeds : undefined;
-  let preset = input.preset ?? filePreset;
-  let seeds: Partial<AerisPaletteConfig> | undefined = fileSeeds;
+  let preset = input.preset ?? filePreset ?? (brand ? 'monochrome' : undefined);
+  let seeds: Partial<AerisPaletteConfig> | undefined = input.preset ? undefined : fileSeeds;
 
   if (!preset && !seeds && !hasInputSeeds && prompt) {
+    const sample = (key: AerisThemePresetName) => {
+      const { primary, secondary, accent } = AERIS_THEME_PRESETS[key].palette;
+      return [primary, secondary, accent].map(swatch).join('');
+    };
     const choice = await prompt.select(
-      'Choose an Aeris starter theme or provide palette seeds',
+      'Theme',
       [
-        ['monochrome', 'Monochrome — high-contrast black and white'],
-        ['earth', 'Earth — warm and grounded'],
-        ['coastal', 'Coastal — clear and cool'],
-        ['orchid', 'Orchid — expressive and refined'],
+        ['monochrome', sample('monochrome') + 'Monochrome — high-contrast black and white'],
+        ['earth', sample('earth') + 'Earth — warm and grounded'],
+        ['coastal', sample('coastal') + 'Coastal — clear and cool'],
+        ['orchid', sample('orchid') + 'Orchid — expressive and refined'],
+        ['brand', 'Brand — start with one primary color'],
         ['custom', 'Custom — enter five palette seeds'],
       ] as const,
       'monochrome',
     );
-    if (choice === 'custom') seeds = {};
+    if (choice === 'brand') {
+      seeds = {
+        ...AERIS_THEME_PRESETS.monochrome.palette,
+        primary: await prompt.color('Brand color', '#2d63a8'),
+      };
+    } else if (choice === 'custom') seeds = {};
     else preset = choice;
   }
 
@@ -293,9 +341,9 @@ async function resolveDefaultMode(
     value,
     MODES,
     prompt,
-    'Choose the initial color mode',
+    'Initial color mode',
     [
-      ['system', 'Follow the operating system'],
+      ['system', 'System — follow the operating system'],
       ['light', 'Start in light mode'],
       ['dark', 'Start in dark mode'],
     ],
@@ -320,12 +368,13 @@ async function resolveChoice<const T extends string>(
   return prompt ? prompt.select(message, labels, fallback) : fallback;
 }
 
-function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
+export function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
   const path = normalizePath(requestedPath);
   const source = tree.read(path);
   if (!source)
     throw new SchematicsException(`Setup configuration "${requestedPath}" was not found.`);
 
+  if (source.length > 65536) throw new SchematicsException('Setup JSON exceeds 64 KiB.');
   let value: unknown;
   try {
     value = JSON.parse(source.toString('utf8'));
@@ -335,11 +384,15 @@ function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
     );
   }
   assertRecord(value, 'The setup configuration must contain a JSON object.');
+  if (Object.hasOwn(value, 'version')) return readLabDocument(value);
   assertAllowedKeys(value, SETUP_KEYS, 'setup configuration');
   const file = value as Record<string, unknown>;
 
   optionalString(file, '$schema');
   optionalString(file, 'project');
+  optionalString(file, 'brand');
+  if (file['features'] !== undefined) parseFeatures(file['features']);
+  optionalChoice(file, 'controlContrast', CONTRASTS);
   optionalChoice(file, 'density', DENSITIES);
   optionalChoice(file, 'corners', CORNERS);
   optionalChoice(file, 'schemes', SCHEMES);
@@ -350,6 +403,136 @@ function readSetupFile(tree: Tree, requestedPath: string): AerisSetupFile {
   if (file['theme'] !== undefined) validateFileTheme(file['theme']);
 
   return file as AerisSetupFile;
+}
+
+export function readLabDocument(document: Record<string, unknown>): AerisSetupFile {
+  assertAllowedKeys(document, ['version', 'mode', 'controlContrast', 'theme'], 'Design Lab export');
+  if (document['version'] !== 1) throw new SchematicsException('Unsupported Design Lab version.');
+  optionalChoice(document, 'mode', MODES);
+  optionalChoice(document, 'controlContrast', CONTRASTS);
+  const theme = document['theme'];
+  assertRecord(theme, 'Design Lab theme must be an object.');
+  assertAllowedKeys(
+    theme,
+    ['preset', 'palette', 'density', 'radius', 'direction', 'light', 'dark', 'densities', 'radii'],
+    'theme',
+  );
+  optionalChoice(theme, 'preset', PRESET_NAMES);
+  optionalChoice(theme, 'direction', ['ltr', 'rtl']);
+  optionalChoice(theme, 'density', DENSITIES);
+  optionalChoice(theme, 'radius', CORNERS);
+  if (theme['palette'] !== undefined) checkValues(theme['palette'], 'palette', SEED_NAMES);
+  for (const mode of ['light', 'dark']) {
+    const scheme = theme[mode];
+    if (scheme === undefined) continue;
+    assertRecord(scheme, 'Expected a scheme object.');
+    const { tones, ...foundations } = scheme;
+    checkValues(foundations, mode, [
+      'accent',
+      'page',
+      'surface',
+      'surface2',
+      'surface3',
+      'interactiveHover',
+      'text',
+      'text2',
+      'text3',
+      'border',
+      'borderStrong',
+      'controlBorder',
+      'controlBorderEnhanced',
+      'focus',
+      'shadowXs',
+      'shadowSm',
+      'shadowMd',
+      'shadowLg',
+    ]);
+    if (tones === undefined) continue;
+    assertRecord(tones, 'Expected a tones object.');
+    assertAllowedKeys(tones, AERIS_SEMANTIC_TONE_NAMES, 'tones');
+    for (const [name, tone] of Object.entries(tones)) {
+      if (tone !== null)
+        checkValues(
+          tone,
+          name,
+          [
+            'base',
+            'boundary',
+            'hover',
+            'active',
+            'onBase',
+            'onHover',
+            'onActive',
+            'text',
+            'soft',
+            'onSoft',
+          ],
+          true,
+        );
+    }
+  }
+  for (const key of ['densities', 'radii']) {
+    const scales = theme[key];
+    if (scales === undefined) continue;
+    assertRecord(scales, 'Expected a scales object.');
+    for (const [name, scale] of Object.entries(scales)) {
+      if (
+        !/^[a-zA-Z][\w-]{0,79}$/.test(name) ||
+        Object.hasOwn(Object.prototype, name) ||
+        name === 'prototype'
+      )
+        throw new SchematicsException('Invalid scale name.');
+      checkValues(
+        scale,
+        name,
+        key === 'densities'
+          ? [
+              'controlHeight',
+              'controlPaddingX',
+              'itemHeight',
+              'itemPaddingY',
+              'itemPaddingX',
+              'gap',
+              'iconSize',
+            ]
+          : ['sm', 'md', 'lg', 'xl', 'control', 'pill'],
+      );
+    }
+  }
+  const { density, radius, direction, ...overrides } = theme;
+  const invalid = validateAerisTheme(theme as AerisThemeOverride).errors.find(
+    (issue) => issue.code !== 'contrast-failed',
+  );
+  if (invalid) throw new SchematicsException(invalid.message);
+  return {
+    overrides,
+    density: (density as AerisSetupFile['density']) ?? 'medium',
+    corners: (radius as AerisSetupFile['corners']) ?? 'rounded',
+    direction: (direction as AerisSetupFile['direction']) ?? 'inherit',
+    defaultMode: document['mode'] as AerisGeneratedThemeMode,
+    controlContrast: document['controlContrast'] as AerisSetupFile['controlContrast'],
+  };
+}
+
+function checkValues(
+  value: unknown,
+  name: string,
+  keys: readonly string[],
+  nullable = false,
+): void {
+  assertRecord(value, name + ' must be an object.');
+  assertAllowedKeys(value, keys, name);
+  for (const [key, item] of Object.entries(value)) {
+    if (nullable && item === null) continue;
+    if (
+      typeof item !== 'string' ||
+      !item.trim() ||
+      item.length > 512 ||
+      /[;{}\\\u0000-\u001f]|\/\*|\*\/|(?:url|image(?:-set)?|cross-fade|expression)\s*\(/i.test(item)
+    ) {
+      throw new SchematicsException('Invalid CSS value for ' + name + '.' + key);
+    }
+  }
 }
 
 function validateFileTheme(value: unknown): void {
@@ -374,14 +557,27 @@ function validateFileTheme(value: unknown): void {
   }
 }
 
-function validateResolvedTheme(setup: AerisResolvedSetup): void {
+function validateResolvedTheme(setup: AerisResolvedSetup, context: SchematicContext): boolean {
   try {
     compileAerisTheme(createThemeOverride(setup), {
       schemes: setup.schemes,
       defaultMode: setup.defaultMode,
     });
+    return true;
   } catch (error) {
     if (!(error instanceof AerisThemeGenerationError)) throw error;
+    if (
+      error.issues.every(({ code }) => code === 'contrast-failed' || code === 'contrast-unresolved')
+    ) {
+      context.logger.warn(
+        'Check the selected colors in Design Lab before shipping:\n' +
+          error.issues
+            .slice(0, 4)
+            .map((issue) => '  ' + issue.mode + ': ' + issue.message)
+            .join('\n'),
+      );
+      return false;
+    }
     const detail = error.issues
       .slice(0, 8)
       .map((issue) => `- ${issue.mode ? `${issue.mode}: ` : ''}${issue.message}`)
@@ -391,7 +587,7 @@ function validateResolvedTheme(setup: AerisResolvedSetup): void {
 }
 
 function assertColor(value: string, name: string): void {
-  if (!parseAerisColor(value)) {
+  if (typeof value !== 'string' || !parseAerisColor(value)) {
     throw new SchematicsException(
       `${name} must be an opaque HEX, RGB, or HSL color that Aeris can validate.`,
     );
@@ -439,60 +635,4 @@ function optionalChoice(
 
 function normalizePath(path: string): string {
   return `/${path.replaceAll('\\', '/').replace(/^\/+/, '')}`;
-}
-
-class AerisPrompter {
-  private readonly terminal: Interface = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
-
-  async select<const T extends string>(
-    message: string,
-    choices: readonly (readonly [T, string])[],
-    fallback: T,
-  ): Promise<T> {
-    process.stdout.write(`\n${message}\n`);
-    choices.forEach(([value, label], index) => {
-      const marker = value === fallback ? ' (default)' : '';
-      process.stdout.write(`  ${index + 1}. ${label}${marker}\n`);
-    });
-    while (true) {
-      const answer = (await this.terminal.question('Select an option: ')).trim();
-      if (!answer) return fallback;
-      const index = Number(answer) - 1;
-      if (Number.isInteger(index) && choices[index]) return choices[index][0];
-      const direct = choices.find(([value]) => value === answer);
-      if (direct) return direct[0];
-      process.stdout.write(`Enter a number from 1 to ${choices.length}.\n`);
-    }
-  }
-
-  async confirm(message: string, fallback: boolean): Promise<boolean> {
-    const hint = fallback ? 'Y/n' : 'y/N';
-    while (true) {
-      const answer = (await this.terminal.question(`${message} (${hint}) `)).trim().toLowerCase();
-      if (!answer) return fallback;
-      if (answer === 'y' || answer === 'yes') return true;
-      if (answer === 'n' || answer === 'no') return false;
-      process.stdout.write('Enter yes or no.\n');
-    }
-  }
-
-  async input(message: string, fallback: string): Promise<string> {
-    const answer = (await this.terminal.question(`${message} (${fallback}): `)).trim();
-    return answer || fallback;
-  }
-
-  async color(message: string, fallback: string): Promise<string> {
-    while (true) {
-      const value = await this.input(message, fallback);
-      if (parseAerisColor(value)) return value;
-      process.stdout.write('Enter an opaque HEX, RGB, or HSL color.\n');
-    }
-  }
-
-  close(): void {
-    this.terminal.close();
-  }
 }

@@ -85,7 +85,7 @@
 .aeris-icon-field input:not([type='checkbox']):not([type='radio']):not(.aeris-input-text),
 .aeris-icon-field select,
 .aeris-icon-field textarea:not(.aeris-textarea) {
-  border: 1px solid var(--aeris-border, #efefef);
+  border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);
@@ -116,7 +116,7 @@
 .aeris-icon-field--filled select,
 .aeris-icon-field--filled .aeris-input-text,
 .aeris-icon-field--filled .aeris-textarea {
-  border-color: transparent;
+  border-color: var(--aeris-filled-border, transparent);
   background: var(--aeris-surface-2, #f3f3f3);
 }
 

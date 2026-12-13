@@ -18,7 +18,7 @@
   display: flex;
   min-inline-size: 0;
   overflow: hidden;
-  border: 1px solid var(--aeris-date-picker-border, var(--aeris-border, #efefef));
+  border: 1px solid var(--aeris-date-picker-border, var(--aeris-control-border, #efefef));
   border-radius: var(--aeris-radius-control, 0.4375rem);
   background: var(--aeris-date-picker-background, var(--aeris-surface, #fff));
 }
@@ -110,7 +110,7 @@ button:disabled,
   block-size: var(--_row-height);
   box-sizing: content-box;
   overflow: hidden;
-  border: 1px solid var(--aeris-date-picker-border, var(--aeris-border, #efefef));
+  border: 1px solid var(--aeris-date-picker-border, var(--aeris-control-border, #efefef));
   border-radius: var(--aeris-radius-control, 0.4375rem);
   background: var(--aeris-date-picker-background, var(--aeris-surface, #fff));
   touch-action: none;

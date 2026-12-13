@@ -1,5 +1,6 @@
 import { Component, ElementRef, computed, input, output, signal, viewChild } from '@angular/core';
-import { ɵAerisIcon } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
+import { datePickerMessages } from './aeris-date-picker.messages';
 
 interface TimeControlChange {
   readonly value: number;
@@ -82,12 +83,14 @@ interface TimeDrag {
   styleUrl: './aeris-date-picker-time-control.scss',
 })
 export class ɵAerisDatePickerTimeControl {
+  private readonly i18n = ɵaerisMessages('datePicker', datePickerMessages);
   readonly value = input.required<number>();
   readonly min = input(0);
   readonly max = input(59);
   readonly step = input(1);
   readonly label = input.required<string>();
   readonly labelId = input.required<string>();
+  readonly digits = input.required<Intl.NumberFormat>();
   readonly disabled = input(false);
   readonly changed = output<TimeControlChange>();
 
@@ -97,8 +100,12 @@ export class ɵAerisDatePickerTimeControl {
   private readonly dragSteps = signal(0);
   private readonly offset = signal(0);
   protected readonly dragging = signal(false);
-  protected readonly increaseLabel = computed(() => `Increase ${this.label()}`);
-  protected readonly decreaseLabel = computed(() => `Decrease ${this.label()}`);
+  protected readonly increaseLabel = computed(() =>
+    this.i18n.format('increase', { unit: this.label() }),
+  );
+  protected readonly decreaseLabel = computed(() =>
+    this.i18n.format('decrease', { unit: this.label() }),
+  );
   protected readonly formattedValue = computed(() => String(this.value()).padStart(2, '0'));
   protected readonly wheelValue = computed(() =>
     this.wrap(this.value() + this.dragSteps() * this.step()),
@@ -107,7 +114,7 @@ export class ɵAerisDatePickerTimeControl {
   protected readonly rows = computed(() =>
     [-1, 0, 1].map((offset) => ({
       offset,
-      text: String(this.wrap(this.wheelValue() + offset * this.step())).padStart(2, '0'),
+      text: this.digits().format(this.wrap(this.wheelValue() + offset * this.step())),
     })),
   );
 

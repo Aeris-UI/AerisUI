@@ -54,7 +54,6 @@
           class="aeris-listbox__option"
           role="option"
           [id]="item.id"
-          [attr.aria-label]="item.option.label"
           [attr.aria-selected]="item.selected"
           [attr.aria-disabled]="item.option.disabled || null"
           [attr.aria-describedby]="item.option.description ? item.id + '-description' : null"
@@ -69,16 +68,22 @@
               [ngTemplateOutletContext]="item.context"
             />
             @if (item.option.description) {
-              <span class="aeris-listbox__sr-only" [id]="item.id + '-description'">{{
-                item.option.description
-              }}</span>
+              <span
+                class="aeris-listbox__sr-only"
+                aria-hidden="true"
+                [id]="item.id + '-description'"
+                >{{ item.option.description }}</span
+              >
             }
           } @else {
             <span class="aeris-listbox__label">{{ item.option.label }}</span>
             @if (item.option.description) {
-              <span class="aeris-listbox__description" [id]="item.id + '-description'">{{
-                item.option.description
-              }}</span>
+              <span
+                class="aeris-listbox__description"
+                aria-hidden="true"
+                [id]="item.id + '-description'"
+                >{{ item.option.description }}</span
+              >
             }
           }
         </div>

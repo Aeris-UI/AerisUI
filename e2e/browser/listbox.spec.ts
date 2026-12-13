@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -135,9 +135,9 @@ test('Signal Forms stays pristine-neutral then shows associated errors and clear
   await expect(list).toHaveAccessibleDescription('Choose an option.');
   expect(
     (
-      await new AxeBuilder({ page })
+      await new AccessibilityScan({ page })
         .include('#listbox-signal-forms .preview')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze()
     ).violations,
   ).toEqual([]);
@@ -236,14 +236,14 @@ for (const [index, palette] of ['earth', 'coastal', 'orchid', 'monochrome'].entr
       );
       await page.goto('/components/listbox');
       await expect(page.locator('html')).toHaveAttribute('data-aeris-theme', mode);
-      const results = await new AxeBuilder({ page })
+      const results = await new AccessibilityScan({ page })
         .include('#listbox-basic .preview')
         .include('#listbox-multiple .preview')
         .include('#listbox-groups .preview')
         .include('#listbox-templates .preview')
         .include('#listbox-filter .preview')
         .include('#listbox-states .preview')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(results.violations).toEqual([]);
     });

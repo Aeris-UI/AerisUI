@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -87,9 +87,9 @@ for (const direction of ['ltr', 'rtl']) {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       ),
     ).toBeLessThanOrEqual(1);
-    const axe = await new AxeBuilder({ page })
+    const axe = await new AccessibilityScan({ page })
       .include('#table-row-reordering .row-reorder-demo')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .wcag()
       .analyze();
     expect(axe.violations).toEqual([]);
   });

@@ -2,7 +2,7 @@
 
 > Always-visible single or multiple selection with filtering, groups, templates, and forms support.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/listbox`
 - Human-readable documentation: [https://aeris-ui.dev/components/listbox](https://aeris-ui.dev/components/listbox)
@@ -318,7 +318,7 @@ export class ListboxTemplatesDemo {
         <svg [lucideIcon]="paletteIcon" aria-hidden="true"></svg>
         <span>{{ option.label }}</span>
         @if (selected) {
-          <small>Selected</small>
+          <small aria-hidden="true">Selected</small>
         }
       </span>
     </ng-template>
@@ -758,7 +758,7 @@ export class ListboxReactiveDemo {
 ## Accessibility
 
 - Use ariaLabelledBy for a visible label or ariaLabel for an accessible name. The list is one focus stop using aria-activedescendant. Arrow movement changes the active option, not selection. Selected and active styling are distinct. Disabled options are skipped. Group labels and descriptions are associated automatically.
-- Option templates must not contain interactive children: Listbox is a selection control, not a menu of actions. Loading is announced and blocks selection; empty content has a status region. Supply translated messages and filter labels as needed. Associate help and visible validation errors with ariaDescribedBy. Native form submission does not serialize this custom control: use Angular forms or your controlled value.
+- Include the option label in each custom template and hide decorative icons from screen readers. Option templates must not contain interactive children: Listbox is a selection control, not a menu of actions. Loading is announced and blocks selection; empty content has a status region. Supply translated messages and filter labels as needed. Associate help and visible validation errors with ariaDescribedBy. Native form submission does not serialize this custom control: use Angular forms or your controlled value.
 - In multiple mode, Shift range selection replaces enabled visible selections within the range while retaining hidden or disabled selections. Ctrl or Command + A toggles enabled filtered options only. Removing an option does not mutate the value; the application owns reconciliation. RTL preserves vertical Up/Down behavior. Motion respects reduced-motion preferences.
 
 ### Keyboard support

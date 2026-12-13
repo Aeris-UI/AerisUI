@@ -17,12 +17,18 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ɵAerisIcon, ɵaerisDisplayInvalid, ɵaerisRevealOption } from '@aeris-ui/core';
+import {
+  ɵaerisMessages,
+  ɵAerisIcon,
+  ɵaerisDisplayInvalid,
+  ɵaerisRevealOption,
+} from '@aeris-ui/core';
 import {
   ɵAerisAppendTo,
   type AerisAppendTo,
   type AerisOverlayCollisionPadding,
 } from '@aeris-ui/core';
+import { autoCompleteMessages } from './aeris-auto-complete.messages';
 
 export type AerisAutoCompleteSize = 'xs' | 'sm' | 'md' | 'lg';
 export type AerisAutoCompleteAppearance = 'outline' | 'filled';
@@ -341,11 +347,27 @@ export class AerisAutoComplete implements ControlValueAccessor {
   readonly ariaLabel = input<string>();
   readonly ariaLabelledBy = input<string>();
   readonly ariaDescribedBy = input<string>();
-  readonly listboxAriaLabel = input('Suggestions');
-  readonly dropdownAriaLabel = input('Show suggestions');
-  readonly clearButtonAriaLabel = input('Clear value');
-  readonly emptyMessage = input('No suggestions found');
-  readonly loadingMessage = input('Loading suggestions');
+  protected readonly i18n = ɵaerisMessages('autoComplete', autoCompleteMessages);
+  readonly listboxAriaLabelOverride = input<string>(undefined, { alias: 'listboxAriaLabel' });
+  readonly listboxAriaLabel = this.i18n.text('listboxAriaLabel', this.listboxAriaLabelOverride);
+  readonly dropdownAriaLabelOverride = input<string>(undefined, { alias: 'dropdownAriaLabel' });
+  readonly dropdownAriaLabel = this.i18n.text('dropdownAriaLabel', this.dropdownAriaLabelOverride);
+  readonly clearButtonAriaLabelOverride = input<string>(undefined, {
+    alias: 'clearButtonAriaLabel',
+  });
+  readonly clearButtonAriaLabel = this.i18n.text(
+    'clearButtonAriaLabel',
+    this.clearButtonAriaLabelOverride,
+    'clear',
+  );
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
+  readonly loadingMessageOverride = input<string>(undefined, { alias: 'loadingMessage' });
+  readonly loadingMessage = this.i18n.text(
+    'loadingMessage',
+    this.loadingMessageOverride,
+    'loading',
+  );
   readonly size = input<AerisAutoCompleteSize>('md');
   readonly appearance = input<AerisAutoCompleteAppearance>('outline');
   readonly filterMatchMode = input<AerisAutoCompleteFilterMatchMode>('contains');
@@ -404,7 +426,7 @@ export class AerisAutoComplete implements ControlValueAccessor {
     const groups = new Map<string, AerisAutoCompleteOption[]>();
 
     for (const option of this.filteredOptions()) {
-      const group = option.group || 'Options';
+      const group = option.group || this.i18n.get('ungrouped');
       groups.set(group, [...(groups.get(group) ?? []), option]);
     }
 
@@ -645,8 +667,8 @@ export class AerisAutoComplete implements ControlValueAccessor {
     const candidate =
       `${option.label} ${option.value} ${option.description ?? ''} ${option.group ?? ''}`
         .trim()
-        .toLocaleLowerCase();
-    const normalizedQuery = query.toLocaleLowerCase();
+        .toLocaleLowerCase(this.i18n.locale());
+    const normalizedQuery = query.toLocaleLowerCase(this.i18n.locale());
 
     switch (this.filterMatchMode()) {
       case 'startsWith':
@@ -665,11 +687,11 @@ export class AerisAutoComplete implements ControlValueAccessor {
   private applyForceSelection(): void {
     if (!this.forceSelection() || this.value().trim().length === 0) return;
 
-    const normalizedValue = this.value().trim().toLocaleLowerCase();
+    const normalizedValue = this.value().trim().toLocaleLowerCase(this.i18n.locale());
     const match = this.suggestions().find(
       (option) =>
-        option.value.toLocaleLowerCase() === normalizedValue ||
-        option.label.toLocaleLowerCase() === normalizedValue,
+        option.value.toLocaleLowerCase(this.i18n.locale()) === normalizedValue ||
+        option.label.toLocaleLowerCase(this.i18n.locale()) === normalizedValue,
     );
 
     if (!match) {

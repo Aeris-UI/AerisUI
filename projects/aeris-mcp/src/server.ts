@@ -24,8 +24,7 @@ export function createAerisMcpServer(documentation: AerisDocumentation): McpServ
       version: documentation.library.version,
     },
     {
-      instructions:
-        'Use search_aeris_docs to discover relevant Aeris components and guides, then call get_aeris_component or get_aeris_guide for exact APIs and examples. All capabilities are read-only. Aeris is alpha software and is not production ready.',
+      instructions: `Use search_aeris_docs to discover relevant Aeris components and guides, then call get_aeris_component or get_aeris_guide for exact APIs and examples. All capabilities are read-only. Aeris is ${documentation.library.status} software and is not production ready.`,
     },
   );
 

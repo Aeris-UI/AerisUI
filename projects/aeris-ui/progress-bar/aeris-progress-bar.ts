@@ -10,6 +10,7 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
+import { AerisI18nService } from '@aeris-ui/core';
 
 export type AerisProgressBarMode = 'determinate' | 'indeterminate';
 export type AerisProgressBarSeverity =
@@ -147,6 +148,7 @@ let nextProgressBarId = 0;
   },
 })
 export class AerisProgressBar {
+  private readonly i18n = inject(AerisI18nService);
   protected readonly valueTemplate = contentChild(AerisProgressBarValueTemplate);
   protected readonly stepTemplate = contentChild(AerisProgressBarStepTemplate);
 
@@ -210,7 +212,7 @@ export class AerisProgressBar {
   protected readonly valueText = computed(() => {
     const formatter = this.valueFormatter();
     if (formatter) return formatter(this.valueContext());
-    return `${Math.round(this.percent())}%`;
+    return this.i18n.percent(this.percent());
   });
 
   protected readonly resolvedAriaValueText = computed(() => {

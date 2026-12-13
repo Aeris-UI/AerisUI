@@ -1,0 +1,24 @@
+// Built-in and projected disclosure icons share the same geometry and motion.
+@mixin styles {
+  .aeris-table-toggle-icon {
+    width: 1rem;
+    height: 1rem;
+    transform: rotate(-90deg);
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease);
+    }
+  }
+
+  .aeris-table-toggle-icon:not([data-aeris-custom-icon]) {
+    --_aeris-chevron-mask: var(
+      --aeris-icon-chevron,
+      url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E')
+    );
+    background: currentColor;
+    mask: var(--_aeris-chevron-mask) center / 100% 100% no-repeat;
+  }
+
+  [aria-expanded='true'] > .aeris-table-toggle-icon {
+    transform: none;
+  }
+}

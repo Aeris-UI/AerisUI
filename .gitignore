@@ -63,9 +63,13 @@ pnpm-debug.log*
 testem.log
 /typings
 __screenshots__/
-aeris-update-plan.md
-/aeris-component-improvements-plan.md
-/aeris-component-additions-plan.md
+
+# Local planning and working notes
+/.local/
+*.local.md
+/*-plan.md
+/*-checklist.md
+/*-audit.md
 
 # End-to-end test output
 /playwright-report/

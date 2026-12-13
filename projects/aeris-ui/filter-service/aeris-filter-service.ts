@@ -1,4 +1,5 @@
-import { Service, signal } from '@angular/core';
+import { AerisI18nService } from '@aeris-ui/core';
+import { Service, inject, signal } from '@angular/core';
 
 export const AERIS_FILTER_MODES = [
   'starts-with',
@@ -47,6 +48,7 @@ const BLOCKED_PATH_SEGMENTS = new Set(['__proto__', 'prototype', 'constructor'])
 
 @Service()
 export class AerisFilterService {
+  private readonly locale = inject(AerisI18nService).locale;
   private readonly builtIns = new Map<string, AerisFilterConstraint>([
     ['starts-with', (value, filter, context) => this.textMatch(value, filter, context, 'start')],
     ['contains', (value, filter, context) => this.textMatch(value, filter, context, 'anywhere')],
@@ -94,7 +96,7 @@ export class AerisFilterService {
     const constraint = this.registry().get(mode);
     if (!constraint) return [];
 
-    const context = { mode, locale: options.locale } satisfies AerisFilterContext;
+    const context = { mode, locale: options.locale ?? this.locale() } satisfies AerisFilterContext;
     const fields = options.fields?.filter((field) =>
       typeof field === 'function' ? true : field.trim().length > 0,
     );
@@ -121,7 +123,7 @@ export class AerisFilterService {
     if (!constraint) return false;
     return this.applyConstraint(constraint, value, filter, {
       mode: normalizedMode,
-      locale,
+      locale: locale ?? this.locale(),
     });
   }
 
@@ -271,19 +273,22 @@ export class AerisFilterService {
 
   private normalizeText(value: unknown, locale?: AerisFilterLocale): string | null {
     try {
-      const text = String(value).normalize('NFKD').replace(/\p{M}/gu, '');
+      // Case mapping must see the original dot on Turkish İ before accent folding.
+      const text = String(value);
+      let lower: string;
       try {
-        return text.toLocaleLowerCase(this.localeArgument(locale));
+        lower = text.toLocaleLowerCase(this.localeArgument(locale));
       } catch {
-        return text.toLowerCase();
+        lower = text.toLowerCase();
       }
+      return lower.normalize('NFKD').replace(/\p{M}/gu, '');
     } catch {
       return null;
     }
   }
 
   private localeArgument(locale?: AerisFilterLocale): string | string[] | undefined {
-    return Array.isArray(locale) ? [...locale] : (locale as string | undefined);
+    return Array.isArray(locale) ? [...locale] : ((locale as string | undefined) ?? this.locale());
   }
 
   private resolveField<T>(item: T, field: AerisFilterField<T>): unknown {
@@ -345,6 +350,6 @@ export class AerisFilterService {
   }
 
   private normalizeName(value: string): string {
-    return value.trim().toLocaleLowerCase();
+    return value.trim().toLowerCase();
   }
 }

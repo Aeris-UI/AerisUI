@@ -2,7 +2,7 @@
 
 > Search and execute grouped commands with keyboard navigation, inline or modal presentation, templates, and opt-in launcher shortcuts.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/command-palette`
 - Human-readable documentation: [https://aeris-ui.dev/components/command-palette](https://aeris-ui.dev/components/command-palette)
@@ -475,7 +475,7 @@ export class CommandPaletteTemplatesDemo {
         <svg [lucideIcon]="searchIcon" aria-hidden="true"></svg>
         <span>{{ command.label }}</span>
         @if (active) {
-          <small>Enter</small>
+          <small aria-hidden="true">Enter</small>
         }
       </span>
     </ng-template>
@@ -784,7 +784,7 @@ export class CommandPaletteShortcutDemo {
 
 ## Accessibility
 
-- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Groups, descriptions, busy state and result-count announcements are associated automatically.
+- The search field is a combobox controlling a named listbox. Focus stays in the field while aria-activedescendant identifies the active command. Disabled commands are skipped. Active means the current execution target, not persistent selection. Give each custom item a visible command name. Hide decorative icons from screen readers. Groups, descriptions, busy state and result-count announcements are associated automatically.
 - Modal presentation delegates focus trapping, Escape, focus restoration, backdrop dismissal, reduced motion and safe-area/viewport handling to Dialog. Inline presentation does not trap or automatically move focus. Keep item and group templates non-interactive; additional actions belong in the footer. Translate labels, messages, result wording and helpText for your application.
 - Launchers require a modifier and ignore editable targets, IME composition, repeated keys and prevented events. The first eligible registered palette claims a matching event; destroying or reconfiguring it cleans up its listener. Command shortcut text does not enable that shortcut. Nested navigation and remote-search cancellation belong to the application; replace command arrays atomically and reject stale responses there. Result replacement always repairs the active target before execution.
 

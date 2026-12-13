@@ -2,7 +2,7 @@
 
 > Searchable single-value selection with groups and templates, plus a lightweight native select directive.
 
-Aeris 22.0.0-alpha.15 is alpha software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/select`
 - Human-readable documentation: [https://aeris-ui.dev/components/select](https://aeris-ui.dev/components/select)
@@ -66,7 +66,7 @@ import { AerisSelect, type AerisSelectOption } from '@aeris-ui/core/select';
 | `filterValue` | `string (model)` | `''` | Controlled filter query with two-way binding. |
 | `filterMatchMode` | `AerisSelectFilterMatchMode` | `'contains'` | Matching strategy for local filtering. Options: 'contains', 'startsWith', 'endsWith', 'equals'. |
 | `filterFields` | `readonly ('label' &#124; 'description' &#124; 'group')[]` | `['label']` | Option fields included in local filtering. |
-| `filterLocale` | `string &#124; undefined` | `undefined` | Locale used for case normalization. |
+| `filterLocale` | `string &#124; undefined` | `undefined` | Locale for case-insensitive filtering. Defaults to the Aeris locale. |
 | `filterPlaceholder` | `string` | `'Search options'` | Visible filter placeholder. |
 | `filterAriaLabel` | `string` | `'Search options'` | Accessible name for the filter field. |
 | `showFilterClear` | `boolean` | `false` | Shows a button that clears the current filter query. |

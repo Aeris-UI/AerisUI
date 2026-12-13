@@ -19,9 +19,10 @@ import {
   viewChild,
   type AnimationCallbackEvent,
 } from '@angular/core';
-import { ɵAerisIcon, aerisInternalObserveViewport } from '@aeris-ui/core';
+import { ɵaerisMessages, ɵAerisIcon, aerisInternalObserveViewport } from '@aeris-ui/core';
 import { aerisInternalCreateFrameScheduler } from '@aeris-ui/core';
 import type { AerisSeverity } from '@aeris-ui/core';
+import { toastMessages } from './aeris-toast.messages';
 
 export type AerisToastPosition =
   | 'top-left'
@@ -443,7 +444,7 @@ export class AerisToastService {
           animate.enter="aeris-toast__overflow--entering"
           animate.leave="aeris-toast__overflow--leaving"
         >
-          +{{ hiddenCount() }}
+          +{{ i18n.number(hiddenCount()) }}
         </span>
       }
     </section>
@@ -489,8 +490,11 @@ export class AerisToast {
     'right',
   ]);
   readonly swipeThreshold = input(40, { transform: numberAttribute });
-  readonly ariaLabel = input('Notifications');
-  readonly closeAriaLabel = input('Close notification');
+  protected readonly i18n = ɵaerisMessages('toast', toastMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly closeAriaLabelOverride = input<string>(undefined, { alias: 'closeAriaLabel' });
+  readonly closeAriaLabel = this.i18n.text('closeAriaLabel', this.closeAriaLabelOverride, 'close');
 
   readonly closed = output<AerisToastCloseEvent>();
   private readonly stackHovered = signal(false);

@@ -79,7 +79,7 @@
   width: var(--aeris-radio-size);
   height: var(--aeris-radio-size);
   box-sizing: border-box;
-  border: 1.5px solid var(--aeris-radio-border, var(--aeris-border, #efefef));
+  border: 1.5px solid var(--aeris-radio-border, var(--aeris-choice-border, #999));
   border-radius: 50%;
   background: var(--aeris-radio-background, var(--aeris-surface, #fff));
   box-shadow: var(--aeris-radio-shadow, none);

@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
@@ -358,16 +358,16 @@ test('Navbar follows theme palettes and corner presets', async ({ page }, testIn
         path: `.angular/navbar-review/${palette}-${mode}.png`,
         animations: 'disabled',
       });
-      const result = await new AxeBuilder({ page })
+      const result = await new AccessibilityScan({ page })
         .include('#navbar-basic aeris-navbar')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(result.violations).toEqual([]);
       await page.goto('/components/sidebar');
       await expect(page.locator('#sidebar-basic aeris-sidebar')).toBeVisible();
-      const sidebarResult = await new AxeBuilder({ page })
+      const sidebarResult = await new AccessibilityScan({ page })
         .include('#sidebar-basic aeris-sidebar')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .wcag()
         .analyze();
       expect(sidebarResult.violations).toEqual([]);
     }
@@ -528,12 +528,12 @@ test('Navbar has accessible collapsed, expanded and disclosure states', async ({
       if (await toggle.isVisible()) await toggle.click();
       await dropdown.getByRole('button', { name: 'Resources', exact: true }).click();
     }
-    const scan = new AxeBuilder({ page })
+    const scan = new AccessibilityScan({ page })
       .include('#navbar-basic aeris-navbar')
       .include('#navbar-controlled aeris-navbar')
       .include('#navbar-disclosures aeris-navbar')
       .include('#navbar-custom aeris-navbar')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']);
+      .wcag();
     if (expanded) scan.include('.aeris-navbar__dropdown');
     const result = await scan.analyze();
     expect(result.violations).toEqual([]);

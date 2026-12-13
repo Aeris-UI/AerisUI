@@ -131,10 +131,10 @@
     },
     "aeris-ui-core-chart.mjs": {
       "baseline": {
-        "raw": 21712,
+        "raw": 27812,
         "gzip": 5547
       },
-      "raw": 26624,
+      "raw": 32768,
       "gzip": 7168
     },
     "aeris-ui-core-checkbox.mjs": {
@@ -227,10 +227,10 @@
     },
     "aeris-ui-core-date-picker.mjs": {
       "baseline": {
-        "raw": 137028,
+        "raw": 159450,
         "gzip": 21881
       },
-      "raw": 158720,
+      "raw": 167936,
       "gzip": 26624
     },
     "aeris-ui-core-dialog.mjs": {
@@ -451,10 +451,10 @@
     },
     "aeris-ui-core-multi-select.mjs": {
       "baseline": {
-        "raw": 101262,
+        "raw": 107793,
         "gzip": 12106
       },
-      "raw": 106496,
+      "raw": 113664,
       "gzip": 13312
     },
     "aeris-ui-core-navbar.mjs": {
@@ -483,11 +483,11 @@
     },
     "aeris-ui-core-paginator.mjs": {
       "baseline": {
-        "raw": 43254,
-        "gzip": 5555
+        "raw": 50150,
+        "gzip": 8021
       },
-      "raw": 48128,
-      "gzip": 7168
+      "raw": 54272,
+      "gzip": 9216
     },
     "aeris-ui-core-panel.mjs": {
       "baseline": {
@@ -763,11 +763,11 @@
     },
     "aeris-ui-core.mjs": {
       "baseline": {
-        "raw": 62468,
-        "gzip": 14156
+        "raw": 68581,
+        "gzip": 15591
       },
-      "raw": 67584,
-      "gzip": 15360
+      "raw": 72704,
+      "gzip": 17408
     }
   }
 }

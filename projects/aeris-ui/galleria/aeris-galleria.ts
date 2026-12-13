@@ -19,6 +19,7 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  ɵaerisMessages,
   ɵAerisIcon,
   ɵlockAerisDocumentScroll,
   ɵunlockAerisDocumentScroll,
@@ -27,6 +28,7 @@ import {
   aerisInternalObserveViewport,
   aerisInternalCreateFrameScheduler,
 } from '@aeris-ui/core';
+import { galleriaMessages } from './aeris-galleria.messages';
 
 export type AerisGalleriaThumbnailPosition = 'top' | 'bottom' | 'start' | 'end';
 export type AerisGalleriaObjectFit = 'contain' | 'cover';
@@ -168,7 +170,7 @@ let nextGalleriaId = 0;
       [attr.role]="fullscreen() ? 'dialog' : 'region'"
       [attr.aria-modal]="fullscreen() ? 'true' : null"
       [attr.aria-label]="ariaLabel()"
-      [attr.aria-roledescription]="fullscreen() ? null : 'gallery'"
+      [attr.aria-roledescription]="fullscreen() ? null : i18n.get('role')"
       [attr.data-mode]="mode()"
       [attr.data-backdrop-blur]="fullscreen() && backdropBlur() ? true : null"
       [style.--aeris-galleria-backdrop-blur]="backdropBlurAmount() || null"
@@ -233,6 +235,7 @@ let nextGalleriaId = 0;
             >
               <div
                 class="aeris-galleria__viewport"
+                role="group"
                 [attr.data-zoomed]="resolvedZoom() > 1 || null"
                 [id]="stageId"
                 tabindex="0"
@@ -402,7 +405,7 @@ let nextGalleriaId = 0;
                       <output
                         class="aeris-galleria__zoom-value"
                         [attr.aria-label]="zoomLevelAriaLabel()"
-                        >{{ zoomPercent() }}%</output
+                        >{{ i18n.percent(zoomPercent()) }}</output
                       >
                       <button
                         type="button"
@@ -651,7 +654,7 @@ let nextGalleriaId = 0;
                               draggable="false"
                             />
                           } @else {
-                            <span>{{ view.index + 1 }}</span>
+                            <span>{{ i18n.number(view.index + 1) }}</span>
                           }
                         </span>
                       </button>
@@ -797,27 +800,98 @@ export class AerisGalleria<T = AerisGalleriaImage> {
   readonly closeOnEscape = input(true, { transform: booleanAttribute });
   readonly objectFit = input<AerisGalleriaObjectFit>('cover');
   readonly aspectRatio = input('16 / 10');
-  readonly ariaLabel = input('Image gallery');
-  readonly stageAriaLabel = input('Current gallery item');
-  readonly gridAriaLabel = input('Gallery grid');
-  readonly toolbarAriaLabel = input('Image tools');
-  readonly thumbnailsAriaLabel = input('Gallery thumbnails');
-  readonly previousAriaLabel = input('Previous item');
-  readonly nextAriaLabel = input('Next item');
-  readonly previousThumbnailsAriaLabel = input('Previous thumbnails');
-  readonly nextThumbnailsAriaLabel = input('Next thumbnails');
-  readonly enterFullscreenAriaLabel = input('Enter fullscreen');
-  readonly exitFullscreenAriaLabel = input('Exit fullscreen');
-  readonly rotateLeftAriaLabel = input('Rotate counterclockwise');
-  readonly rotateRightAriaLabel = input('Rotate clockwise');
-  readonly flipHorizontalAriaLabel = input('Flip horizontally');
-  readonly flipVerticalAriaLabel = input('Flip vertically');
-  readonly zoomOutAriaLabel = input('Zoom out');
-  readonly zoomInAriaLabel = input('Zoom in');
-  readonly zoomLevelAriaLabel = input('Zoom level');
-  readonly resetTransformAriaLabel = input('Reset image');
-  readonly downloadAriaLabel = input('Download image');
-  readonly emptyMessage = input('No gallery items available.');
+  protected readonly i18n = ɵaerisMessages('galleria', galleriaMessages);
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'ariaLabel' });
+  readonly ariaLabel = this.i18n.text('ariaLabel', this.ariaLabelOverride);
+  readonly stageAriaLabelOverride = input<string>(undefined, { alias: 'stageAriaLabel' });
+  readonly stageAriaLabel = this.i18n.text('stageAriaLabel', this.stageAriaLabelOverride);
+  readonly gridAriaLabelOverride = input<string>(undefined, { alias: 'gridAriaLabel' });
+  readonly gridAriaLabel = this.i18n.text('gridAriaLabel', this.gridAriaLabelOverride);
+  readonly toolbarAriaLabelOverride = input<string>(undefined, { alias: 'toolbarAriaLabel' });
+  readonly toolbarAriaLabel = this.i18n.text('toolbarAriaLabel', this.toolbarAriaLabelOverride);
+  readonly thumbnailsAriaLabelOverride = input<string>(undefined, { alias: 'thumbnailsAriaLabel' });
+  readonly thumbnailsAriaLabel = this.i18n.text(
+    'thumbnailsAriaLabel',
+    this.thumbnailsAriaLabelOverride,
+  );
+  readonly previousAriaLabelOverride = input<string>(undefined, { alias: 'previousAriaLabel' });
+  readonly previousAriaLabel = this.i18n.text('previousAriaLabel', this.previousAriaLabelOverride);
+  readonly nextAriaLabelOverride = input<string>(undefined, { alias: 'nextAriaLabel' });
+  readonly nextAriaLabel = this.i18n.text('nextAriaLabel', this.nextAriaLabelOverride);
+  readonly previousThumbnailsAriaLabelOverride = input<string>(undefined, {
+    alias: 'previousThumbnailsAriaLabel',
+  });
+  readonly previousThumbnailsAriaLabel = this.i18n.text(
+    'previousThumbnailsAriaLabel',
+    this.previousThumbnailsAriaLabelOverride,
+  );
+  readonly nextThumbnailsAriaLabelOverride = input<string>(undefined, {
+    alias: 'nextThumbnailsAriaLabel',
+  });
+  readonly nextThumbnailsAriaLabel = this.i18n.text(
+    'nextThumbnailsAriaLabel',
+    this.nextThumbnailsAriaLabelOverride,
+  );
+  readonly enterFullscreenAriaLabelOverride = input<string>(undefined, {
+    alias: 'enterFullscreenAriaLabel',
+  });
+  readonly enterFullscreenAriaLabel = this.i18n.text(
+    'enterFullscreenAriaLabel',
+    this.enterFullscreenAriaLabelOverride,
+  );
+  readonly exitFullscreenAriaLabelOverride = input<string>(undefined, {
+    alias: 'exitFullscreenAriaLabel',
+  });
+  readonly exitFullscreenAriaLabel = this.i18n.text(
+    'exitFullscreenAriaLabel',
+    this.exitFullscreenAriaLabelOverride,
+  );
+  readonly rotateLeftAriaLabelOverride = input<string>(undefined, { alias: 'rotateLeftAriaLabel' });
+  readonly rotateLeftAriaLabel = this.i18n.text(
+    'rotateLeftAriaLabel',
+    this.rotateLeftAriaLabelOverride,
+  );
+  readonly rotateRightAriaLabelOverride = input<string>(undefined, {
+    alias: 'rotateRightAriaLabel',
+  });
+  readonly rotateRightAriaLabel = this.i18n.text(
+    'rotateRightAriaLabel',
+    this.rotateRightAriaLabelOverride,
+  );
+  readonly flipHorizontalAriaLabelOverride = input<string>(undefined, {
+    alias: 'flipHorizontalAriaLabel',
+  });
+  readonly flipHorizontalAriaLabel = this.i18n.text(
+    'flipHorizontalAriaLabel',
+    this.flipHorizontalAriaLabelOverride,
+  );
+  readonly flipVerticalAriaLabelOverride = input<string>(undefined, {
+    alias: 'flipVerticalAriaLabel',
+  });
+  readonly flipVerticalAriaLabel = this.i18n.text(
+    'flipVerticalAriaLabel',
+    this.flipVerticalAriaLabelOverride,
+  );
+  readonly zoomOutAriaLabelOverride = input<string>(undefined, { alias: 'zoomOutAriaLabel' });
+  readonly zoomOutAriaLabel = this.i18n.text('zoomOutAriaLabel', this.zoomOutAriaLabelOverride);
+  readonly zoomInAriaLabelOverride = input<string>(undefined, { alias: 'zoomInAriaLabel' });
+  readonly zoomInAriaLabel = this.i18n.text('zoomInAriaLabel', this.zoomInAriaLabelOverride);
+  readonly zoomLevelAriaLabelOverride = input<string>(undefined, { alias: 'zoomLevelAriaLabel' });
+  readonly zoomLevelAriaLabel = this.i18n.text(
+    'zoomLevelAriaLabel',
+    this.zoomLevelAriaLabelOverride,
+  );
+  readonly resetTransformAriaLabelOverride = input<string>(undefined, {
+    alias: 'resetTransformAriaLabel',
+  });
+  readonly resetTransformAriaLabel = this.i18n.text(
+    'resetTransformAriaLabel',
+    this.resetTransformAriaLabelOverride,
+  );
+  readonly downloadAriaLabelOverride = input<string>(undefined, { alias: 'downloadAriaLabel' });
+  readonly downloadAriaLabel = this.i18n.text('downloadAriaLabel', this.downloadAriaLabelOverride);
+  readonly emptyMessageOverride = input<string>(undefined, { alias: 'emptyMessage' });
+  readonly emptyMessage = this.i18n.text('emptyMessage', this.emptyMessageOverride);
 
   readonly indexChanged = output<AerisGalleriaIndexChangeEvent<T>>();
   readonly fullscreenClosed = output<AerisGalleriaFullscreenCloseReason>();
@@ -840,7 +914,9 @@ export class AerisGalleria<T = AerisGalleriaImage> {
         item,
         index,
         image,
-        thumbnailLabel: image?.alt ? `Show ${image.alt}` : `Show item ${index + 1}`,
+        thumbnailLabel: image?.alt
+          ? this.i18n.format('showImage', { alt: image.alt })
+          : this.i18n.format('showItem', { index: index + 1 }),
         context: { $implicit: item, item, index, active: index === this.currentIndex() },
       };
     }),
@@ -921,7 +997,9 @@ export class AerisGalleria<T = AerisGalleriaImage> {
     () => !this.circular() && this.currentIndex() === this.views().length - 1,
   );
   protected readonly activeStatus = computed(() =>
-    this.views().length ? `Item ${this.currentIndex() + 1} of ${this.views().length}` : '',
+    this.views().length
+      ? this.i18n.format('position', { index: this.currentIndex() + 1, count: this.views().length })
+      : '',
   );
   protected readonly resolvedMinZoom = computed(() =>
     Math.max(0.1, this.finiteNumber(this.minZoom(), 0.5)),
