@@ -22,6 +22,23 @@
   width: 100%;
 }
 
+// Allow long translated add-ons to reflow instead of collapsing the field.
+.aeris-input-group[data-fluid]:not(.aeris-input-group--vertical, .aeris-input-group--embedded) {
+  --_field-basis: 4rem;
+  flex-wrap: wrap;
+}
+
+aeris-input-group.aeris-input-group:not(.aeris-input-group--vertical, .aeris-input-group--embedded) {
+  > .aeris-input-group__stack,
+  > :is(.aeris-input-group__addon:not(svg), .aeris-button),
+  > .aeris-input-group__stack > :is(.aeris-input-group__addon:not(svg), .aeris-button) {
+    flex-shrink: 1;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 .aeris-input-group--xs {
   --aeris-input-group-height: max(var(--_aeris-height-xs, 1.75rem), var(--_aeris-touch-min, 0px));
   --aeris-input-group-font-size: var(--aeris-control-font-size-xs, 0.75rem);
@@ -72,7 +89,8 @@
   color: var(--aeris-text-muted, var(--aeris-text-2));
   font-size: var(--aeris-input-group-font-size);
   font-weight: var(--aeris-font-weight-semibold, 600);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 [data-aeris-input-group-addon] {
@@ -198,7 +216,7 @@ svg.aeris-input-group__addon {
 .aeris-input-group > select,
 .aeris-input-group > textarea {
   z-index: 1;
-  flex: 1 1 auto;
+  flex: 1 1 var(--_field-basis, auto);
 }
 
 aeris-input-group.aeris-input-group > .aeris-button,

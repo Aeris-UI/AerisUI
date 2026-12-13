@@ -215,9 +215,13 @@ test('stacked add-ons leave room for editing in narrow containers', async ({ pag
     const bounds = await field.evaluate((input: HTMLInputElement) => {
       const group = input.closest('aeris-input-group');
       if (!group) throw new Error('Expected a stacked input group');
-      return [input.scrollWidth - input.clientWidth, group.scrollWidth - group.clientWidth];
+      return [
+        input.scrollWidth - input.clientWidth,
+        group.scrollWidth - group.clientWidth,
+        group.clientHeight - input.offsetHeight,
+      ];
     });
-    expect(bounds, density).toEqual([0, 0]);
+    expect(bounds, density).toEqual([0, 0, 0]);
   }
 });
 
@@ -256,3 +260,29 @@ for (const [route, selector] of [
     await expect(selected).toHaveCSS('color', 'rgb(252, 249, 247)');
   });
 }
+
+test('long labels, errors and add-ons stay inside narrow forms', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const longText = 'Benachrichtigungseinstellungen ' + 'x'.repeat(80);
+  for (const [route, selector] of [
+    ['form-field', '.aeris-form-field__label, .aeris-form-field__hint, .aeris-form-field__error'],
+    ['button-group', 'aeris-button:first-child .aeris-button__content'],
+    ['input-group', 'span.aeris-input-group__addon, .aeris-button__content'],
+  ]) {
+    await page.goto(`/components/${route}`);
+    const previews = page.locator('main [preview]');
+    await expect(previews.first()).toBeVisible();
+    const labels = previews.locator(selector).filter({ visible: true });
+    await expect(labels.first()).toBeVisible();
+    await labels.evaluateAll((nodes, text) => {
+      for (const node of nodes) node.textContent = text;
+    }, longText);
+    expect(
+      await previews.evaluateAll((nodes) =>
+        nodes
+          .filter((node) => node.scrollWidth > node.clientWidth + 1)
+          .map((node) => node.closest('[id]')?.id),
+      ),
+    ).toEqual([]);
+  }
+});
