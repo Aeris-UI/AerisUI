@@ -11,6 +11,8 @@ release line.
 
 - Keep focus inside the visible Checkbox, RadioButton, ToggleSwitch and FileUpload
   controls without shifting scrolled dialogs or drawers.
+- Make the full InputNumber field focusable by click or tap, including its padding,
+  prefix and suffix. Keep unit labels legible on disabled fields.
 
 ## [22.0.0-beta.1] - 2026-12-13
 

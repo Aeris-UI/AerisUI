@@ -69,7 +69,10 @@ let inputNumberId = 0;
         </button>
       }
 
-      <div class="aeris-input-number__field">
+      <div
+        class="aeris-input-number__field"
+        (click)="$event.target === $event.currentTarget && numberInput.focus()"
+      >
         @if (prefix()) {
           <span class="aeris-input-number__affix" aria-hidden="true">{{ prefix() }}</span>
         }
