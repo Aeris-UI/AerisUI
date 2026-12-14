@@ -1,5 +1,4 @@
 @use '../src/styles/icon-artwork' as artwork;
-@use '../src/styles/mobile' as aeris-mobile;
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 // Selection is opt-in; ordinary action buttons do not receive these attributes.
@@ -7,9 +6,9 @@
 :host(
   .aeris-button[data-selected='true']:is(:hover, :active):not(:disabled):not([aria-disabled='true'])
 ) {
-  background: var(--aeris-button-selected-background, var(--_aeris-button-active-fill));
+  background: var(--aeris-button-selected-background, var(--_aeris-button-fill));
   border-color: var(--aeris-button-selected-border, var(--_aeris-button-boundary));
-  color: var(--aeris-button-selected-color, var(--_aeris-button-on-active));
+  color: var(--aeris-button-selected-color, var(--_aeris-button-on-fill));
 }
 
 :host(.aeris-button[aria-invalid='true']) {
@@ -72,7 +71,7 @@
 
 :host(:disabled),
 :host([aria-disabled='true']) {
-  opacity: 0.48;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 
@@ -81,6 +80,12 @@
   background: var(--_aeris-button-fill);
   color: var(--_aeris-button-on-fill);
   box-shadow: var(--aeris-shadow-xs, 0 1px 2px rgb(0 0 0 / 10%));
+}
+
+:host(.aeris-button--solid[data-selected='false']) {
+  background: var(--aeris-surface, #fff);
+  color: var(--_aeris-button-text);
+  box-shadow: none;
 }
 
 :host(.aeris-button--outline) {
@@ -110,6 +115,7 @@
     color: var(--_aeris-button-on-hover);
   }
 
+  :host(.aeris-button[data-selected='false']:hover:not(:disabled):not([aria-disabled='true'])),
   :host(.aeris-button--ghost:hover:not(:disabled):not([aria-disabled='true'])) {
     background: var(--_aeris-button-soft);
     color: var(--_aeris-button-on-soft);
@@ -143,20 +149,26 @@
   color: var(--_aeris-button-text);
 }
 
+:host(.aeris-button--xs),
+:host(.aeris-button--sm) {
+  padding-block: 0.125rem;
+  line-height: 1.25;
+}
+
 :host(.aeris-button--xs) {
-  --_height: calc(var(--aeris-control-height, 2.625rem) - 0.875rem);
+  --_height: var(--_aeris-height-xs, 1.75rem);
   padding-inline: calc(var(--aeris-action-padding-inline, 1.0625rem) - 0.4375rem);
   font-size: var(--aeris-font-size-xs, 0.6875rem);
 }
 
 :host(.aeris-button--sm) {
-  --_height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
+  --_height: var(--_aeris-height-sm, 2.125rem);
   padding-inline: calc(var(--aeris-action-padding-inline, 1.0625rem) - 0.25rem);
   font-size: var(--aeris-font-size-sm, 0.75rem);
 }
 
 :host(.aeris-button--lg) {
-  --_height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
+  --_height: var(--_aeris-height-lg, 3.125rem);
   padding-inline: calc(var(--aeris-action-padding-inline, 1.0625rem) + 0.25rem);
   font-size: var(--aeris-font-size-lg, 0.875rem);
 }
@@ -349,4 +361,9 @@
   }
 }
 
-@include aeris-mobile.targets(':host');
+@media (pointer: coarse) {
+  :host {
+    min-inline-size: var(--aeris-touch-target-size, 2.75rem);
+    min-block-size: max(var(--_height), var(--aeris-touch-target-size, 2.75rem));
+  }
+}

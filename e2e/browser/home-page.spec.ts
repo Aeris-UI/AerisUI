@@ -108,6 +108,40 @@ test('Design Lab seed edits, explicit tones, automatic resets, and exports share
   await expect.poll(() => token('--aeris-primary')).toBe('#111111');
 });
 
+test('the showcase keeps its pill and nested line indicators independent', async ({ page }) => {
+  await page.goto('/');
+  const gallery = page.locator('app-aeris-showcase-gallery').first();
+  await gallery.scrollIntoViewIfNeeded();
+  const pill = gallery.locator('aeris-tabs[data-variant="pill"] > .aeris-tabs__header');
+  const selected = pill.getByRole('tab', { selected: true });
+  const indicator = pill.locator('.aeris-tabs__indicator');
+  await expect(indicator).toHaveCSS('outline-style', 'none');
+  await expect(indicator).toHaveCSS('box-shadow', 'none');
+  await expect(indicator).toHaveCSS(
+    'height',
+    await selected.evaluate((el) => getComputedStyle(el).height),
+  );
+  await expect(pill.getByRole('tablist')).toHaveCSS('border-bottom-width', '0px');
+
+  await pill.evaluate((header) => {
+    header.style.setProperty('--aeris-primary', 'rgb(32, 74, 120)');
+    header.style.setProperty('--aeris-on-primary', 'rgb(250, 251, 252)');
+  });
+  await selected.hover();
+  await expect(indicator).toHaveCSS('background-color', 'rgb(32, 74, 120)');
+  await expect(selected).toHaveCSS('color', 'rgb(250, 251, 252)');
+  await expect(selected.locator('svg')).toHaveCSS('color', 'rgb(250, 251, 252)');
+
+  const line = gallery.locator('aeris-tabs[data-variant="line"] > .aeris-tabs__header').first();
+  await expect(line.getByRole('tablist')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(line.locator('.aeris-tabs__indicator')).toHaveCSS('height', '2px');
+  await expect(line.locator('.aeris-tabs__indicator')).toHaveCSS('outline-style', 'none');
+  await expect(line.locator('.aeris-tabs__indicator')).toHaveCSS(
+    'border-bottom-left-radius',
+    '0px',
+  );
+});
+
 for (const width of [320, 390, 1280]) {
   test(`product showcase stays usable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -119,6 +153,20 @@ for (const width of [320, 390, 1280]) {
     for (const name of ['Components', 'Dashboard', 'Chat', 'CRM', 'Mail', 'Finances']) {
       await gallery.getByRole('tab', { name, exact: true }).click();
       await expect(gallery.getByRole('tab', { name, exact: true })).toBeVisible();
+      if (width < 600 && (name === 'Dashboard' || name === 'Mail')) {
+        const navigation = viewport.getByRole('navigation', {
+          name: name === 'Dashboard' ? 'Dashboard sections' : 'Mail folders',
+        });
+        await expect(navigation.getByRole('button').nth(1)).toBeInViewport();
+      }
+      if (name === 'Mail') {
+        const messages = viewport.getByRole('listbox', { name: 'Messages' });
+        const listBottom = await messages.evaluate((el) => el.getBoundingClientRect().bottom);
+        const panelBottom = await viewport
+          .locator('.mail-preview__list')
+          .evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(listBottom).toBeLessThanOrEqual(panelBottom + 1);
+      }
       expect(
         await viewport.evaluate((element) => element.scrollWidth - element.clientWidth),
       ).toBeLessThanOrEqual(1);

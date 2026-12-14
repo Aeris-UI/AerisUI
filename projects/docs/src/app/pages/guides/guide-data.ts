@@ -1669,15 +1669,45 @@ export const appConfig: ApplicationConfig = {
       },
       {
         id: 'shared-geometry',
-        title: 'Customize shared spacing and typography',
+        title: 'Customize control sizes, spacing and typography',
         paragraphs: [
           'Prefer these shared CSS tokens when several components should change together. Their default values derive from the active density, so compact and comfortable layouts remain coordinated. Component-specific tokens still take precedence for a local exception.',
+          'Set --aeris-control-height on a container to size fields and buttons together. With a 16px root font, a 48px base gives 34, 40, 48 and 56px for xs, sm, md and lg. Override an individual size only when it needs to differ. Wrapped labels can make controls taller.',
+          'On touch screens with a coarse primary pointer, a minimum target size applies. A 52px minimum raises the first three sizes in this example to 52px and leaves the 56px button alone.',
           'Widths remain content-dependent: a menu, a date grid, and a dialog do not need the same width. Use fluid controls and responsive parent layouts rather than assigning one fixed width to every component.',
         ],
         table: {
-          caption: 'Shared geometry tokens (medium density)',
+          caption: 'Shared geometry tokens (medium density, before touch minimums)',
           columns: ['Token', 'Default', 'Used for'],
           rows: [
+            [
+              '--aeris-control-height',
+              '2.625rem',
+              'Medium fields and buttons; base for the other sizes',
+            ],
+            [
+              '--aeris-control-height-xs',
+              'Base − 0.875rem',
+              'Extra small, at least 1.5rem by default',
+            ],
+            ['--aeris-control-height-sm', 'Base − 0.5rem', 'Small, at least 1.75rem by default'],
+            ['--aeris-control-height-lg', 'Base + 0.5rem', 'Large fields and buttons'],
+            [
+              '--aeris-action-height',
+              'Control height',
+              'Override medium actions without resizing fields',
+            ],
+            ['--aeris-touch-target-size', '2.75rem', 'Minimum target size on coarse pointers'],
+            [
+              '--aeris-choice-height',
+              '2rem',
+              'Checkbox, radio and switch rows; xs, sm and lg use the corresponding suffix',
+            ],
+            [
+              '--aeris-compact-action-size',
+              'Small height, at least 2rem',
+              'Compact actions such as page buttons',
+            ],
             [
               '--aeris-overlay-padding',
               '0.375rem',
@@ -1703,6 +1733,11 @@ export const appConfig: ApplicationConfig = {
             `:root {
   --aeris-surface-padding: 1.5rem;
   --aeris-content-gap: 1.25rem;
+}
+
+.checkout-form {
+  --aeris-control-height: 3rem;
+  --aeris-touch-target-size: 3.25rem;
 }
 
 .compact-toolbar {
@@ -3305,6 +3340,19 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
             ],
           ],
         },
+      },
+      {
+        id: 'beta-1',
+        title: 'From beta.0 to beta.1',
+        paragraphs: [
+          'Keep your Angular version, templates and TypeScript. If you use the default theme without custom CSS, updating the package is enough.',
+          'Custom action heights still work. If your own CSS reads --aeris-action-height, use var(--aeris-action-height, var(--aeris-control-height)) so actions inherit the nearest control height when no override is set.',
+          'Pill tabs now use the primary fill and its matching text color. If you override the fill, set --aeris-tabs-active-text alongside --aeris-tabs-active-background and check both color modes.',
+        ],
+        links: [
+          { label: 'Theming', href: '/guides/theming' },
+          { label: 'Tabs', href: '/components/tabs' },
+        ],
       },
       {
         id: 'beta-0',

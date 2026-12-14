@@ -11,6 +11,7 @@
 }
 
 .aeris-tree-table {
+  --_aeris-pinned-background: initial;
   --aeris-tree-table-density-gap: var(--aeris-density-gap, 0.5rem);
   --aeris-tree-table-cell-padding-y: var(--aeris-item-padding-y, 0.5rem);
   --aeris-tree-table-cell-padding-x: var(--aeris-item-padding-x, 0.75rem);
@@ -106,7 +107,7 @@
   overscroll-behavior-block: contain;
 }
 
-.aeris-tree-table__frame:has(.aeris-tree-table__viewport:focus-visible) {
+.aeris-tree-table__frame:has(> .aeris-tree-table__viewport:focus-visible) {
   outline: var(--aeris-focus-ring-width, 3px) solid
     color-mix(in srgb, var(--aeris-focus, #{aeris-fallbacks.$focus}) 34%, transparent);
   outline-offset: var(--aeris-focus-ring-offset, 2px);
@@ -190,7 +191,7 @@ th {
   background: var(--aeris-surface, #fff);
 }
 
-tbody tr:last-child td {
+tbody > tr:last-child > td {
   border-block-end: 0;
 }
 
@@ -215,19 +216,19 @@ tbody tr:focus-visible {
   outline-offset: -2px;
 }
 
-.aeris-tree-table[data-striped='true'] tbody tr:nth-child(odd) td {
+.aeris-tree-table[data-striped='true'] #{pinning.$grid} > tbody > tr:nth-child(odd) > td {
   background: color-mix(in srgb, var(--aeris-surface-2, #f3f3f3) 55%, transparent);
 }
 
 @media (hover: hover) {
-  .aeris-tree-table[data-hoverable='true'] tbody tr:hover td {
+  .aeris-tree-table[data-hoverable='true'] #{pinning.$grid} > tbody > tr:hover > td {
     background: var(
       --aeris-tree-table-row-hover,
       var(--aeris-interactive-hover, var(--aeris-surface-2, #f3f3f3))
     );
   }
 }
-tbody tr[data-selected='true'] td {
+tbody > tr[data-selected='true'] > td {
   background: var(
     --aeris-tree-table-row-selected,
     color-mix(in srgb, var(--aeris-primary, #{aeris-fallbacks.$primary}) 12%, transparent)
@@ -295,13 +296,13 @@ tbody tr[data-disabled='true'] {
   opacity: 0.65;
 }
 
-.aeris-tree-table[data-gridlines='true'] th,
-.aeris-tree-table[data-gridlines='true'] td {
+.aeris-tree-table[data-gridlines='true'] #{pinning.$grid} > thead > tr > th,
+.aeris-tree-table[data-gridlines='true'] #{pinning.$grid} > tbody > tr > td {
   border-inline-end: 1px solid var(--aeris-border);
 }
 
-.aeris-tree-table[data-gridlines='true'] th:last-child,
-.aeris-tree-table[data-gridlines='true'] td:last-child {
+.aeris-tree-table[data-gridlines='true'] #{pinning.$grid} > thead > tr > th:last-child,
+.aeris-tree-table[data-gridlines='true'] #{pinning.$grid} > tbody > tr > td:last-child {
   border-inline-end: 0;
 }
 
@@ -310,8 +311,8 @@ tbody tr[data-disabled='true'] {
   --aeris-tree-table-cell-padding-x: calc(var(--aeris-item-padding-x, 0.75rem) * 0.85);
 }
 
-.aeris-tree-table[data-size='sm'] th,
-.aeris-tree-table[data-size='sm'] td {
+.aeris-tree-table[data-size='sm'] #{pinning.$grid} > thead > tr > th,
+.aeris-tree-table[data-size='sm'] #{pinning.$grid} > tbody > tr > td {
   font-size: var(--aeris-font-size-md, 0.8125rem);
 }
 
@@ -540,23 +541,25 @@ th:has(> .aeris-tree-table__resize:focus-visible) {
 }
 
 @media (max-width: 42rem) {
-  .aeris-tree-table[data-responsive='stack'] .aeris-tree-table__frame {
+  .aeris-tree-table[data-responsive='stack'] > .aeris-tree-table__frame {
     border: 0;
     background: transparent;
     overflow: visible;
   }
 
-  .aeris-tree-table[data-responsive='stack'] .aeris-tree-table__viewport {
+  .aeris-tree-table[data-responsive='stack']
+    > .aeris-tree-table__frame
+    > .aeris-tree-table__viewport {
     overflow: visible;
   }
 
-  .aeris-tree-table[data-responsive='stack'] table {
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} {
     min-width: 0;
     display: block;
   }
 
-  .aeris-tree-table[data-responsive='stack'] thead,
-  .aeris-tree-table[data-responsive='stack'] caption {
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} > thead,
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} > caption {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -564,12 +567,12 @@ th:has(> .aeris-tree-table__resize:focus-visible) {
     clip: rect(0 0 0 0);
   }
 
-  .aeris-tree-table[data-responsive='stack'] tbody {
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} > tbody {
     display: grid;
     gap: calc(var(--aeris-tree-table-density-gap) + 0.25rem);
   }
 
-  .aeris-tree-table[data-responsive='stack'] tbody tr {
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} > tbody > tr {
     display: grid;
     border: 1px solid var(--aeris-border);
     border-radius: var(
@@ -580,7 +583,7 @@ th:has(> .aeris-tree-table__resize:focus-visible) {
     overflow: hidden;
   }
 
-  .aeris-tree-table[data-responsive='stack'] tbody tr td {
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} > tbody > tr > td {
     display: grid;
     grid-template-columns: minmax(7rem, 0.42fr) minmax(0, 1fr);
     align-items: center;
@@ -592,20 +595,32 @@ th:has(> .aeris-tree-table__resize:focus-visible) {
     box-shadow: none;
   }
 
-  .aeris-tree-table[data-responsive='stack'] tbody tr td:last-child {
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} > tbody > tr > td:last-child {
     border-block-end: 0;
   }
 
-  .aeris-tree-table[data-responsive='stack'][data-striped='true'] tbody tr:nth-child(odd) td,
-  .aeris-tree-table[data-responsive='stack'] tbody tr[data-selected='true'] td {
+  .aeris-tree-table[data-responsive='stack'][data-striped='true']
+    #{pinning.$grid}
+    > tbody
+    > tr:nth-child(odd)
+    > td,
+  .aeris-tree-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > tr[data-selected='true']
+    > td {
     background: transparent;
   }
   @media (hover: hover) {
-    .aeris-tree-table[data-responsive='stack'][data-hoverable='true'] tbody tr:hover td {
+    .aeris-tree-table[data-responsive='stack'][data-hoverable='true']
+      #{pinning.$grid}
+      > tbody
+      > tr:hover
+      > td {
       background: transparent;
     }
   }
-  .aeris-tree-table[data-responsive='stack'] tbody tr td::before {
+  .aeris-tree-table[data-responsive='stack'] #{pinning.$grid} > tbody > tr > td::before {
     color: var(--aeris-text-2, #454545);
     font-size: var(--aeris-font-size-sm, 0.75rem);
     font-weight: var(--aeris-font-weight-bold, 700);
@@ -613,7 +628,12 @@ th:has(> .aeris-tree-table__resize:focus-visible) {
     content: attr(data-label);
   }
 
-  .aeris-tree-table[data-responsive='stack'] .aeris-tree-table__cell[data-tree-cell='true'] {
+  .aeris-tree-table[data-responsive='stack']
+    #{pinning.$grid}
+    > tbody
+    > tr
+    > td
+    > .aeris-tree-table__cell[data-tree-cell='true'] {
     padding-inline-start: 0;
   }
 }

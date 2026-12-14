@@ -2,6 +2,7 @@
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -12,7 +13,7 @@
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 

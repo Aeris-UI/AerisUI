@@ -2,27 +2,23 @@
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 :host {
-  --_aeris-chevron-mask: var(
-    --aeris-icon-chevron,
-    url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E')
-  );
-
-  --_tab-height: 3rem;
-  --_tab-padding: 1rem;
+  --_tab-divider: 1px solid var(--aeris-tabs-border, var(--aeris-border));
+  --_tab-height: calc(var(--aeris-control-height, 2.625rem) + 0.375rem);
+  --_tab-padding: calc(var(--aeris-control-padding-x, 0.75rem) + 0.25rem);
   --_tab-font-size: var(--aeris-font-size-lg, 0.875rem);
   display: block;
   min-width: 0;
 }
 
 :host([data-size='sm']) {
-  --_tab-height: 2.25rem;
-  --_tab-padding: 0.75rem;
+  --_tab-height: calc(var(--_aeris-height-sm, 2.125rem) + 0.125rem);
+  --_tab-padding: var(--aeris-control-padding-x, 0.75rem);
   --_tab-font-size: var(--aeris-font-size-sm, 0.75rem);
 }
 
 :host([data-size='lg']) {
-  --_tab-height: 3.5rem;
-  --_tab-padding: 1.25rem;
+  --_tab-height: calc(var(--_aeris-height-lg, 3.125rem) + 0.375rem);
+  --_tab-padding: calc(var(--aeris-control-padding-x, 0.75rem) + 0.5rem);
   --_tab-font-size: var(--aeris-font-size-xl, 0.9375rem);
 }
 
@@ -39,7 +35,7 @@
   display: flex;
   flex: 1 1 auto;
   gap: 0.25rem;
-  border-bottom: 1px solid var(--aeris-tabs-border, var(--aeris-border));
+  border-bottom: var(--_tab-divider);
   overflow: visible;
   scrollbar-width: none;
 }
@@ -48,15 +44,15 @@
   display: none;
 }
 
-:host([data-scrollable][data-orientation='horizontal']) .aeris-tabs__list {
+:host([data-scrollable][data-orientation='horizontal']) > .aeris-tabs__header > .aeris-tabs__list {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }
 
-.aeris-tabs__list button {
+.aeris-tabs__list > button {
   position: relative;
   z-index: 1;
-  min-height: var(--_tab-height);
+  min-height: max(var(--_tab-height), var(--_aeris-touch-min, 0px));
   flex: 0 0 auto;
   padding: 0 var(--_tab-padding);
   border: 0;
@@ -74,7 +70,7 @@
 }
 
 @media (hover: hover) {
-  .aeris-tabs__list button:hover:not(:disabled) {
+  .aeris-tabs__list > button:not([aria-selected='true']):hover:not(:disabled) {
     background: transparent;
     color: var(
       --aeris-tabs-active-text,
@@ -82,48 +78,24 @@
     );
   }
 }
-.aeris-tabs__list button[aria-selected='true'] {
+.aeris-tabs__list > button[aria-selected='true'] {
   color: var(--aeris-tabs-active-text, var(--aeris-primary-text, #{aeris-fallbacks.$primary-text}));
 }
 
-.aeris-tabs__list button:disabled {
+.aeris-tabs__list > button:disabled {
   opacity: var(--aeris-disabled-opacity, 0.45);
   cursor: not-allowed;
 }
 
-.aeris-tabs__list button:focus-visible,
+.aeris-tabs__list > button:focus-visible,
 .aeris-tabs__scroll:focus-visible {
   z-index: 1;
   outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus, #{aeris-fallbacks.$focus});
   outline-offset: -2px;
 }
 
-:host([data-variant='pill']) .aeris-tabs__list {
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border: 0;
-  border-radius: calc(
-    min(var(--aeris-tabs-radius, var(--aeris-radius-control, 0.4375rem)), 1rem) + 0.25rem
-  );
-  background: var(--aeris-tabs-list-background, var(--aeris-surface-2, #f3f3f3));
-}
-
-:host([data-variant='pill']) .aeris-tabs__list button {
-  min-height: calc(var(--_tab-height) - 0.5rem);
-}
-
-@media (hover: hover) {
-  :host([data-variant='pill']) .aeris-tabs__list button:hover:not(:disabled) {
-    background: var(
-      --aeris-tabs-hover,
-      color-mix(in srgb, var(--aeris-surface, #fff) 76%, transparent)
-    );
-    color: var(--aeris-text, #111111);
-  }
-}
-:host([data-variant='pill']) .aeris-tabs__list button[aria-selected='true'] {
-  background: transparent;
-  color: var(--aeris-text, #111111);
+:host([data-variant='pill']) {
+  --_tab-divider: 0;
 }
 
 .aeris-tabs__indicator {
@@ -144,33 +116,85 @@
     transform var(--aeris-motion-slow, 220ms) var(--aeris-ease-standard, cubic-bezier(0.2, 0, 0, 1));
 }
 
-:host([data-variant='pill']) .aeris-tabs__indicator {
-  z-index: 0;
-  border-radius: var(--aeris-tabs-radius, var(--aeris-radius-control, 0.4375rem));
-  background: var(--aeris-tabs-active-background, var(--aeris-surface, #fff));
-  box-shadow: 0 1px 3px rgb(31 35 27 / 10%);
+:host([data-variant='pill']) > .aeris-tabs__header > .aeris-tabs__list {
+  --_pill-fill: var(
+    --aeris-tabs-active-background,
+    var(--aeris-primary, #{aeris-fallbacks.$primary})
+  );
+  --_pill-text: var(
+    --aeris-tabs-active-text,
+    var(--aeris-on-primary, #{aeris-fallbacks.$on-primary})
+  );
+
+  padding: 0.25rem;
+  border-radius: calc(
+    min(var(--aeris-tabs-radius, var(--aeris-radius-control, 0.4375rem)), 1rem) + 0.25rem
+  );
+  background: var(--aeris-tabs-list-background, var(--aeris-surface-2, #f3f3f3));
+
+  > button {
+    min-height: max(1.5rem, var(--_tab-height) - 0.5rem, var(--_aeris-touch-min, 0px));
+  }
+
+  > button:focus-visible {
+    outline-offset: 1px;
+  }
+
+  @media (hover: hover) {
+    > button:not([aria-selected='true']):hover:not(:disabled) {
+      background: var(
+        --aeris-tabs-hover,
+        color-mix(in srgb, var(--aeris-surface, #fff) 76%, transparent)
+      );
+      color: var(--aeris-text, #111111);
+    }
+  }
+
+  > button[aria-selected='true'] {
+    color: var(--_pill-text);
+  }
+
+  > .aeris-tabs__indicator {
+    z-index: 0;
+    border-radius: var(--aeris-tabs-radius, var(--aeris-radius-control, 0.4375rem));
+    background: var(--_pill-fill);
+  }
+
+  // Keep the label readable before the sliding indicator has been measured.
+  &:not(:has(> .aeris-tabs__indicator)) > button[aria-selected='true'] {
+    background: var(--_pill-fill);
+  }
+
+  @media (forced-colors: active) {
+    --_pill-fill: Highlight;
+    --_pill-text: HighlightText;
+
+    > .aeris-tabs__indicator,
+    > button[aria-selected='true'] {
+      forced-color-adjust: none;
+    }
+  }
 }
 
-:host([data-justify='center']) .aeris-tabs__list {
+:host([data-justify='center']) > .aeris-tabs__header > .aeris-tabs__list {
   justify-content: center;
 }
 
-:host([data-justify='end']) .aeris-tabs__list {
+:host([data-justify='end']) > .aeris-tabs__header > .aeris-tabs__list {
   justify-content: flex-end;
 }
 
-:host([data-justify='stretch']) .aeris-tabs__list button {
+:host([data-justify='stretch']) > .aeris-tabs__header > .aeris-tabs__list > button {
   flex: 1 1 0;
 }
 
 .aeris-tabs__scroll {
-  width: 2.25rem;
-  flex: 0 0 2.25rem;
+  flex: 0 0 max(2.25rem, var(--_aeris-touch-min, 0px));
   display: grid;
   place-items: center;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--aeris-tabs-border, var(--aeris-border));
+  border-bottom: var(--_tab-divider);
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text-2, #454545);
   cursor: pointer;
@@ -196,8 +220,8 @@
   background: currentColor;
   content: '';
   transform: translate(-50%, -50%) rotate(90deg);
-  -webkit-mask: var(--_aeris-chevron-mask) center / 100% 100% no-repeat;
-  mask: var(--_aeris-chevron-mask) center / 100% 100% no-repeat;
+  -webkit-mask: var(--aeris-icon-chevron) center / 100% 100% no-repeat;
+  mask: var(--aeris-icon-chevron) center / 100% 100% no-repeat;
 }
 
 .aeris-tabs__scroll--next span::before {
@@ -218,17 +242,17 @@
   grid-template-columns: max-content minmax(0, 1fr);
 }
 
-:host([data-orientation='vertical']) .aeris-tabs__header {
+:host([data-orientation='vertical']) > .aeris-tabs__header {
   display: block;
 }
 
-:host([data-orientation='vertical']) .aeris-tabs__list {
+:host([data-orientation='vertical']) > .aeris-tabs__header > .aeris-tabs__list {
   flex-direction: column;
-  border-right: 1px solid var(--aeris-tabs-border, var(--aeris-border));
+  border-right: var(--_tab-divider);
   border-bottom: 0;
 }
 
-:host([data-orientation='vertical']) .aeris-tabs__list button {
+:host([data-orientation='vertical']) > .aeris-tabs__header > .aeris-tabs__list > button {
   text-align: left;
 }
 
@@ -237,10 +261,10 @@
     display: block;
   }
 
-  :host([data-orientation='vertical']) .aeris-tabs__list {
+  :host([data-orientation='vertical']) > .aeris-tabs__header > .aeris-tabs__list {
     flex-direction: row;
     border-right: 0;
-    border-bottom: 1px solid var(--aeris-tabs-border, var(--aeris-border));
+    border-bottom: var(--_tab-divider);
     overflow-x: auto;
   }
 }
@@ -255,7 +279,7 @@
   }
 
   .aeris-tabs__indicator,
-  .aeris-tabs__list button {
+  .aeris-tabs__list > button {
     transition: none;
   }
 }

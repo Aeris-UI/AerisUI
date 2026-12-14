@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: stretch;
   isolation: isolate;
+  max-inline-size: 100%;
 }
 
 .aeris-button-group[aria-invalid='true'] {
@@ -29,6 +30,8 @@
 .aeris-button-group > aeris-button,
 .aeris-button-group > aeris-button > .aeris-button {
   position: relative;
+  min-inline-size: min-content;
+  overflow-wrap: anywhere;
   margin: 0;
   border-radius: 0 !important;
   transform: none !important;

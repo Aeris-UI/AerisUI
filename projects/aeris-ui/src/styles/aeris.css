@@ -101,22 +101,19 @@
   box-sizing: border-box;
 }
 
-:where(button, input, select, textarea)[class^='aeris-'],
-:where(button, input, select, textarea)[class*=' aeris-'] {
+:where(button, input, select, textarea):is([class^='aeris-'], [class*=' aeris-']) {
   margin: 0;
   font-family: inherit;
   letter-spacing: inherit;
 }
 
-:where(ol, ul, menu)[class^='aeris-'],
-:where(ol, ul, menu)[class*=' aeris-'] {
+:where(ol, ul, menu):is([class^='aeris-'], [class*=' aeris-']) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-:where(h1, h2, h3, h4, h5, h6, p)[class^='aeris-'],
-:where(h1, h2, h3, h4, h5, h6, p)[class*=' aeris-'] {
+:where(h1, h2, h3, h4, h5, h6, p):is([class^='aeris-'], [class*=' aeris-']) {
   margin-block: 0;
 }
 
@@ -485,10 +482,61 @@
   --aeris-surface-padding: calc(var(--aeris-item-padding-x) + var(--aeris-density-gap));
   --aeris-surface-padding-lg: calc(var(--aeris-item-padding-x) + var(--aeris-density-gap) * 2);
   --aeris-content-gap: calc(var(--aeris-density-gap) * 2);
-  --aeris-action-height: var(--aeris-control-height);
+  --aeris-control-padding-x-xs: calc(var(--aeris-control-padding-x) * 0.75);
+  --aeris-control-padding-x-sm: calc(var(--aeris-control-padding-x) * 0.85);
+  --aeris-control-padding-x-lg: calc(var(--aeris-control-padding-x) * 1.15);
+  --aeris-control-font-size-xs: var(--aeris-font-size-sm);
+  --aeris-control-font-size-sm: var(--aeris-font-size-md);
+  --aeris-control-font-size: var(--aeris-font-size-lg);
+  --aeris-control-font-size-lg: var(--aeris-font-size-xl);
+  --aeris-control-icon-size: var(--aeris-icon-size);
   --aeris-action-padding-inline: calc(var(--aeris-control-padding-x) + 0.3125rem);
   --aeris-action-gap: var(--aeris-density-gap);
   --aeris-action-icon-size: var(--aeris-icon-size);
+}
+
+/* Resolve size defaults where controls consume them, not on a distant theme
+   root. Local base heights and explicit overrides can then coexist. */
+:where(
+  .aeris-button,
+  .aeris-input-text,
+  .aeris-native-select,
+  aeris-accordion,
+  aeris-auto-complete,
+  aeris-cascade-select,
+  aeris-checkbox,
+  aeris-chip,
+  aeris-code-block,
+  aeris-color-picker,
+  aeris-date-picker,
+  aeris-galleria,
+  aeris-icon-field,
+  aeris-input-group,
+  aeris-input-mask,
+  aeris-input-number,
+  aeris-input-otp,
+  aeris-menubar,
+  aeris-multi-select,
+  aeris-order-list,
+  aeris-paginator,
+  aeris-password,
+  aeris-pick-list,
+  aeris-radio-button,
+  aeris-select,
+  aeris-stepper,
+  aeris-tabs,
+  aeris-toggle-switch,
+  aeris-toolbar,
+  aeris-tree-select
+) {
+  --_aeris-touch-min: calc(var(--_aeris-coarse, 0) * var(--aeris-touch-target-size, 2.75rem));
+  --_aeris-height-xs: var(--aeris-control-height-xs, max(1.5rem, var(--aeris-control-height) - 0.875rem));
+  --_aeris-height-sm: var(--aeris-control-height-sm, max(1.75rem, var(--aeris-control-height) - 0.5rem));
+  --_aeris-height-lg: var(--aeris-control-height-lg, calc(var(--aeris-control-height) + 0.5rem));
+  --_aeris-compact-action: var(
+    --aeris-compact-action-size,
+    max(2rem, var(--_aeris-height-sm), var(--_aeris-touch-min, 0px))
+  );
 }
 
 [data-aeris-density='compact'] {
@@ -738,6 +786,13 @@
   background: var(--aeris-glass-background);
   -webkit-backdrop-filter: saturate(var(--aeris-glass-saturation)) blur(var(--aeris-glass-blur));
   backdrop-filter: saturate(var(--aeris-glass-saturation)) blur(var(--aeris-glass-blur));
+}
+
+/* Touch targets are a minimum, never a replacement for a larger control size. */
+@media (pointer: coarse) {
+  :root {
+    --_aeris-coarse: 1;
+  }
 }
 
 /* System colors, not palette colors, identify controls when shadows and fills are removed. */

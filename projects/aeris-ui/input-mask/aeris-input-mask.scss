@@ -22,15 +22,15 @@
 .aeris-input-mask__input {
   width: auto;
   max-width: 100%;
-  min-height: var(--_height);
-  padding: 0 0.75rem;
+  min-height: max(var(--_height), var(--_aeris-touch-min, 0px));
+  padding: 0 var(--aeris-control-padding-x, 0.75rem);
   border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
   outline: 0;
   background: var(--aeris-surface, #fff);
   color: var(--aeris-text, #111111);
   font: inherit;
-  font-size: var(--aeris-font-size-lg, 0.875rem);
+  font-size: var(--aeris-control-font-size, 0.875rem);
   box-shadow: none;
   transition:
     border-color var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease),
@@ -88,7 +88,7 @@
 }
 
 .aeris-input-mask[data-disabled] {
-  opacity: 0.54;
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
 .aeris-input-mask[data-disabled] .aeris-input-mask__input,
@@ -97,30 +97,30 @@
 }
 
 .aeris-input-mask[data-size='xs'] {
-  --_height: calc(var(--aeris-control-height, 2.625rem) - 0.875rem);
+  --_height: var(--_aeris-height-xs, 1.75rem);
 }
 
 .aeris-input-mask[data-size='sm'] {
-  --_height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
+  --_height: var(--_aeris-height-sm, 2.125rem);
 }
 
 .aeris-input-mask[data-size='lg'] {
-  --_height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
+  --_height: var(--_aeris-height-lg, 3.125rem);
 }
 
 .aeris-input-mask[data-size='xs'] .aeris-input-mask__input {
-  padding-inline: 0.5625rem;
-  font-size: var(--aeris-font-size-sm, 0.75rem);
+  padding-inline: var(--aeris-control-padding-x-xs, 0.5625rem);
+  font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 
 .aeris-input-mask[data-size='sm'] .aeris-input-mask__input {
-  padding-inline: 0.625rem;
-  font-size: var(--aeris-font-size-md, 0.8125rem);
+  padding-inline: var(--aeris-control-padding-x-sm, 0.6375rem);
+  font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 .aeris-input-mask[data-size='lg'] .aeris-input-mask__input {
-  padding-inline: 0.875rem;
-  font-size: var(--aeris-font-size-xl, 0.9375rem);
+  padding-inline: var(--aeris-control-padding-x-lg, 0.8625rem);
+  font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 
 .aeris-input-mask:has(.aeris-input-mask__clear) .aeris-input-mask__input {
@@ -160,8 +160,8 @@
 }
 
 .aeris-input-mask__clear-mark {
-  width: var(--aeris-icon-size, 1rem);
-  height: var(--aeris-icon-size, 1rem);
+  width: var(--aeris-control-icon-size, 1rem);
+  height: var(--aeris-control-icon-size, 1rem);
   background: currentColor;
   -webkit-mask: var(--aeris-icon-close) center / 100% 100% no-repeat;
   mask: var(--aeris-icon-close) center / 100% 100% no-repeat;
@@ -173,6 +173,6 @@
   }
 }
 
-@include aeris-mobile.input-font('input');
+@include aeris-mobile.input-font('.aeris-input-mask[data-size] .aeris-input-mask__input');
 
 @include aeris-icons.custom-icon;

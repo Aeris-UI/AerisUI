@@ -95,7 +95,7 @@
 }
 
 .aeris-speed-dial__trigger:disabled {
-  opacity: 0.48;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 
@@ -184,7 +184,7 @@
 }
 .aeris-speed-dial__action:disabled,
 .aeris-speed-dial__action--disabled {
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 

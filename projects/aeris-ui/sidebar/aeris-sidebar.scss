@@ -167,7 +167,7 @@
   background: var(--aeris-sidebar-active-background, var(--aeris-primary-soft));
 }
 .aeris-sidebar__item[data-disabled] {
-  opacity: 0.5;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 .aeris-sidebar__item:focus-visible,

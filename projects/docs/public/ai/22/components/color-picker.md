@@ -2,7 +2,7 @@
 
 > Visual color editing with format selection, opacity, presets, inline palettes, and forms support.
 
-Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/color-picker`
 - Human-readable documentation: [https://aeris-ui.dev/components/color-picker](https://aeris-ui.dev/components/color-picker)
@@ -212,6 +212,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -291,6 +292,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -397,6 +399,7 @@ export class ColorPickerChannelsDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -495,6 +498,7 @@ export class ColorPickerRgbDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -569,6 +573,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -693,6 +698,7 @@ export class ColorPickerSliderStatesDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -703,7 +709,7 @@ export class ColorPickerSliderStatesDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -768,6 +774,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -848,6 +855,7 @@ import { AerisColorPicker, type AerisColorFormat } from '@aeris-ui/core/color-pi
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -929,6 +937,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -1009,6 +1018,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -1085,6 +1095,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -1172,6 +1183,7 @@ import { AerisColorPicker, type AerisColorPickerPreset } from '@aeris-ui/core/co
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -1281,6 +1293,7 @@ export class ColorPickerPaletteOpacityDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -1390,6 +1403,7 @@ export class ColorPickerSwatchOnlyDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -1400,7 +1414,7 @@ export class ColorPickerSwatchOnlyDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -1459,7 +1473,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -1520,7 +1534,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -1588,6 +1602,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -1653,7 +1668,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -1755,6 +1770,7 @@ export class ColorPickerValidationDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -1870,6 +1886,7 @@ export class ColorPickerFormsDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -1880,7 +1897,7 @@ export class ColorPickerFormsDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -1949,6 +1966,7 @@ import { AerisColorPicker, type AerisColorPickerChangeEvent } from '@aeris-ui/co
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,

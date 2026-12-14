@@ -1,0 +1,307 @@
+<header class="hero">
+  <div class="terrain" aria-hidden="true">
+    <svg>
+      <!-- Only the trail stretches. Its landmarks stay proportional on wide screens. -->
+      <svg viewBox="0 0 1440 270" preserveAspectRatio="none">
+        <path
+          class="trail"
+          d="M-10 182C17 140 116 188 172 142S261 96 296 154S387 189 414 198S445 248 645 229"
+        />
+        <path
+          class="trail"
+          transform="translate(1440) scale(-1 1)"
+          d="M-12 186C80 241 110 128 186 119S342 194 382 173S438 158 470 204S590 208 675 250"
+        />
+      </svg>
+      <g class="stops">
+        <circle cx="3.611%" cy="61.111%" r="5.5" />
+        <circle cx="11.944%" cy="52.593%" r="8" />
+        <circle cx="11.944%" cy="52.593%" r="15" opacity=".5" />
+        <circle cx="11.944%" cy="52.593%" r="22" opacity=".12" />
+        <circle cx="28.75%" cy="73.333%" r="5.5" />
+        <circle cx="73.472%" cy="64.074%" r="5.5" />
+        <circle cx="87.083%" cy="44.074%" r="5.5" />
+      </g>
+      <svg x="87.083%" y="44.074%" overflow="visible">
+        <g class="flag">
+          <path d="M0 -5V-65" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M1 -63C18 -74 33 -52 54 -63V-29C34 -18 21 -40 1 -29Z" fill="#138564" />
+          <image href="logo.png" x="13" y="-58" width="24" height="24" />
+        </g>
+      </svg>
+    </svg>
+  </div>
+  <h1>Roadmap</h1>
+  <p>See what we’re building, what’s next and what’s shipped.</p>
+  <div class="actions">
+    <a aerisButton [href]="featureRequest" target="_blank" rel="noopener noreferrer">
+      Suggest a feature <svg [lucideIcon]="icons.external" aria-hidden="true"></svg>
+    </a>
+    <a aerisButton variant="outline" routerLink="/guides/changelog">
+      <svg [lucideIcon]="icons.history" aria-hidden="true"></svg> Changelog
+    </a>
+  </div>
+</header>
+
+<div class="roadmap">
+  <aeris-toolbar class="tools" variant="plain" fluid wrap [role]="null">
+    <div aerisToolbarStart class="views">
+      <aeris-button-group selectionMode="single" ariaLabel="Roadmap view" [(value)]="view">
+        <button
+          type="button"
+          aerisButton
+          aerisButtonGroupItem
+          variant="outline"
+          value="board"
+          aria-label="Board view"
+        >
+          <svg [lucideIcon]="icons.board" aria-hidden="true"></svg><span>Board</span>
+        </button>
+        <button
+          type="button"
+          aerisButton
+          aerisButtonGroupItem
+          variant="outline"
+          value="list"
+          aria-label="List view"
+        >
+          <svg [lucideIcon]="icons.list" aria-hidden="true"></svg><span>List</span>
+        </button>
+      </aeris-button-group>
+    </div>
+    <div aerisToolbarEnd class="filters">
+      <aeris-icon-field class="search" fluid>
+        <svg aerisIconStart [lucideIcon]="icons.search"></svg>
+        <input
+          #search
+          type="search"
+          aerisInputText
+          fluid
+          placeholder="Search"
+          aria-label="Search roadmap"
+          aria-keyshortcuts="Alt+/"
+          [value]="query()"
+          (input)="query.set(search.value)"
+          (keydown.escape)="query.set('')"
+        />
+        @if (!query()) {
+          <kbd aerisKbd size="sm" aria-hidden="true">Alt /</kbd>
+        }
+      </aeris-icon-field>
+      <button
+        class="filter"
+        aerisButton
+        type="button"
+        [variant]="category() ? 'solid' : 'outline'"
+        [attr.aria-label]="'Filter roadmap: ' + (category() || 'All categories')"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="menu.open()"
+        (click)="menu.toggle($event)"
+      >
+        <svg [lucideIcon]="icons.filter" aria-hidden="true"></svg
+        ><span>{{ category() || 'Filter' }}</span>
+      </button>
+    </div>
+  </aeris-toolbar>
+  <aeris-menu #menu popup appendTo="body" ariaLabel="Roadmap categories" [model]="filters()">
+    <ng-template aerisMenuItem let-item>
+      <span class="filter-option">
+        {{ item.label }}
+        @if (item.data === category()) {
+          <svg [lucideIcon]="icons.check" aria-hidden="true"></svg>
+        }
+      </span>
+    </ng-template>
+  </aeris-menu>
+
+  <div class="results" role="status" [class.visually-hidden]="!query() && !category()">
+    {{ total() }} {{ total() === 1 ? 'item' : 'items' }}{{ category() ? ' in ' + category() : '' }}
+    @if (total() && (category() || query())) {
+      <button type="button" aerisButton variant="link" (click)="clearFilters()">
+        Clear filters
+      </button>
+    }
+  </div>
+
+  <section
+    class="lanes"
+    [style.--board-rows]="boardRows"
+    [class.filtered]="query() || category()"
+    [class.list]="view() === 'list'"
+    aria-label="Roadmap items"
+  >
+    @for (lane of lanes(); track lane.status) {
+      <section
+        class="lane"
+        [attr.data-status]="lane.status"
+        [attr.aria-labelledby]="'lane-' + lane.status"
+      >
+        <h2 [id]="'lane-' + lane.status">
+          <ng-container *ngTemplateOutlet="statusIcon; context: { $implicit: lane.status }" />
+          {{ statuses[lane.status] }}
+          <aeris-badge
+            size="sm"
+            severity="neutral"
+            variant="soft"
+            shape="rounded"
+            [value]="lane.items.length"
+          />
+        </h2>
+        @for (item of lane.items; track item.title) {
+          <aeris-card class="item" padding="none" [hoverable]="view() === 'board'" role="article">
+            @if (view() === 'board' && item.illustration) {
+              <div aerisCardMedia class="art" aria-hidden="true">
+                <ng-container *ngTemplateOutlet="art; context: { $implicit: item.illustration }" />
+              </div>
+            }
+            <div class="content">
+              <h3 aerisCardTitle>
+                <button
+                  aerisButton
+                  variant="link"
+                  type="button"
+                  aria-haspopup="dialog"
+                  (click)="selection.set({ item, status: lane.status }); details.show($event)"
+                >
+                  {{ item.title }}
+                </button>
+              </h3>
+              <p>{{ item.summary }}</p>
+              <span class="category">
+                <svg [lucideIcon]="categories[item.category]" aria-hidden="true"></svg>
+                {{ item.category }}
+                <svg class="arrow" [lucideIcon]="icons.external" aria-hidden="true"></svg>
+              </span>
+            </div>
+          </aeris-card>
+        }
+      </section>
+    } @empty {
+      <aeris-card class="empty">
+        <h2 aerisCardTitle>No matching items</h2>
+        <button aerisButton variant="outline" type="button" (click)="clearFilters()">
+          Clear filters
+        </button>
+      </aeris-card>
+    }
+  </section>
+
+  <footer>
+    <span>Plans may change as we learn from your feedback.</span>
+    <a
+      href="https://github.com/Aeris-UI/AerisUI/releases"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub releases <svg [lucideIcon]="icons.external" aria-hidden="true"></svg>
+    </a>
+  </footer>
+</div>
+
+<aeris-dialog
+  #details
+  [header]="selection()?.item.title ?? 'Roadmap'"
+  width="29rem"
+  closeOnBackdropClick
+>
+  @if (selection(); as entry) {
+    <div class="detail" [attr.data-status]="entry.status">
+      @if (entry.item.illustration) {
+        <div class="art" aria-hidden="true">
+          <ng-container *ngTemplateOutlet="art; context: { $implicit: entry.item.illustration }" />
+        </div>
+      }
+      <div class="detail-meta">
+        <ng-container *ngTemplateOutlet="statusIcon; context: { $implicit: entry.status }" />
+        {{ statuses[entry.status] }} · {{ entry.item.category }}
+      </div>
+      <p>{{ entry.item.details }}</p>
+    </div>
+  }
+  <ng-template aerisDialogFooter>
+    @if (selection()?.item.guide; as guide) {
+      <a aerisButton [routerLink]="guide"
+        >Read the docs <svg [lucideIcon]="icons.external" aria-hidden="true"></svg
+      ></a>
+    } @else {
+      <a aerisButton [href]="feedback()" target="_blank" rel="noopener noreferrer">
+        Share feedback <svg [lucideIcon]="icons.external" aria-hidden="true"></svg>
+      </a>
+    }
+  </ng-template>
+</aeris-dialog>
+
+<ng-template #statusIcon let-status>
+  <svg
+    class="status-icon"
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    @switch (status) {
+      @case ('active') {
+        <circle cx="10" cy="10" r="8" />
+        <path d="M10 4.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor" stroke="none" />
+      }
+      @case ('planned') {
+        <circle cx="10" cy="10" r="8" />
+        <circle cx="10" cy="10" r="3.4" fill="currentColor" stroke="none" />
+      }
+      @case ('exploring') {
+        <circle
+          cx="10"
+          cy="10"
+          r="8"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-dasharray="2.4 3.88"
+        />
+      }
+      @case ('shipped') {
+        <circle cx="10" cy="10" r="9" fill="currentColor" stroke="none" />
+        <path
+          d="m5.9 10.1 2.8 2.8L14.4 7"
+          stroke="var(--surface)"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      }
+    }
+  </svg>
+</ng-template>
+
+<ng-template #art let-illustration>
+  @switch (illustration) {
+    @case ('keys') {
+      <div class="keys" dir="ltr">
+        <kbd aerisKbd class="key"><span aerisKbdKey="shift"></span></kbd>
+        <kbd aerisKbd class="key long">Tab <span aerisKbdKey="tab"></span></kbd>
+      </div>
+    }
+    @case ('layers') {
+      <div class="layers">
+        <span class="sheet"></span>
+        <span class="sheet mid"></span>
+        <span class="sheet front"><i></i><i></i><i></i><i></i></span>
+      </div>
+    }
+    @case ('palette') {
+      <div class="picker" dir="ltr">
+        <div class="picker-box">
+          @for (paint of ['#f6a250', '#fc7970', '#498aec', '#32bf98']; track paint) {
+            <span class="paint" [style.--paint]="paint"></span>
+          }
+        </div>
+        <span class="pointer"><svg [lucideIcon]="icons.pointer"></svg></span>
+      </div>
+    }
+    @case ('terminal') {
+      <div class="cli" dir="ltr">
+        <span class="cli-bar"><i></i><i></i><i></i></span>
+        <code class="cmd"><b>❯</b> ng add &#64;aeris-ui/core<br /><b>✓</b> Quick setup<i></i></code>
+      </div>
+    }
+  }
+</ng-template>

@@ -19,7 +19,7 @@
       (pointerdown)="prefetchRoute(command.id)"
     >
       <span class="docs-command__result-icon" aria-hidden="true">
-        <svg [lucideIcon]="command.icon === 'guide' ? icons.BookOpen : icons.Package"></svg>
+        <svg [lucideIcon]="command.icon === 'component' ? icons.Package : icons.BookOpen"></svg>
       </span>
       <span class="docs-command__result-copy">
         <strong>{{ command.label }}</strong>

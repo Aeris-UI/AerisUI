@@ -2,7 +2,7 @@
 
 > Accessible automatic and manual tab navigation with responsive layouts and custom headers.
 
-Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/tabs`
 - Human-readable documentation: [https://aeris-ui.dev/components/tabs](https://aeris-ui.dev/components/tabs)
@@ -103,9 +103,9 @@ interface AerisTabChangeEvent {
 | --- | --- | --- | --- |
 | `--aeris-tabs-border` | `CSS custom property` | — | Line and scroll-control borders. |
 | `--aeris-tabs-text` | `CSS custom property` | — | Inactive tab text. |
-| `--aeris-tabs-active-text` | `CSS custom property` | — | Selected line-tab text. |
+| `--aeris-tabs-active-text` | `CSS custom property` | — | Selected tab text and inherited icon color. |
 | `--aeris-tabs-indicator` | `CSS custom property` | — | Selected line indicator. |
-| `--aeris-tabs-hover` | `CSS custom property` | — | Hover surface. |
+| `--aeris-tabs-hover` | `CSS custom property` | — | Unselected pill hover surface. |
 | `--aeris-tabs-list-background` | `CSS custom property` | — | Pill-list surface. |
 | `--aeris-tabs-active-background` | `CSS custom property` | — | Selected pill surface. |
 | `--aeris-tabs-radius` | `CSS custom property` | — | Tab and list corner radius. |

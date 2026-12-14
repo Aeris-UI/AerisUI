@@ -130,6 +130,22 @@ describe('AerisShowcaseGalleryComponent', () => {
     expect(ids[0]).not.toBe(ids[1]);
   });
 
+  it('uses sidebar navigation to open the corresponding dashboard views', () => {
+    const fixture = TestBed.createComponent(AerisShowcaseContentComponent);
+    fixture.componentRef.setInput('activeView', 'dashboard');
+    const requested: string[] = [];
+    fixture.componentInstance.viewRequested.subscribe((view) => requested.push(view));
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const navigation = element.querySelector('aeris-sidebar [aria-label="Dashboard sections"]');
+    expect(navigation?.querySelector('[aria-current="page"]')?.textContent).toContain('Dashboard');
+    navigation
+      ?.querySelectorAll<HTMLButtonElement>('button:not([aria-current])')
+      .forEach((button) => button.click());
+    expect(requested).toEqual(['crm', 'chat', 'finances']);
+  });
+
   it('moves the selected state between mail messages', () => {
     const fixture = TestBed.createComponent(AerisShowcaseContentComponent);
     fixture.componentRef.setInput('activeView', 'mail');
@@ -206,7 +222,7 @@ describe('AerisShowcaseGalleryComponent', () => {
     fixture.detectChanges();
     expect(element.querySelectorAll('.mail-preview__list [role="option"]')).toHaveLength(7);
     const folders = element.querySelectorAll<HTMLButtonElement>(
-      '[aria-label="Mail folders"] button',
+      'aeris-sidebar [aria-label="Mail folders"] button',
     );
     folders[2].click();
     fixture.detectChanges();

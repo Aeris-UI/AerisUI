@@ -19,7 +19,7 @@ export interface DocsSearchEntry {
   readonly category: string;
   readonly description: string;
   readonly path: string;
-  readonly kind: 'guide' | 'component';
+  readonly kind: 'guide' | 'component' | 'page';
 }
 
 @Component({

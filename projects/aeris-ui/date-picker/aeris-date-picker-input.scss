@@ -3,7 +3,7 @@
 :host {
   --aeris-date-picker-input-height: var(--aeris-control-height, 2.625rem);
   --aeris-date-picker-input-padding: var(--aeris-control-padding-x, 0.75rem);
-  --aeris-date-picker-input-font-size: var(--aeris-font-size-lg, 0.875rem);
+  --aeris-date-picker-input-font-size: var(--aeris-control-font-size, 0.875rem);
   display: inline-block;
   min-width: 0;
   max-width: 100%;
@@ -12,16 +12,16 @@
   color: inherit;
 }
 :host([data-size='xs']) {
-  --aeris-date-picker-input-height: calc(var(--aeris-control-height, 2.625rem) - 0.875rem);
-  --aeris-date-picker-input-font-size: var(--aeris-font-size-sm, 0.75rem);
+  --aeris-date-picker-input-height: var(--_aeris-height-xs, 1.75rem);
+  --aeris-date-picker-input-font-size: var(--aeris-control-font-size-xs, 0.75rem);
 }
 :host([data-size='sm']) {
-  --aeris-date-picker-input-height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
-  --aeris-date-picker-input-font-size: var(--aeris-font-size-md, 0.8125rem);
+  --aeris-date-picker-input-height: var(--_aeris-height-sm, 2.125rem);
+  --aeris-date-picker-input-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 :host([data-size='lg']) {
-  --aeris-date-picker-input-height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
-  --aeris-date-picker-input-font-size: var(--aeris-font-size-xl, 0.9375rem);
+  --aeris-date-picker-input-height: var(--_aeris-height-lg, 3.125rem);
+  --aeris-date-picker-input-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 .aeris-date-picker-input {
   box-sizing: border-box;

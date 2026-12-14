@@ -37,17 +37,17 @@
   gap: calc(var(--aeris-carousel-navigator-gap, var(--aeris-density-gap, 0.5rem)) * 0.5);
 }
 
-.aeris-carousel__content[data-orientation='vertical'] .aeris-carousel__navigator--previous {
+.aeris-carousel__content[data-orientation='vertical'] > .aeris-carousel__navigator--previous {
   grid-row: 1;
   transform: rotate(180deg);
 }
 
-.aeris-carousel__content[data-orientation='vertical'] .aeris-carousel__viewport {
+.aeris-carousel__content[data-orientation='vertical'] > .aeris-carousel__viewport {
   grid-row: 2;
   inline-size: 100%;
 }
 
-.aeris-carousel__content[data-orientation='vertical'] .aeris-carousel__navigator--next {
+.aeris-carousel__content[data-orientation='vertical'] > .aeris-carousel__navigator--next {
   grid-row: 4;
   transform: rotate(0deg);
 }
@@ -70,7 +70,7 @@
   cursor: grabbing;
 }
 
-.aeris-carousel__content[data-orientation='vertical'] .aeris-carousel__viewport {
+.aeris-carousel__content[data-orientation='vertical'] > .aeris-carousel__viewport {
   touch-action: pan-x pinch-zoom;
 }
 
@@ -104,21 +104,21 @@
   padding-inline: calc(var(--aeris-carousel-item-gap, var(--aeris-density-gap, 0.5rem)) / 2);
 }
 
-.aeris-carousel__track[data-orientation='vertical'] .aeris-carousel__item {
+.aeris-carousel__track[data-orientation='vertical'] > .aeris-carousel__item {
   min-block-size: 0;
   padding-block: 0;
   padding-inline: 0;
 }
 
-.aeris-carousel__content[data-orientation='vertical'] .aeris-carousel__navigator {
+.aeris-carousel__content[data-orientation='vertical'] > .aeris-carousel__navigator {
   transform: none;
 }
 
-.aeris-carousel__content[data-orientation='vertical'] .aeris-carousel__navigator--previous span {
+.aeris-carousel__content[data-orientation='vertical'] > .aeris-carousel__navigator--previous span {
   transform: rotate(180deg);
 }
 
-.aeris-carousel__content[data-orientation='vertical'] .aeris-carousel__navigator--next span {
+.aeris-carousel__content[data-orientation='vertical'] > .aeris-carousel__navigator--next span {
   transform: none;
 }
 
@@ -262,7 +262,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .aeris-carousel__content[data-orientation='horizontal'] .aeris-carousel__navigator {
+  .aeris-carousel__content[data-orientation='horizontal'] > .aeris-carousel__navigator {
     position: absolute;
     z-index: 1;
     inset-block-start: 50%;
@@ -274,11 +274,11 @@
     position: relative;
   }
 
-  .aeris-carousel__content[data-orientation='horizontal'] .aeris-carousel__navigator--previous {
+  .aeris-carousel__content[data-orientation='horizontal'] > .aeris-carousel__navigator--previous {
     inset-inline-start: 0.5rem;
   }
 
-  .aeris-carousel__content[data-orientation='horizontal'] .aeris-carousel__navigator--next {
+  .aeris-carousel__content[data-orientation='horizontal'] > .aeris-carousel__navigator--next {
     inset-inline-end: 0.5rem;
   }
 }

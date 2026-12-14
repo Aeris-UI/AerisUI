@@ -2,7 +2,7 @@
 
 > Hierarchical selection with cascading columns, templates, and Forms support.
 
-Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/cascade-select`
 - Human-readable documentation: [https://aeris-ui.dev/components/cascade-select](https://aeris-ui.dev/components/cascade-select)
@@ -183,6 +183,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -261,6 +262,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -371,6 +373,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -514,6 +517,7 @@ export class CascadeTemplatesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cascade-option {
@@ -605,6 +609,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -816,6 +821,7 @@ export class CascadeStatesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -927,6 +933,7 @@ export class CascadeSizesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -1074,6 +1081,7 @@ export class CascadeFormsDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -1132,6 +1140,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectChangeEvent, type AerisCasca
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })

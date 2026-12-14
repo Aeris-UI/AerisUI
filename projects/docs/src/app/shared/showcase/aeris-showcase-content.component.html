@@ -209,42 +209,22 @@ Share a short update with your team.</textarea>
           </span>
           <span><strong>Northstar</strong><small>Team workspace</small></span>
         </div>
-        <nav aria-label="Dashboard sections">
-          <button aerisButton type="button" size="sm" variant="solid" severity="secondary">
-            <svg [lucideIcon]="icons.Home" aria-hidden="true"></svg>
-            Dashboard
-          </button>
-          <button
-            aerisButton
-            type="button"
-            size="sm"
-            variant="ghost"
-            (click)="viewRequested.emit('crm')"
-          >
-            <svg [lucideIcon]="icons.Package" aria-hidden="true"></svg>
-            Pipeline
-          </button>
-          <button
-            aerisButton
-            type="button"
-            size="sm"
-            variant="ghost"
-            (click)="viewRequested.emit('chat')"
-          >
-            <svg [lucideIcon]="icons.Users" aria-hidden="true"></svg>
-            Team
-          </button>
-          <button
-            aerisButton
-            type="button"
-            size="sm"
-            variant="ghost"
-            (click)="viewRequested.emit('finances')"
-          >
-            <svg [lucideIcon]="icons.BarChart3" aria-hidden="true"></svg>
-            Reports
-          </button>
-        </nav>
+        <aeris-sidebar mode="desktop" [collapsible]="false" width="100%" ariaLabel="Dashboard sections">
+          <div class="preview-navigation">
+            <button aerisSidebarItem label="Dashboard" [active]="true">
+              <svg aerisSidebarIcon [lucideIcon]="icons.Home"></svg>
+            </button>
+            <button aerisSidebarItem label="Pipeline" (click)="viewRequested.emit('crm')">
+              <svg aerisSidebarIcon [lucideIcon]="icons.Package"></svg>
+            </button>
+            <button aerisSidebarItem label="Team" (click)="viewRequested.emit('chat')">
+              <svg aerisSidebarIcon [lucideIcon]="icons.Users"></svg>
+            </button>
+            <button aerisSidebarItem label="Reports" (click)="viewRequested.emit('finances')">
+              <svg aerisSidebarIcon [lucideIcon]="icons.BarChart3"></svg>
+            </button>
+          </div>
+        </aeris-sidebar>
         <div class="dashboard-preview__profile">
           <aeris-avatar label="MC" ariaLabel="Maya Chen" size="sm" />
           <span><strong>Maya Chen</strong><small>Administrator</small></span>
@@ -805,25 +785,20 @@ Share a short update with your team.</textarea>
           <svg [lucideIcon]="icons.Edit" aria-hidden="true"></svg>
           Compose
         </button>
-        <nav aria-label="Mail folders">
-          @for (folder of mailFolders; track folder.id) {
-            <button
-              aerisButton
-              type="button"
-              size="sm"
-              fluid
-              [variant]="mailFolder() === folder.id ? 'solid' : 'ghost'"
-              severity="secondary"
-              [attr.aria-current]="mailFolder() === folder.id ? 'page' : null"
-              (click)="selectFolder(folder.id)"
-            >
-              <span class="mail-preview__folder-content">
-                <svg [lucideIcon]="folder.icon" aria-hidden="true"></svg
-                ><span>{{ folder.label }}</span>
-              </span>
-            </button>
-          }
-        </nav>
+        <aeris-sidebar mode="desktop" [collapsible]="false" width="100%" ariaLabel="Mail folders">
+          <div class="preview-navigation">
+            @for (folder of mailFolders; track folder.id) {
+              <button
+                aerisSidebarItem
+                [label]="folder.label"
+                [active]="mailFolder() === folder.id"
+                (click)="selectFolder(folder.id)"
+              >
+                <svg aerisSidebarIcon [lucideIcon]="folder.icon"></svg>
+              </button>
+            }
+          </div>
+        </aeris-sidebar>
         <aeris-divider spacing="sm" />
         <small>Labels</small>
         <div class="mail-preview__labels">

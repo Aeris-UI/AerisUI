@@ -39,10 +39,10 @@ export class AerisShowcaseGalleryComponent {
   protected readonly documentationLinks = computed(() => {
     const components: Record<ShowcaseView, readonly string[]> = {
       components: ['input-text', 'select', 'button', 'tabs'],
-      dashboard: ['card', 'chart', 'checkbox'],
+      dashboard: ['sidebar', 'card', 'chart', 'checkbox'],
       chat: ['input-group', 'avatar', 'toolbar'],
       crm: ['table', 'paginator', 'meter-group'],
-      mail: ['button', 'icon-field', 'textarea'],
+      mail: ['sidebar', 'button', 'icon-field', 'textarea'],
       finances: ['chart', 'select', 'slider'],
     };
     return components[this.activeView()].map((slug) => ({

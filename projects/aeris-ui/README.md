@@ -13,7 +13,7 @@ The package is available on npm as [`@aeris-ui/core`](https://www.npmjs.com/pack
 Use the Angular initializer for guided or reproducible setup:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0
+ng add @aeris-ui/core@22.0.0-beta.1
 ```
 
 Choose **Quick setup** for Monochrome, medium density, rounded corners and system preferences.
@@ -23,7 +23,7 @@ For **Import**, place a [Design Lab](https://aeris-ui.dev/design-lab) export or 
 workspace root. The following command also works without a terminal:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json
+ng add @aeris-ui/core@22.0.0-beta.1 --config=aeris.setup.json
 ```
 
 ```json

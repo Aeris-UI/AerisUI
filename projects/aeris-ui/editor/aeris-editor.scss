@@ -65,7 +65,7 @@
 
 .aeris-editor[data-disabled] {
   cursor: not-allowed;
-  opacity: 0.62;
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
 .aeris-editor__toolbar {
@@ -114,9 +114,13 @@
   outline-offset: var(--aeris-focus-ring-offset, 2px);
 }
 
+.aeris-editor[data-disabled] .aeris-editor__toolbar {
+  --aeris-disabled-opacity: 1;
+}
+
 .aeris-editor__toolbar button:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
 .aeris-editor__toolbar svg {

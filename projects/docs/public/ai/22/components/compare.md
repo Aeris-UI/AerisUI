@@ -2,7 +2,7 @@
 
 > Reveal differences between images or custom content with controlled, touch, hover, vertical, and keyboard interaction.
 
-Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/compare`
 - Human-readable documentation: [https://aeris-ui.dev/components/compare](https://aeris-ui.dev/components/compare)
@@ -500,7 +500,7 @@ export class CompareStatesDemo {}
 
 @media (max-width: 40rem) {
   .compare-state-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 }
 ```

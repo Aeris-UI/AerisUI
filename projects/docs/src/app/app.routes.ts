@@ -139,6 +139,11 @@ export const routes: Routes = [
       import('./pages/third-party-notices.page').then((page) => page.ThirdPartyNoticesPage),
   },
   {
+    path: 'roadmap',
+    title: 'Roadmap - Aeris UI',
+    loadComponent: () => import('./pages/roadmap/roadmap.page').then((page) => page.RoadmapPage),
+  },
+  {
     path: 'support',
     title: 'Support Aeris UI',
     loadComponent: () => import('./pages/support.page').then((page) => page.SupportPage),

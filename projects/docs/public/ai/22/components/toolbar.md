@@ -2,7 +2,7 @@
 
 > Dedicated actions, toggles, selection groups, and menu triggers with attached and vertical layouts.
 
-Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/toolbar`
 - Human-readable documentation: [https://aeris-ui.dev/components/toolbar](https://aeris-ui.dev/components/toolbar)
@@ -134,13 +134,13 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';
 | `--aeris-toolbar-item-radius` | `CSS value` | `--aeris-radius-control` | Item corner radius. |
 | `--aeris-toolbar-icon-size` | `CSS value` | `--aeris-icon-size` | Projected SVG icon dimensions. |
 | `--aeris-toolbar-item-hover-background` | `CSS value` | `7% text mix` | Fine-pointer hover background. |
-| `--aeris-toolbar-item-pressed-background` | `CSS value` | `--aeris-surface-3` | Pressed, selected and expanded item background. |
-| `--aeris-toolbar-item-pressed-color` | `CSS value` | `--aeris-text` | Pressed, selected and expanded item foreground. |
+| `--aeris-toolbar-item-pressed-background` | `CSS value` | `--aeris-primary` | Selected item background. Pressed and expanded items use --aeris-surface-3 unless overridden. |
+| `--aeris-toolbar-item-pressed-color` | `CSS value` | `--aeris-on-primary` | Selected item foreground. Pressed and expanded items use --aeris-text unless overridden. |
 | `--aeris-toolbar-separator-color` | `CSS value` | `--aeris-border` | Separator color. |
 | `--aeris-toolbar-min-height` | `CSS value` | `auto` | Minimum content-row height. |
 | `--aeris-toolbar-max-height` | `CSS value` | `none` | Maximum viewport height, useful for scrollable vertical palettes. |
 | `--aeris-toolbar-spacer-min-size` | `CSS value` | `1rem` | Minimum flexible-spacer size. |
-| `--aeris-toolbar-disabled-opacity` | `CSS value` | `0.62` | Disabled toolbar opacity. |
+| `--aeris-toolbar-disabled-opacity` | `CSS value` | `var(--aeris-disabled-opacity, 0.52)` | Disabled toolbar opacity. |
 | `--aeris-toolbar-padding-block-sm` | `CSS value` | `0.25rem` | sm block padding. |
 | `--aeris-toolbar-padding-inline-sm` | `CSS value` | `0.25rem` | sm inline padding. |
 | `--aeris-toolbar-gap-sm` | `CSS value` | `0.5rem` | sm inter-group gap. |
@@ -235,6 +235,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -326,6 +327,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -343,6 +345,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -449,6 +452,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -466,6 +470,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -549,6 +554,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -566,6 +572,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -656,6 +663,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-vertical-demo {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 1.25rem;
   inline-size: 100%;
@@ -663,6 +671,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -761,6 +770,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -836,6 +846,7 @@ export class ToolbarMixedDemo {
 ```css
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -915,6 +926,7 @@ export class ToolbarWrappingDemo {
 ```css
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1067,6 +1079,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1181,6 +1194,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1255,6 +1269,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1353,6 +1368,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -1399,8 +1415,6 @@ import { LucideAlignCenter, LucideAlignLeft, LucideAlignRight, LucideArchive, Lu
 
     .brand-toolbar {
       --aeris-toolbar-background: var(--aeris-primary-soft);
-      --aeris-toolbar-item-pressed-background: var(--aeris-primary);
-      --aeris-toolbar-item-pressed-color: var(--aeris-primary-contrast);
       --aeris-toolbar-padding-block: 0.625rem;
       --aeris-toolbar-padding-inline: 0.625rem;
     }

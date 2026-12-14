@@ -8,7 +8,6 @@
 }
 
 .product-toolbar svg,
-.mail-preview__sidebar nav svg,
 .finance-preview__transaction-icon svg {
   width: 0.9375rem;
   height: 0.9375rem;
@@ -229,8 +228,7 @@
   }
 }
 
-.chat-preview__threads nav > button:focus-visible,
-.mail-preview__sidebar nav button:focus-visible {
+.chat-preview__threads nav > button:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
@@ -510,27 +508,22 @@
   gap: 0.5rem;
 }
 
-.mail-preview__sidebar nav {
+.product-preview aeris-sidebar {
+  --aeris-sidebar-border: transparent;
+  --aeris-sidebar-padding: 0;
+  --aeris-sidebar-gap: 0;
+  --aeris-sidebar-item-height: var(--aeris-control-height-sm, max(1.75rem, var(--aeris-control-height) - 0.5rem));
+  min-width: 0;
+}
+
+.preview-navigation {
   display: grid;
   gap: 0.25rem;
 }
 
-.mail-preview__sidebar nav button {
-  justify-content: flex-start;
-  text-align: start;
-}
-
-.mail-preview__folder-content {
-  width: 100%;
-  min-width: 0;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.mail-preview__folder-content aeris-badge {
-  margin-inline-start: auto;
+.preview-navigation button {
+  inline-size: auto;
+  white-space: nowrap;
 }
 
 .mail-preview__sidebar > small {

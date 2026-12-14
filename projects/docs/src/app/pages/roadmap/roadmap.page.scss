@@ -1,0 +1,396 @@
+:host {
+  display: block;
+  --roadmap-gutter: clamp(0.875rem, 4vw, 4rem);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 3.375rem var(--roadmap-gutter) 3.25rem;
+  text-align: center;
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+
+  h1 {
+    font-size: clamp(2.5rem, 4vw, 3.625rem);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.06em;
+  }
+
+  p {
+    color: var(--text-2);
+    margin: 0.8125rem auto 0;
+    max-inline-size: 33rem;
+    font-size: 1rem;
+    letter-spacing: -0.016em;
+    text-wrap: balance;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-block-start: 1.5rem;
+}
+
+.roadmap {
+  max-inline-size: 78rem;
+  margin-inline: auto;
+  inline-size: calc(100% - 2 * var(--roadmap-gutter));
+}
+
+.tools {
+  display: block;
+  margin-block: 1.75rem 1.5rem;
+  --aeris-toolbar-padding-inline: 0;
+  --aeris-toolbar-padding-block: 0.25rem;
+  --aeris-toolbar-gap: 0.625rem;
+  --aeris-toolbar-section-gap: 0.625rem;
+}
+
+.tools .views,
+.tools .filter {
+  flex: none;
+  white-space: nowrap;
+}
+.tools .filters {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  flex: 1 1 18rem;
+}
+
+.search {
+  max-inline-size: 15rem;
+  min-inline-size: 0;
+
+  kbd {
+    position: absolute;
+    inset-inline-end: 0.625rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    --aeris-kbd-font-size: 0.6875rem;
+  }
+}
+
+.filter-option,
+.category,
+.lane h2,
+.detail-meta,
+footer,
+footer a,
+.results:not(.visually-hidden) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-option {
+  justify-content: space-between;
+  inline-size: 100%;
+}
+
+.results:not(.visually-hidden) {
+  flex-wrap: wrap;
+  margin-block: -0.875rem 1rem;
+  color: var(--text-2);
+}
+
+.lanes {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.875rem, 1.4vw, 1.25rem);
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+}
+
+.status-icon {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  color: light-dark(#808994, #b0b7be);
+}
+
+[data-status='active'] .status-icon {
+  color: light-dark(#3879de, #78aaff);
+}
+[data-status='planned'] .status-icon {
+  color: light-dark(#c8860b, #efb232);
+}
+[data-status='shipped'] .status-icon {
+  color: light-dark(#0a805c, #55daaa);
+}
+
+.item {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  --aeris-card-shadow: var(--aeris-shadow-xs);
+  --aeris-card-hover-border: var(--aeris-control-border);
+
+  &:has(:focus-visible) {
+    border-radius: var(--aeris-radius-surface);
+    outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus-ring-color);
+    outline-offset: var(--aeris-focus-ring-offset, 2px);
+  }
+
+  &:is(:hover, :focus-within) .arrow {
+    opacity: 1;
+  }
+}
+
+.content {
+  display: grid;
+  gap: 0.4375rem;
+  padding: clamp(1rem, 1.3vw, 1.1875rem);
+
+  h3 {
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+
+  // Stretch the real title button over the entire card, without a second tab stop.
+  h3 button {
+    position: static;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--text);
+    text-align: start;
+    transform: none;
+    overflow-wrap: anywhere;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  p {
+    color: var(--text-2);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    min-block-size: 3.1em;
+    text-wrap: pretty;
+  }
+}
+
+.category {
+  margin-block-start: 0.625rem;
+  font-size: 0.78125rem;
+  color: var(--text-2);
+  font-weight: 500;
+
+  svg {
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
+  }
+}
+
+.arrow {
+  margin-inline-start: auto;
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+@media (hover: hover) {
+  .arrow {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    transition: translate var(--aeris-motion-normal, 150ms) ease;
+  }
+  .arrow {
+    transition: opacity var(--aeris-motion-normal, 150ms) ease;
+  }
+  @media (hover: hover) {
+    .lanes:not(.list) .item:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+
+.list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+
+  .lane {
+    gap: 0;
+  }
+  h2 {
+    margin-block-end: 0.875rem;
+  }
+  .item {
+    --aeris-card-background: transparent;
+    --aeris-card-radius: 0;
+    --aeris-card-border: transparent;
+    --aeris-card-shadow: none;
+    border-block-start: 1px solid var(--border);
+
+    &:hover {
+      --aeris-card-background: var(--surface-2);
+    }
+    &:last-child {
+      border-block-end: 1px solid var(--border);
+    }
+  }
+  .content {
+    grid-template-columns: 1fr 2fr 12rem;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+  .category {
+    margin: 0;
+  }
+  p {
+    min-block-size: 0;
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  h2 {
+    margin-block-end: 1rem;
+  }
+}
+
+.detail {
+  display: grid;
+  gap: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-2);
+  .art {
+    border-radius: var(--aeris-radius-surface);
+  }
+}
+.detail-meta {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+footer {
+  margin-block-start: 2.5rem;
+  border-block-start: 1px solid var(--border);
+  padding-block: 1.5rem 3rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+
+  a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (min-width: 42.51rem) {
+  // Keep each row aligned while letting the longest summary set its height.
+  .lanes:not(.list, .filtered) .lane {
+    grid-row: span var(--board-rows);
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-width: 65rem) {
+  .lanes:not(.list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero p {
+    max-inline-size: 23rem;
+  }
+  .list .content {
+    grid-template-columns: 1fr 1.4fr 10rem;
+  }
+}
+
+@media (max-width: 50rem) {
+  .list .content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 42.5rem) {
+  .hero {
+    padding-block: 2rem 6.125rem;
+    p {
+      font-size: 0.9375rem;
+      max-inline-size: 19rem;
+    }
+  }
+  .actions {
+    gap: 0.5rem;
+    margin-block-start: 1.125rem;
+    --aeris-action-padding-inline: clamp(0.5rem, 3vw, 0.875rem);
+  }
+  .lanes:not(.list) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content p {
+    min-block-size: auto;
+  }
+  .tools {
+    margin-block: 1.25rem 1rem;
+    --aeris-toolbar-gap: 0.5rem;
+    --aeris-toolbar-section-gap: 0.5rem;
+    button {
+      padding-inline: 0;
+      inline-size: 2.75rem;
+      flex: none;
+      span {
+        display: none;
+      }
+    }
+  }
+  .tools .filters {
+    flex-basis: 9rem;
+  }
+  .search kbd {
+    display: none;
+  }
+  .search input::placeholder {
+    font-size: 0.8125rem;
+  }
+}

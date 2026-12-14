@@ -1,3 +1,9 @@
+.aeris-form-field,
+.aeris-form-field__support {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
 .aeris-form-field {
   min-inline-size: 0;
   display: grid;
@@ -12,7 +18,7 @@
 }
 
 .aeris-form-field__label {
-  inline-size: max-content;
+  inline-size: fit-content;
   max-inline-size: 100%;
   display: inline-flex;
   align-items: baseline;
@@ -59,7 +65,7 @@
   display: none;
 }
 
-.aeris-form-field[data-reserve-message-space] .aeris-form-field__support {
+.aeris-form-field[data-reserve-message-space] > .aeris-form-field__support {
   min-block-size: var(--aeris-form-field-message-space, 1.2rem);
 }
 
@@ -83,6 +89,6 @@
   display: none;
 }
 
-.aeris-form-field[data-disabled] .aeris-form-field__label {
-  opacity: var(--aeris-form-field-disabled-opacity, 0.52);
+.aeris-form-field[data-disabled] > .aeris-form-field__label {
+  opacity: var(--aeris-form-field-disabled-opacity, var(--aeris-disabled-opacity, 0.52));
 }

@@ -2,7 +2,7 @@
 
 > Pair a primary action with an accessible popup of related commands.
 
-Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/split-button`
 - Human-readable documentation: [https://aeris-ui.dev/components/split-button](https://aeris-ui.dev/components/split-button)
@@ -274,6 +274,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -447,6 +448,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -612,6 +614,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -777,6 +780,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -943,6 +947,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1097,6 +1102,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1249,6 +1255,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1389,6 +1396,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1532,6 +1540,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -1673,6 +1682,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }

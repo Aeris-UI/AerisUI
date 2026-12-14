@@ -1,9 +1,9 @@
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 :host {
-  --_aeris-stepper-trigger-size: 2.25rem;
+  --_aeris-stepper-trigger-size: calc(var(--aeris-control-height, 2.625rem) - 0.375rem);
   --_aeris-stepper-gap: 0.75rem;
-  --_aeris-stepper-font-size: var(--aeris-font-size-lg, 0.875rem);
+  --_aeris-stepper-font-size: var(--aeris-control-font-size, 0.875rem);
 
   display: block;
   min-width: 0;
@@ -12,15 +12,15 @@
 }
 
 :host([data-size='sm']) {
-  --_aeris-stepper-trigger-size: 1.875rem;
+  --_aeris-stepper-trigger-size: calc(var(--_aeris-height-sm, 2.125rem) - 0.25rem);
   --_aeris-stepper-gap: 0.5rem;
-  --_aeris-stepper-font-size: var(--aeris-font-size-md, 0.8125rem);
+  --_aeris-stepper-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
 }
 
 :host([data-size='lg']) {
-  --_aeris-stepper-trigger-size: 2.75rem;
+  --_aeris-stepper-trigger-size: calc(var(--_aeris-height-lg, 3.125rem) - 0.375rem);
   --_aeris-stepper-gap: 1rem;
-  --_aeris-stepper-font-size: var(--aeris-font-size-xl, 0.9375rem);
+  --_aeris-stepper-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
 }
 
 .aeris-stepper__step-source {
@@ -44,6 +44,7 @@
 
 .aeris-stepper__trigger {
   min-width: 0;
+  min-height: var(--_aeris-touch-min, 0px);
   flex: 0 1 auto;
   display: inline-grid;
   grid-template-columns: var(--_aeris-stepper-trigger-size) minmax(0, 1fr);
@@ -206,7 +207,10 @@
   transform: scaleX(1);
 }
 
-:host-context([dir='rtl']) .aeris-stepper__connector::after {
+:host-context([dir='rtl'])
+  > .aeris-stepper__list
+  > .aeris-stepper__item
+  > .aeris-stepper__connector::after {
   transform-origin: right center;
 }
 
@@ -219,7 +223,7 @@
   color: var(--aeris-stepper-invalid-color, var(--aeris-danger-text, #a31722));
 }
 
-:host([data-variant='contained']) .aeris-stepper__list {
+:host([data-variant='contained']) > .aeris-stepper__list {
   padding: var(--aeris-stepper-list-padding, 0.375rem);
   border: 1px solid var(--aeris-stepper-border, var(--aeris-border));
   border-radius: calc(var(--aeris-stepper-radius, var(--aeris-radius-md, 0.6875rem)) + 0.375rem);
@@ -251,39 +255,49 @@
   gap: var(--aeris-stepper-vertical-gap, 1.25rem);
 }
 
-:host([data-orientation='vertical']) .aeris-stepper__list {
+:host([data-orientation='vertical']) > .aeris-stepper__list {
   flex-direction: column;
 }
 
-:host([data-orientation='vertical']) .aeris-stepper__item {
+:host([data-orientation='vertical']) > .aeris-stepper__list > .aeris-stepper__item {
   align-items: stretch;
   flex: 0 0 auto;
   flex-direction: column;
 }
 
-:host([data-orientation='vertical']) .aeris-stepper__trigger {
+:host([data-orientation='vertical'])
+  > .aeris-stepper__list
+  > .aeris-stepper__item
+  > .aeris-stepper__trigger {
   width: 100%;
 }
 
-:host([data-orientation='vertical']) .aeris-stepper__connector {
+:host([data-orientation='vertical'])
+  > .aeris-stepper__list
+  > .aeris-stepper__item
+  > .aeris-stepper__connector {
   width: var(--aeris-stepper-connector-size, 1px);
   min-width: 0;
   min-height: 1.5rem;
   margin-inline-start: calc(var(--_aeris-stepper-trigger-size) / 2 + 0.375rem);
 }
 
-:host([data-orientation='vertical']) .aeris-stepper__connector::after {
+:host([data-orientation='vertical'])
+  > .aeris-stepper__list
+  > .aeris-stepper__item
+  > .aeris-stepper__connector::after {
   transform: scaleY(0);
   transform-origin: center top;
 }
 
 :host([data-orientation='vertical'])
-  .aeris-stepper__item[data-completed]
+  > .aeris-stepper__list
+  > .aeris-stepper__item[data-completed]
   .aeris-stepper__connector::after {
   transform: scaleY(1);
 }
 
-:host([data-orientation='vertical']) .aeris-stepper__panel {
+:host([data-orientation='vertical']) > .aeris-stepper__panel {
   margin-top: 0;
 }
 
@@ -298,12 +312,12 @@
   }
 
   .aeris-stepper__list,
-  :host([data-orientation='vertical']) .aeris-stepper__list {
+  :host([data-orientation='vertical']) > .aeris-stepper__list {
     flex-direction: column;
   }
 
   .aeris-stepper__item,
-  :host([data-orientation='vertical']) .aeris-stepper__item {
+  :host([data-orientation='vertical']) > .aeris-stepper__list > .aeris-stepper__item {
     align-items: stretch;
     flex-direction: column;
   }
@@ -313,7 +327,10 @@
   }
 
   .aeris-stepper__connector,
-  :host([data-orientation='vertical']) .aeris-stepper__connector {
+  :host([data-orientation='vertical'])
+    > .aeris-stepper__list
+    > .aeris-stepper__item
+    > .aeris-stepper__connector {
     width: var(--aeris-stepper-connector-size, 1px);
     min-width: 0;
     min-height: 1rem;

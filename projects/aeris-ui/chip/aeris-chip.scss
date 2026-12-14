@@ -10,7 +10,7 @@
   --_aeris-chip-accent: var(--aeris-text-2, #454545);
   --_aeris-chip-height: var(
     --aeris-chip-height,
-    calc(var(--aeris-control-height, 2.625rem) - 0.5rem)
+    var(--_aeris-height-sm, 2.125rem)
   );
 
   max-inline-size: 100%;
@@ -42,7 +42,7 @@
 :host(.aeris-chip[data-size='sm']) {
   --_aeris-chip-height: var(
     --aeris-chip-sm-height,
-    calc(var(--aeris-control-height, 2.625rem) - 0.875rem)
+    var(--_aeris-height-xs, 1.75rem)
   );
   padding-inline: var(--aeris-chip-sm-padding-inline, 0.625rem);
   font-size: var(--aeris-chip-sm-font-size, 0.75rem);

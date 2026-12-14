@@ -89,7 +89,8 @@ for (const placement of ['self', 'body', 'target', 'auto'] as const) {
         'row-gap',
         '2px',
       );
-      const filterHeight = { xs: '32px', sm: '32px', md: '40px', lg: '44px' }[size];
+      // The fixture's 44px base gives a 52px large control and a 48px filter.
+      const filterHeight = { xs: '32px', sm: '32px', md: '40px', lg: '48px' }[size];
       await expect(panel.locator('.aeris-multi-select__filter-wrap')).toHaveCSS(
         'min-height',
         filterHeight,

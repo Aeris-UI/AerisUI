@@ -24,6 +24,20 @@ export const AERIS_COMPATIBILITY: readonly AerisCompatibilityEntry[] = [
 
 export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
   {
+    version: '22.0.0-beta.1',
+    date: '13 December 2026',
+    status: 'Beta',
+    changes: [
+      'Selected pill tabs use a solid theme color. Selected actions and options keep readable text on hover across all four palettes.',
+      'Buttons and fields align across control sizes and densities. Local height and touch target settings now apply inside nested layouts.',
+      'Nested tabs and tables keep their own layout and selection styles.',
+      'Long labels and add-ons fit narrow forms. Stacked InputGroup add-ons leave more room to type, and disabled fields no longer dim twice inside wrappers.',
+      'ColorPicker, floating toolbars and documentation examples adapt to enlarged text.',
+      'Explore the project roadmap and the new scoped sizing examples in the theming guide.',
+      'Angular support is unchanged. See Updating if your CSS reads --aeris-action-height or customizes pill tab colors.',
+    ],
+  },
+  {
     version: '22.0.0-beta.0',
     date: '13 December 2026',
     status: 'Beta',

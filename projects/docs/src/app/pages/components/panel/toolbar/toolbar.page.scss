@@ -18,6 +18,7 @@
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -47,12 +48,14 @@
 }
 .toolbar-vertical-demo {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 1.25rem;
   inline-size: 100%;
   min-inline-size: 0;
 }
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -66,8 +69,6 @@
 }
 .brand-toolbar {
   --aeris-toolbar-background: var(--aeris-primary-soft);
-  --aeris-toolbar-item-pressed-background: var(--aeris-primary);
-  --aeris-toolbar-item-pressed-color: var(--aeris-primary-contrast);
   --aeris-toolbar-padding-block: 0.625rem;
   --aeris-toolbar-padding-inline: 0.625rem;
 }

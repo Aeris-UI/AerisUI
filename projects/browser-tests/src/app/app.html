@@ -307,4 +307,33 @@
     <aeris-textarea ariaLabel="Default textarea" />
   </section>
   <app-button-multiline-fixture />
+  <section data-fixture="nested-surfaces">
+    <h2>Nested surfaces</h2>
+    <aeris-panel variant="plain" header="Outer panel">
+      <aeris-panel header="Inner panel" toggleable>
+        <aeris-tabs ariaLabel="Outer views" orientation="vertical" justify="stretch">
+          <aeris-tab-panel value="members" label="Members">
+            <aeris-tabs ariaLabel="Member views" variant="pill">
+              <aeris-tab-panel value="current" label="Current">
+                <aeris-table
+                  caption="Member summary"
+                  [data]="rows"
+                  [columns]="tableColumns()"
+                  expandableRows
+                  gridlines
+                  [expandedKeys]="['1']"
+                >
+                  <ng-template aerisTableExpansion>
+                    <aeris-table caption="Member details" [data]="rows" [columns]="tableColumns()" />
+                  </ng-template>
+                </aeris-table>
+              </aeris-tab-panel>
+              <aeris-tab-panel value="invited" label="Invited">Pending invitations</aeris-tab-panel>
+            </aeris-tabs>
+          </aeris-tab-panel>
+          <aeris-tab-panel value="projects" label="Projects">Project list</aeris-tab-panel>
+        </aeris-tabs>
+      </aeris-panel>
+    </aeris-panel>
+  </section>
 </main>

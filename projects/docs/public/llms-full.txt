@@ -1,13 +1,13 @@
 # Aeris UI full documentation
 
-> Complete machine-readable context for Aeris UI 22.0.0-beta.0, an Angular >=22.0.6 <23.0.0 component library. Aeris is currently beta software and is not production ready.
+> Complete machine-readable context for Aeris UI 22.0.0-beta.1, an Angular >=22.0.6 <23.0.0 component library. Aeris is currently beta software and is not production ready.
 
 This generated document combines the canonical developer guides and every component reference. The source documentation, generated component Markdown, and canonical JSON are validated together during documentation builds.
 
 ## Library contract
 
 - Package: `@aeris-ui/core`
-- Version: `22.0.0-beta.0`
+- Version: `22.0.0-beta.1`
 - Angular peer range: `>=22.0.6 <23.0.0`
 - License: MIT
 - Aeris is beta software and is not production ready.
@@ -239,7 +239,7 @@ Human-readable documentation: [https://aeris-ui.dev/guides/installation](https:/
 
 #### Beta status
 
-Aeris 22.0.0-beta.0 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version.
+Aeris 22.0.0-beta.1 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version.
 
 - Pin the exact version and keep the lockfile in version control.
 - Review the changelog and updating guide before each upgrade.
@@ -279,7 +279,7 @@ Schemes decide which light and dark token sets are available. Mode decides which
 ##### Pinned beta (recommended)
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0
+ng add @aeris-ui/core@22.0.0-beta.1
 ```
 
 ##### Newest prerelease
@@ -382,7 +382,7 @@ Alternatively, write a setup file like this one. Replace web with your applicati
 ##### Terminal
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0 --config=aeris.setup.json
+ng add @aeris-ui/core@22.0.0-beta.1 --config=aeris.setup.json
 ```
 
 #### Use your brand colors
@@ -394,13 +394,13 @@ Choose Brand to replace just the primary seed. Choose Custom to enter all five c
 ##### One brand color
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0 --brand="#2d63a8" --skip-prompts
+ng add @aeris-ui/core@22.0.0-beta.1 --brand="#2d63a8" --skip-prompts
 ```
 
 ##### All five seeds
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.0 --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts
+ng add @aeris-ui/core@22.0.0-beta.1 --project=web --surface="#f1f4f8" --primary="#2d63a8" --secondary="#546b89" --accent="#368678" --contrast="#39404a" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts
 ```
 
 ##### aeris.setup.json
@@ -427,7 +427,7 @@ Install the package directly when a workspace should not be modified by the init
 ##### Terminal
 
 ```bash
-npm install @aeris-ui/core@22.0.0-beta.0
+npm install @aeris-ui/core@22.0.0-beta.1
 ```
 
 #### Load the global styles
@@ -1495,14 +1495,26 @@ Movement stays close to its point of origin: anchored panels reveal toward their
 }
 ```
 
-#### Customize shared spacing and typography
+#### Customize control sizes, spacing and typography
 
 Prefer these shared CSS tokens when several components should change together. Their default values derive from the active density, so compact and comfortable layouts remain coordinated. Component-specific tokens still take precedence for a local exception.
+
+Set --aeris-control-height on a container to size fields and buttons together. With a 16px root font, a 48px base gives 34, 40, 48 and 56px for xs, sm, md and lg. Override an individual size only when it needs to differ. Wrapped labels can make controls taller.
+
+On touch screens with a coarse primary pointer, a minimum target size applies. A 52px minimum raises the first three sizes in this example to 52px and leaves the 56px button alone.
 
 Widths remain content-dependent: a menu, a date grid, and a dialog do not need the same width. Use fluid controls and responsive parent layouts rather than assigning one fixed width to every component.
 
 | Token | Default | Used for |
 | --- | --- | --- |
+| --aeris-control-height | 2.625rem | Medium fields and buttons; base for the other sizes |
+| --aeris-control-height-xs | Base − 0.875rem | Extra small, at least 1.5rem by default |
+| --aeris-control-height-sm | Base − 0.5rem | Small, at least 1.75rem by default |
+| --aeris-control-height-lg | Base + 0.5rem | Large fields and buttons |
+| --aeris-action-height | Control height | Override medium actions without resizing fields |
+| --aeris-touch-target-size | 2.75rem | Minimum target size on coarse pointers |
+| --aeris-choice-height | 2rem | Checkbox, radio and switch rows; xs, sm and lg use the corresponding suffix |
+| --aeris-compact-action-size | Small height, at least 2rem | Compact actions such as page buttons |
 | --aeris-overlay-padding | 0.375rem | Outer padding of menus, dropdown panels, and toolbars |
 | --aeris-surface-padding-sm | 0.875rem | Small surfaces and compact headers |
 | --aeris-surface-padding | 1.25rem | Default content surfaces and overlay bodies |
@@ -1518,6 +1530,11 @@ Widths remain content-dependent: a menu, a date grid, and a dialog do not need t
 :root {
   --aeris-surface-padding: 1.5rem;
   --aeris-content-gap: 1.25rem;
+}
+
+.checkout-form {
+  --aeris-control-height: 3rem;
+  --aeris-touch-target-size: 3.25rem;
 }
 
 .compact-toolbar {
@@ -2349,7 +2366,7 @@ The server bundles the canonical documentation generated for its exact Aeris ver
 
 - Node.js 20 or newer for the local MCP process.
 - An AI editor, CLI, or desktop application that supports local stdio MCP servers.
-- Use @aeris-ui/mcp 22.0.0-beta.0 with @aeris-ui/core 22.0.0-beta.0.
+- Use @aeris-ui/mcp 22.0.0-beta.1 with @aeris-ui/core 22.0.0-beta.1.
 - Restart or reload the AI client after changing its MCP configuration.
 
 > Note: Pin the MCP and core packages to the same exact version.
@@ -2371,7 +2388,7 @@ Pin the exact version during beta so the MCP documentation cannot move independe
   "mcpServers": {
     "aeris": {
       "command": "npx",
-      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.0"]
+      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.1"]
     }
   }
 }
@@ -2388,7 +2405,7 @@ If the MCP client cannot use npx, or a persistent local installation is preferre
 ##### Install the MCP executable
 
 ```bash
-npm install --global @aeris-ui/mcp@22.0.0-beta.0
+npm install --global @aeris-ui/mcp@22.0.0-beta.1
 ```
 
 ##### Global installation configuration
@@ -2681,7 +2698,7 @@ Keep application browser-only code behind platform guards and open overlays only
 
 > Choose an Aeris release line that is verified for the Angular version used by your application.
 
-The current package is Aeris 22.0.0-beta.0, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.
+The current package is Aeris 22.0.0-beta.1, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.
 
 Human-readable documentation: [https://aeris-ui.dev/guides/version-compatibility](https://aeris-ui.dev/guides/version-compatibility)
 
@@ -2704,7 +2721,7 @@ Check the peer dependency range for the version you plan to install before updat
 ##### Shell
 
 ```bash
-npm view @aeris-ui/core@22.0.0-beta.0 peerDependencies
+npm view @aeris-ui/core@22.0.0-beta.1 peerDependencies
 ```
 
 #### How Aeris versions are managed
@@ -2768,7 +2785,7 @@ When the compatibility matrix already covers the installed Angular major, update
 ##### Shell
 
 ```bash
-npm install @aeris-ui/core@22.0.0-beta.0
+npm install @aeris-ui/core@22.0.0-beta.1
 ```
 
 #### Update Angular and Aeris together
@@ -2781,7 +2798,7 @@ For an Angular major update, use Angular CLI migrations first, then install an A
 
 ```bash
 ng update @angular/core@22 @angular/cli@22
-npm install @aeris-ui/core@22.0.0-beta.0
+npm install @aeris-ui/core@22.0.0-beta.1
 ```
 
 #### Keep optional feature peers aligned
@@ -2793,6 +2810,17 @@ Chart, CodeBlock and Editor entry points rely on optional peer packages. Update 
 | CodeBlock | shiki | Highlighting, language loading, and copy actions |
 | Chart | chart.js | Rendering, dynamic updates, themes, plugins, and exports |
 | Editor | lexical and @lexical/* | Loading, formatting, sanitization, forms, and persisted content |
+
+#### From beta.0 to beta.1
+
+Keep your Angular version, templates and TypeScript. If you use the default theme without custom CSS, updating the package is enough.
+
+Custom action heights still work. If your own CSS reads --aeris-action-height, use var(--aeris-action-height, var(--aeris-control-height)) so actions inherit the nearest control height when no override is set.
+
+Pill tabs now use the primary fill and its matching text color. If you override the fill, set --aeris-tabs-active-text alongside --aeris-tabs-active-background and check both color modes.
+
+- [Theming](https://aeris-ui.dev/guides/theming)
+- [Tabs](https://aeris-ui.dev/components/tabs)
 
 #### From alpha.15 to beta.0
 
@@ -2809,7 +2837,7 @@ Verify small table layouts: pagination now adapts to the space available. Use pa
 
 #### Deferred Tabs after alpha.4
 
-Aeris 22.0.0-beta.0 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.
+Aeris 22.0.0-beta.1 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.
 
 Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes.
 
@@ -2876,6 +2904,18 @@ Human-readable documentation: [https://aeris-ui.dev/guides/changelog](https://ae
 
 - [Repository changelog](https://github.com/Aeris-UI/AerisUI/blob/main/CHANGELOG.md)
 - [GitHub releases](https://github.com/Aeris-UI/AerisUI/releases)
+
+#### Aeris 22.0.0-beta.1
+
+Beta · 13 December 2026
+
+- Selected pill tabs use a solid theme color. Selected actions and options keep readable text on hover across all four palettes.
+- Buttons and fields align across control sizes and densities. Local height and touch target settings now apply inside nested layouts.
+- Nested tabs and tables keep their own layout and selection styles.
+- Long labels and add-ons fit narrow forms. Stacked InputGroup add-ons leave more room to type, and disabled fields no longer dim twice inside wrappers.
+- ColorPicker, floating toolbars and documentation examples adapt to enlarged text.
+- Explore the project roadmap and the new scoped sizing examples in the theming guide.
+- Angular support is unchanged. See Updating if your CSS reads --aeris-action-height or customizes pill tab colors.
 
 #### Aeris 22.0.0-beta.0
 
@@ -4430,6 +4470,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -4508,6 +4549,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -4618,6 +4660,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -4761,6 +4804,7 @@ export class CascadeTemplatesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cascade-option {
@@ -4852,6 +4896,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectOption } from '@aeris-ui/cor
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -5063,6 +5108,7 @@ export class CascadeStatesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -5174,6 +5220,7 @@ export class CascadeSizesDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -5321,6 +5368,7 @@ export class CascadeFormsDemo {
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 ```
 
@@ -5379,6 +5427,7 @@ import { AerisCascadeSelect, type AerisCascadeSelectChangeEvent, type AerisCasca
 
     .cascade-field {
       max-inline-size: 18rem;
+      grid-template-columns: minmax(0, 1fr);
     }
   `
 })
@@ -6475,6 +6524,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -6554,6 +6604,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -6660,6 +6711,7 @@ export class ColorPickerChannelsDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -6758,6 +6810,7 @@ export class ColorPickerRgbDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -6832,6 +6885,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -6956,6 +7010,7 @@ export class ColorPickerSliderStatesDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -6966,7 +7021,7 @@ export class ColorPickerSliderStatesDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -7031,6 +7086,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7111,6 +7167,7 @@ import { AerisColorPicker, type AerisColorFormat } from '@aeris-ui/core/color-pi
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7192,6 +7249,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7272,6 +7330,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7348,6 +7407,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7435,6 +7495,7 @@ import { AerisColorPicker, type AerisColorPickerPreset } from '@aeris-ui/core/co
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7544,6 +7605,7 @@ export class ColorPickerPaletteOpacityDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -7653,6 +7715,7 @@ export class ColorPickerSwatchOnlyDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -7663,7 +7726,7 @@ export class ColorPickerSwatchOnlyDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -7722,7 +7785,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -7783,7 +7846,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -7851,6 +7914,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -7916,7 +7980,7 @@ import { AerisColorPicker } from '@aeris-ui/core/color-picker';
 
     .field-grid {
       width: 100%;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       align-items: start;
     }
 
@@ -8018,6 +8082,7 @@ export class ColorPickerValidationDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -8133,6 +8198,7 @@ export class ColorPickerFormsDemo {
 
 .field {
   width: min(100%, 28rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .field,
@@ -8143,7 +8209,7 @@ export class ColorPickerFormsDemo {
 
 .field-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   align-items: start;
 }
 
@@ -8212,6 +8278,7 @@ import { AerisColorPicker, type AerisColorPickerChangeEvent } from '@aeris-ui/co
 
     .field {
       width: min(100%, 28rem);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .field,
@@ -11451,6 +11518,7 @@ svg:where([lucideIcon]) {
 .size-grid label {
   min-width: 0;
   display: grid;
+  align-content: start;
   gap: 0.4rem;
 }
 
@@ -11461,7 +11529,7 @@ svg:where([lucideIcon]) {
 
 @media (max-width: 42rem) {
   .size-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 }
 ```
@@ -12578,6 +12646,7 @@ export class InputGroupSizesDemo {
 .size-grid label {
   min-width: 0;
   display: grid;
+  align-content: start;
   gap: 0.4rem;
 }
 
@@ -12588,7 +12657,7 @@ export class InputGroupSizesDemo {
 
 @media (max-width: 42rem) {
   .size-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 }
 ```
@@ -29161,7 +29230,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Document actions">
+      <aeris-button-group ariaLabel="Document actions" responsive>
         <button aerisButton variant="solid" severity="primary">Save</button>
         <button aerisButton variant="solid" severity="primary">Preview</button>
         <button aerisButton variant="solid" severity="primary">Publish</button>
@@ -29606,7 +29675,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Record actions">
+      <aeris-button-group ariaLabel="Record actions" responsive>
         <aeris-button label="Create" />
         <aeris-button label="Duplicate" variant="solid" severity="primary" />
         <aeris-button label="Archive" variant="solid" severity="primary" />
@@ -29650,7 +29719,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Approval actions">
+      <aeris-button-group ariaLabel="Approval actions" responsive>
         <button aerisButton severity="success">Approve</button>
         <button aerisButton variant="solid" severity="primary">Review</button>
         <button aerisButton severity="danger">Reject</button>
@@ -29827,7 +29896,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="stack aeris-example-row">
-      <aeris-button-group ariaLabel="Editor mode" fluid>
+      <aeris-button-group ariaLabel="Editor mode" fluid responsive>
         <button aerisButton variant="solid" severity="primary">Write</button>
         <button aerisButton variant="solid" severity="primary">Preview</button>
         <button aerisButton variant="solid" severity="primary">Compare</button>
@@ -29927,7 +29996,7 @@ import { AerisButtonGroup } from '@aeris-ui/core/button-group';
   imports: [AerisButton, AerisButtonGroup],
   template: `
     <div class="aeris-example-row">
-      <aeris-button-group ariaLabel="Synchronization actions">
+      <aeris-button-group ariaLabel="Synchronization actions" responsive>
         <button aerisButton variant="solid" severity="primary" loading disabled>Sync</button>
         <button aerisButton variant="solid" severity="primary">Retry</button>
         <button aerisButton variant="solid" severity="primary" disabled>Cancel</button>
@@ -31867,6 +31936,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32040,6 +32110,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32205,6 +32276,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32370,6 +32442,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32536,6 +32609,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32690,6 +32764,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32842,6 +32917,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -32982,6 +33058,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -33125,6 +33202,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -33266,6 +33344,7 @@ svg:where([lucideIcon]) {
 @media (max-width: 40rem) {
   .split-stage {
       min-height: 14rem;
+      padding-inline: 0;
       flex-wrap: wrap;
     }
 }
@@ -48412,9 +48491,9 @@ interface AerisTabChangeEvent {
 | --- | --- | --- | --- |
 | `--aeris-tabs-border` | `CSS custom property` | — | Line and scroll-control borders. |
 | `--aeris-tabs-text` | `CSS custom property` | — | Inactive tab text. |
-| `--aeris-tabs-active-text` | `CSS custom property` | — | Selected line-tab text. |
+| `--aeris-tabs-active-text` | `CSS custom property` | — | Selected tab text and inherited icon color. |
 | `--aeris-tabs-indicator` | `CSS custom property` | — | Selected line indicator. |
-| `--aeris-tabs-hover` | `CSS custom property` | — | Hover surface. |
+| `--aeris-tabs-hover` | `CSS custom property` | — | Unselected pill hover surface. |
 | `--aeris-tabs-list-background` | `CSS custom property` | — | Pill-list surface. |
 | `--aeris-tabs-active-background` | `CSS custom property` | — | Selected pill surface. |
 | `--aeris-tabs-radius` | `CSS custom property` | — | Tab and list corner radius. |
@@ -49255,13 +49334,13 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';
 | `--aeris-toolbar-item-radius` | `CSS value` | `--aeris-radius-control` | Item corner radius. |
 | `--aeris-toolbar-icon-size` | `CSS value` | `--aeris-icon-size` | Projected SVG icon dimensions. |
 | `--aeris-toolbar-item-hover-background` | `CSS value` | `7% text mix` | Fine-pointer hover background. |
-| `--aeris-toolbar-item-pressed-background` | `CSS value` | `--aeris-surface-3` | Pressed, selected and expanded item background. |
-| `--aeris-toolbar-item-pressed-color` | `CSS value` | `--aeris-text` | Pressed, selected and expanded item foreground. |
+| `--aeris-toolbar-item-pressed-background` | `CSS value` | `--aeris-primary` | Selected item background. Pressed and expanded items use --aeris-surface-3 unless overridden. |
+| `--aeris-toolbar-item-pressed-color` | `CSS value` | `--aeris-on-primary` | Selected item foreground. Pressed and expanded items use --aeris-text unless overridden. |
 | `--aeris-toolbar-separator-color` | `CSS value` | `--aeris-border` | Separator color. |
 | `--aeris-toolbar-min-height` | `CSS value` | `auto` | Minimum content-row height. |
 | `--aeris-toolbar-max-height` | `CSS value` | `none` | Maximum viewport height, useful for scrollable vertical palettes. |
 | `--aeris-toolbar-spacer-min-size` | `CSS value` | `1rem` | Minimum flexible-spacer size. |
-| `--aeris-toolbar-disabled-opacity` | `CSS value` | `0.62` | Disabled toolbar opacity. |
+| `--aeris-toolbar-disabled-opacity` | `CSS value` | `var(--aeris-disabled-opacity, 0.52)` | Disabled toolbar opacity. |
 | `--aeris-toolbar-padding-block-sm` | `CSS value` | `0.25rem` | sm block padding. |
 | `--aeris-toolbar-padding-inline-sm` | `CSS value` | `0.25rem` | sm inline padding. |
 | `--aeris-toolbar-gap-sm` | `CSS value` | `0.5rem` | sm inter-group gap. |
@@ -49356,6 +49435,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -49447,6 +49527,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -49464,6 +49545,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -49570,6 +49652,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -49587,6 +49670,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -49670,6 +49754,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -49687,6 +49772,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -49777,6 +49863,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-vertical-demo {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 1.25rem;
   inline-size: 100%;
@@ -49784,6 +49871,7 @@ svg:where([lucideIcon]) {
 }
 
 .toolbar-vertical-demo .toolbar-preview {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   min-inline-size: 0;
@@ -49882,6 +49970,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -49957,6 +50046,7 @@ export class ToolbarMixedDemo {
 ```css
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -50036,6 +50126,7 @@ export class ToolbarWrappingDemo {
 ```css
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -50188,6 +50279,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -50302,6 +50394,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -50376,6 +50469,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -50474,6 +50568,7 @@ svg:where([lucideIcon]) {
 
 .toolbar-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 1rem;
   inline-size: 100%;
@@ -50520,8 +50615,6 @@ import { LucideAlignCenter, LucideAlignLeft, LucideAlignRight, LucideArchive, Lu
 
     .brand-toolbar {
       --aeris-toolbar-background: var(--aeris-primary-soft);
-      --aeris-toolbar-item-pressed-background: var(--aeris-primary);
-      --aeris-toolbar-item-pressed-color: var(--aeris-primary-contrast);
       --aeris-toolbar-padding-block: 0.625rem;
       --aeris-toolbar-padding-inline: 0.625rem;
     }
@@ -69441,7 +69534,7 @@ export class CompareStatesDemo {}
 
 @media (max-width: 40rem) {
   .compare-state-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 }
 ```
@@ -71663,7 +71756,8 @@ interface AerisChipRemoveIconContext {
 | --- | --- | --- | --- |
 | `--aeris-chip-group-gap` | `CSS custom property` | `--aeris-density-gap` | Space between grouped chips. |
 | `--aeris-chip-group-selected-border` | `CSS custom property` | `--aeris-primary` | Selected group-chip border. |
-| `--aeris-chip-group-selected-background` | `CSS custom property` | `--aeris-primary-soft` | Selected group-chip background. |
+| `--aeris-chip-group-selected-background` | `CSS custom property` | `--aeris-primary` | Selected group-chip background. |
+| `--aeris-chip-group-selected-color` | `CSS custom property` | `--aeris-on-primary` | Selected group-chip foreground. |
 | `--aeris-chip-height` | `CSS custom property` | `control height − 0.5rem` | Default chip height. |
 | `--aeris-chip-sm-height` | `CSS custom property` | `control height − 0.875rem` | Small chip height. |
 | `--aeris-chip-lg-height` | `CSS custom property` | `control height + 0.125rem` | Large chip height. |

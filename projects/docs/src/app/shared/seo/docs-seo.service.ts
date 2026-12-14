@@ -123,6 +123,16 @@ export function resolveDocsSeo(url: string): DocsSeoMetadata {
     };
   }
 
+  if (path === '/roadmap') {
+    return {
+      title: 'Roadmap - Aeris UI',
+      description:
+        'Explore upcoming Aeris UI features for Angular, see what has shipped, and share feedback on the roadmap.',
+      path,
+      kind: 'page',
+    };
+  }
+
   if (path === '/support') {
     return {
       title: 'Support Aeris UI',

@@ -256,8 +256,8 @@
 
 .aeris-pick-list__reorder-controls button,
 .aeris-pick-list__transfer-controls button {
-  width: max(2rem, calc(var(--aeris-control-height, 2.625rem) - 0.5rem));
-  height: max(2rem, calc(var(--aeris-control-height, 2.625rem) - 0.5rem));
+  width: var(--_aeris-compact-action, 2.125rem);
+  height: var(--_aeris-compact-action, 2.125rem);
   display: grid;
   place-items: center;
   padding: 0;

@@ -13,12 +13,13 @@
 .aeris-chip-group__chip {
   transition:
     background-color var(--aeris-motion-fast, 100ms),
-    border-color var(--aeris-motion-fast, 100ms);
+    border-color var(--aeris-motion-fast, 100ms),
+    color var(--aeris-motion-fast, 100ms);
 }
-.aeris-chip-group__chip[data-selected] {
+.aeris-chip.aeris-chip-group__chip[data-selected] {
   border-color: var(--aeris-chip-group-selected-border, var(--aeris-primary, currentColor));
-  background: var(--aeris-chip-group-selected-background, var(--aeris-primary-soft, #eee));
-  color: var(--aeris-text, #111);
+  background: var(--aeris-chip-group-selected-background, var(--aeris-primary, #111));
+  color: var(--aeris-chip-group-selected-color, var(--aeris-on-primary, #fff));
 }
 .aeris-chip-group__choice {
   min-block-size: 24px;

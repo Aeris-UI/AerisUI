@@ -2,7 +2,7 @@
 
 > Continuous grouped inputs with text addons, icon addons, and action buttons.
 
-Aeris 22.0.0-beta.0 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/input-group`
 - Human-readable documentation: [https://aeris-ui.dev/components/input-group](https://aeris-ui.dev/components/input-group)
@@ -685,6 +685,7 @@ export class InputGroupSizesDemo {
 .size-grid label {
   min-width: 0;
   display: grid;
+  align-content: start;
   gap: 0.4rem;
 }
 
@@ -695,7 +696,7 @@ export class InputGroupSizesDemo {
 
 @media (max-width: 42rem) {
   .size-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 }
 ```

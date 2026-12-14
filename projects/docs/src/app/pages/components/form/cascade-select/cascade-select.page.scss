@@ -2,6 +2,7 @@
 
 .cascade-field {
   max-inline-size: 18rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cascade-option {

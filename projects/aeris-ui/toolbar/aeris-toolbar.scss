@@ -1,11 +1,22 @@
 .aeris-toolbar {
+  // Projected groups can have wrappers. Resolve their layout at the nearest toolbar.
+  --_toolbar-axis: row;
+  --_toolbar-center: auto;
+  --_toolbar-align: center;
+  --_toolbar-wrap: nowrap;
+  --_toolbar-separator-width: 1px;
+  --_toolbar-separator-height: calc(var(--_item-size) - 0.75rem);
+  --_toolbar-space: var(--aeris-toolbar-spacer-min-size, 1rem);
+  --_toolbar-cross-space: 0px;
+  --_toolbar-inline-line: 1px;
+  --_toolbar-block-line: 0px;
   --_padding-block: var(--aeris-toolbar-padding-block, var(--aeris-overlay-padding, 0.375rem));
   --_padding-inline: var(--aeris-toolbar-padding-inline, var(--aeris-overlay-padding, 0.375rem));
   --_gap: var(--aeris-toolbar-gap, 0.625rem);
   --_section-gap: var(--aeris-toolbar-section-gap, 0.25rem);
-  --_item-size: var(--aeris-toolbar-item-size, var(--aeris-control-height-sm, 2.25rem));
+  --_item-size: var(--aeris-toolbar-item-size, var(--_aeris-height-sm, 2.125rem));
   // Include the item line box, block padding and border when compact controls grow naturally.
-  --_item-min-size: max(var(--_item-size), var(--_touch-target, 0px), calc(1.25em + 0.75rem + 2px));
+  --_item-min-size: max(var(--_item-size), var(--_aeris-touch-min, 0px), calc(1.25em + 0.75rem + 2px));
   --_surface: var(--aeris-toolbar-background, var(--aeris-surface, #fff));
   --_shape-radius: var(--aeris-radius-control, 0.5rem);
   --_radius: var(--aeris-toolbar-radius, var(--_shape-radius));
@@ -26,6 +37,7 @@
   inline-size: 100%;
 }
 .aeris-toolbar[data-wrap='true'] {
+  --_toolbar-wrap: wrap;
   // Concentric nested corners: the rendered item radius plus its surface inset.
   --_shape-radius: calc(
     min(
@@ -151,7 +163,7 @@
 .aeris-toolbar[data-size='sm'] {
   --_item-size: var(
     --aeris-toolbar-item-size,
-    calc(var(--aeris-control-height-sm, 2.25rem) - 0.25rem)
+    calc(var(--_aeris-height-sm, 2.125rem) - 0.25rem)
   );
   --_padding-block: var(--aeris-toolbar-padding-block-sm, 0.25rem);
   --_padding-inline: var(--aeris-toolbar-padding-inline-sm, 0.25rem);
@@ -166,6 +178,7 @@
   --_section-gap: var(--aeris-toolbar-section-gap-lg, 0.375rem);
 }
 .aeris-toolbar__viewport {
+  position: relative;
   min-inline-size: 0;
   max-inline-size: 100%;
   flex: 1 1 auto;
@@ -184,6 +197,8 @@
   user-select: none;
 }
 .aeris-toolbar__content {
+  flex-direction: var(--_toolbar-axis);
+  flex-wrap: var(--_toolbar-wrap);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -193,29 +208,29 @@
   gap: var(--_gap);
   padding: var(--_padding-block) var(--_padding-inline);
 }
-.aeris-toolbar[data-wrap='true'] .aeris-toolbar__content {
+.aeris-toolbar[data-wrap='true'] > .aeris-toolbar__viewport > .aeris-toolbar__content {
   inline-size: 100%;
-  flex-wrap: wrap;
 }
-.aeris-toolbar[data-align='start'] .aeris-toolbar__content {
+.aeris-toolbar[data-align='start'] > .aeris-toolbar__viewport > .aeris-toolbar__content {
   align-items: flex-start;
 }
-.aeris-toolbar[data-align='end'] .aeris-toolbar__content {
+.aeris-toolbar[data-align='end'] > .aeris-toolbar__viewport > .aeris-toolbar__content {
   align-items: flex-end;
 }
-.aeris-toolbar[data-align='stretch'] .aeris-toolbar__content {
+.aeris-toolbar[data-align='stretch'] > .aeris-toolbar__viewport > .aeris-toolbar__content {
   align-items: stretch;
 }
 .aeris-toolbar__section,
 .aeris-toolbar__group {
   display: inline-flex;
-  align-items: center;
+  flex-direction: var(--_toolbar-axis);
+  align-items: var(--_toolbar-align);
   gap: var(--_section-gap);
   min-inline-size: 0;
   flex: 0 0 auto;
 }
-.aeris-toolbar[data-wrap='true'] .aeris-toolbar__section {
-  flex-wrap: wrap;
+.aeris-toolbar__section {
+  flex-wrap: var(--_toolbar-wrap);
 }
 .aeris-toolbar__section--start {
   flex: 1 1 auto;
@@ -230,13 +245,15 @@
 }
 .aeris-toolbar__spacer {
   flex: 1 1 auto;
-  min-inline-size: var(--aeris-toolbar-spacer-min-size, 1rem);
+  min-inline-size: var(--_toolbar-space);
+  min-block-size: var(--_toolbar-cross-space);
 }
 .aeris-toolbar__separator {
+  align-self: var(--_toolbar-center);
   display: block;
   flex: 0 0 auto;
-  inline-size: 1px;
-  block-size: calc(var(--_item-size) - 0.75rem);
+  inline-size: var(--_toolbar-separator-width);
+  block-size: var(--_toolbar-separator-height);
   background: var(--aeris-toolbar-separator-color, var(--aeris-border));
 }
 .aeris-toolbar__item {
@@ -268,6 +285,7 @@
     box-shadow var(--aeris-motion-normal, 150ms) ease;
 }
 .aeris-toolbar__item[data-icon-only] {
+  align-self: var(--_toolbar-center);
   padding-inline: 0;
   inline-size: var(--_item-size);
 }
@@ -278,30 +296,39 @@
   block-size: var(--aeris-toolbar-icon-size, var(--aeris-icon-size, 1rem));
 }
 @media (hover: hover) and (pointer: fine) {
-  .aeris-toolbar__item:enabled:hover {
+  .aeris-toolbar__item:enabled:hover:not([data-pressed]) {
     background: var(
       --aeris-toolbar-item-hover-background,
       color-mix(in srgb, var(--aeris-text, #111) 7%, transparent)
     );
   }
 }
-.aeris-toolbar__item:enabled:active,
-.aeris-toolbar__item[data-pressed],
+.aeris-toolbar__item:enabled:active:not([data-pressed]),
 .aeris-toolbar__item[aria-expanded='true'] {
   background: var(--aeris-toolbar-item-pressed-background, var(--aeris-surface-3, #e9e9e9));
   color: var(--aeris-toolbar-item-pressed-color, var(--aeris-text, #111));
   box-shadow: inset 0 0 0 1px var(--aeris-border);
 }
+.aeris-toolbar__item[data-pressed] {
+  background: var(--aeris-toolbar-item-pressed-background, var(--aeris-primary, #111));
+  color: var(--aeris-toolbar-item-pressed-color, var(--aeris-on-primary, #fff));
+}
+.aeris-toolbar__item[data-pressed]:focus-visible {
+  outline-color: currentColor;
+}
 .aeris-toolbar__item:focus-visible {
   outline: var(--aeris-focus-ring-width, 3px) solid var(--aeris-focus-ring-color);
   outline-offset: calc(-1 * var(--aeris-focus-ring-width, 3px));
 }
+.aeris-toolbar[data-disabled] .aeris-toolbar__item {
+  --aeris-disabled-opacity: 1;
+}
 .aeris-toolbar__item:disabled {
-  opacity: 0.45;
+  opacity: var(--aeris-disabled-opacity, 0.52);
   cursor: not-allowed;
 }
 .aeris-toolbar[data-disabled='true'] {
-  opacity: var(--aeris-toolbar-disabled-opacity, 0.62);
+  opacity: var(--aeris-toolbar-disabled-opacity, var(--aeris-disabled-opacity, 0.52));
 }
 .aeris-toolbar__group[data-attached] {
   gap: 0;
@@ -314,42 +341,29 @@
   border: 0;
 }
 .aeris-toolbar__group[data-attached] > .aeris-toolbar__item + .aeris-toolbar__item {
-  border-inline-start: 1px solid var(--aeris-border);
-}
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__content,
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__section,
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__group {
-  flex-direction: column;
-  align-items: stretch;
+  border-inline-start: var(--_toolbar-inline-line) solid var(--aeris-border);
+  border-block-start: var(--_toolbar-block-line) solid var(--aeris-border);
 }
 .aeris-toolbar[data-orientation='vertical'] {
+  --_toolbar-axis: column;
+  --_toolbar-center: center;
+  --_toolbar-align: stretch;
+  --_toolbar-separator-width: calc(var(--_item-size) - 0.75rem);
+  --_toolbar-separator-height: 1px;
+  --_toolbar-space: 0px;
+  --_toolbar-cross-space: var(--aeris-toolbar-spacer-min-size, 1rem);
+  --_toolbar-inline-line: 0px;
+  --_toolbar-block-line: 1px;
   flex-shrink: 0;
 }
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__item[data-icon-only] {
-  align-self: center;
-}
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__content {
+.aeris-toolbar[data-orientation='vertical'] > .aeris-toolbar__viewport > .aeris-toolbar__content {
+  align-items: stretch;
   inline-size: 100%;
-}
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__section {
-  flex: 0 0 auto;
-  margin-inline-start: 0;
-}
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__separator {
-  block-size: 1px;
-  inline-size: calc(var(--_item-size) - 0.75rem);
-  align-self: center;
-}
-.aeris-toolbar[data-orientation='vertical'] .aeris-toolbar__spacer {
-  min-inline-size: 0;
-  min-block-size: var(--aeris-toolbar-spacer-min-size, 1rem);
-}
-.aeris-toolbar[data-orientation='vertical']
-  .aeris-toolbar__group[data-attached]
-  > .aeris-toolbar__item
-  + .aeris-toolbar__item {
-  border-inline-start: 0;
-  border-block-start: 1px solid var(--aeris-border);
+
+  > .aeris-toolbar__section {
+    flex: 0 0 auto;
+    margin-inline-start: 0;
+  }
 }
 .aeris-toolbar__fade {
   position: absolute;
@@ -385,11 +399,6 @@
 }
 .aeris-toolbar[data-orientation='vertical'] > .aeris-toolbar__fade--end {
   --_fade-direction: to top;
-}
-@media (pointer: coarse) {
-  .aeris-toolbar {
-    --_touch-target: 2.75rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .aeris-toolbar__item,

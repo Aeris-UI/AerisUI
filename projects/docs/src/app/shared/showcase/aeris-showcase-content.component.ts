@@ -25,6 +25,7 @@ import { AerisMeterGroupModule, type AerisMeterGroupItem } from '@aeris-ui/core/
 import { AerisProgressBarModule } from '@aeris-ui/core/progress-bar';
 import { AerisRating } from '@aeris-ui/core/rating';
 import { AerisSelect, type AerisSelectOption } from '@aeris-ui/core/select';
+import { AerisSidebarModule } from '@aeris-ui/core/sidebar';
 import { AerisSlider } from '@aeris-ui/core/slider';
 import {
   AerisTableModule,
@@ -159,6 +160,7 @@ const SHOWCASE_ICONS = {
     AerisProgressBarModule,
     AerisRating,
     AerisSelect,
+    AerisSidebarModule,
     AerisSlider,
     AerisTableModule,
     AerisTabsModule,

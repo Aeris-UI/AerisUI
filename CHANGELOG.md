@@ -7,6 +7,42 @@ release line.
 
 ## [Unreleased]
 
+## [22.0.0-beta.1] - 2026-12-13
+
+### Changed
+
+- Selected pill tabs now use a solid theme color and matching text. Toolbar toggles,
+  Paginator pages, selectable chips, CodeBlock tabs and ColorPicker format buttons
+  keep their selected colors on hover.
+- Align single-line buttons and fields across sizes and densities. Local control heights
+  and touch targets now apply inside nested layouts without shrinking larger controls.
+
+### Fixed
+
+- Keep nested tabs, tables and other components from picking up the surrounding
+  component’s layout or selection styles.
+- Keep long labels and add-ons inside narrow forms. Stacked InputGroup add-ons leave
+  more space for typing, and disabled fields no longer dim twice inside wrappers.
+- Improve layout with enlarged text in ColorPicker, floating toolbars and the docs.
+- Keep scrolled Listbox options under the pointer so the first click or tap selects
+  the intended option.
+
+### Documentation
+
+- Explore the [roadmap](https://aeris-ui.dev/roadmap) by category and status.
+- See the theming guide for scoped sizing examples. The dashboard and mail showcases
+  now use Aeris Sidebar.
+
+### Updating from beta.0
+
+- Angular support remains `>=22.0.6 <23.0.0`. No Angular template or TypeScript changes
+  are required.
+- If your CSS reads `--aeris-action-height`, use
+  `var(--aeris-action-height, var(--aeris-control-height))`. The override still works,
+  but its default now resolves at the control instead of on the theme root.
+- If you customize pill tabs, check `--aeris-tabs-active-text` against
+  `--aeris-tabs-active-background` in both light and dark modes.
+
 ## [22.0.0-beta.0] - 2026-12-13
 
 ### Added
@@ -554,7 +590,8 @@ Aeris remains alpha software and is not yet recommended for production.
 - Align the published Lexical peer range with the version Aeris uses and declare the required
   Angular platform-browser and RxJS peers.
 
-[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.0...HEAD
+[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.1...HEAD
+[22.0.0-beta.1]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.0...v22.0.0-beta.1
 [22.0.0-beta.0]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.15...v22.0.0-beta.0
 [22.0.0-alpha.15]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.14...v22.0.0-alpha.15
 [22.0.0-alpha.14]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.13...v22.0.0-alpha.14

@@ -1,9 +1,9 @@
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 .aeris-input-group {
-  --aeris-input-group-height: var(--aeris-control-height, 2.625rem);
+  --aeris-input-group-height: max(var(--aeris-control-height, 2.625rem), var(--_aeris-touch-min, 0px));
   --aeris-input-group-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
-  --aeris-input-group-font-size: var(--aeris-font-size-lg, 0.875rem);
+  --aeris-input-group-font-size: var(--aeris-control-font-size, 0.875rem);
   --aeris-input-group-addon-padding: var(--aeris-control-padding-x, 0.75rem);
   --aeris-input-group-embedded-padding: 2.625rem;
   --aeris-input-group-icon-size: 1rem;
@@ -22,28 +22,45 @@
   width: 100%;
 }
 
+// Allow long translated add-ons to reflow instead of collapsing the field.
+.aeris-input-group[data-fluid]:not(.aeris-input-group--vertical, .aeris-input-group--embedded) {
+  --_field-basis: 4rem;
+  flex-wrap: wrap;
+}
+
+aeris-input-group.aeris-input-group:not(.aeris-input-group--vertical, .aeris-input-group--embedded) {
+  > .aeris-input-group__stack,
+  > :is(.aeris-input-group__addon:not(svg), .aeris-button),
+  > .aeris-input-group__stack > :is(.aeris-input-group__addon:not(svg), .aeris-button) {
+    flex-shrink: 1;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 .aeris-input-group--xs {
-  --aeris-input-group-height: calc(var(--aeris-control-height, 2.625rem) - 0.875rem);
-  --aeris-input-group-font-size: var(--aeris-font-size-sm, 0.75rem);
-  --aeris-input-group-addon-padding: calc(var(--aeris-control-padding-x, 0.75rem) * 0.75);
+  --aeris-input-group-height: max(var(--_aeris-height-xs, 1.75rem), var(--_aeris-touch-min, 0px));
+  --aeris-input-group-font-size: var(--aeris-control-font-size-xs, 0.75rem);
+  --aeris-input-group-addon-padding: var(--aeris-control-padding-x-xs, 0.5625rem);
   --aeris-input-group-embedded-padding: 2.125rem;
   --aeris-input-group-icon-size: 0.875rem;
   --aeris-input-group-icon-addon-size: 2rem;
 }
 
 .aeris-input-group--sm {
-  --aeris-input-group-height: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
-  --aeris-input-group-font-size: var(--aeris-font-size-md, 0.8125rem);
-  --aeris-input-group-addon-padding: calc(var(--aeris-control-padding-x, 0.75rem) * 0.85);
+  --aeris-input-group-height: max(var(--_aeris-height-sm, 2.125rem), var(--_aeris-touch-min, 0px));
+  --aeris-input-group-font-size: var(--aeris-control-font-size-sm, 0.8125rem);
+  --aeris-input-group-addon-padding: var(--aeris-control-padding-x-sm, 0.6375rem);
   --aeris-input-group-embedded-padding: 2.3125rem;
   --aeris-input-group-icon-size: 0.9375rem;
   --aeris-input-group-icon-addon-size: 2.25rem;
 }
 
 .aeris-input-group--lg {
-  --aeris-input-group-height: calc(var(--aeris-control-height, 2.625rem) + 0.5rem);
-  --aeris-input-group-font-size: var(--aeris-font-size-xl, 0.9375rem);
-  --aeris-input-group-addon-padding: calc(var(--aeris-control-padding-x, 0.75rem) * 1.15);
+  --aeris-input-group-height: max(var(--_aeris-height-lg, 3.125rem), var(--_aeris-touch-min, 0px));
+  --aeris-input-group-font-size: var(--aeris-control-font-size-lg, 0.9375rem);
+  --aeris-input-group-addon-padding: var(--aeris-control-padding-x-lg, 0.8625rem);
   --aeris-input-group-embedded-padding: 2.875rem;
   --aeris-input-group-icon-size: 1.125rem;
   --aeris-input-group-icon-addon-size: 3rem;
@@ -72,7 +89,8 @@
   color: var(--aeris-text-muted, var(--aeris-text-2));
   font-size: var(--aeris-input-group-font-size);
   font-weight: var(--aeris-font-weight-semibold, 600);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 [data-aeris-input-group-addon] {
@@ -198,7 +216,7 @@ svg.aeris-input-group__addon {
 .aeris-input-group > select,
 .aeris-input-group > textarea {
   z-index: 1;
-  flex: 1 1 auto;
+  flex: 1 1 var(--_field-basis, auto);
 }
 
 aeris-input-group.aeris-input-group > .aeris-button,
@@ -327,10 +345,11 @@ aeris-input-group.aeris-input-group
 
 .aeris-input-group--disabled {
   cursor: not-allowed;
-  opacity: 0.62;
+  opacity: var(--aeris-disabled-opacity, 0.52);
 }
 
 .aeris-input-group--disabled > * {
+  --aeris-disabled-opacity: 1;
   cursor: not-allowed;
 }
 
@@ -338,6 +357,23 @@ aeris-input-group.aeris-input-group
   display: inline-flex;
   align-items: stretch;
   flex: 0 0 auto;
+}
+
+/* In a narrow group, reclaim space from the add-ons before the editable text. */
+.aeris-input-group[data-fluid]:not(.aeris-input-group--vertical):has(> .aeris-input-group__stack) {
+  container: aeris-stacked / inline-size;
+}
+
+@container aeris-stacked (max-width: 22rem) {
+  .aeris-input-group__stack {
+    --aeris-input-group-addon-padding: 0.375rem;
+    --aeris-input-group-icon-addon-size: 2rem;
+    --aeris-action-padding-inline: 0.625rem;
+  }
+
+  .aeris-input-group > .aeris-input-text {
+    padding-inline: 0.5rem;
+  }
 }
 
 .aeris-input-group__stack + *,
@@ -491,10 +527,6 @@ aeris-input-group.aeris-input-group
 
 @media (pointer: coarse) {
   .aeris-input-group {
-    --aeris-input-group-height: max(
-      var(--aeris-control-height, 2.625rem),
-      var(--aeris-touch-target-size, 2.75rem)
-    );
     --aeris-input-group-font-size: var(--aeris-mobile-input-font-size, 1rem);
   }
 }

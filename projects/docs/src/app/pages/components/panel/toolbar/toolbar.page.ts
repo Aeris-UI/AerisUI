@@ -676,14 +676,14 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';`;
     {
       name: '--aeris-toolbar-item-pressed-background',
       type: 'CSS value',
-      defaultValue: '--aeris-surface-3',
-      description: 'Pressed, selected and expanded item background.',
+      defaultValue: '--aeris-primary',
+      description: 'Selected item background. Pressed and expanded items use --aeris-surface-3 unless overridden.',
     },
     {
       name: '--aeris-toolbar-item-pressed-color',
       type: 'CSS value',
-      defaultValue: '--aeris-text',
-      description: 'Pressed, selected and expanded item foreground.',
+      defaultValue: '--aeris-on-primary',
+      description: 'Selected item foreground. Pressed and expanded items use --aeris-text unless overridden.',
     },
     {
       name: '--aeris-toolbar-separator-color',
@@ -712,7 +712,7 @@ type AerisToolbarFloatingScope = 'viewport' | 'container';`;
     {
       name: '--aeris-toolbar-disabled-opacity',
       type: 'CSS value',
-      defaultValue: '0.62',
+      defaultValue: 'var(--aeris-disabled-opacity, 0.52)',
       description: 'Disabled toolbar opacity.',
     },
     {

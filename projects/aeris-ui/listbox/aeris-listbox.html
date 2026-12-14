@@ -28,7 +28,7 @@
   [attr.aria-invalid]="displayInvalid() || null"
   [attr.aria-busy]="loading() || null"
   [attr.aria-activedescendant]="activeId()"
-  (focus)="revealActive()"
+  (focus)="onListFocus(list)"
   (keydown)="onKeydown($event)"
 >
   @for (group of groups(); track group.label) {

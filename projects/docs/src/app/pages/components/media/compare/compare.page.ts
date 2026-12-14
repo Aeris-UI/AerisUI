@@ -326,7 +326,7 @@ export class CompareFormsDemo {
 
 @media (max-width: 40rem) {
   .compare-state-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }`;
 

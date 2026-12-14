@@ -53,10 +53,17 @@
   }
 
   .mail-preview {
-    height: auto;
     min-width: 0;
     grid-template-columns: minmax(0, 1fr);
     overflow: visible;
+  }
+
+  .mail-preview[data-mobile-view='list'] {
+    grid-template-rows: auto minmax(20rem, 1fr);
+  }
+
+  .mail-preview[data-mobile-view='reader'] {
+    height: auto;
   }
 
   .chat-preview__threads {
@@ -107,16 +114,13 @@
     width: auto;
   }
 
-  .mail-preview__sidebar nav {
+  .mail-preview__sidebar aeris-sidebar {
     grid-column: 1 / -1;
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: thin;
   }
 
-  .mail-preview__sidebar nav button {
-    flex: 0 0 auto;
+  .mail-preview__sidebar .preview-navigation {
+    display: flex;
+    width: max-content;
   }
 
   .mail-preview__sidebar > aeris-divider,
@@ -126,7 +130,7 @@
   }
 
   .mail-preview__list {
-    max-height: 20rem;
+    height: 100%;
     border-inline-end: 0;
     border-bottom: 1px solid var(--border);
   }
