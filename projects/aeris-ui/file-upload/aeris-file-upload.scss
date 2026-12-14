@@ -48,7 +48,7 @@
   gap: 0.5rem;
 }
 
-.aeris-file-upload__input:focus-visible + :is(.aeris-file-upload__basic, .aeris-file-upload__surface),
+.aeris-file-upload__input:focus-visible + *,
 .aeris-file-upload__dropzone:focus-visible,
 .aeris-file-upload__remove:focus-visible {
   outline: var(--aeris-focus-ring-width, 3px) solid
