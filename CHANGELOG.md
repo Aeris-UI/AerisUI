@@ -24,6 +24,8 @@ release line.
 - Keep long labels and add-ons inside narrow forms. Stacked InputGroup add-ons leave
   more space for typing, and disabled fields no longer dim twice inside wrappers.
 - Improve layout with enlarged text in ColorPicker, floating toolbars and the docs.
+- Keep scrolled Listbox options under the pointer so the first click or tap selects
+  the intended option.
 
 ### Documentation
 

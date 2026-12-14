@@ -154,6 +154,16 @@ test('Signal Forms stays pristine-neutral then shows associated errors and clear
   await expect(reactive.locator('[aria-selected="true"]')).toHaveCount(0);
 });
 
+test('pressing a scrolled option selects it on the first interaction', async ({ page }, testInfo) => {
+  await page.goto('/components/listbox');
+  const list = page.getByRole('listbox', { name: 'Long selection', exact: true });
+  const last = list.getByRole('option', { name: 'Option 60', exact: true });
+  await last.scrollIntoViewIfNeeded();
+  if (testInfo.project.use.hasTouch) await last.tap();
+  else await last.click();
+  await expect(last).toHaveAttribute('aria-selected', 'true');
+});
+
 test('keyboard scroll stays inside the list and long content fits mobile widths', async ({
   page,
 }) => {

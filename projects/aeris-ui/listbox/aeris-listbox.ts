@@ -214,7 +214,12 @@ export class AerisListboxComponent implements ControlValueAccessor {
     this.destroyRef.onDestroy(() => clearTimeout(this.typeaheadTimer));
   }
 
-  protected revealActive(): void {
+  protected onListFocus(list: HTMLElement): void {
+    // Scrolling during a press can move the target before its click is dispatched.
+    if (!list.matches(':active')) this.revealActive();
+  }
+
+  private revealActive(): void {
     const activeId = this.activeId();
     const list = this.list()?.nativeElement;
     const option = this.optionElements().find(
