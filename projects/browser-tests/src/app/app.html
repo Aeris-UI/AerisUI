@@ -285,7 +285,13 @@
     <h2>Select keyboard navigation</h2>
     <aeris-select ariaLabel="On this page" [options]="selectSections" appendTo="body" />
     <button aerisButton type="button">After section select</button>
-    <aeris-select ariaLabel="Find a section" [options]="selectSections" virtualScroll filter />
+    <aeris-select
+      ariaLabel="Find a section"
+      [options]="selectSections"
+      virtualScroll
+      filter
+      showFilterClear
+    />
     <aeris-auto-complete
       ariaLabel="Suggest a section"
       [suggestions]="selectSections"
@@ -299,6 +305,7 @@
       appendTo="body"
     />
     <aeris-tree-select ariaLabel="Browse section tree" [nodes]="selectSections" appendTo="body" />
+    <aeris-tree-select ariaLabel="Search section tree" [nodes]="selectSections" filter />
   </section>
   <section data-fixture="textarea-rows" class="fixture">
     <h2>Textarea rows</h2>

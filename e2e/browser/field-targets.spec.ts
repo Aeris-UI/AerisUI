@@ -128,3 +128,32 @@ test('steppers, clear, selection and form states retain their own behavior', asy
     .analyze();
   expect(scan.violations).toEqual([]);
 });
+
+for (const direction of ['ltr', 'rtl']) {
+  test(`dropdown search icons and padding focus the filter in ${direction}`, async ({
+    page,
+    hasTouch,
+  }) => {
+    await page.goto(`/?density=compact&direction=${direction}`);
+    const activate = (target: Locator) => (hasTouch ? target.tap() : target.click());
+    for (const name of ['Find a section', 'Choose several sections', 'Search section tree']) {
+      const trigger = page.getByRole('combobox', { name, exact: true });
+      await activate(trigger);
+      const filter = page.getByRole('searchbox');
+      const wrapper = filter.locator('..');
+      await expect(filter).toBeVisible();
+      if (hasTouch) await expect(filter).toHaveCSS('font-size', '16px');
+      await pressEdge(wrapper.locator('> span'), 'left', hasTouch);
+      await expect(filter).toBeFocused();
+      await filter.fill('Section');
+      await pressEdge(wrapper, direction === 'ltr' ? 'left' : 'right', hasTouch);
+      await expect(filter).toBeFocused();
+      await expect(filter).toHaveValue('Section');
+      await activate(wrapper.getByRole('button'));
+      await expect(filter).toHaveValue('');
+      await expect(filter).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    }
+  });
+}

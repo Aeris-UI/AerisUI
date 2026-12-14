@@ -13,6 +13,8 @@ release line.
   controls without shifting scrolled dialogs or drawers.
 - Make the full InputNumber field focusable by click or tap, including its padding,
   prefix and suffix. Keep unit labels legible on disabled fields.
+- Focus the Select, MultiSelect and TreeSelect search fields when pressing their
+  search icons or padding, and keep the dropdown open when clearing a search.
 
 ## [22.0.0-beta.1] - 2026-12-13
 

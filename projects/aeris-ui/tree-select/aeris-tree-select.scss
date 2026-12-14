@@ -1,6 +1,7 @@
 @use '../src/styles/selection-icons' as selection-icons;
 @use '../src/styles/icon-template' as aeris-icons;
 @use '../src/styles/mobile' as aeris-mobile;
+@use '../src/styles/native-input';
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 :host {
@@ -252,13 +253,12 @@
 }
 
 .aeris-tree-select__filter-wrap {
-  position: relative;
+  @include native-input.search-field(
+    var(--aeris-tree-select-density-gap),
+    var(--aeris-item-padding-x, 0.75rem)
+  );
   min-height: max(2rem, calc(var(--aeris-tree-select-height) - 0.25rem));
-  display: flex;
-  align-items: center;
-  gap: var(--aeris-tree-select-density-gap);
   margin-bottom: calc(var(--aeris-tree-select-density-gap) * 0.5);
-  padding: 0 var(--aeris-item-padding-x, 0.75rem);
   border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: calc(
     var(
@@ -268,10 +268,6 @@
       0.1875rem
   );
   background: var(--aeris-tree-select-background, var(--aeris-surface, #fff));
-}
-
-.aeris-tree-select__filter-wrap:has(.aeris-tree-select__filter-clear) {
-  padding-right: 2.5rem;
 }
 
 .aeris-tree-select__filter-wrap:focus-within {
@@ -284,22 +280,12 @@
 }
 
 .aeris-tree-select__search-mark {
-  width: var(--aeris-icon-size, 1rem);
-  height: var(--aeris-icon-size, 1rem);
-  flex: 0 0 auto;
   background: var(--aeris-text-2, #454545);
   -webkit-mask: var(--aeris-icon-search) center / 100% 100% no-repeat;
   mask: var(--aeris-icon-search) center / 100% 100% no-repeat;
 }
 
 .aeris-tree-select__filter {
-  min-width: 0;
-  width: 100%;
-  min-height: max(1.75rem, calc(var(--aeris-tree-select-height) - 0.375rem));
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
   color: var(--aeris-text, #111111);
   font: inherit;
   font-size: var(--aeris-font-size-md, 0.8125rem);
@@ -313,7 +299,7 @@
 .aeris-tree-select__filter-clear {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   width: 1.5rem;
   height: 1.5rem;
   display: grid;
@@ -506,7 +492,7 @@
   }
 }
 
-@include aeris-mobile.input-font('input');
+@include aeris-mobile.input-font('.aeris-tree-select__filter');
 
 @include aeris-icons.custom-icon;
 @include aeris-icons.dropdown('.aeris-tree-select__chevron', '.aeris-tree-select[data-open]');

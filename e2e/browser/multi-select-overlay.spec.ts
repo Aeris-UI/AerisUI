@@ -81,10 +81,15 @@ for (const placement of ['self', 'body', 'target', 'auto'] as const) {
         'column-gap',
         '10px',
       );
-      await expect(panel.locator('.aeris-multi-select__filter-wrap')).toHaveCSS(
-        'column-gap',
-        '10px',
-      );
+      // The input extends underneath the icon, so measure the text inset itself.
+      const filterGap = await panel.getByRole('searchbox').evaluate((input) => {
+        const icon = input.previousElementSibling;
+        if (!icon) throw new Error('Missing filter icon');
+        const textStart =
+          input.getBoundingClientRect().left + parseFloat(getComputedStyle(input).paddingLeft);
+        return textStart - icon.getBoundingClientRect().right;
+      });
+      expect(filterGap).toBeCloseTo(10, 0);
       await expect(panel.locator('.aeris-multi-select__option-content')).toHaveCSS(
         'row-gap',
         '2px',
