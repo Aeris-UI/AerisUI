@@ -1,6 +1,65 @@
 import { AccessibilityScan } from './accessibility-scan';
 import { expect, test } from './fixtures';
 
+for (const overlay of ['Dialog', 'Drawer']) {
+  test(`${overlay} keeps visible native controls in place on focus`, async ({ page, hasTouch }) => {
+    await page.goto('/?mode=' + (overlay === 'Dialog' ? 'light' : 'dark'));
+    await page.getByRole('button', { name: `${overlay} choices` }).click();
+    const panel = page.getByRole('dialog', { name: `${overlay} choices` });
+    const body = panel.locator(`.aeris-${overlay.toLowerCase()}__body`);
+    const form = body.locator('form');
+    await expect(form).toBeVisible();
+    const scrollPositions = () =>
+      body.evaluate((el) => [window.scrollY, el.parentElement?.scrollTop, el.scrollTop]);
+
+    for (const input of await form.locator('input').all()) {
+      const control = input.locator('..');
+      await control.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await expect(control).toBeInViewport();
+      const before = await scrollPositions();
+      expect(before[2]).toBeGreaterThan(0);
+      if ((await input.getAttribute('type')) === 'file') {
+        await input.focus();
+        await expect(input).toBeFocused();
+      } else {
+        if (hasTouch) await control.tap();
+        else await control.click();
+        await expect(input).toBeChecked();
+      }
+      expect(await scrollPositions()).toEqual(before);
+      expect(
+        await input.evaluate((el) => {
+          const rect = el.getBoundingClientRect();
+          const bounds = el.parentElement?.getBoundingClientRect();
+          return (
+            bounds &&
+            rect.top >= bounds.top &&
+            rect.bottom <= bounds.bottom &&
+            rect.left >= bounds.left &&
+            rect.right <= bounds.right
+          );
+        }),
+      ).toBe(true);
+    }
+
+    const digest = form.getByRole('checkbox', { name: 'Daily digest' });
+    await digest.focus();
+    await expect(digest.locator('..')).toBeInViewport();
+    const before = await scrollPositions();
+    await page.keyboard.press('Tab');
+    const weekly = form.getByRole('checkbox', { name: 'Weekly digest' });
+    await expect(weekly).toBeFocused();
+    await expect(weekly).toHaveAttribute('aria-invalid', 'true');
+    await expect(weekly.locator('..')).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('Space');
+    await expect(weekly).not.toBeChecked();
+    expect(await scrollPositions()).toEqual(before);
+    expect(await form.evaluate((el) => new FormData(el as HTMLFormElement).get('digest'))).toBe(
+      'on',
+    );
+  });
+}
+
 test('native fieldsets disable both appearances without hover feedback, preserving legend exceptions', async ({
   page,
   hasTouch,

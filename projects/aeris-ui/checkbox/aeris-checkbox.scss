@@ -2,6 +2,7 @@
 @use '../src/styles/icon-template' as aeris-icons;
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 @use '../src/styles/choice-card';
+@use '../src/styles/native-input';
 
 :host {
   display: inline-flex;
@@ -11,6 +12,7 @@
 
 .aeris-checkbox {
   --_control-size: 1.125rem;
+  position: relative;
   min-height: max(var(--aeris-choice-height, 2rem), var(--_aeris-touch-min, 0px));
   display: inline-flex;
   align-items: center;
@@ -28,15 +30,7 @@
 }
 
 .aeris-checkbox input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(50%);
+  @include native-input.hidden;
 }
 
 .aeris-checkbox__control {

@@ -1,5 +1,6 @@
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 @use '../src/styles/choice-card';
+@use '../src/styles/native-input';
 
 :host {
   display: inline-block;
@@ -13,6 +14,7 @@
   --aeris-radio-dot-size: 0.5rem;
   --aeris-radio-gap: 0.625rem;
 
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--aeris-radio-gap);
@@ -60,16 +62,7 @@
 }
 
 .aeris-radio__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+  @include native-input.hidden;
 }
 
 .aeris-radio__control {

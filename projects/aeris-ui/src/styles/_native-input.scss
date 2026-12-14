@@ -1,0 +1,14 @@
+// The visible control must establish the containing block so focus scrolls with it.
+@mixin hidden($block-start: 50%) {
+  position: absolute;
+  inset-block-start: $block-start;
+  inset-inline-start: 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

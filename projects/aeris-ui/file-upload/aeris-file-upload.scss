@@ -1,20 +1,16 @@
 @use '../src/styles/icon-artwork' as artwork;
 @use '../src/styles/icon-template' as aeris-icons;
+@use '../src/styles/native-input';
+
 :host {
+  position: relative;
   display: block;
   color: var(--aeris-file-upload-text, var(--aeris-text, #111111));
 }
 
 .aeris-file-upload__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  border: 0;
-  clip: rect(0 0 0 0);
-  overflow: hidden;
-  white-space: nowrap;
+  // Stay near the chooser even when the upload queue is long.
+  @include native-input.hidden(1rem);
 }
 
 .aeris-file-upload__surface,
@@ -52,6 +48,7 @@
   gap: 0.5rem;
 }
 
+.aeris-file-upload__input:focus-visible + :is(.aeris-file-upload__basic, .aeris-file-upload__surface),
 .aeris-file-upload__dropzone:focus-visible,
 .aeris-file-upload__remove:focus-visible {
   outline: var(--aeris-focus-ring-width, 3px) solid

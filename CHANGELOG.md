@@ -7,6 +7,11 @@ release line.
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep focus inside the visible Checkbox, RadioButton, ToggleSwitch and FileUpload
+  controls without shifting scrolled dialogs or drawers.
+
 ## [22.0.0-beta.1] - 2026-12-13
 
 ### Changed
