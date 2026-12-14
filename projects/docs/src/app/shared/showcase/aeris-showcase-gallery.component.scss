@@ -50,6 +50,7 @@
 .showcase-gallery__links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 1rem;
   padding-block: 0.875rem;
   font-size: 0.8125rem;
@@ -57,8 +58,17 @@
 }
 
 .showcase-gallery__links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
   color: var(--text-2);
   text-underline-offset: 0.2em;
+}
+
+@media (pointer: coarse) {
+  .showcase-gallery__links a {
+    min-block-size: max(24px, var(--aeris-touch-target-size, 2.75rem));
+  }
 }
 
 .showcase-gallery__links a:hover {

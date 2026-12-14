@@ -159,6 +159,14 @@ for (const width of [320, 390, 1280]) {
         });
         await expect(navigation.getByRole('button').nth(1)).toBeInViewport();
       }
+      if (name === 'Mail') {
+        const messages = viewport.getByRole('listbox', { name: 'Messages' });
+        const listBottom = await messages.evaluate((el) => el.getBoundingClientRect().bottom);
+        const panelBottom = await viewport
+          .locator('.mail-preview__list')
+          .evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(listBottom).toBeLessThanOrEqual(panelBottom + 1);
+      }
       expect(
         await viewport.evaluate((element) => element.scrollWidth - element.clientWidth),
       ).toBeLessThanOrEqual(1);
