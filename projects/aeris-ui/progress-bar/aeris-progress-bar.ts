@@ -71,7 +71,11 @@ let nextProgressBarId = 0;
         <span class="aeris-progress-bar__sweep"></span>
       </span>
       @if (showValue() && mode() === 'determinate') {
-        <span class="aeris-progress-bar__value" aria-hidden="true">
+        <span
+          class="aeris-progress-bar__value"
+          [style.--_edge.cqi]="percent()"
+          aria-hidden="true"
+        >
           @if (valueTemplate(); as template) {
             <ng-container
               [ngTemplateOutlet]="template.template"

@@ -2,6 +2,8 @@
 
 :host {
   --_accent: var(--aeris-primary, #{aeris-fallbacks.$primary});
+  --_ink: var(--aeris-on-primary, #fff);
+  --_motion: var(--aeris-motion-emphasized, 320ms) var(--aeris-ease-enter, ease-out);
   --_height: var(--aeris-progress-bar-height, 0.875rem);
 
   display: grid;
@@ -20,33 +22,41 @@
 
 :host([data-severity='secondary']) {
   --_accent: var(--aeris-surface-3, var(--aeris-border, #efefef));
+  --_ink: var(--aeris-text, #111111);
 }
 
 :host([data-severity='success']) {
   --_accent: var(--aeris-success, #6f8a68);
+  --_ink: var(--aeris-on-success, #fff);
 }
 
 :host([data-severity='info']) {
   --_accent: var(--aeris-info, #6b8793);
+  --_ink: var(--aeris-on-info, #fff);
 }
 
 :host([data-severity='warning']) {
   --_accent: var(--aeris-warning, #c38600);
+  --_ink: var(--aeris-on-warning, #211600);
 }
 
 :host([data-severity='danger']) {
   --_accent: var(--aeris-danger, #c81e2a);
+  --_ink: var(--aeris-on-danger, #fff);
 }
 
 :host([data-severity='neutral']) {
   --_accent: var(--aeris-text-3, #6f7667);
+  --_ink: var(--aeris-surface, #fff);
 }
 
 :host([data-severity='contrast']) {
   --_accent: var(--aeris-text, #111111);
+  --_ink: var(--aeris-surface, #fff);
 }
 
 .aeris-progress-bar__track {
+  container-type: inline-size;
   position: relative;
   min-inline-size: 0;
   block-size: var(--_height);
@@ -73,21 +83,16 @@
   border-radius: inherit;
   background: var(--aeris-progress-bar-fill, var(--_accent));
   transition:
-    inline-size var(--aeris-motion-emphasized, 320ms) var(--aeris-ease-enter, ease-out),
+    inline-size var(--_motion),
     opacity var(--aeris-motion-normal, 150ms) var(--aeris-ease-standard, ease);
 }
 
 :host([data-striped='true']) :is(.aeris-progress-bar__fill, .aeris-progress-bar__sweep) {
   background:
-    linear-gradient(
+    repeating-linear-gradient(
       45deg,
-      color-mix(in srgb, #fff 22%, transparent) 25%,
-      transparent 25%,
-      transparent 50%,
-      color-mix(in srgb, #fff 22%, transparent) 50%,
-      color-mix(in srgb, #fff 22%, transparent) 75%,
-      transparent 75%,
-      transparent
+      rgb(255 255 255 / 22%) 0 25%,
+      transparent 25% 50%
     ),
     var(--aeris-progress-bar-fill, var(--_accent));
   background-size: 1.2rem 1.2rem;
@@ -126,8 +131,7 @@
   inline-size: 42%;
   border-radius: inherit;
   background: var(--aeris-progress-bar-fill, var(--_accent));
-  animation: aeris-progress-bar-indeterminate 1.25s ease-in-out infinite;
-  animation-play-state: paused;
+  animation: aeris-progress-bar-indeterminate 1.25s ease-in-out infinite paused;
 }
 
 :host([data-mode='indeterminate']) .aeris-progress-bar__sweep {
@@ -139,20 +143,31 @@
 }
 
 .aeris-progress-bar__value {
+  // Align the two text colors with the moving fill, not the width of the label.
+  --_direction: to right;
+  --_offset: calc(var(--_edge) - 50cqi);
   position: absolute;
   inset: 0;
-  z-index: 1;
-  display: inline-grid;
+  display: grid;
   place-items: center;
   padding-inline: 0.5rem;
   inline-size: fit-content;
   max-inline-size: 100%;
   margin-inline: auto;
-  background: var(--aeris-progress-bar-value-background, var(--aeris-surface, #fff));
-  color: var(--aeris-progress-bar-value-text, var(--aeris-text, #111111));
+  background:
+    linear-gradient(var(--_direction), var(--_ink) 50%, var(--aeris-text, #111111) 50%)
+      calc(50% + var(--_offset)) center / 200cqi 100% no-repeat text,
+    var(--aeris-progress-bar-value-background, transparent);
+  color: var(--aeris-progress-bar-value-text, transparent);
+  transition: background-position var(--_motion);
   font-size: var(--aeris-progress-bar-value-font-size, 0.75rem);
   font-weight: var(--aeris-font-weight-bold, 700);
   line-height: 1;
+}
+
+.aeris-progress-bar__value:dir(rtl) {
+  --_direction: to left;
+  --_offset: calc(50cqi - var(--_edge));
 }
 
 :host([data-size='sm']) .aeris-progress-bar__value {
@@ -293,6 +308,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .aeris-progress-bar__value,
   .aeris-progress-bar__fill,
   .aeris-progress-bar__activity,
   .aeris-progress-bar__sweep,

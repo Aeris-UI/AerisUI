@@ -111,8 +111,8 @@ interface AerisProgressBarStepContext {
 | `--aeris-progress-bar-track` | `CSS custom property` | `accent surface mix` | Track background. |
 | `--aeris-progress-bar-fill` | `CSS custom property` | `severity accent` | Filled progress color. |
 | `--aeris-progress-bar-radius` | `CSS custom property` | `999px` | Rounded track radius. |
-| `--aeris-progress-bar-value-text` | `CSS custom property` | `--aeris-text` | Visible value text color. |
-| `--aeris-progress-bar-value-background` | `CSS custom property` | `--aeris-surface` | Background behind the value across the fill and track. |
+| `--aeris-progress-bar-value-text` | `CSS custom property` | `Follows the fill and track` | Override the value color on both the fill and the track. |
+| `--aeris-progress-bar-value-background` | `CSS custom property` | `transparent` | Optional background behind the value. Pair with a readable value text color. |
 | `--aeris-progress-bar-value-font-size` | `CSS custom property` | `0.75rem` | Visible value text size. |
 | `--aeris-progress-bar-step-marker-size` | `CSS custom property` | `0.75rem` | Step marker size. |
 | `--aeris-progress-bar-step-text` | `CSS custom property` | `var(--aeris-text-3)` | Incomplete step text. |
