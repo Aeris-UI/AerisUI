@@ -3887,6 +3887,7 @@
             "Focusing a visible Checkbox, RadioButton, ToggleSwitch or FileUpload no longer shifts the contents of a scrolled dialog or drawer.",
             "Click or tap the full InputNumber field, including its padding, prefix and suffix, to focus the input. Disabled unit labels stay readable.",
             "In Select, MultiSelect and TreeSelect, tapping the search icon or padding focuses the filter. Clearing a search keeps the dropdown open.",
+            "ProgressBar values appear directly on the bar. The text changes color as the fill passes underneath.",
             "Angular support is unchanged. No template or TypeScript changes are required."
           ]
         },
@@ -45555,14 +45556,14 @@
         {
           "name": "--aeris-progress-bar-value-text",
           "type": "CSS custom property",
-          "defaultValue": "--aeris-text",
-          "description": "Visible value text color."
+          "defaultValue": "Follows the fill and track",
+          "description": "Override the value color on both the fill and the track."
         },
         {
           "name": "--aeris-progress-bar-value-background",
           "type": "CSS custom property",
-          "defaultValue": "--aeris-surface",
-          "description": "Background behind the value across the fill and track."
+          "defaultValue": "transparent",
+          "description": "Optional background behind the value. Pair with a readable value text color."
         },
         {
           "name": "--aeris-progress-bar-value-font-size",

@@ -31,6 +31,7 @@ export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
       'Focusing a visible Checkbox, RadioButton, ToggleSwitch or FileUpload no longer shifts the contents of a scrolled dialog or drawer.',
       'Click or tap the full InputNumber field, including its padding, prefix and suffix, to focus the input. Disabled unit labels stay readable.',
       'In Select, MultiSelect and TreeSelect, tapping the search icon or padding focuses the filter. Clearing a search keeps the dropdown open.',
+      'ProgressBar values appear directly on the bar. The text changes color as the fill passes underneath.',
       'Angular support is unchanged. No template or TypeScript changes are required.',
     ],
   },

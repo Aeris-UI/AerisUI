@@ -4,6 +4,57 @@ import { expect, test } from './fixtures';
 test.use({ baseURL: 'http://127.0.0.1:4301' });
 
 for (const direction of ['ltr', 'rtl']) {
+  test(`the value stays readable on both sides of the fill in ${direction}`, async ({ page }) => {
+    await page.addInitScript((dir) => localStorage.setItem('aeris-docs-direction', dir), direction);
+    await page.emulateMedia({
+      colorScheme: direction === 'ltr' ? 'light' : 'dark',
+      reducedMotion: 'reduce',
+    });
+    await page.goto('/components/progress-bar');
+    const bar = page.locator('#progress-bar-basic [preview]').getByRole('progressbar');
+    const value = bar.locator('.aeris-progress-bar__value');
+    await expect(bar).toHaveAttribute('aria-valuenow', '50');
+    await expect(value).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+
+    // Check the painted text, including engines that report transparent glyphs for background-clip.
+    const image = await bar.screenshot();
+    const differences = await page.evaluate(async (png) => {
+      const source = new Image();
+      source.src = 'data:image/png;base64,' + png;
+      await source.decode();
+      const canvas = document.createElement('canvas');
+      const { width, height } = source;
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Missing canvas context');
+      context.drawImage(source, 0, 0);
+      const pixels = context.getImageData(0, 0, width, height).data;
+      const center = Math.floor(width / 2);
+      const middle = Math.floor(height / 2);
+      // On the monochrome palette, compare each half of “50%” with its own solid surface.
+      return [-1, 1].map((side) => {
+        const background = pixels[4 * (middle * width + center + side * Math.floor(width / 4))];
+        let difference = 0;
+        for (let y = Math.floor(height / 4); y < height * 0.75; y++) {
+          for (let x = 3; x < height; x++) {
+            const ink = pixels[4 * (y * width + center + side * x)];
+            difference = Math.max(difference, Math.abs(ink - background));
+          }
+        }
+        return difference;
+      });
+    }, image.toString('base64'));
+    for (const difference of differences) expect(difference).toBeGreaterThan(110);
+
+    await bar.evaluate((element) => {
+      element.style.setProperty('--aeris-progress-bar-value-background', '#fff');
+      element.style.setProperty('--aeris-progress-bar-value-text', '#111');
+    });
+    await expect(value).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(value).toHaveCSS('color', 'rgb(17, 17, 17)');
+  });
+
   test(`progress layers crossfade without resetting measured fill and rings stay centered in ${direction}`, async ({
     page,
   }) => {
