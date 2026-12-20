@@ -2,7 +2,7 @@
 
 > Communicate determinate or indeterminate process status with responsive circular progress and accessible value text.
 
-Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.2 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/progress-spinner`
 - Human-readable documentation: [https://aeris-ui.dev/components/progress-spinner](https://aeris-ui.dev/components/progress-spinner)

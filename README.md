@@ -7,7 +7,7 @@ library, tests, documentation application, design lab, and release tooling so im
 guidance evolve together.
 
 > **Beta software:** Aeris UI is under active development and is not production ready. The
-> current `22.0.0-beta.1` version may introduce breaking API, styling, and behavior changes before
+> current `22.0.0-beta.2` version may introduce breaking API, styling, and behavior changes before
 > the first stable release. Pin prerelease versions exactly and review the changelog when updating.
 
 Explore the components, guides, and Design Lab at [aeris-ui.dev](https://aeris-ui.dev/).
@@ -120,7 +120,7 @@ access at runtime.
   "mcpServers": {
     "aeris": {
       "command": "npx",
-      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.1"]
+      "args": ["-y", "@aeris-ui/mcp@22.0.0-beta.2"]
     }
   }
 }
@@ -138,7 +138,7 @@ Install the exact prerelease version during beta. A consumer application imports
 points it needs:
 
 ```bash
-ng add @aeris-ui/core@22.0.0-beta.1
+ng add @aeris-ui/core@22.0.0-beta.2
 ```
 
 Use **Quick setup** for the defaults, customize the theme and optional dependencies, or import
