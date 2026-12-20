@@ -2,7 +2,7 @@
 
 > Locale-aware date and time selection with typed entry, ranges, month and year views, and forms support.
 
-Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.2 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/date-picker`
 - Human-readable documentation: [https://aeris-ui.dev/components/date-picker](https://aeris-ui.dev/components/date-picker)

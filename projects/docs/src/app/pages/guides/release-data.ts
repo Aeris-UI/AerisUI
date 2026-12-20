@@ -24,6 +24,17 @@ export const AERIS_COMPATIBILITY: readonly AerisCompatibilityEntry[] = [
 
 export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
   {
+    version: '22.0.0-beta.2',
+    date: '20 December 2026',
+    status: 'Beta',
+    changes: [
+      'Focusing a visible Checkbox, RadioButton, ToggleSwitch or FileUpload no longer shifts the contents of a scrolled dialog or drawer.',
+      'Click or tap the full InputNumber field, including its padding, prefix and suffix, to focus the input. Disabled unit labels stay readable.',
+      'In Select, MultiSelect and TreeSelect, tapping the search icon or padding focuses the filter. Clearing a search keeps the dropdown open.',
+      'Angular support is unchanged. No template or TypeScript changes are required.',
+    ],
+  },
+  {
     version: '22.0.0-beta.1',
     date: '13 December 2026',
     status: 'Beta',

@@ -285,7 +285,13 @@
     <h2>Select keyboard navigation</h2>
     <aeris-select ariaLabel="On this page" [options]="selectSections" appendTo="body" />
     <button aerisButton type="button">After section select</button>
-    <aeris-select ariaLabel="Find a section" [options]="selectSections" virtualScroll filter />
+    <aeris-select
+      ariaLabel="Find a section"
+      [options]="selectSections"
+      virtualScroll
+      filter
+      showFilterClear
+    />
     <aeris-auto-complete
       ariaLabel="Suggest a section"
       [suggestions]="selectSections"
@@ -299,6 +305,7 @@
       appendTo="body"
     />
     <aeris-tree-select ariaLabel="Browse section tree" [nodes]="selectSections" appendTo="body" />
+    <aeris-tree-select ariaLabel="Search section tree" [nodes]="selectSections" filter />
   </section>
   <section data-fixture="textarea-rows" class="fixture">
     <h2>Textarea rows</h2>
@@ -335,5 +342,36 @@
         </aeris-tabs>
       </aeris-panel>
     </aeris-panel>
+  </section>
+  <section data-fixture="number-targets" aria-labelledby="number-targets-title">
+    <h2 id="number-targets-title">Number field interaction</h2>
+    @for (size of numberSizes; track size) {
+      <aeris-input-number [size]="size" [ariaLabel]="'Weight ' + size" [value]="12" fluid />
+      <aeris-input-number
+        [size]="size"
+        appearance="filled"
+        prefix="€"
+        suffix="net"
+        [ariaLabel]="'Price ' + size"
+        [value]="24"
+        clearable
+        fluid
+      />
+    }
+    @for (layout of numberLayouts; track layout) {
+      <aeris-input-number
+        [ariaLabel]="'Count ' + layout"
+        showButtons
+        [buttonLayout]="layout"
+        [value]="3"
+        clearable
+      />
+    }
+    <aeris-input-group fluid>
+      <span aerisInputGroupAddon>Qty</span>
+      <aeris-input-number ariaLabel="Quantity" [value]="123" invalid fluid />
+    </aeris-input-group>
+    <aeris-input-number ariaLabel="Fixed" prefix="#" [value]="8" readonly showButtons />
+    <aeris-input-number ariaLabel="Locked" suffix="kg" [value]="5" disabled showButtons />
   </section>
 </main>

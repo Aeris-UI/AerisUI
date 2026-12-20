@@ -2,7 +2,7 @@
 
 > Single-choice control designed for accessible grouped selection.
 
-Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.2 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/radio-button`
 - Human-readable documentation: [https://aeris-ui.dev/components/radio-button](https://aeris-ui.dev/components/radio-button)

@@ -1,0 +1,41 @@
+// The visible control must establish the containing block so focus scrolls with it.
+@mixin hidden($block-start: 50%) {
+  position: absolute;
+  inset: $block-start auto auto 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+// The icon and inset belong to the search field's hit area, not the clear button.
+@mixin search-field($gap, $padding, $icon: var(--aeris-icon-size, 1rem)) {
+  position: relative;
+  display: flex;
+
+  > span {
+    align-self: center;
+    position: absolute;
+    inset-inline-start: $padding;
+    pointer-events: none;
+    width: $icon;
+    height: $icon;
+  }
+
+  > input {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    padding-block: 0;
+    padding-inline: calc($padding + $icon + $gap) $padding;
+    border: 0;
+    outline: 0;
+    background: transparent;
+  }
+
+  > input:not(:last-child) {
+    padding-inline-end: 2.5rem;
+  }
+}

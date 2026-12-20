@@ -3342,6 +3342,18 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
         },
       },
       {
+        id: 'beta-2',
+        title: 'From beta.1 to beta.2',
+        paragraphs: [
+          'Update the package without changing your Angular version, templates or TypeScript.',
+          'If you added position: relative to aeris-checkbox to prevent scroll jumps, you can remove that workaround. You can also remove overrides that stretch the native InputNumber field for easier tapping. Keep your application’s width and density settings.',
+        ],
+        links: [
+          { label: 'Checkbox', href: '/components/checkbox' },
+          { label: 'InputNumber', href: '/components/input-number' },
+        ],
+      },
+      {
         id: 'beta-1',
         title: 'From beta.0 to beta.1',
         paragraphs: [

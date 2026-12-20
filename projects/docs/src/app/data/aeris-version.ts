@@ -1,4 +1,4 @@
-export const AERIS_CURRENT_VERSION = '22.0.0-beta.1';
+export const AERIS_CURRENT_VERSION = '22.0.0-beta.2';
 export const AERIS_ANGULAR_PEER_RANGE = '>=22.0.6 <23.0.0';
 
 const stage = AERIS_CURRENT_VERSION.split('-')[1]?.split('.')[0];

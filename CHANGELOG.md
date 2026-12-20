@@ -7,6 +7,30 @@ release line.
 
 ## [Unreleased]
 
+## [22.0.0-beta.2] - 2026-12-20
+
+### Fixed
+
+- Keep focus inside the visible Checkbox, RadioButton, ToggleSwitch and FileUpload
+  controls without shifting scrolled dialogs or drawers.
+- Make the full InputNumber field focusable by click or tap, including its padding,
+  prefix and suffix. Keep unit labels legible on disabled fields.
+- Focus the Select, MultiSelect and TreeSelect search fields when pressing their
+  search icons or padding, and keep the dropdown open when clearing a search.
+
+### Security
+
+- Remove a workspace override that pinned Vite to 8.3.3. Angular now resolves
+  Vite 8.3.8, which fixes [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)
+  in the development server. Neither published package ships Vite.
+
+### Updating from beta.1
+
+- Angular support remains `>=22.0.6 <23.0.0`. No template or TypeScript changes
+  are required.
+- You can remove CSS workarounds that position Checkbox to prevent scroll jumps
+  or stretch InputNumber’s native input to enlarge its tap target.
+
 ## [22.0.0-beta.1] - 2026-12-13
 
 ### Changed
@@ -590,7 +614,8 @@ Aeris remains alpha software and is not yet recommended for production.
 - Align the published Lexical peer range with the version Aeris uses and declare the required
   Angular platform-browser and RxJS peers.
 
-[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.1...HEAD
+[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.2...HEAD
+[22.0.0-beta.2]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.1...v22.0.0-beta.2
 [22.0.0-beta.1]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.0...v22.0.0-beta.1
 [22.0.0-beta.0]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.15...v22.0.0-beta.0
 [22.0.0-alpha.15]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.14...v22.0.0-alpha.15

@@ -2,6 +2,7 @@
 @use '../src/styles/selection-icons' as selection-icons;
 @use '../src/styles/icon-template' as aeris-icons;
 @use '../src/styles/mobile' as aeris-mobile;
+@use '../src/styles/native-input';
 @use '../src/styles/fallback-colors' as aeris-fallbacks;
 
 :host {
@@ -271,13 +272,13 @@
   color: var(--aeris-text-2, #454545);
 }
 .aeris-multi-select__filter-wrap {
-  position: relative;
+  @include native-input.search-field(
+    var(--_aeris-multi-select-gap),
+    var(--aeris-item-padding-x, 0.75rem),
+    var(--aeris-control-icon-size, 1rem)
+  );
   min-height: max(2rem, calc(var(--_aeris-multi-select-height) - 0.25rem));
-  display: flex;
-  align-items: center;
-  gap: var(--_aeris-multi-select-gap);
   margin: calc(var(--_aeris-multi-select-gap) * 0.5) 0;
-  padding: 0 2.5rem 0 var(--aeris-item-padding-x, 0.75rem);
   border: 1px solid var(--aeris-control-border, #efefef);
   border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
 }
@@ -287,21 +288,11 @@
     var(--aeris-control-focus-ring-color, var(--aeris-focus-ring-color, transparent));
 }
 .aeris-multi-select__search-mark {
-  width: var(--aeris-control-icon-size, 1rem);
-  height: var(--aeris-control-icon-size, 1rem);
-  flex: 0 0 auto;
   background: var(--aeris-text-2, #454545);
   -webkit-mask: var(--aeris-icon-search) center/100% 100% no-repeat;
   mask: var(--aeris-icon-search) center/100% 100% no-repeat;
 }
 .aeris-multi-select__filter {
-  min-width: 0;
-  width: 100%;
-  min-height: max(1.75rem, calc(var(--_aeris-multi-select-height) - 0.375rem));
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
   color: inherit;
   font: inherit;
 }
@@ -312,7 +303,7 @@
 .aeris-multi-select__filter-clear {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   width: 1.5rem;
   height: 1.5rem;
   display: grid;
@@ -464,7 +455,7 @@
   }
 }
 
-@include aeris-mobile.input-font('input');
+@include aeris-mobile.input-font('.aeris-multi-select__filter');
 
 @include aeris-icons.custom-icon;
 @include aeris-icons.dropdown('.aeris-multi-select__chevron', '.aeris-multi-select[data-open]');

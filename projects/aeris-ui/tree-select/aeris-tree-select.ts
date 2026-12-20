@@ -266,6 +266,7 @@ let treeSelectId = 0;
                   class="aeris-tree-select__filter-clear"
                   type="button"
                   [attr.aria-label]="filterClearAriaLabel()"
+                  (mousedown)="$event.preventDefault()"
                   (click)="clearFilter()"
                 >
                   @if (filterClearIconTemplate(); as customIcon) {

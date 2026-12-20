@@ -6,7 +6,7 @@
       "gzip": 659819
     },
     "raw": 4593664,
-    "gzip": 693248
+    "gzip": 693760
   },
   "largestEntryPoint": {
     "baseline": {
@@ -455,7 +455,7 @@
         "gzip": 12106
       },
       "raw": 113664,
-      "gzip": 13312
+      "gzip": 13568
     },
     "aeris-ui-core-navbar.mjs": {
       "baseline": {

@@ -2,7 +2,7 @@
 
 > Composable content container with optional collapse behavior, templates, actions, and accessible disclosure semantics.
 
-Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.2 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/panel`
 - Human-readable documentation: [https://aeris-ui.dev/components/panel](https://aeris-ui.dev/components/panel)

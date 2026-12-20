@@ -25,6 +25,7 @@ import { AerisDatePicker } from '@aeris-ui/core/date-picker';
 import { AerisDialogModule } from '@aeris-ui/core/dialog';
 import { AerisDrawerModule } from '@aeris-ui/core/drawer';
 import { AerisInputText } from '@aeris-ui/core/input-text';
+import { AerisInputNumber } from '@aeris-ui/core/input-number';
 import { AerisMenuModule, type AerisMenuItem } from '@aeris-ui/core/menu';
 import { AerisSelect, type AerisSelectOption } from '@aeris-ui/core/select';
 import { AerisAutoComplete } from '@aeris-ui/core/auto-complete';
@@ -73,6 +74,7 @@ import { AerisThemeService } from '@aeris-ui/core/theming';
     AerisDialogModule,
     AerisDrawerModule,
     AerisInputText,
+    AerisInputNumber,
     AerisMenuModule,
     AerisSelect,
     AerisAutoComplete,
@@ -90,6 +92,8 @@ import { AerisThemeService } from '@aeris-ui/core/theming';
   styleUrl: './app.scss',
 })
 export class App {
+  protected readonly numberSizes = ['xs', 'sm', 'md', 'lg'] as const;
+  protected readonly numberLayouts = ['stacked', 'horizontal', 'vertical'] as const;
   protected readonly foundationMeeting = signal<Date | null>(new Date(2026, 5, 11, 0, 0, 0));
   protected readonly foundationEarlyDate = signal<Date | null>(aerisInternalLocalDate(42, 5, 11));
   protected readonly foundationBritishDate = signal<Date | null>(new Date(2026, 5, 11));

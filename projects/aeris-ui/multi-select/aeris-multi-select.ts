@@ -318,6 +318,7 @@ let multiSelectId = 0;
                   class="aeris-multi-select__filter-clear"
                   type="button"
                   [attr.aria-label]="filterClearAriaLabel()"
+                  (mousedown)="$event.preventDefault()"
                   (click)="clearFilter()"
                 >
                   @if (clearIconTemplate(); as customIcon) {

@@ -2,7 +2,7 @@
 
 > Accessible inputnumber component for Angular.
 
-Aeris 22.0.0-beta.1 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.2 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/input-number`
 - Human-readable documentation: [https://aeris-ui.dev/components/input-number](https://aeris-ui.dev/components/input-number)
@@ -1319,6 +1319,7 @@ export class NumberAngularFormsDemo {
 - Connect help and error messages through ariaDescribedBy. The invalid input synchronizes aria-invalid.
 - Unsupported characters, duplicate decimal separators, and misplaced signs are removed consistently. A sign, the locale decimal separator, or their combination remains available while the user continues typing.
 - Increment and decrement controls use SVG icons with configurable accessible names and are excluded from the default tab order. Set buttonTabIndex="0" to include them. Horizontal and vertical steppers retain touch-sized buttons on coarse-pointer devices even with a compact size.
+- Click or tap anywhere in the field, including a prefix or suffix, to focus the numeric input. The clear and stepper buttons keep their own actions.
 - The clear button has a configurable accessible name, appears only when usable, and restores focus after clearing.
 - ControlValueAccessor support synchronizes values, touched state, and disabled state with Reactive Forms and template-driven forms.
 - Disabled and read-only behavior are exposed on the internal input; motion transitions respect reduced-motion preferences.
