@@ -7,6 +7,10 @@ test('control contrast stays synchronized between Appearance, the preview and re
   const preview = page.getByRole('group', { name: 'Preview control contrast' });
   await preview.getByRole('button', { name: 'Enhanced' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-aeris-control-contrast', 'enhanced');
+  // Render the deferred preview before reload can cancel its in-flight imports in WebKit.
+  const gallery = page.locator('app-aeris-showcase-gallery');
+  await gallery.scrollIntoViewIfNeeded();
+  await expect(gallery.locator('app-aeris-showcase-content')).toBeVisible();
   await page.reload();
   await expect(preview.getByRole('button', { name: 'Enhanced' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: /^Customize appearance/ }).click();

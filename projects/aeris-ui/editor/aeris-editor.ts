@@ -966,6 +966,7 @@ let editorId = 0;
           aria-multiline="true"
           [id]="resolvedInputId()"
           [attr.contenteditable]="editable()"
+          [attr.aria-disabled]="effectiveDisabled() || null"
           [attr.aria-label]="ariaLabel() || null"
           [attr.aria-labelledby]="ariaLabelledBy() || null"
           [attr.aria-describedby]="ariaDescribedBy() || null"

@@ -202,8 +202,13 @@ describe('AerisEditor', () => {
     const toolbarButton = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
 
     expect(textbox.getAttribute('contenteditable')).toBe('false');
+    expect(textbox.getAttribute('aria-disabled')).toBe('true');
     expect(textbox.getAttribute('tabindex')).toBe('-1');
     expect(toolbarButton.disabled).toBe(true);
+
+    fixture.componentInstance.body.enable();
+    await fixture.whenStable();
+    expect(textbox.hasAttribute('aria-disabled')).toBe(false);
   });
 
   it('clears editable content through the component API', async () => {

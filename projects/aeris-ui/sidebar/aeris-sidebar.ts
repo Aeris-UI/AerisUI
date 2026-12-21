@@ -187,13 +187,19 @@ export class AerisSidebar {
     // Match after render so the initial server and hydration markup agree.
     afterRenderEffect((onCleanup) => {
       const breakpoint = this.breakpoint();
-      if (this.mode() !== 'auto') return;
+      // Keep the match current in forced mobile mode too. Switching to auto
+      // must not briefly render desktop and close an open drawer on a phone.
+      if (this.mode() === 'desktop') return;
       const view = this.document.defaultView;
       if (!view?.matchMedia) return;
       const pixels = Number.isFinite(breakpoint) ? Math.max(0, breakpoint) : 768;
       const query = view.matchMedia(`(max-width: ${pixels}px)`);
       const update = () => {
-        if (query.matches && this.host.contains(this.document.activeElement))
+        if (
+          this.mode() === 'auto' &&
+          query.matches &&
+          this.host.contains(this.document.activeElement)
+        )
           this.pendingFocus.set('toggle');
         this.responsiveMobile.set(query.matches);
       };

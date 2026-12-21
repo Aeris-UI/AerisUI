@@ -1,5 +1,6 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { provideRouter, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import {
   AerisSidebar,
@@ -171,6 +172,31 @@ describe('AerisSidebar', () => {
     item.click();
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(false);
+  });
+
+  it('keeps an open mobile drawer when automatic mode still matches the phone viewport', async () => {
+    const phone = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal('matchMedia', () => phone);
+    try {
+      const fixture = TestBed.createComponent(SidebarHost);
+      fixture.componentInstance.mode.set('mobile');
+      fixture.componentInstance.open.set(true);
+      await fixture.whenStable();
+      const panel = document.querySelector('.aeris-drawer__panel');
+      expect(panel).not.toBeNull();
+
+      fixture.componentInstance.mode.set('auto');
+      await fixture.whenStable();
+      expect(fixture.componentInstance.open()).toBe(true);
+      expect(document.querySelector('.aeris-drawer__panel')).toBe(panel);
+
+      phone.matches = false;
+      phone.dispatchEvent(new Event('change'));
+      await fixture.whenStable();
+      expect(fixture.componentInstance.open()).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('switches to desktop without duplicate navigation or a leaked modal scroll lock', async () => {

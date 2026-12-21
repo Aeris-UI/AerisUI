@@ -374,7 +374,7 @@ button[data-docs-menu] {
     width: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
     min-width: calc(var(--aeris-control-height, 2.625rem) - 0.5rem);
   }
-  .docs-sidebar:not([data-mobile]) {
+  .docs-sidebar:not([data-mobile]):not(:focus-within) {
     visibility: hidden;
   }
   .docs-content {

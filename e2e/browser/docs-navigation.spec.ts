@@ -362,6 +362,43 @@ test('documentation navigation shares the header breakpoint and survives RTL and
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+test('the navigation breakpoint transfers only sidebar focus to the launcher', async ({
+  page,
+  browserName,
+}) => {
+  if (browserName === 'webkit') {
+    // Reproduce WebKit applying the media query before delivering window resize.
+    await page.addInitScript(() => {
+      window.addEventListener('resize', (event) => event.stopImmediatePropagation(), true);
+    });
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/components/button');
+  const navigation = page.getByRole('navigation', { name: 'Documentation', exact: true });
+  const link = navigation.getByRole('link', { name: 'Button', exact: true });
+  const launcher = page.getByRole('button', { name: 'Open documentation navigation', exact: true });
+  await link.focus();
+  await expect(link).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(navigation).toHaveCount(0);
+  await expect(launcher).toBeFocused();
+  if (test.info().project.name === 'mobile-webkit') {
+    await test.info().attach('mobile-navigation-focus', {
+      body: await page.screenshot(),
+      contentType: 'image/png',
+    });
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(navigation).toBeVisible();
+  const search = page.getByRole('button', { name: 'Search documentation', exact: true });
+  await search.focus();
+  await expect(search).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(navigation).toHaveCount(0);
+  await expect(search).toBeFocused();
+});
+
 test('landing page has no desktop sidebar but retains mobile documentation navigation', async ({
   page,
 }) => {

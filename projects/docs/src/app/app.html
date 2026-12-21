@@ -305,8 +305,7 @@
       <app-docs-navigation
         #docsSidebarShell
         class="docs-sidebar"
-        [landing]="usesFullWidthLayout()"
-        [breakpoint]="navigationBreakpoint"
+        [mobile]="usesFullWidthLayout() || narrowViewport()"
         [(open)]="sidebarOpen"
       />
     } @placeholder {
