@@ -142,16 +142,18 @@ test('a centered toast continues a right swipe from its release point past the v
   if (!box) throw new Error('Missing centered toast geometry');
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2 + 65, box.y + box.height / 2, { steps: 4 });
+  const distance = 65;
+  await page.mouse.move(box.x + box.width / 2 + distance, box.y + box.height / 2, { steps: 4 });
   await expect(item).toHaveAttribute('data-swiping');
-  const release = await item.locator('.aeris-toast__message').boundingBox();
-  if (!release) throw new Error('Missing swipe release geometry');
+  // Pointer moves are coalesced; data-swiping can describe an earlier drag frame.
+  await expect.poll(async () => (await readExit(item)).left).toBeCloseTo(box.x + distance, 0);
+  const release = await readExit(item);
   await page.mouse.up();
 
   const exiting = page.locator('.aeris-toast__item--leaving');
   await expect(exiting).toHaveCount(1);
   const start = await readExit(exiting);
-  expect(start.left).toBeCloseTo(release.x, 0);
+  expect(start.left).toBeCloseTo(release.left, 0);
   await seekExit(exiting, 150);
   await expect.poll(async () => (await readExit(exiting)).left).toBeGreaterThan(start.left);
   expect((await readExit(exiting)).top).toBeCloseTo(start.top, 0);
