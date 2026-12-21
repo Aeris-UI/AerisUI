@@ -38,8 +38,7 @@ import { DocsRoutePrefetchService } from './docs-route-prefetch.service';
 })
 export class DocsNavigationComponent {
   readonly open = model(false);
-  readonly landing = input(false);
-  readonly breakpoint = input(1120);
+  readonly mobile = input(false);
   readonly sidebar = viewChild<AerisSidebar>('sidebar');
   protected readonly icons = { ExternalLink: LucideExternalLink, Heart: LucideHeart };
   protected readonly currentVersion = AERIS_CURRENT_VERSION;
