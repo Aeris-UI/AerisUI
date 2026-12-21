@@ -62,9 +62,9 @@ describe('DocsNavigationComponent', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('keeps the landing page drawer closed and footer links available after opening', async () => {
+  it('keeps the mobile drawer closed and footer links available after opening', async () => {
     const fixture = TestBed.createComponent(DocsNavigationComponent);
-    fixture.componentRef.setInput('landing', true);
+    fixture.componentRef.setInput('mobile', true);
     await fixture.whenStable();
     expect(fixture.componentInstance.sidebar()?.mobile()).toBe(true);
     expect(fixture.nativeElement.querySelector('nav')).toBeNull();

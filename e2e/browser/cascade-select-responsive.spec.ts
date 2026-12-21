@@ -61,6 +61,9 @@ for (const width of [320, 390]) {
           'position',
           'static',
         );
+        // Recenter the anchor after page reflow. Scrolling the option can flip the panel mid-tap.
+        await trigger.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await expect(panel).toBeInViewport({ ratio: 1 });
       }
       await europe.tap();
       await expect(europe).toHaveAttribute('aria-expanded', 'false');

@@ -21,6 +21,29 @@ test('custom text and selection fields have accessible names from visible labels
   await expect(editor).toHaveAccessibleName('Product notes');
 });
 
+test('disabled Editor keeps its text opaque and its toolbar inactive', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.setViewportSize({ width: 320, height: 840 });
+  await page.goto('/components/editor');
+  const editor = page.locator('.aeris-editor[data-disabled]');
+  const content = editor.getByRole('textbox', { name: 'Disabled editor' });
+  await expect(content).toHaveText('Disabled content.');
+  await expect(content).toBeDisabled();
+  await expect(editor).toHaveCSS('opacity', '1');
+  await expect(content).toHaveCSS('opacity', '1');
+  await expect(editor.getByRole('button').first()).toBeDisabled();
+  if (test.info().project.name === 'docs-layout-chromium') {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect(page.locator('html')).toHaveAttribute('data-aeris-theme', colorScheme);
+      await test.info().attach('disabled-editor-' + colorScheme, {
+        body: await editor.screenshot({ animations: 'disabled' }),
+        contentType: 'image/png',
+      });
+    }
+  }
+});
+
 test('the basic FocusTrap demo wraps only when active and offers a keyboard exit', async ({
   page,
 }) => {

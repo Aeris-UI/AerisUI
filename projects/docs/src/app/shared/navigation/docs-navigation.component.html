@@ -1,7 +1,6 @@
 <aeris-sidebar
   #sidebar
-  [mode]="landing() ? 'mobile' : 'auto'"
-  [breakpoint]="breakpoint()"
+  [mode]="mobile() ? 'mobile' : 'desktop'"
   [(open)]="open"
   [collapsible]="false"
   width="17rem"

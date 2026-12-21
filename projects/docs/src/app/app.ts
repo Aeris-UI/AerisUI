@@ -1,5 +1,15 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AerisButton } from '@aeris-ui/core/button';
@@ -57,7 +67,6 @@ import {
   host: {
     '(document:keydown)': 'handleGlobalKeydown($event)',
     '(document:click)': 'closeAppearanceMenu()',
-    '(window:resize)': 'handleViewportResize()',
   },
 })
 export class App {
@@ -83,7 +92,7 @@ export class App {
   protected readonly themeService = inject(AerisThemeService);
 
   protected readonly sidebarOpen = signal(false);
-  protected readonly navigationBreakpoint = 1120;
+  protected readonly narrowViewport = signal(false);
   protected readonly searchOpen = signal(false);
   protected readonly appearanceOpen = signal(false);
   protected readonly palettes = this.docsAppearance.palettes;
@@ -126,6 +135,15 @@ export class App {
 
   constructor() {
     this.seo.initialize();
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const query = this.document.defaultView?.matchMedia?.('(max-width: 70rem)');
+      if (!query) return;
+      const update = () => this.updateNavigationLayout(query.matches);
+      update();
+      query.addEventListener('change', update);
+      destroyRef.onDestroy(() => query.removeEventListener('change', update));
+    });
   }
 
   protected readonly searchResults = computed<readonly DocsSearchEntry[]>(() => {
@@ -222,23 +240,21 @@ export class App {
     }
   }
 
-  protected handleViewportResize(): void {
-    const width = this.document.defaultView?.innerWidth ?? 0;
+  private updateNavigationLayout(narrow: boolean): void {
     const sidebar = this.navigation()?.sidebar();
-    // The media-query listener may update mobile() before this resize event runs.
-    // Transfer focus based on the navigation being hidden, not that signal's timing.
+    // Transfer focus before the desktop link is removed, regardless of resize event order.
     if (
-      width <= this.navigationBreakpoint &&
+      narrow &&
       sidebar &&
       !this.sidebarOpen() &&
       this.document.getElementById(sidebar.navigationId)?.contains(this.document.activeElement)
     ) {
       this.navigationTrigger()?.nativeElement.focus({ preventScroll: true });
     }
-    if (this.usesFullWidthLayout() && width > this.navigationBreakpoint) {
-      this.sidebarOpen.set(false);
-    }
+    if (!narrow && this.usesFullWidthLayout()) this.sidebarOpen.set(false);
+    this.narrowViewport.set(narrow);
   }
+
   protected toggleNavigation(event: MouseEvent): void {
     // Pointer activation must also provide a reliable Drawer return target in Safari.
     if (event.currentTarget instanceof HTMLElement)

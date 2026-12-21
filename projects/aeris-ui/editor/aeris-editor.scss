@@ -65,7 +65,7 @@
 
 .aeris-editor[data-disabled] {
   cursor: not-allowed;
-  opacity: var(--aeris-disabled-opacity, 0.52);
+  color: var(--aeris-text-muted);
 }
 
 .aeris-editor__toolbar {
@@ -114,10 +114,6 @@
   outline-offset: var(--aeris-focus-ring-offset, 2px);
 }
 
-.aeris-editor[data-disabled] .aeris-editor__toolbar {
-  --aeris-disabled-opacity: 1;
-}
-
 .aeris-editor__toolbar button:disabled {
   cursor: not-allowed;
   opacity: var(--aeris-disabled-opacity, 0.52);
@@ -154,14 +150,13 @@
   z-index: 1;
   min-width: 0;
   padding: var(--aeris-editor-padding);
-  color: var(--aeris-text);
   font-size: var(--aeris-editor-font-size);
   line-height: var(--aeris-editor-line-height);
   outline: 0;
   overflow-wrap: anywhere;
 }
 
-.aeris-editor__content[contenteditable='false'] {
+.aeris-editor[data-readonly] .aeris-editor__content {
   cursor: default;
 }
 
