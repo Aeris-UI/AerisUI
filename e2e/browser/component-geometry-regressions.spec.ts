@@ -2,6 +2,61 @@ import { expect, test } from './fixtures';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
 
+test('Fade down stays stable at both scroll boundaries and replays', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/components/animate-on-scroll');
+  const card = page.locator('#animate-on-scroll-effects [data-aeris-effect="fade-down"]');
+  await expect(card).toHaveAttribute('data-aeris-state', 'hidden');
+
+  const states = await card.evaluate(async (element) => {
+    await document.fonts.ready;
+    const grid = element.closest('.effect-grid');
+    if (!grid) throw new Error('Missing effects grid');
+    const boundary = await new Promise<DOMRectReadOnly>((resolve, reject) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          observer.disconnect();
+          if (entry.rootBounds) resolve(entry.rootBounds);
+          else reject(new Error('Missing viewport bounds'));
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      );
+      observer.observe(grid);
+    });
+    const changes: string[] = [];
+    const observer = new MutationObserver(() => {
+      changes.push(element.getAttribute('data-aeris-state') ?? '');
+    });
+    observer.observe(element, { attributeFilter: ['data-aeris-state'] });
+
+    const height = element.getBoundingClientRect().height;
+    const position = async (top: number) => {
+      // The grid is stationary even when the card is translating.
+      window.scrollBy({ top: grid.getBoundingClientRect().top - top, behavior: 'instant' });
+      // Let the intersection and Angular render run, then check for a second crossing.
+      for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+      await Promise.all(element.getAnimations().map((motion) => motion.finished));
+      for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+      return changes.splice(0);
+    };
+    // Stop just below and above the default 20% threshold, from both directions.
+    const crossings = [
+      await position(boundary.bottom - height * 0.1),
+      await position(boundary.bottom - height * 0.3),
+      await position(boundary.bottom - height * 0.1),
+      await position(boundary.top - height * 0.7),
+      await position(boundary.top - height * 0.9),
+    ];
+    observer.disconnect();
+    return crossings;
+  });
+  expect(states).toEqual([[], ['visible'], ['hidden'], ['visible'], ['hidden']]);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(card).toHaveCSS('opacity', '1');
+  await expect(card).toHaveCSS('transform', 'none');
+});
+
 test('checkbox controls align with their labels in either label position', async ({ page }) => {
   await page.goto('/components/checkbox');
   const labels = page.locator('#checkbox-label-position .aeris-checkbox');

@@ -1,8 +1,6 @@
-import { isPlatformBrowser } from '@angular/common';
 import {
   Directive,
   ElementRef,
-  PLATFORM_ID,
   booleanAttribute,
   computed,
   effect,
@@ -39,8 +37,8 @@ function animationAttribute(
   exportAs: 'aerisAnimateOnScroll',
   host: {
     class: 'aeris-animate-on-scroll',
-    '[attr.data-aeris-effect]': 'animation() || "fade-up"',
-    '[attr.data-aeris-state]': 'state()',
+    '[attr.data-aeris-effect]': 'state() && animation()',
+    '[attr.data-aeris-state]': 'state() ?? "visible"',
     '[style.--aeris-animate-on-scroll-duration]': 'durationStyle()',
     '[style.--aeris-animate-on-scroll-delay]': 'delayStyle()',
     '[style.--aeris-animate-on-scroll-easing]': 'easing()',
@@ -65,51 +63,57 @@ export class AerisAnimateOnScrollDirective {
   readonly entered = output<AerisAnimateOnScrollEvent>();
   readonly left = output<AerisAnimateOnScrollEvent>();
 
-  protected readonly state = signal<AerisAnimateOnScrollState>('hidden');
+  // Bypassed content is visible without an entrance animation.
+  protected readonly state = signal<AerisAnimateOnScrollState | null>(null);
   protected readonly durationStyle = computed(() => `${this.clampTime(this.duration())}ms`);
   protected readonly delayStyle = computed(() => `${this.clampTime(this.delay())}ms`);
 
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly platformId = inject(PLATFORM_ID);
 
   constructor() {
     effect((onCleanup) => {
-      const disabled = this.disabled();
+      const Observer = this.element.ownerDocument.defaultView?.IntersectionObserver;
+      if (this.disabled() || !Observer) {
+        this.state.set(null);
+        return;
+      }
+
       const once = this.once();
       const threshold = this.clampThreshold(this.threshold());
       const rootMargin = this.rootMargin().trim() || '0px';
-
-      if (!isPlatformBrowser(this.platformId) || disabled) {
-        this.state.set('visible');
-        return;
-      }
-
-      const Observer = this.element.ownerDocument.defaultView?.IntersectionObserver;
-      if (!Observer) {
-        this.state.set('visible');
-        return;
-      }
-
       this.state.set('hidden');
-      let observer: IntersectionObserver;
+      let observer: IntersectionObserver | undefined;
 
       const handleIntersections: IntersectionObserverCallback = (entries) => {
-        const entry = entries.find((candidate) => candidate.target === this.element);
-        if (!entry) return;
+        const entry = entries.at(-1);
+        if (!entry || !observer) return;
 
-        const isVisible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+        const nextState =
+          entry.isIntersecting && entry.intersectionRatio >= threshold ? 'visible' : 'hidden';
+        if (nextState === this.state()) return;
 
-        if (isVisible) {
-          if (this.state() !== 'visible') {
-            this.state.set('visible');
-            this.entered.emit({ element: this.element, entry });
-          }
-
+        if (nextState === 'visible') {
+          this.state.set('visible');
+          this.entered.emit({ element: this.element, entry });
           if (once) observer.disconnect();
           return;
         }
 
-        if (!once && this.state() === 'visible') {
+        if (!once) {
+          // A reveal can briefly move the host back across the threshold.
+          // Sample the resting box again, including any scrolling during the reveal.
+          const reveal = this.element
+            .getAnimations?.()
+            .find(
+              (animation) =>
+                'animationName' in animation && animation.animationName === 'aeris-scroll-enter',
+            );
+          if (reveal) {
+            observer.unobserve(this.element);
+            const resume = () => observer?.observe(this.element);
+            void reveal.finished.then(resume, resume);
+            return;
+          }
           this.state.set('hidden');
           this.left.emit({ element: this.element, entry });
         }
@@ -122,7 +126,10 @@ export class AerisAnimateOnScrollDirective {
       }
 
       observer.observe(this.element);
-      onCleanup(() => observer.disconnect());
+      onCleanup(() => {
+        observer?.disconnect();
+        observer = undefined;
+      });
     });
   }
 
