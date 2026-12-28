@@ -7,6 +7,36 @@ release line.
 
 ## [Unreleased]
 
+## [22.0.0-beta.3] - 2026-12-28
+
+### Fixed
+
+- Keep hovered Toast stacks expanded when dismissing a notification. Timers resume
+  when the pointer and keyboard focus leave the stack, including with reduced motion.
+- Render expanded Inplace content in an Aeris Card. Move focus into the content
+  when it opens and return focus to the trigger when it closes.
+- Keep pill corners from growing around wrapped MultiSelect chips, multiline
+  fields and Editor quotes. Align vertical ButtonGroup and InputNumber corners.
+- Prevent AnimateOnScroll effects such as Fade down from repeatedly restarting
+  near the viewport edge.
+- Keep an open Sidebar drawer visible when switching from mobile to automatic
+  mode on a narrow screen. Preserve keyboard focus when the documentation
+  navigation switches to mobile.
+- Keep disabled Editor content readable and expose its disabled state to
+  assistive technology.
+
+### Maintenance
+
+- Update the Angular 22 toolchain, MCP SDK and browser test dependencies.
+  Refresh the workspace dependencies, including Hono, SAX and Shiki.
+
+### Updating from beta.2
+
+- Angular support remains `>=22.0.6 <23.0.0`. No template or TypeScript changes
+  are required.
+- If you styled the expanded Inplace panel by targeting its internal `div`,
+  use `--aeris-inplace-radius` and the `--aeris-inplace-content-*` tokens instead.
+
 ## [22.0.0-beta.2] - 2026-12-20
 
 ### Fixed
@@ -616,7 +646,8 @@ Aeris remains alpha software and is not yet recommended for production.
 - Align the published Lexical peer range with the version Aeris uses and declare the required
   Angular platform-browser and RxJS peers.
 
-[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.2...HEAD
+[Unreleased]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.3...HEAD
+[22.0.0-beta.3]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.2...v22.0.0-beta.3
 [22.0.0-beta.2]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.1...v22.0.0-beta.2
 [22.0.0-beta.1]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-beta.0...v22.0.0-beta.1
 [22.0.0-beta.0]: https://github.com/Aeris-UI/AerisUI/compare/v22.0.0-alpha.15...v22.0.0-beta.0

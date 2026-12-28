@@ -35,6 +35,8 @@
 }
 
 .aeris-toast__region[data-position^='bottom'] {
+  --_stack-direction: -1;
+
   bottom: calc(
     var(--_edge-offset) + var(--aeris-safe-area-bottom, 0px) + var(--_aeris-viewport-bottom, 0px)
   );
@@ -65,13 +67,14 @@
 
 .aeris-toast__item {
   --_stack-scale: calc(max(0, 1 - (var(--aeris-toast-stack-index, 0) * 0.1)));
-  --_stack-shrink: calc(1 - var(--_stack-scale));
-  --_rest-y: 0px;
-  --_active-y: var(--_rest-y);
-  --_active-scale: var(--_stack-scale);
+  --_offset: calc(
+    var(--aeris-toast-stack-index, 0) * var(--_stack-peek) +
+      (1 - var(--_stack-scale)) * var(--aeris-toast-front-height, 4.5rem)
+  );
 
   position: absolute;
   inset-inline: 0;
+  top: 0;
   z-index: calc(var(--aeris-toast-stack-size, 1) - var(--aeris-toast-stack-index, 0));
   box-sizing: border-box;
   display: flex;
@@ -83,7 +86,8 @@
   touch-action: none;
   user-select: none;
   translate: var(--aeris-toast-swipe-x, 0px) var(--aeris-toast-swipe-y, 0px);
-  transform: translateY(var(--_active-y)) scale(var(--_active-scale));
+  transform-origin: top center;
+  transform: translateY(calc(var(--_offset) * var(--_stack-direction, 1))) scale(var(--_stack-scale));
   transition:
     transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
     translate 500ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -104,102 +108,65 @@
   justify-content: center;
 }
 
-.aeris-toast__item::after {
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  height: calc(var(--_stack-gap) + 1px);
-  content: '';
-}
+@media (hover: hover) {
+  // Keep the gaps and the space vacated by a leaving card inside the hovered stack.
+  .aeris-toast__region[data-stack-width]:hover::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(
+      var(--_stack-content-height) + (var(--aeris-toast-stack-size) - 1) * var(--_stack-gap)
+    );
+    pointer-events: auto;
+  }
 
-.aeris-toast__region[data-position^='top'] .aeris-toast__item,
-.aeris-toast__region[data-position='center'] .aeris-toast__item {
-  --_rest-y: calc(
-    (var(--aeris-toast-stack-index, 0) * var(--_stack-peek)) +
-      (var(--_stack-shrink) * var(--aeris-toast-front-height, 4.5rem))
-  );
-
-  top: 0;
-  transform-origin: top center;
+  .aeris-toast__region[data-position^='bottom']:hover::before {
+    top: auto;
+    bottom: 0;
+  }
 }
 
 .aeris-toast__region[data-position^='bottom'] .aeris-toast__item {
-  --_rest-y: calc(
-    (var(--aeris-toast-stack-index, 0) * var(--_stack-peek) * -1) -
-      (var(--_stack-shrink) * var(--aeris-toast-front-height, 4.5rem))
-  );
-
+  top: auto;
   bottom: 0;
   transform-origin: bottom center;
 }
 
-.aeris-toast__region[data-mode='stacked'] .aeris-toast__item:not([data-primary]) {
+.aeris-toast__item:not([data-primary]) {
   pointer-events: none;
 }
 
-.aeris-toast__region[data-mode='stacked'] .aeris-toast__body[data-behind] {
+.aeris-toast__body[data-behind] {
   opacity: 0;
 }
 
-.aeris-toast__region[data-mode='stacked']:has(:focus-visible) .aeris-toast__item,
-.aeris-toast__region[data-mode='expanded'] .aeris-toast__item {
-  height: var(--aeris-toast-height, 4.5rem);
-  pointer-events: auto;
-}
-@media (hover: hover) {
-  .aeris-toast__region[data-mode='stacked']:hover .aeris-toast__item {
+@mixin expanded-stack {
+  .aeris-toast__item {
+    --_offset: calc(
+      var(--aeris-toast-height-offset, 0px) + var(--aeris-toast-stack-index, 0) * var(--_stack-gap)
+    );
+    --_stack-scale: 1;
+
     height: var(--aeris-toast-height, 4.5rem);
     pointer-events: auto;
   }
-}
-.aeris-toast__region[data-position^='top'][data-mode='stacked']:has(:focus-visible)
-  .aeris-toast__item,
-.aeris-toast__region[data-position^='top'][data-mode='expanded'] .aeris-toast__item,
-.aeris-toast__region[data-position='center'][data-mode='stacked']:has(:focus-visible)
-  .aeris-toast__item,
-.aeris-toast__region[data-position='center'][data-mode='expanded'] .aeris-toast__item {
-  --_active-y: calc(
-    var(--aeris-toast-height-offset, 0px) + (var(--aeris-toast-stack-index, 0) * var(--_stack-gap))
-  );
-  --_active-scale: 1;
-}
-@media (hover: hover) {
-  .aeris-toast__region[data-position^='top'][data-mode='stacked']:hover .aeris-toast__item,
-  .aeris-toast__region[data-position='center'][data-mode='stacked']:hover .aeris-toast__item {
-    --_active-y: calc(
-      var(--aeris-toast-height-offset, 0px) +
-        (var(--aeris-toast-stack-index, 0) * var(--_stack-gap))
-    );
-    --_active-scale: 1;
-  }
-}
-.aeris-toast__region[data-position^='bottom'][data-mode='stacked']:has(:focus-visible)
-  .aeris-toast__item,
-.aeris-toast__region[data-position^='bottom'][data-mode='expanded'] .aeris-toast__item {
-  --_active-y: calc(
-    (var(--aeris-toast-height-offset, 0px) * -1) +
-      (var(--aeris-toast-stack-index, 0) * var(--_stack-gap) * -1)
-  );
-  --_active-scale: 1;
-}
-@media (hover: hover) {
-  .aeris-toast__region[data-position^='bottom'][data-mode='stacked']:hover .aeris-toast__item {
-    --_active-y: calc(
-      (var(--aeris-toast-height-offset, 0px) * -1) +
-        (var(--aeris-toast-stack-index, 0) * var(--_stack-gap) * -1)
-    );
-    --_active-scale: 1;
-  }
-}
-.aeris-toast__region[data-mode='stacked']:has(:focus-visible) .aeris-toast__item .aeris-toast__body,
-.aeris-toast__region[data-mode='expanded'] .aeris-toast__item .aeris-toast__body {
-  opacity: 1;
-}
-@media (hover: hover) {
-  .aeris-toast__region[data-mode='stacked']:hover .aeris-toast__item .aeris-toast__body {
+
+  .aeris-toast__body {
     opacity: 1;
   }
 }
+
+.aeris-toast__region[data-mode='expanded'],
+.aeris-toast__region:has(:focus-visible) {
+  @include expanded-stack;
+}
+
+@media (hover: hover) {
+  .aeris-toast__region:hover {
+    @include expanded-stack;
+  }
+}
+
 .aeris-toast__item[data-swiping] {
   cursor: grabbing;
   transition-property: transform, opacity, height;

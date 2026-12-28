@@ -1,4 +1,6 @@
 .aeris-button-group {
+  --_group-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
+
   display: inline-flex;
   align-items: stretch;
   isolation: isolate;
@@ -9,7 +11,7 @@
   outline: var(--aeris-focus-ring-width, 3px) solid
     var(--aeris-control-invalid-border, var(--aeris-danger));
   outline-offset: var(--aeris-focus-ring-offset, 2px);
-  border-radius: var(--aeris-radius-control);
+  border-radius: var(--_group-radius);
 }
 
 .aeris-button-group[data-selection] > button {
@@ -19,6 +21,8 @@
 }
 
 .aeris-button-group[data-orientation='vertical'] {
+  --_group-radius: var(--aeris-radius-structured-control, var(--aeris-radius-md, 0.6875rem));
+
   flex-direction: column;
 }
 
@@ -60,23 +64,14 @@
 
 .aeris-button-group[data-orientation='horizontal'] > .aeris-button:first-child,
 .aeris-button-group[data-orientation='horizontal'] > aeris-button:first-child > .aeris-button {
-  border-start-start-radius: var(
-    --aeris-radius-control,
-    var(--aeris-radius-sm, 0.4375rem)
-  ) !important;
-  border-end-start-radius: var(
-    --aeris-radius-control,
-    var(--aeris-radius-sm, 0.4375rem)
-  ) !important;
+  border-start-start-radius: var(--_group-radius) !important;
+  border-end-start-radius: var(--_group-radius) !important;
 }
 
 .aeris-button-group[data-orientation='horizontal'] > .aeris-button:last-child,
 .aeris-button-group[data-orientation='horizontal'] > aeris-button:last-child > .aeris-button {
-  border-start-end-radius: var(
-    --aeris-radius-control,
-    var(--aeris-radius-sm, 0.4375rem)
-  ) !important;
-  border-end-end-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem)) !important;
+  border-start-end-radius: var(--_group-radius) !important;
+  border-end-end-radius: var(--_group-radius) !important;
 }
 
 .aeris-button-group[data-orientation='vertical'] > :not(:first-child) {
@@ -91,30 +86,20 @@
 
 .aeris-button-group[data-orientation='vertical'] > .aeris-button:first-child,
 .aeris-button-group[data-orientation='vertical'] > aeris-button:first-child > .aeris-button {
-  border-start-start-radius: var(
-    --aeris-radius-structured-control,
-    var(--aeris-radius-md, 0.6875rem)
-  ) !important;
-  border-start-end-radius: var(
-    --aeris-radius-structured-control,
-    var(--aeris-radius-md, 0.6875rem)
-  ) !important;
+  border-start-start-radius: var(--_group-radius) !important;
+  border-start-end-radius: var(--_group-radius) !important;
 }
 
 .aeris-button-group[data-orientation='vertical'] > .aeris-button:last-child,
 .aeris-button-group[data-orientation='vertical'] > aeris-button:last-child > .aeris-button {
-  border-end-start-radius: var(
-    --aeris-radius-structured-control,
-    var(--aeris-radius-md, 0.6875rem)
-  ) !important;
-  border-end-end-radius: var(
-    --aeris-radius-structured-control,
-    var(--aeris-radius-md, 0.6875rem)
-  ) !important;
+  border-end-start-radius: var(--_group-radius) !important;
+  border-end-end-radius: var(--_group-radius) !important;
 }
 
 @media (max-width: 40rem) {
   .aeris-button-group[data-responsive='true'] {
+    --_group-radius: var(--aeris-radius-structured-control, var(--aeris-radius-md, 0.6875rem));
+
     width: 100%;
     flex-direction: column;
   }
@@ -133,25 +118,13 @@
 
   .aeris-button-group[data-responsive='true'] > .aeris-button:first-child,
   .aeris-button-group[data-responsive='true'] > aeris-button:first-child > .aeris-button {
-    border-start-start-radius: var(
-      --aeris-radius-structured-control,
-      var(--aeris-radius-md, 0.6875rem)
-    ) !important;
-    border-start-end-radius: var(
-      --aeris-radius-structured-control,
-      var(--aeris-radius-md, 0.6875rem)
-    ) !important;
+    border-start-start-radius: var(--_group-radius) !important;
+    border-start-end-radius: var(--_group-radius) !important;
   }
 
   .aeris-button-group[data-responsive='true'] > .aeris-button:last-child,
   .aeris-button-group[data-responsive='true'] > aeris-button:last-child > .aeris-button {
-    border-end-start-radius: var(
-      --aeris-radius-structured-control,
-      var(--aeris-radius-md, 0.6875rem)
-    ) !important;
-    border-end-end-radius: var(
-      --aeris-radius-structured-control,
-      var(--aeris-radius-md, 0.6875rem)
-    ) !important;
+    border-end-start-radius: var(--_group-radius) !important;
+    border-end-end-radius: var(--_group-radius) !important;
   }
 }

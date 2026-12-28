@@ -24,6 +24,53 @@ test('rapid toast creation, stacking, dismissal, and final geometry remain stabl
   if (initialWidth && finalWidth) expect(Math.abs(finalWidth - initialWidth)).toBeLessThan(2);
 });
 
+test('a hovered stack stays expanded while a dismissed toast is replaced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.getByRole('button', { name: 'Show five toasts' }).click();
+  const region = page.locator('aeris-toast[group="browser"] .aeris-toast__region');
+  const items = region.locator('.aeris-toast__item');
+  const remaining = items.filter({ hasText: 'Update 3' }).locator('.aeris-toast__body');
+  await items.first().hover();
+  await expect(remaining).toHaveCSS('opacity', '1');
+
+  // Record even a brief loss of hover that would be missed once the next toast slides in.
+  const leaves = await region.evaluateHandle((element) => {
+    const events: string[] = [];
+    element.addEventListener('pointerleave', (event) => events.push(event.type));
+    return events;
+  });
+  for (const summary of ['Update 5', 'Update 3']) {
+    const toast = items.filter({ hasText: summary });
+    await toast.getByRole('button', { name: 'Close notification' }).click();
+    await expect(toast).toHaveCount(0);
+    expect(await leaves.jsonValue()).toEqual([]);
+  }
+
+  const behind = items.filter({ hasText: 'Update 2' }).locator('.aeris-toast__body');
+  await expect(behind).toHaveCSS('opacity', '1');
+  await page.mouse.move(0, 0);
+  await expect(behind).toHaveCSS('opacity', '0');
+});
+
+test('timers resume after leaving a stack whose focused toast was removed without motion', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
+  await page.getByRole('button', { name: 'Show timed toast' }).dblclick();
+  await page.clock.runFor(100);
+  const items = page.locator('aeris-toast[group="browser-timeout"] .aeris-toast__item');
+  await expect(items).toHaveCount(2);
+  const close = items.first().getByRole('button', { name: 'Close notification' });
+  await close.hover();
+  await close.press('Enter');
+  await page.clock.runFor(1000);
+  await expect(items).toHaveCount(1);
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(1000);
+  await expect(items).toHaveCount(0);
+});
+
 test('toast supports pointer swipe dismissal', async ({ page }) => {
   await page.getByRole('button', { name: 'Show toast' }).click();
   const item = page.locator('.aeris-toast__item');

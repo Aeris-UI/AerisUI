@@ -30,7 +30,10 @@ class IntersectionObserverMock {
     this.record.observed.push(target);
   }
 
-  unobserve(): void {}
+  unobserve(target: Element): void {
+    const index = this.record.observed.indexOf(target);
+    if (index >= 0) this.record.observed.splice(index, 1);
+  }
 
   disconnect(): void {
     this.record.disconnected = true;
@@ -146,6 +149,31 @@ describe('AerisAnimateOnScroll', () => {
     expect(fixture.componentInstance.left()).toBe(1);
   });
 
+  it('rechecks a crossing during the reveal instead of reversing the animation', async () => {
+    const fixture = TestBed.createComponent(AnimatedHost);
+    await fixture.whenStable();
+    const element = fixture.nativeElement.querySelector('article') as HTMLElement;
+    const observer = observers.at(-1);
+    const notify = (visible: boolean) =>
+      observer?.callback([entry(element, visible)], {} as IntersectionObserver);
+    notify(true);
+    Object.defineProperty(element, 'getAnimations', {
+      value: () => [{ animationName: 'aeris-scroll-enter', finished: Promise.resolve() }],
+    });
+    notify(false);
+    expect(observer?.observed).toEqual([]);
+    expect(fixture.componentInstance.left()).toBe(0);
+
+    await Promise.resolve();
+    expect(observer?.observed).toEqual([element]);
+    notify(true);
+    expect(fixture.componentInstance.entered()).toBe(1);
+    notify(false);
+    fixture.destroy();
+    await Promise.resolve();
+    expect(observer?.observed).toEqual([]);
+  });
+
   it('disconnects after the first entrance by default', async () => {
     @Component({
       imports: [AerisAnimateOnScrollModule],
@@ -171,6 +199,7 @@ describe('AerisAnimateOnScroll', () => {
     const element = fixture.nativeElement.querySelector('div') as HTMLElement;
 
     expect(element.dataset['aerisState']).toBe('visible');
+    expect(element.hasAttribute('data-aeris-effect')).toBe(false);
     expect(observers).toHaveLength(0);
   });
 

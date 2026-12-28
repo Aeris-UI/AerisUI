@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "library": {
     "name": "@aeris-ui/core",
-    "version": "22.0.0-beta.2",
+    "version": "22.0.0-beta.3",
     "status": "beta",
     "angularPeerRange": ">=22.0.6 <23.0.0",
     "documentationUrl": "https://aeris-ui.dev",
@@ -351,7 +351,7 @@
           "id": "release-status",
           "title": "Beta status",
           "paragraphs": [
-            "Aeris 22.0.0-beta.2 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version."
+            "Aeris 22.0.0-beta.3 is a prerelease, not a production release. APIs, styles and behavior may still change before the first stable version."
           ],
           "bullets": [
             "Pin the exact version and keep the lockfile in version control.",
@@ -383,7 +383,7 @@
             {
               "label": "Pinned beta (recommended)",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.2"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.3"
             },
             {
               "label": "Newest prerelease",
@@ -537,7 +537,7 @@
             {
               "label": "Terminal",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.2 --config=aeris.setup.json"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.3 --config=aeris.setup.json"
             }
           ]
         },
@@ -552,12 +552,12 @@
             {
               "label": "One brand color",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.2 --brand=\"#2d63a8\" --skip-prompts"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.3 --brand=\"#2d63a8\" --skip-prompts"
             },
             {
               "label": "All five seeds",
               "language": "Shell",
-              "code": "ng add @aeris-ui/core@22.0.0-beta.2 --project=web --surface=\"#f1f4f8\" --primary=\"#2d63a8\" --secondary=\"#546b89\" --accent=\"#368678\" --contrast=\"#39404a\" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts"
+              "code": "ng add @aeris-ui/core@22.0.0-beta.3 --project=web --surface=\"#f1f4f8\" --primary=\"#2d63a8\" --secondary=\"#546b89\" --accent=\"#368678\" --contrast=\"#39404a\" --density=compact --corners=soft --schemes=both --default-mode=system --strategy=build-time --direction=ltr --skip-prompts"
             },
             {
               "label": "aeris.setup.json",
@@ -578,7 +578,7 @@
             {
               "label": "Terminal",
               "language": "Shell",
-              "code": "npm install @aeris-ui/core@22.0.0-beta.2"
+              "code": "npm install @aeris-ui/core@22.0.0-beta.3"
             }
           ]
         },
@@ -3038,7 +3038,7 @@
           "bullets": [
             "Node.js 20 or newer for the local MCP process.",
             "An AI editor, CLI, or desktop application that supports local stdio MCP servers.",
-            "Use @aeris-ui/mcp 22.0.0-beta.2 with @aeris-ui/core 22.0.0-beta.2.",
+            "Use @aeris-ui/mcp 22.0.0-beta.3 with @aeris-ui/core 22.0.0-beta.3.",
             "Restart or reload the AI client after changing its MCP configuration."
           ],
           "note": "Pin the MCP and core packages to the same exact version."
@@ -3055,7 +3055,7 @@
             {
               "label": "Generic MCP client configuration",
               "language": "JSON",
-              "code": "{\n  \"mcpServers\": {\n    \"aeris\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aeris-ui/mcp@22.0.0-beta.2\"]\n    }\n  }\n}"
+              "code": "{\n  \"mcpServers\": {\n    \"aeris\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aeris-ui/mcp@22.0.0-beta.3\"]\n    }\n  }\n}"
             }
           ],
           "note": "Do not add @aeris-ui/mcp to the Angular application dependencies. It belongs in the AI client configuration, not application source or runtime code.",
@@ -3077,7 +3077,7 @@
             {
               "label": "Install the MCP executable",
               "language": "Shell",
-              "code": "npm install --global @aeris-ui/mcp@22.0.0-beta.2"
+              "code": "npm install --global @aeris-ui/mcp@22.0.0-beta.3"
             },
             {
               "label": "Global installation configuration",
@@ -3566,7 +3566,7 @@
       "group": "Releases and updates",
       "title": "Version compatibility",
       "description": "Choose an Aeris release line that is verified for the Angular version used by your application.",
-      "summary": "The current package is Aeris 22.0.0-beta.2, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.",
+      "summary": "The current package is Aeris 22.0.0-beta.3, a beta that is not production ready. Its Angular peer dependencies use >=22.0.6 <23.0.0, keeping the evaluated range within Angular 22.",
       "sections": [
         {
           "id": "matrix",
@@ -3604,7 +3604,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "npm view @aeris-ui/core@22.0.0-beta.2 peerDependencies"
+              "code": "npm view @aeris-ui/core@22.0.0-beta.3 peerDependencies"
             }
           ]
         },
@@ -3689,7 +3689,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "npm install @aeris-ui/core@22.0.0-beta.2"
+              "code": "npm install @aeris-ui/core@22.0.0-beta.3"
             }
           ]
         },
@@ -3703,7 +3703,7 @@
             {
               "label": "Shell",
               "language": "Shell",
-              "code": "ng update @angular/core@22 @angular/cli@22\nnpm install @aeris-ui/core@22.0.0-beta.2"
+              "code": "ng update @angular/core@22 @angular/cli@22\nnpm install @aeris-ui/core@22.0.0-beta.3"
             }
           ],
           "note": "The commands show the currently supported Angular major. Replace the major only after it appears in the compatibility matrix."
@@ -3739,6 +3739,24 @@
               ]
             ]
           }
+        },
+        {
+          "id": "beta-3",
+          "title": "From beta.2 to beta.3",
+          "paragraphs": [
+            "Update the package without changing your Angular version, templates or TypeScript.",
+            "Inplace now uses an Aeris Card for expanded content. If your CSS targets the previous div, set --aeris-inplace-radius, --aeris-inplace-content-padding, --aeris-inplace-content-background, --aeris-inplace-content-border or --aeris-inplace-content-shadow on aeris-inplace instead. Existing token overrides still work."
+          ],
+          "links": [
+            {
+              "label": "Inplace",
+              "href": "/components/inplace"
+            },
+            {
+              "label": "Changelog",
+              "href": "/guides/changelog"
+            }
+          ]
         },
         {
           "id": "beta-2",
@@ -3801,7 +3819,7 @@
           "id": "release-specific",
           "title": "Deferred Tabs after alpha.4",
           "paragraphs": [
-            "Aeris 22.0.0-beta.2 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.",
+            "Aeris 22.0.0-beta.3 renders ordinary Tabs panel content eagerly. Applications that relied on alpha.4 creating only the active panel must choose an explicit deferred template strategy.",
             "Use a bare aerisTabContent template to initialize expensive content on first activation and preserve its state. Set the directive to active to destroy and recreate the content whenever selection changes."
           ],
           "code": [
@@ -3875,6 +3893,22 @@
               "href": "https://github.com/Aeris-UI/AerisUI/releases",
               "external": true
             }
+          ]
+        },
+        {
+          "id": "version-22.0.0-beta.3",
+          "title": "Aeris 22.0.0-beta.3",
+          "paragraphs": [
+            "Beta · 28 December 2026"
+          ],
+          "bullets": [
+            "Hovered Toast stacks stay expanded when you dismiss a notification. Timers resume when you leave the stack, even with reduced motion.",
+            "Inplace opens in an Aeris Card, moves focus into the content and returns focus to the trigger on close.",
+            "Pill corners stay proportional on wrapped MultiSelect chips, multiline fields, Editor quotes, vertical button groups and vertical number inputs.",
+            "AnimateOnScroll effects no longer restart repeatedly near the edge of the viewport.",
+            "An open Sidebar drawer stays open when switching from mobile to automatic mode on narrow screens. Documentation navigation keeps keyboard focus when switching to mobile.",
+            "Disabled Editor content stays readable and screen readers can identify the disabled state.",
+            "Angular support is unchanged. See Updating if your CSS targets the internal Inplace panel."
           ]
         },
         {
@@ -44681,8 +44715,8 @@
         {
           "name": "--aeris-inplace-radius",
           "type": "CSS custom property",
-          "defaultValue": "--aeris-radius-control",
-          "description": "Display and content corner radius."
+          "defaultValue": "--aeris-radius-structured-control (display), --aeris-radius-surface (content)",
+          "description": "Overrides both the display button and the expanded Card corners."
         },
         {
           "name": "--aeris-inplace-display-min-height",
@@ -44729,14 +44763,14 @@
         {
           "name": "--aeris-inplace-content-padding",
           "type": "CSS custom property",
-          "defaultValue": "1rem",
-          "description": "Active content padding."
+          "defaultValue": "--aeris-surface-padding",
+          "description": "Expanded Card padding."
         },
         {
           "name": "--aeris-inplace-content-shadow",
           "type": "CSS custom property",
-          "defaultValue": "--aeris-shadow-sm",
-          "description": "Active content shadow."
+          "defaultValue": "none",
+          "description": "Expanded Card shadow."
         },
         {
           "name": "--aeris-inplace-close-size",
@@ -44770,7 +44804,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".inplace-summary {\n  display: grid;\n  gap: 0.25rem;\n}\n\n.inplace-summary strong {\n  font-size: 0.9375rem;\n}\n\n.inplace-summary span,\n.inplace-details dt {\n  color: var(--aeris-text-2);\n}\n\n.inplace-details {\n  display: grid;\n  grid-template-columns: max-content minmax(0, 1fr);\n  gap: 0.625rem 1rem;\n  margin: 0;\n}\n\n.inplace-details dd {\n  min-width: 0;\n  margin: 0;\n  overflow-wrap: anywhere;\n}\n\n@media (max-width: 36rem) {\n  .inplace-details,\n    .inplace-photo {\n      grid-template-columns: 1fr;\n    }\n}"
+              "code": ".inplace-summary {\n  display: grid;\n  gap: 0.25rem;\n}\n\n.inplace-summary strong {\n  font-size: 0.9375rem;\n}\n\n.inplace-summary span,\n.inplace-details dt {\n  color: var(--aeris-text-2);\n}\n\n.inplace-details {\n  display: grid;\n  grid-template-columns: max-content minmax(0, 1fr);\n  gap: 0.625rem 1rem;\n  margin: 0;\n}\n\n.inplace-details dt {\n  font-weight: var(--aeris-font-weight-semibold, 600);\n}\n\n.inplace-details dd {\n  min-width: 0;\n  margin: 0;\n  overflow-wrap: anywhere;\n}\n\n@media (max-width: 36rem) {\n  .inplace-details {\n      grid-template-columns: 1fr;\n      row-gap: 0.125rem;\n    }\n  \n  .inplace-details dd + dt {\n      margin-top: 0.625rem;\n    }\n}"
             }
           ]
         },
@@ -44836,7 +44870,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".inplace-photo-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.75rem;\n}\n\n.inplace-photo-trigger img {\n  width: 3.375rem;\n  height: 2.25rem;\n  border-radius: var(--aeris-radius-md);\n  object-fit: cover;\n}\n\n.inplace-photo {\n  display: grid;\n  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);\n  gap: 1rem;\n  align-items: center;\n}\n\n.inplace-photo img {\n  width: 100%;\n  height: auto;\n  border-radius: var(--aeris-radius-lg);\n}\n\n.inplace-photo h4,\n.inplace-photo p {\n  margin: 0;\n}\n\n.inplace-photo p {\n  margin-top: 0.375rem;\n  color: var(--aeris-text-2);\n  line-height: 1.6;\n}\n\n@media (max-width: 36rem) {\n  .inplace-details,\n    .inplace-photo {\n      grid-template-columns: 1fr;\n    }\n}"
+              "code": ".inplace-photo-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.75rem;\n}\n\n.inplace-photo-trigger img {\n  width: 3.375rem;\n  height: 2.25rem;\n  border-radius: var(--aeris-radius-md);\n  object-fit: cover;\n}\n\n.inplace-photo {\n  display: grid;\n  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);\n  gap: 1rem;\n  align-items: center;\n}\n\n.inplace-photo img {\n  width: 100%;\n  height: auto;\n  border-radius: var(--aeris-radius-lg);\n}\n\n.inplace-photo h4,\n.inplace-photo p {\n  margin: 0;\n}\n\n.inplace-photo p {\n  margin-top: 0.375rem;\n  color: var(--aeris-text-2);\n  line-height: 1.6;\n}\n\n@media (max-width: 36rem) {\n  .inplace-photo {\n      grid-template-columns: 1fr;\n    }\n}"
             }
           ]
         },

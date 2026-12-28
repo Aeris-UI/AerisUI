@@ -24,6 +24,20 @@ export const AERIS_COMPATIBILITY: readonly AerisCompatibilityEntry[] = [
 
 export const AERIS_RELEASES: readonly AerisReleaseEntry[] = [
   {
+    version: '22.0.0-beta.3',
+    date: '28 December 2026',
+    status: 'Beta',
+    changes: [
+      'Hovered Toast stacks stay expanded when you dismiss a notification. Timers resume when you leave the stack, even with reduced motion.',
+      'Inplace opens in an Aeris Card, moves focus into the content and returns focus to the trigger on close.',
+      'Pill corners stay proportional on wrapped MultiSelect chips, multiline fields, Editor quotes, vertical button groups and vertical number inputs.',
+      'AnimateOnScroll effects no longer restart repeatedly near the edge of the viewport.',
+      'An open Sidebar drawer stays open when switching from mobile to automatic mode on narrow screens. Documentation navigation keeps keyboard focus when switching to mobile.',
+      'Disabled Editor content stays readable and screen readers can identify the disabled state.',
+      'Angular support is unchanged. See Updating if your CSS targets the internal Inplace panel.',
+    ],
+  },
+  {
     version: '22.0.0-beta.2',
     date: '20 December 2026',
     status: 'Beta',

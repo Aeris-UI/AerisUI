@@ -296,20 +296,20 @@
     var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
 }
 
-.aeris-input-number[data-button-layout='horizontal'] .aeris-input-number__field,
-.aeris-input-number[data-button-layout='vertical'] .aeris-input-number__field {
+.aeris-input-number[data-button-layout='horizontal'] .aeris-input-number__field {
   margin-left: -1px;
   border-radius: 0;
 }
 
-.aeris-input-number[data-button-layout='horizontal'] .aeris-input-number__button--increment,
-.aeris-input-number[data-button-layout='vertical'] .aeris-input-number__button--increment {
+.aeris-input-number[data-button-layout='horizontal'] .aeris-input-number__button--increment {
   margin-left: -1px;
   border-radius: 0 var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem))
     var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem)) 0;
 }
 
 .aeris-input-number[data-button-layout='vertical'] {
+  --_end-radius: var(--aeris-radius-structured-control, 0.4375rem);
+
   display: inline-grid;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -321,22 +321,20 @@
 
 .aeris-input-number[data-button-layout='vertical'] .aeris-input-number__button--increment {
   grid-row: 1;
-  margin: 0;
-  border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem))
-    var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem)) 0 0;
+  border-radius: var(--_end-radius) var(--_end-radius) 0 0;
 }
 
 .aeris-input-number[data-button-layout='vertical'] .aeris-input-number__button--decrement {
   grid-row: 3;
   margin-top: -1px;
-  border-radius: 0 0 var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem))
-    var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
+  border-radius: 0 0 var(--_end-radius) var(--_end-radius);
 }
 
 .aeris-input-number[data-button-layout='vertical'] .aeris-input-number__field {
   grid-row: 2;
   width: 100%;
   margin: -1px 0 0;
+  border-radius: 0;
 }
 
 .aeris-input-number[data-size='xs'] {

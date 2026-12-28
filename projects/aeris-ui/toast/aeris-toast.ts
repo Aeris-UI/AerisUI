@@ -94,7 +94,6 @@ export interface AerisToastTemplateContext<TData = unknown> {
 interface AerisToastStackItem {
   readonly message: AerisToastMessage;
   readonly stackIndex: number;
-  readonly stackIndexValue: string;
   readonly stackSizeValue: string;
   readonly heightValue: string;
   readonly frontHeightValue: string;
@@ -342,19 +341,20 @@ export class AerisToastService {
       [attr.data-newest-on-top]="newestOnTop() || null"
       [attr.data-overflow]="hiddenCount() > 0 || null"
       [attr.data-stack-width]="stackWidthLocked() || null"
-      [style.--aeris-toast-stack-size]="visibleStackSize()"
-      (pointerenter)="pauseVisible($event)"
-      (pointerleave)="resumeVisible($event)"
-      (focusin)="pauseVisible()"
-      (focusout)="resumeVisible()"
+      [style.--aeris-toast-stack-size]="stackLayout().items.length"
+      [style.--_stack-content-height]="stackLayout().contentHeight"
+      (pointerenter)="setInteraction(true, $event)"
+      (pointerleave)="setInteraction(false, $event)"
+      (focusin)="setInteraction(true)"
+      (focusout)="setInteraction(false)"
     >
-      @for (item of visibleStack(); track item.message.id) {
+      @for (item of stackLayout().items; track item.message.id) {
         <div
           class="aeris-toast__item"
           [attr.data-stack-index]="item.stackIndex"
           [attr.data-primary]="item.primary || null"
           [attr.data-swiping]="item.swiping || null"
-          [style.--aeris-toast-stack-index]="item.stackIndexValue"
+          [style.--aeris-toast-stack-index]="item.stackIndex"
           [style.--aeris-toast-stack-size]="item.stackSizeValue"
           [style.--aeris-toast-height]="item.heightValue"
           [style.--aeris-toast-front-height]="item.frontHeightValue"
@@ -498,12 +498,14 @@ export class AerisToast {
 
   readonly closed = output<AerisToastCloseEvent>();
   private readonly stackHovered = signal(false);
+  private readonly stackFocused = signal(false);
   private readonly touchExpanded = signal(false);
   protected readonly presentationMode = computed(() =>
     this.mode() === 'expanded' || this.touchExpanded() ? 'expanded' : 'stacked',
   );
   private readonly interactionPaused = computed(
-    () => this.pauseOnHover() && (this.stackHovered() || this.touchExpanded()),
+    () =>
+      this.pauseOnHover() && (this.stackHovered() || this.stackFocused() || this.touchExpanded()),
   );
   private readonly resolvedSwipeDirections = computed<readonly AerisToastSwipeDirection[]>(() => {
     const value = this.swipeDirection();
@@ -544,11 +546,10 @@ export class AerisToast {
     Math.max(0, this.orderedMessages().length - this.visibleMessages().length),
   );
 
-  protected readonly visibleStackSize = computed(() => `${this.visibleMessages().length}`);
   protected readonly hasVisibleMessages = computed(() => this.visibleMessages().length > 0);
   protected readonly stackWidthLocked = signal(false);
 
-  protected readonly visibleStack = computed<readonly AerisToastStackItem[]>(() => {
+  protected readonly stackLayout = computed(() => {
     const messages = this.visibleMessages();
     const heights = this.measuredHeights();
     const swipeVisuals = this.swipeVisuals();
@@ -557,13 +558,12 @@ export class AerisToast {
       : AerisToast.fallbackHeight;
     let heightOffset = 0;
 
-    return messages.map((message, stackIndex) => {
+    const items = messages.map((message, stackIndex): AerisToastStackItem => {
       const height = heights[message.id] ?? AerisToast.fallbackHeight;
       const swipe = swipeVisuals[message.id];
       const item = {
         message,
         stackIndex,
-        stackIndexValue: `${stackIndex}`,
         stackSizeValue: `${messages.length}`,
         heightValue: `${height}px`,
         frontHeightValue: `${frontHeight}px`,
@@ -576,6 +576,7 @@ export class AerisToast {
       heightOffset += height;
       return item;
     });
+    return { items, contentHeight: `${heightOffset}px` };
   });
 
   protected readonly templateContexts = computed(() => {
@@ -602,6 +603,8 @@ export class AerisToast {
       if (visibleCount > 1) this.stackWidthLocked.set(true);
       else if (visibleCount === 0) {
         this.stackWidthLocked.set(false);
+        this.stackFocused.set(false);
+        this.stackHovered.set(false);
         this.touchExpanded.set(false);
       }
     });
@@ -628,19 +631,7 @@ export class AerisToast {
       onCleanup(() => subscription.unsubscribe());
     });
 
-    effect(() => {
-      const visibleIds = new Set(this.visibleMessages().map((message) => message.id));
-      const gestureIds = new Set(Object.keys(this.swipeVisuals()));
-      const pauseVisible = this.interactionPaused();
-
-      for (const message of this.orderedMessages()) {
-        if (visibleIds.has(message.id) && !pauseVisible && !gestureIds.has(message.id)) {
-          this.toastService.resume(message.id);
-        } else {
-          this.toastService.pause(message.id);
-        }
-      }
-    });
+    effect(() => this.syncTimers());
 
     this.destroyRef.onDestroy(() => {
       this.measureFrame.cancel();
@@ -656,21 +647,22 @@ export class AerisToast {
     this.toastService.remove(message.id, 'close-button');
   }
 
-  protected pauseVisible(event?: PointerEvent): void {
+  protected setInteraction(active: boolean, event?: PointerEvent): void {
     if (event?.pointerType === 'touch') return;
-    this.stackHovered.set(true);
-    if (!this.pauseOnHover()) return;
-    for (const message of this.visibleMessages()) this.toastService.pause(message.id);
+    const wasPaused = this.interactionPaused();
+    const source = event ? this.stackHovered : this.stackFocused;
+    source.set(active);
+    if (wasPaused !== this.interactionPaused()) this.syncTimers();
   }
 
-  protected resumeVisible(event?: PointerEvent): void {
-    if (event?.pointerType === 'touch') return;
-    this.stackHovered.set(false);
-    if (!this.pauseOnHover() || this.touchExpanded()) return;
-    const gestureIds = new Set(Object.keys(this.swipeVisuals()));
-    for (const message of this.visibleMessages()) {
-      if (!gestureIds.has(message.id)) this.toastService.resume(message.id);
-    }
+  private syncTimers(): void {
+    const paused = this.interactionPaused();
+    const visibleCount = this.visibleMessages().length;
+    const gestures = this.swipeVisuals();
+    this.orderedMessages().forEach(({ id }, index) => {
+      if (paused || index >= visibleCount || Object.hasOwn(gestures, id)) this.toastService.pause(id);
+      else this.toastService.resume(id);
+    });
   }
 
   protected handlePointerDown(event: PointerEvent, message: AerisToastMessage): void {
@@ -898,6 +890,8 @@ export class AerisToast {
   protected animateExit(event: AnimationCallbackEvent, id: string): void {
     const item = event.target as HTMLElement;
     const view = item.ownerDocument.defaultView;
+    // Removing a focused button without an exit animation may not dispatch focusout.
+    if (item.contains(item.ownerDocument.activeElement)) this.stackFocused.set(false);
     const swipe = this.swipeExits.get(id);
     this.swipeExits.delete(id);
     if (this.swipeSession?.message.id === id) {

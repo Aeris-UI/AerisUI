@@ -3342,6 +3342,18 @@ npm install @aeris-ui/core@${AERIS_CURRENT_VERSION}`,
         },
       },
       {
+        id: 'beta-3',
+        title: 'From beta.2 to beta.3',
+        paragraphs: [
+          'Update the package without changing your Angular version, templates or TypeScript.',
+          'Inplace now uses an Aeris Card for expanded content. If your CSS targets the previous div, set --aeris-inplace-radius, --aeris-inplace-content-padding, --aeris-inplace-content-background, --aeris-inplace-content-border or --aeris-inplace-content-shadow on aeris-inplace instead. Existing token overrides still work.',
+        ],
+        links: [
+          { label: 'Inplace', href: '/components/inplace' },
+          { label: 'Changelog', href: '/guides/changelog' },
+        ],
+      },
+      {
         id: 'beta-2',
         title: 'From beta.1 to beta.2',
         paragraphs: [

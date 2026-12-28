@@ -2,7 +2,7 @@
 
 > Switch between a compact display and lazily rendered content with controlled state and accessible focus management.
 
-Aeris 22.0.0-beta.2 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
+Aeris 22.0.0-beta.3 is beta software for Angular >=22.0.6 <23.0.0. It is not production ready.
 
 - Package entry point: `@aeris-ui/core/inplace`
 - Human-readable documentation: [https://aeris-ui.dev/components/inplace](https://aeris-ui.dev/components/inplace)
@@ -111,7 +111,7 @@ interface AerisInplaceContentContext {
 | Token | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--aeris-inplace-text` | `CSS custom property` | `--aeris-text` | Component foreground color. |
-| `--aeris-inplace-radius` | `CSS custom property` | `--aeris-radius-control` | Display and content corner radius. |
+| `--aeris-inplace-radius` | `CSS custom property` | `--aeris-radius-structured-control (display), --aeris-radius-surface (content)` | Overrides both the display button and the expanded Card corners. |
 | `--aeris-inplace-display-min-height` | `CSS custom property` | `--aeris-control-height` | Minimum display-button height. |
 | `--aeris-inplace-display-padding-block` | `CSS custom property` | `--aeris-item-padding-y` | Display-button block padding. |
 | `--aeris-inplace-display-padding-inline` | `CSS custom property` | `--aeris-item-padding-x` | Display-button inline padding. |
@@ -119,8 +119,8 @@ interface AerisInplaceContentContext {
 | `--aeris-inplace-display-hover` | `CSS custom property` | `--aeris-surface-2` | Interactive hover background. |
 | `--aeris-inplace-content-background` | `CSS custom property` | `--aeris-surface` | Active content background. |
 | `--aeris-inplace-content-border` | `CSS custom property` | `--aeris-border` | Active content border. |
-| `--aeris-inplace-content-padding` | `CSS custom property` | `1rem` | Active content padding. |
-| `--aeris-inplace-content-shadow` | `CSS custom property` | `--aeris-shadow-sm` | Active content shadow. |
+| `--aeris-inplace-content-padding` | `CSS custom property` | `--aeris-surface-padding` | Expanded Card padding. |
+| `--aeris-inplace-content-shadow` | `CSS custom property` | `none` | Expanded Card shadow. |
 | `--aeris-inplace-close-size` | `CSS custom property` | `1.75rem` | Owned close-button size. |
 | `--aeris-inplace-close-icon-size` | `CSS custom property` | `0.75rem` | Owned close-icon size. |
 
@@ -195,6 +195,10 @@ export class InplaceBasicDemo {
   margin: 0;
 }
 
+.inplace-details dt {
+  font-weight: var(--aeris-font-weight-semibold, 600);
+}
+
 .inplace-details dd {
   min-width: 0;
   margin: 0;
@@ -202,9 +206,13 @@ export class InplaceBasicDemo {
 }
 
 @media (max-width: 36rem) {
-  .inplace-details,
-    .inplace-photo {
+  .inplace-details {
       grid-template-columns: 1fr;
+      row-gap: 0.125rem;
+    }
+
+  .inplace-details dd + dt {
+      margin-top: 0.625rem;
     }
 }
 ```
@@ -509,8 +517,7 @@ export class InplaceMediaDemo {
 }
 
 @media (max-width: 36rem) {
-  .inplace-details,
-    .inplace-photo {
+  .inplace-photo {
       grid-template-columns: 1fr;
     }
 }

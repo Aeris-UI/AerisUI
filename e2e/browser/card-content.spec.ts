@@ -3,6 +3,27 @@ import { AccessibilityScan } from './accessibility-scan';
 
 test.use({ baseURL: 'http://127.0.0.1:4301' });
 
+test('Inplace uses Card corners in pill mode and restores focus on Escape', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('aeris-docs-radius', 'pill'));
+  await page.goto('/components/inplace');
+  const basic = page.locator('#inplace-basic .preview');
+  const display = basic.locator('.aeris-inplace__display');
+  await expect(display).toHaveCSS('border-top-left-radius', '16px');
+  await display.click();
+
+  const card = basic.locator('aeris-card > .aeris-card');
+  await expect(card).toHaveCSS('border-top-left-radius', '20px');
+  await expect(card).toHaveCSS('border-bottom-right-radius', '20px');
+  await expect(basic.getByRole('button', { name: 'Close profile details' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(display).toBeFocused();
+
+  const custom = page.locator('#inplace-tokens .preview');
+  await custom.getByRole('button', { name: 'Open customized content' }).click();
+  await expect(custom.locator('.aeris-card')).toHaveCSS('border-top-left-radius', '16px');
+  await expect(custom.locator('.aeris-card__body')).toHaveCSS('padding-inline-start', '24px');
+});
+
 for (const direction of ['ltr', 'rtl']) {
   test(`card keeps projected text and actions inside its surface in ${direction}`, async ({
     page,

@@ -105,6 +105,11 @@
   padding-inline: 0.75rem;
 }
 
+.aeris-icon-field textarea:not(.aeris-textarea),
+.aeris-icon-field select:is([multiple], [size]:not([size='0'], [size='1'])) {
+  border-radius: var(--aeris-radius-structured-control, 0.4375rem);
+}
+
 .aeris-icon-field textarea:not(.aeris-textarea) {
   min-height: 5.5rem;
   padding: 0.625rem 0.75rem;

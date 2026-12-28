@@ -26,6 +26,10 @@
   margin: 0;
 }
 
+.inplace-details dt {
+  font-weight: var(--aeris-font-weight-semibold, 600);
+}
+
 .inplace-details dd {
   min-width: 0;
   margin: 0;
@@ -119,7 +123,15 @@
 }
 
 @media (max-width: 36rem) {
-  .inplace-details,
+  .inplace-details {
+    grid-template-columns: 1fr;
+    row-gap: 0.125rem;
+  }
+
+  .inplace-details dd + dt {
+    margin-top: 0.625rem;
+  }
+
   .inplace-photo {
     grid-template-columns: 1fr;
   }
