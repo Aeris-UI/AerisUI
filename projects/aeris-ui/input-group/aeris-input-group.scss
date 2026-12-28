@@ -397,12 +397,15 @@ aeris-input-group.aeris-input-group
   border-end-end-radius: var(--aeris-input-group-radius) !important;
 }
 
-.aeris-input-group--vertical {
+.aeris-input-group--vertical,
+.aeris-input-group:has(> textarea, > select:is([multiple], [size]:not([size='0'], [size='1']))) {
   --aeris-input-group-radius: var(
     --aeris-radius-structured-control,
     var(--aeris-radius-md, 0.6875rem)
   );
+}
 
+.aeris-input-group--vertical {
   flex-direction: column;
 }
 

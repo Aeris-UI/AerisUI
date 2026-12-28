@@ -48,13 +48,19 @@
   position: relative;
 }
 .aeris-multi-select__trigger {
+  --_trigger-height: max(var(--_aeris-multi-select-height), var(--_aeris-touch-min, 0px));
+
   width: 100%;
-  min-height: max(var(--_aeris-multi-select-height), var(--_aeris-touch-min, 0px));
+  min-height: var(--_trigger-height);
   display: flex;
   align-items: center;
   padding: 0 3rem 0 var(--_aeris-multi-select-padding-x);
   border: 1px solid var(--aeris-control-border, #efefef);
-  border-radius: var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem));
+  // Keep the single-row curve when selected chips wrap onto more rows.
+  border-radius: min(
+    var(--aeris-radius-control, var(--aeris-radius-sm, 0.4375rem)),
+    var(--_trigger-height) / 2
+  );
   background: var(--aeris-surface, #fff);
   color: inherit;
   font: inherit;
