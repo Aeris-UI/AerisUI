@@ -103,10 +103,25 @@ export class InplacePage {
   margin: 0;
 }
 
+.inplace-details dt {
+  font-weight: var(--aeris-font-weight-semibold, 600);
+}
+
 .inplace-details dd {
   min-width: 0;
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .inplace-details {
+    grid-template-columns: 1fr;
+    row-gap: 0.125rem;
+  }
+
+  .inplace-details dd + dt {
+    margin-top: 0.625rem;
+  }
 }`;
 
   protected readonly controlledTsCode = `protected readonly controlledActive = signal(false);
@@ -474,8 +489,8 @@ interface AerisInplaceContentContext {
     },
     {
       name: '--aeris-inplace-radius',
-      purpose: 'Display and content corner radius.',
-      fallback: '--aeris-radius-control',
+      purpose: 'Overrides both the display button and the expanded Card corners.',
+      fallback: '--aeris-radius-structured-control (display), --aeris-radius-surface (content)',
     },
     {
       name: '--aeris-inplace-display-min-height',
@@ -514,13 +529,13 @@ interface AerisInplaceContentContext {
     },
     {
       name: '--aeris-inplace-content-padding',
-      purpose: 'Active content padding.',
-      fallback: '1rem',
+      purpose: 'Expanded Card padding.',
+      fallback: '--aeris-surface-padding',
     },
     {
       name: '--aeris-inplace-content-shadow',
-      purpose: 'Active content shadow.',
-      fallback: '--aeris-shadow-sm',
+      purpose: 'Expanded Card shadow.',
+      fallback: 'none',
     },
     {
       name: '--aeris-inplace-close-size',

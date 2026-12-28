@@ -44681,8 +44681,8 @@
         {
           "name": "--aeris-inplace-radius",
           "type": "CSS custom property",
-          "defaultValue": "--aeris-radius-control",
-          "description": "Display and content corner radius."
+          "defaultValue": "--aeris-radius-structured-control (display), --aeris-radius-surface (content)",
+          "description": "Overrides both the display button and the expanded Card corners."
         },
         {
           "name": "--aeris-inplace-display-min-height",
@@ -44729,14 +44729,14 @@
         {
           "name": "--aeris-inplace-content-padding",
           "type": "CSS custom property",
-          "defaultValue": "1rem",
-          "description": "Active content padding."
+          "defaultValue": "--aeris-surface-padding",
+          "description": "Expanded Card padding."
         },
         {
           "name": "--aeris-inplace-content-shadow",
           "type": "CSS custom property",
-          "defaultValue": "--aeris-shadow-sm",
-          "description": "Active content shadow."
+          "defaultValue": "none",
+          "description": "Expanded Card shadow."
         },
         {
           "name": "--aeris-inplace-close-size",
@@ -44770,7 +44770,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".inplace-summary {\n  display: grid;\n  gap: 0.25rem;\n}\n\n.inplace-summary strong {\n  font-size: 0.9375rem;\n}\n\n.inplace-summary span,\n.inplace-details dt {\n  color: var(--aeris-text-2);\n}\n\n.inplace-details {\n  display: grid;\n  grid-template-columns: max-content minmax(0, 1fr);\n  gap: 0.625rem 1rem;\n  margin: 0;\n}\n\n.inplace-details dd {\n  min-width: 0;\n  margin: 0;\n  overflow-wrap: anywhere;\n}\n\n@media (max-width: 36rem) {\n  .inplace-details,\n    .inplace-photo {\n      grid-template-columns: 1fr;\n    }\n}"
+              "code": ".inplace-summary {\n  display: grid;\n  gap: 0.25rem;\n}\n\n.inplace-summary strong {\n  font-size: 0.9375rem;\n}\n\n.inplace-summary span,\n.inplace-details dt {\n  color: var(--aeris-text-2);\n}\n\n.inplace-details {\n  display: grid;\n  grid-template-columns: max-content minmax(0, 1fr);\n  gap: 0.625rem 1rem;\n  margin: 0;\n}\n\n.inplace-details dt {\n  font-weight: var(--aeris-font-weight-semibold, 600);\n}\n\n.inplace-details dd {\n  min-width: 0;\n  margin: 0;\n  overflow-wrap: anywhere;\n}\n\n@media (max-width: 36rem) {\n  .inplace-details {\n      grid-template-columns: 1fr;\n      row-gap: 0.125rem;\n    }\n  \n  .inplace-details dd + dt {\n      margin-top: 0.625rem;\n    }\n}"
             }
           ]
         },
@@ -44836,7 +44836,7 @@
             {
               "language": "CSS",
               "label": "CSS",
-              "code": ".inplace-photo-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.75rem;\n}\n\n.inplace-photo-trigger img {\n  width: 3.375rem;\n  height: 2.25rem;\n  border-radius: var(--aeris-radius-md);\n  object-fit: cover;\n}\n\n.inplace-photo {\n  display: grid;\n  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);\n  gap: 1rem;\n  align-items: center;\n}\n\n.inplace-photo img {\n  width: 100%;\n  height: auto;\n  border-radius: var(--aeris-radius-lg);\n}\n\n.inplace-photo h4,\n.inplace-photo p {\n  margin: 0;\n}\n\n.inplace-photo p {\n  margin-top: 0.375rem;\n  color: var(--aeris-text-2);\n  line-height: 1.6;\n}\n\n@media (max-width: 36rem) {\n  .inplace-details,\n    .inplace-photo {\n      grid-template-columns: 1fr;\n    }\n}"
+              "code": ".inplace-photo-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.75rem;\n}\n\n.inplace-photo-trigger img {\n  width: 3.375rem;\n  height: 2.25rem;\n  border-radius: var(--aeris-radius-md);\n  object-fit: cover;\n}\n\n.inplace-photo {\n  display: grid;\n  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);\n  gap: 1rem;\n  align-items: center;\n}\n\n.inplace-photo img {\n  width: 100%;\n  height: auto;\n  border-radius: var(--aeris-radius-lg);\n}\n\n.inplace-photo h4,\n.inplace-photo p {\n  margin: 0;\n}\n\n.inplace-photo p {\n  margin-top: 0.375rem;\n  color: var(--aeris-text-2);\n  line-height: 1.6;\n}\n\n@media (max-width: 36rem) {\n  .inplace-photo {\n      grid-template-columns: 1fr;\n    }\n}"
             }
           ]
         },

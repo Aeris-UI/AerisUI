@@ -1,10 +1,13 @@
-import { ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
+import { aerisInternalFocusInitialElement, ɵaerisMessages, ɵAerisIcon } from '@aeris-ui/core';
+import { AerisCard } from '@aeris-ui/core/card';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   Directive,
   ElementRef,
+  Injector,
   TemplateRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -49,7 +52,7 @@ export class AerisInplaceContentTemplate {
 
 @Component({
   selector: 'aeris-inplace',
-  imports: [ɵAerisIcon, NgTemplateOutlet],
+  imports: [AerisCard, ɵAerisIcon, NgTemplateOutlet],
   template: `
     @if (!active()) {
       <button
@@ -73,10 +76,8 @@ export class AerisInplaceContentTemplate {
         }
       </button>
     } @else {
-      <div
-        #contentPanel
+      <aeris-card
         class="aeris-inplace__content"
-        [class.aeris-inplace__content--closable]="closable()"
         [id]="contentId()"
         [attr.tabindex]="autofocusContent() ? -1 : null"
         [attr.aria-live]="ariaLive()"
@@ -113,7 +114,7 @@ export class AerisInplaceContentTemplate {
             }
           </button>
         }
-      </div>
+      </aeris-card>
     }
   `,
   styleUrl: './aeris-inplace.scss',
@@ -128,8 +129,11 @@ export class AerisInplace {
   readonly closeIconTemplate = input<TemplateRef<void>>();
 
   private static nextId = 0;
+  private readonly injector = inject(Injector);
   private readonly displayButton = viewChild<ElementRef<HTMLButtonElement>>('displayButton');
-  private readonly contentPanel = viewChild<ElementRef<HTMLElement>>('contentPanel');
+  private readonly contentPanel = viewChild<AerisCard, ElementRef<HTMLElement>>(AerisCard, {
+    read: ElementRef,
+  });
   private readonly generatedContentId = `aeris-inplace-content-${++AerisInplace.nextId}`;
   private readonly activateCallback = (): void => this.activate();
   private readonly closeCallback = (): void => this.deactivate();
@@ -170,14 +174,16 @@ export class AerisInplace {
     if (this.disabled() || this.active()) return;
     this.active.set(true);
     this.activated.emit({ active: true, originalEvent, reason });
-    if (this.autofocusContent()) queueMicrotask(() => this.focusContent());
+    if (this.autofocusContent()) {
+      afterNextRender(() => this.focusContent(), { injector: this.injector });
+    }
   }
 
   deactivate(originalEvent: Event | null = null, reason: AerisInplaceChangeReason = 'api'): void {
     if (!this.active()) return;
     this.active.set(false);
     this.deactivated.emit({ active: false, originalEvent, reason });
-    queueMicrotask(() => this.focusDisplay());
+    afterNextRender(() => this.focusDisplay(), { injector: this.injector });
   }
 
   toggle(originalEvent: Event | null = null): void {
@@ -191,11 +197,7 @@ export class AerisInplace {
 
   focusContent(options?: FocusOptions): void {
     const panel = this.contentPanel()?.nativeElement;
-    if (!panel) return;
-    const target = panel.querySelector<HTMLElement>(
-      'input:not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
-    );
-    (target ?? panel).focus(options);
+    if (panel) aerisInternalFocusInitialElement(panel, '', options);
   }
 
   protected handleContentKeydown(event: KeyboardEvent): void {
