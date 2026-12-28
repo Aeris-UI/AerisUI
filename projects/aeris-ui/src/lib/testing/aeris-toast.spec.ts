@@ -276,6 +276,27 @@ describe('AerisToast', () => {
     expect(fixture.componentInstance.closedEvents.at(-1)?.reason).toBe('timeout');
   });
 
+  it('keeps timers paused when the close button loses focus inside a hovered stack', () => {
+    const fixture = TestBed.createComponent(StackedToastHost);
+    service.show({ group: 'stack', detail: 'Timed', life: 1000 });
+    service.show({ group: 'stack', detail: 'Dismiss me', sticky: true });
+    fixture.detectChanges();
+    const region = fixture.nativeElement.querySelector('.aeris-toast__region') as HTMLElement;
+    const close = region.querySelector('button') as HTMLButtonElement;
+
+    region.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    close.focus();
+    close.click();
+    close.blur();
+    fixture.detectChanges();
+    vi.advanceTimersByTime(1000);
+    expect(service.messages()).toHaveLength(1);
+
+    region.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+    vi.advanceTimersByTime(1000);
+    expect(service.messages()).toHaveLength(0);
+  });
+
   it('does not treat touchscreen pointer entry as a persistent hover', () => {
     const fixture = TestBed.createComponent(ToastHost);
     fixture.detectChanges();
